@@ -155,3 +155,36 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Dependencies
+.pnpm-store/
+
+# Build
+dist/
+build/
+.turbo/
+
+# Editor
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# OS
+.DS_Store
+
+node_modules
+dist-ssr
+*.local
+
+# env files (can opt-in for committing if needed)
+.env*
+
+.idea
+
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+
