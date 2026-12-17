@@ -1,9 +1,2393 @@
-PASS: @kumo-group/ui build
-PASS: package packed
-PASS: registry-test dependencies refreshed
-PACKAGE: /Users/cyclone/github/kumo-group/kumo-ui/node_modules/.pnpm/@kumo-group+ui@file+..+..+..+..+..+tmp+kumo-group-ui-0.1.1.tgz_@tanstack+react-table@8._1b3c31b0d3f324f17d82e670969945a9/node_modules/@kumo-group/ui/package.json
-DECLARATION: /Users/cyclone/github/kumo-group/kumo-ui/apps/registry-test/node_modules/@kumo-group/ui/dist/components/data-table/index.d.ts
-HAS_DATATABLE_EXPORT: true
-PASS: installed declaration exports DataTable
-PASS: registry-test build
-PASS: DataTable package refresh complete
+COMMAND MENU SOURCE INSPECTION
+REPOSITORY: /Users/cyclone/github/kumo-group/kumo-ui
+
+===== GIT STATUS =====
+## feat/sidebar-primitives...origin/feat/sidebar-primitives
+AM scripts/inspect_command_menu.py
+
+===== REFERENCE LOCATION =====
+shadcn-admin-main NOT FOUND
+===== KUMO UI: /Users/cyclone/github/kumo-group/kumo-ui =====
+
+--- migration-audit.json ---
+...
+1209:       "import": "react",
+1210:       "resolved": null
+1211:     },
+1212:     {
+1213:       "file": "shadcn-admin-main/src/components/ui/command.tsx",
+1214:       "import": "cmdk",
+1215:       "resolved": null
+1216:     },
+1217:     {
+1218:       "file": "shadcn-admin-main/src/components/ui/command.tsx",
+1219:       "import": "lucide-react",
+1220:       "resolved": null
+...
+1875:       "shadcn-admin-main/src/components/ui/sidebar.tsx"
+1876:     ],
+1877:     "clsx": [
+1878:       "shadcn-admin-main/src/lib/utils.ts"
+1879:     ],
+1880:     "cmdk": [
+1881:       "shadcn-admin-main/src/components/ui/command.tsx"
+1882:     ],
+1883:     "date-fns": [
+1884:       "shadcn-admin-main/src/components/date-picker.tsx"
+1885:     ],
+1886:     "input-otp": [
+...
+2455:         "apps/web/package.json": "^2.1.1"
+2456:       },
+2457:       "used_by_files": 1
+2458:     },
+2459:     {
+2460:       "package": "cmdk",
+2461:       "upstream_version": "1.1.1",
+2462:       "present_in_kumo_manifests": false,
+2463:       "kumo_versions": {},
+2464:       "used_by_files": 1
+2465:     },
+2466:     {
+...
+2763:       "@tanstack/react-router": "^1.168.22",
+2764:       "@tanstack/react-table": "^8.21.3",
+2765:       "axios": "^1.20.0",
+2766:       "class-variance-authority": "^0.7.1",
+2767:       "clsx": "^2.1.1",
+2768:       "cmdk": "1.1.1",
+2769:       "date-fns": "^4.1.0",
+2770:       "input-otp": "^1.4.2",
+2771:       "lucide-react": "^1.8.0",
+2772:       "react": "^19.2.5",
+2773:       "react-day-picker": "9.14.0",
+2774:       "react-dom": "^19.2.5",
+
+--- shadcn-admin-main/package.json ---
+...
+44:     "@tanstack/react-router": "^1.168.22",
+45:     "@tanstack/react-table": "^8.21.3",
+46:     "axios": "^1.20.0",
+47:     "class-variance-authority": "^0.7.1",
+48:     "clsx": "^2.1.1",
+49:     "cmdk": "1.1.1",
+50:     "date-fns": "^4.1.0",
+51:     "input-otp": "^1.4.2",
+52:     "lucide-react": "^1.8.0",
+53:     "react": "^19.2.5",
+54:     "react-day-picker": "9.14.0",
+55:     "react-dom": "^19.2.5",
+
+--- shadcn-admin-main/src/context/search-provider.test.tsx ---
+...
+1: import { beforeEach, describe, expect, it, vi } from 'vitest'
+2: import { render, type RenderResult } from 'vitest-browser-react'
+3: import { userEvent } from 'vitest/browser'
+4: import { SearchProvider } from '@/context/search-provider'
+5: 
+6: const COMMAND_MENU_PLACEHOLDER = 'Type a command or search...'
+7: 
+8: const mocks = vi.hoisted(() => ({
+9:   navigate: vi.fn(),
+10:   setTheme: vi.fn(),
+...
+22:   useTheme: () => ({ setTheme: mocks.setTheme }),
+23: }))
+24: 
+25: type ShortcutModifier = 'Control' | 'Meta'
+26: 
+27: async function renderWithSearchProvider() {
+28:   return await render(<SearchProvider>{null}</SearchProvider>)
+29: }
+30: 
+31: /**
+32:  * Open the palette by shortcut, retrying while the keydown listener may not be mounted yet.
+33:  * Waits between attempts so a successful toggle is not immediately undone by a second chord.
+34:  */
+35: async function openCommandPalette(
+36:   screen: RenderResult,
+37:   modifier: ShortcutModifier = 'Control'
+38: ) {
+...
+53:     },
+54:     { interval: 50, timeout: 5000 }
+55:   )
+56: }
+57: 
+58: describe('SearchProvider and CommandMenu', () => {
+59:   beforeEach(() => {
+60:     vi.clearAllMocks()
+61:   })
+62: 
+63:   it('renders the command palette when the palette is open', async () => {
+64:     const screen = await renderWithSearchProvider()
+65:     const { getByPlaceholder, getByText } = screen
+66: 
+67:     await openCommandPalette(screen)
+68: 
+69:     await expect
+70:       .element(getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
+...
+75:     await expect.element(getByText('System')).toBeInTheDocument()
+76:     await expect.element(getByText('Dashboard')).toBeInTheDocument()
+77:   })
+78: 
+79:   it('does not show the dialog content when search is closed', async () => {
+80:     const { getByPlaceholder } = await renderWithSearchProvider()
+81: 
+82:     await expect
+83:       .element(getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
+84:       .not.toBeInTheDocument()
+85:   })
+86: 
+...
+88:     ['Ctrl', 'Control'],
+89:     ['Cmd', 'Meta'],
+90:   ] as const)(
+91:     'opens the command menu when %s + K is pressed',
+92:     async (_label, modifier) => {
+93:       const screen = await renderWithSearchProvider()
+94: 
+95:       await expect
+96:         .element(screen.getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
+97:         .not.toBeInTheDocument()
+98: 
+99:       await openCommandPalette(screen, modifier)
+...
+103:         .toBeInTheDocument()
+104:     }
+105:   )
+106: 
+107:   it('navigates to a top-level route and closes the palette when a nav item is selected', async () => {
+108:     const screen = await renderWithSearchProvider()
+109: 
+110:     await openCommandPalette(screen)
+111: 
+112:     await userEvent.click(screen.getByText('Tasks'))
+113: 
+114:     expect(mocks.navigate).toHaveBeenCalledWith({ to: '/tasks' })
+...
+116:       .element(screen.getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
+117:       .not.toBeInTheDocument()
+118:   })
+119: 
+120:   it('navigates for nested sidebar items (group with sub-items)', async () => {
+121:     const screen = await renderWithSearchProvider()
+122:     const { getByPlaceholder, getByRole } = screen
+123: 
+124:     await openCommandPalette(screen)
+125: 
+126:     await userEvent.click(getByRole('option', { name: 'Settings Account' }))
+127: 
+...
+130:       .element(getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
+131:       .not.toBeInTheDocument()
+132:   })
+133: 
+134:   it('applies theme and closes the palette when a theme command is chosen', async () => {
+135:     const screen = await renderWithSearchProvider()
+136: 
+137:     await openCommandPalette(screen)
+138: 
+139:     await userEvent.click(screen.getByText('Dark'))
+140: 
+141:     expect(mocks.setTheme).toHaveBeenCalledWith('dark')
+...
+143:       .element(screen.getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
+144:       .not.toBeInTheDocument()
+145:   })
+146: 
+147:   it('shows empty state when the filter matches nothing', async () => {
+148:     const screen = await renderWithSearchProvider()
+149: 
+150:     await openCommandPalette(screen)
+151: 
+152:     await userEvent.fill(
+153:       screen.getByPlaceholder(COMMAND_MENU_PLACEHOLDER),
+154:       'zzzz-no-match-xxxx'
+
+--- shadcn-admin-main/src/context/search-provider.tsx ---
+...
+1: import { createContext, useContext, useEffect, useState } from 'react'
+2: import { CommandMenu } from '@/components/command-menu'
+3: 
+4: type SearchContextType = {
+5:   open: boolean
+6:   setOpen: React.Dispatch<React.SetStateAction<boolean>>
+7: }
+8: 
+9: const SearchContext = createContext<SearchContextType | null>(null)
+10: 
+11: type SearchProviderProps = {
+12:   children: React.ReactNode
+13: }
+14: 
+15: export function SearchProvider({ children }: SearchProviderProps) {
+16:   const [open, setOpen] = useState(false)
+17: 
+18:   useEffect(() => {
+19:     const down = (e: KeyboardEvent) => {
+20:       if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
+21:         e.preventDefault()
+22:         setOpen((open) => !open)
+23:       }
+24:     }
+25:     document.addEventListener('keydown', down)
+26:     return () => document.removeEventListener('keydown', down)
+27:   }, [])
+28: 
+29:   return (
+30:     <SearchContext value={{ open, setOpen }}>
+31:       {children}
+32:       <CommandMenu />
+33:     </SearchContext>
+34:   )
+35: }
+36: 
+37: // eslint-disable-next-line react-refresh/only-export-components
+38: export const useSearch = () => {
+39:   const searchContext = useContext(SearchContext)
+40: 
+41:   if (!searchContext) {
+42:     throw new Error('useSearch has to be used within SearchProvider')
+43:   }
+44: 
+45:   return searchContext
+46: }
+
+--- shadcn-admin-main/src/features/settings/profile/profile-form.tsx ---
+...
+163:           <Button
+164:             type='button'
+165:             variant='outline'
+166:             size='sm'
+167:             className='mt-2'
+168:             onClick={() => append({ value: '' })}
+169:           >
+170:             Add URL
+171:           </Button>
+172:         </div>
+173:         <Button type='submit'>Update profile</Button>
+174:       </form>
+
+--- shadcn-admin-main/src/features/settings/account/account-form.tsx ---
+...
+7: import { Button } from '@/components/ui/button'
+8: import {
+9:   Command,
+10:   CommandEmpty,
+11:   CommandGroup,
+12:   CommandInput,
+13:   CommandItem,
+14:   CommandList,
+15: } from '@/components/ui/command'
+16: import {
+17:   Form,
+18:   FormControl,
+...
+129:                     </Button>
+130:                   </FormControl>
+131:                 </PopoverTrigger>
+132:                 <PopoverContent className='w-50 p-0'>
+133:                   <Command>
+134:                     <CommandInput placeholder='Search language...' />
+135:                     <CommandEmpty>No language found.</CommandEmpty>
+136:                     <CommandGroup>
+137:                       <CommandList>
+138:                         {languages.map((language) => (
+139:                           <CommandItem
+140:                             value={language.label}
+
+--- shadcn-admin-main/src/features/tasks/components/tasks-import-dialog.test.tsx ---
+...
+79: 
+80:     function Harness() {
+81:       const [open, setOpen] = useState(true)
+82:       return (
+83:         <>
+84:           <button type='button' onClick={() => setOpen(true)}>
+85:             Reopen
+86:           </button>
+87:           <TasksImportDialog
+88:             open={open}
+89:             onOpenChange={(val) => {
+90:               onOpenChange(val)
+
+--- shadcn-admin-main/src/features/tasks/components/data-table-row-actions.tsx ---
+...
+41:           <span className='sr-only'>Open menu</span>
+42:         </Button>
+43:       </DropdownMenuTrigger>
+44:       <DropdownMenuContent align='end' className='w-40'>
+45:         <DropdownMenuItem
+46:           onClick={() => {
+47:             setCurrentRow(task)
+48:             setOpen('update')
+49:           }}
+50:         >
+51:           Edit
+52:         </DropdownMenuItem>
+...
+65:             </DropdownMenuRadioGroup>
+66:           </DropdownMenuSubContent>
+67:         </DropdownMenuSub>
+68:         <DropdownMenuSeparator />
+69:         <DropdownMenuItem
+70:           onClick={() => {
+71:             setCurrentRow(task)
+72:             setOpen('delete')
+73:           }}
+74:         >
+75:           Delete
+76:           <DropdownMenuShortcut>
+
+--- shadcn-admin-main/src/features/tasks/components/tasks-multi-delete-dialog.test.tsx ---
+...
+80: 
+81:     function Harness() {
+82:       const [open, setOpen] = useState(true)
+83:       return (
+84:         <>
+85:           <button type='button' onClick={() => setOpen(true)}>
+86:             Reopen
+87:           </button>
+88:           {open ? (
+89:             <TasksMultiDeleteDialog
+90:               open={open}
+91:               onOpenChange={setOpen}
+
+--- shadcn-admin-main/src/features/tasks/components/data-table-bulk-actions.tsx ---
+...
+95:           <DropdownMenuContent sideOffset={14}>
+96:             {statuses.map((status) => (
+97:               <DropdownMenuItem
+98:                 key={status.value}
+99:                 defaultValue={status.value}
+100:                 onClick={() => handleBulkStatusChange(status.value)}
+101:               >
+102:                 {status.icon && (
+103:                   <status.icon className='size-4 text-muted-foreground' />
+104:                 )}
+105:                 {status.label}
+106:               </DropdownMenuItem>
+...
+131:           <DropdownMenuContent sideOffset={14}>
+132:             {priorities.map((priority) => (
+133:               <DropdownMenuItem
+134:                 key={priority.value}
+135:                 defaultValue={priority.value}
+136:                 onClick={() => handleBulkPriorityChange(priority.value)}
+137:               >
+138:                 {priority.icon && (
+139:                   <priority.icon className='size-4 text-muted-foreground' />
+140:                 )}
+141:                 {priority.label}
+142:               </DropdownMenuItem>
+...
+147:         <Tooltip>
+148:           <TooltipTrigger asChild>
+149:             <Button
+150:               variant='outline'
+151:               size='icon'
+152:               onClick={() => handleBulkExport()}
+153:               className='size-8'
+154:               aria-label='Export tasks'
+155:               title='Export tasks'
+156:             >
+157:               <Download />
+158:               <span className='sr-only'>Export tasks</span>
+...
+166:         <Tooltip>
+167:           <TooltipTrigger asChild>
+168:             <Button
+169:               variant='destructive'
+170:               size='icon'
+171:               onClick={() => setShowDeleteConfirm(true)}
+172:               className='size-8'
+173:               aria-label='Delete selected tasks'
+174:               title='Delete selected tasks'
+175:             >
+176:               <Trash2 />
+177:               <span className='sr-only'>Delete selected tasks</span>
+
+--- shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.test.tsx ---
+...
+132:   it('resets entered values when the sheet is closed and reopened', async () => {
+133:     function Harness() {
+134:       const [open, setOpen] = useState(true)
+135:       return (
+136:         <>
+137:           <button type='button' onClick={() => setOpen(true)}>
+138:             Reopen
+139:           </button>
+140:           <TasksMutateDrawer open={open} onOpenChange={setOpen} />
+141:         </>
+142:       )
+143:     }
+
+--- shadcn-admin-main/src/features/tasks/components/tasks-primary-buttons.tsx ---
+...
+7:   return (
+8:     <div className='flex gap-2'>
+9:       <Button
+10:         variant='outline'
+11:         className='space-x-1'
+12:         onClick={() => setOpen('import')}
+13:       >
+14:         <span>Import</span> <Download size={18} />
+15:       </Button>
+16:       <Button className='space-x-1' onClick={() => setOpen('create')}>
+17:         <span>Create</span> <Plus size={18} />
+18:       </Button>
+19:     </div>
+20:   )
+21: }
+
+--- shadcn-admin-main/src/features/users/components/users-invite-dialog.test.tsx ---
+...
+80:   it('resets entered values when the dialog is closed and reopened', async () => {
+81:     function Harness() {
+82:       const [open, setOpen] = useState(true)
+83:       return (
+84:         <>
+85:           <button type='button' onClick={() => setOpen(true)}>
+86:             Reopen
+87:           </button>
+88:           <UsersInviteDialog open={open} onOpenChange={setOpen} />
+89:         </>
+90:       )
+91:     }
+
+--- shadcn-admin-main/src/features/users/components/users-delete-dialog.test.tsx ---
+...
+85:   it('resets the username input when the dialog is closed and reopened', async () => {
+86:     function Harness() {
+87:       const [open, setOpen] = useState(true)
+88:       return (
+89:         <>
+90:           <button type='button' onClick={() => setOpen(true)}>
+91:             Reopen
+92:           </button>
+93:           {open ? (
+94:             <UsersDeleteDialog
+95:               open={open}
+96:               onOpenChange={setOpen}
+
+--- shadcn-admin-main/src/features/users/components/data-table-row-actions.tsx ---
+...
+31:             <span className='sr-only'>Open menu</span>
+32:           </Button>
+33:         </DropdownMenuTrigger>
+34:         <DropdownMenuContent align='end' className='w-40'>
+35:           <DropdownMenuItem
+36:             onClick={() => {
+37:               setCurrentRow(row.original)
+38:               setOpen('edit')
+39:             }}
+40:           >
+41:             Edit
+42:             <DropdownMenuShortcut>
+43:               <UserPen size={16} />
+44:             </DropdownMenuShortcut>
+45:           </DropdownMenuItem>
+46:           <DropdownMenuSeparator />
+47:           <DropdownMenuItem
+48:             onClick={() => {
+49:               setCurrentRow(row.original)
+50:               setOpen('delete')
+51:             }}
+52:             className='text-red-500!'
+53:           >
+54:             Delete
+
+--- shadcn-admin-main/src/features/users/components/data-table-bulk-actions.tsx ---
+...
+55:         <Tooltip>
+56:           <TooltipTrigger asChild>
+57:             <Button
+58:               variant='outline'
+59:               size='icon'
+60:               onClick={handleBulkInvite}
+61:               className='size-8'
+62:               aria-label='Invite selected users'
+63:               title='Invite selected users'
+64:             >
+65:               <Mail />
+66:               <span className='sr-only'>Invite selected users</span>
+...
+74:         <Tooltip>
+75:           <TooltipTrigger asChild>
+76:             <Button
+77:               variant='outline'
+78:               size='icon'
+79:               onClick={() => handleBulkStatusChange('active')}
+80:               className='size-8'
+81:               aria-label='Activate selected users'
+82:               title='Activate selected users'
+83:             >
+84:               <UserCheck />
+85:               <span className='sr-only'>Activate selected users</span>
+...
+93:         <Tooltip>
+94:           <TooltipTrigger asChild>
+95:             <Button
+96:               variant='outline'
+97:               size='icon'
+98:               onClick={() => handleBulkStatusChange('inactive')}
+99:               className='size-8'
+100:               aria-label='Deactivate selected users'
+101:               title='Deactivate selected users'
+102:             >
+103:               <UserX />
+104:               <span className='sr-only'>Deactivate selected users</span>
+...
+112:         <Tooltip>
+113:           <TooltipTrigger asChild>
+114:             <Button
+115:               variant='destructive'
+116:               size='icon'
+117:               onClick={() => setShowDeleteConfirm(true)}
+118:               className='size-8'
+119:               aria-label='Delete selected users'
+120:               title='Delete selected users'
+121:             >
+122:               <Trash2 />
+123:               <span className='sr-only'>Delete selected users</span>
+
+--- shadcn-admin-main/src/features/users/components/users-multi-delete-dialog.test.tsx ---
+...
+78: 
+79:     function Harness() {
+80:       const [open, setOpen] = useState(true)
+81:       return (
+82:         <>
+83:           <button type='button' onClick={() => setOpen(true)}>
+84:             Reopen
+85:           </button>
+86:           {open ? (
+87:             <UsersMultiDeleteDialog
+88:               open={open}
+89:               onOpenChange={setOpen}
+
+--- shadcn-admin-main/src/features/users/components/users-primary-buttons.tsx ---
+...
+7:   return (
+8:     <div className='flex gap-2'>
+9:       <Button
+10:         variant='outline'
+11:         className='space-x-1'
+12:         onClick={() => setOpen('invite')}
+13:       >
+14:         <span>Invite User</span> <MailPlus size={18} />
+15:       </Button>
+16:       <Button className='space-x-1' onClick={() => setOpen('add')}>
+17:         <span>Add User</span> <UserPlus size={18} />
+18:       </Button>
+19:     </div>
+20:   )
+21: }
+
+--- shadcn-admin-main/src/features/chats/index.tsx ---
+...
+85:                 </div>
+86: 
+87:                 <Button
+88:                   size='icon'
+89:                   variant='ghost'
+90:                   onClick={() => setCreateConversationDialog(true)}
+91:                   className='rounded-lg'
+92:                 >
+93:                   <Edit size={24} className='stroke-muted-foreground' />
+94:                 </Button>
+95:               </div>
+96: 
+...
+127:                       className={cn(
+128:                         'group hover:bg-accent hover:text-accent-foreground',
+129:                         `flex w-full rounded-md px-2 py-2 text-start text-sm`,
+130:                         selectedUser?.id === id && 'sm:bg-muted'
+131:                       )}
+132:                       onClick={() => {
+133:                         setSelectedUser(chatUsr)
+134:                         setMobileSelectedUser(chatUsr)
+135:                       }}
+136:                     >
+137:                       <div className='flex gap-2'>
+138:                         <Avatar>
+...
+172:                 <div className='flex gap-3'>
+173:                   <Button
+174:                     size='icon'
+175:                     variant='ghost'
+176:                     className='-ms-2 h-full sm:hidden'
+177:                     onClick={() => setMobileSelectedUser(null)}
+178:                   >
+179:                     <ArrowLeft className='rtl:rotate-180' />
+180:                   </Button>
+181:                   <div className='flex items-center gap-2 lg:gap-4'>
+182:                     <Avatar className='size-9 lg:size-11'>
+183:                       <AvatarImage
+...
+331:                   <h1 className='text-xl font-semibold'>Your messages</h1>
+332:                   <p className='text-sm text-muted-foreground'>
+333:                     Send a message to start a chat.
+334:                   </p>
+335:                 </div>
+336:                 <Button onClick={() => setCreateConversationDialog(true)}>
+337:                   Send message
+338:                 </Button>
+339:               </div>
+340:             </div>
+341:           )}
+342:         </section>
+
+--- shadcn-admin-main/src/features/chats/components/new-chat.tsx ---
+...
+5: import { Button } from '@/components/ui/button'
+6: import {
+7:   Command,
+8:   CommandEmpty,
+9:   CommandGroup,
+10:   CommandInput,
+11:   CommandItem,
+12:   CommandList,
+13: } from '@/components/ui/command'
+14: import {
+15:   Dialog,
+16:   DialogContent,
+...
+61:             {selectedUsers.map((user) => (
+62:               <Badge key={user.id} variant='default'>
+63:                 {user.fullName}
+64:                 <button
+65:                   className='ms-1 rounded-full ring-offset-background outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2'
+66:                   onKeyDown={(e) => {
+67:                     if (e.key === 'Enter') {
+68:                       handleRemoveUser(user.id)
+69:                     }
+70:                   }}
+71:                   onClick={() => handleRemoveUser(user.id)}
+72:                 >
+73:                   <X className='h-3 w-3 text-muted-foreground hover:text-foreground' />
+74:                 </button>
+75:               </Badge>
+76:             ))}
+77:           </div>
+78:           <Command className='rounded-lg border'>
+79:             <CommandInput
+80:               placeholder='Search people...'
+81:               className='text-foreground'
+82:             />
+83:             <CommandList>
+84:               <CommandEmpty>No people found.</CommandEmpty>
+85:               <CommandGroup>
+...
+113:               </CommandGroup>
+114:             </CommandList>
+115:           </Command>
+116:           <Button
+117:             variant={'default'}
+118:             onClick={() => showSubmittedData(selectedUsers)}
+119:             disabled={selectedUsers.length === 0}
+120:           >
+121:             Chat
+122:           </Button>
+123:         </div>
+124:       </DialogContent>
+
+--- shadcn-admin-main/src/features/errors/general-error.tsx ---
+...
+22:         <p className='text-center text-muted-foreground'>
+23:           We apologize for the inconvenience. <br /> Please try again later.
+24:         </p>
+25:         {!minimal && (
+26:           <div className='mt-6 flex gap-4'>
+27:             <Button variant='outline' onClick={() => history.go(-1)}>
+28:               Go Back
+29:             </Button>
+30:             <Button onClick={() => navigate({ to: '/' })}>Back to Home</Button>
+31:           </div>
+32:         )}
+33:       </div>
+34:     </div>
+35:   )
+36: }
+
+--- shadcn-admin-main/src/features/errors/not-found-error.tsx ---
+...
+12:         <p className='text-center text-muted-foreground'>
+13:           It seems like the page you're looking for <br />
+14:           does not exist or might have been removed.
+15:         </p>
+16:         <div className='mt-6 flex gap-4'>
+17:           <Button variant='outline' onClick={() => history.go(-1)}>
+18:             Go Back
+19:           </Button>
+20:           <Button onClick={() => navigate({ to: '/' })}>Back to Home</Button>
+21:         </div>
+22:       </div>
+23:     </div>
+24:   )
+25: }
+
+--- shadcn-admin-main/src/features/errors/forbidden.tsx ---
+...
+12:         <p className='text-center text-muted-foreground'>
+13:           You don't have necessary permission <br />
+14:           to view this resource.
+15:         </p>
+16:         <div className='mt-6 flex gap-4'>
+17:           <Button variant='outline' onClick={() => history.go(-1)}>
+18:             Go Back
+19:           </Button>
+20:           <Button onClick={() => navigate({ to: '/' })}>Back to Home</Button>
+21:         </div>
+22:       </div>
+23:     </div>
+24:   )
+25: }
+
+--- shadcn-admin-main/src/features/errors/unauthorized-error.tsx ---
+...
+12:         <p className='text-center text-muted-foreground'>
+13:           Please log in with the appropriate credentials <br /> to access this
+14:           resource.
+15:         </p>
+16:         <div className='mt-6 flex gap-4'>
+17:           <Button variant='outline' onClick={() => history.go(-1)}>
+18:             Go Back
+19:           </Button>
+20:           <Button onClick={() => navigate({ to: '/' })}>Back to Home</Button>
+21:         </div>
+22:       </div>
+23:     </div>
+24:   )
+25: }
+
+--- shadcn-admin-main/src/components/confirm-dialog.tsx ---
+...
+57:             {cancelBtnText ?? 'Cancel'}
+58:           </AlertDialogCancel>
+59:           <Button
+60:             type={form ? 'submit' : 'button'}
+61:             form={form}
+62:             onClick={handleConfirm}
+63:             variant={destructive ? 'destructive' : 'default'}
+64:             disabled={disabled || isLoading}
+65:           >
+66:             {confirmText ?? 'Continue'}
+67:           </Button>
+68:         </AlertDialogFooter>
+
+--- shadcn-admin-main/src/components/search.tsx ---
+...
+16:       className={cn(
+17:         'group relative h-8 w-full flex-1 justify-start rounded-md bg-muted/25 text-sm font-normal text-muted-foreground shadow-none hover:bg-accent sm:w-40 sm:pe-12 md:flex-none lg:w-52 xl:w-64',
+18:         className
+19:       )}
+20:       aria-keyshortcuts='Meta+K Control+K'
+21:       onClick={() => setOpen(true)}
+22:     >
+23:       <SearchIcon
+24:         aria-hidden='true'
+25:         className='absolute inset-s-1.5 top-1/2 -translate-y-1/2'
+26:         size={16}
+27:       />
+
+--- shadcn-admin-main/src/components/password-input.tsx ---
+...
+31:         type='button'
+32:         size='icon'
+33:         variant='ghost'
+34:         disabled={disabled}
+35:         className='absolute inset-e-1 top-1/2 h-6 w-6 -translate-y-1/2 rounded-md text-muted-foreground'
+36:         onClick={() => setShowPassword((prev) => !prev)}
+37:       >
+38:         {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
+39:         <span className='sr-only'>
+40:           {showPassword ? 'Hide password' : 'Show password'}
+41:         </span>
+42:       </Button>
+
+--- shadcn-admin-main/src/components/config-drawer.tsx ---
+...
+66:           <DirConfig />
+67:         </div>
+68:         <SheetFooter className='gap-2'>
+69:           <Button
+70:             variant='destructive'
+71:             onClick={handleReset}
+72:             aria-label='Reset all settings to default values'
+73:           >
+74:             Reset
+75:           </Button>
+76:         </SheetFooter>
+77:       </SheetContent>
+...
+105:         <Button
+106:           type='button'
+107:           size='icon'
+108:           variant='secondary'
+109:           className='size-4 rounded-full'
+110:           onClick={onReset}
+111:           aria-label={resetAriaLabel}
+112:         >
+113:           <RotateCcw className='size-3' />
+114:         </Button>
+115:       )}
+116:     </div>
+
+--- shadcn-admin-main/src/components/theme-switch.tsx ---
+...
+29:           <Moon className='absolute size-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0' />
+30:           <span className='sr-only'>Toggle theme</span>
+31:         </Button>
+32:       </DropdownMenuTrigger>
+33:       <DropdownMenuContent align='end'>
+34:         <DropdownMenuItem onClick={() => setTheme('light')}>
+35:           Light{' '}
+36:           <Check
+37:             size={14}
+38:             className={cn('ms-auto', theme !== 'light' && 'hidden')}
+39:           />
+40:         </DropdownMenuItem>
+41:         <DropdownMenuItem onClick={() => setTheme('dark')}>
+42:           Dark
+43:           <Check
+44:             size={14}
+45:             className={cn('ms-auto', theme !== 'dark' && 'hidden')}
+46:           />
+47:         </DropdownMenuItem>
+48:         <DropdownMenuItem onClick={() => setTheme('system')}>
+49:           System
+50:           <Check
+51:             size={14}
+52:             className={cn('ms-auto', theme !== 'system' && 'hidden')}
+53:           />
+54:         </DropdownMenuItem>
+
+--- shadcn-admin-main/src/components/profile-dropdown.tsx ---
+...
+58:               </Link>
+59:             </DropdownMenuItem>
+60:             <DropdownMenuItem>New Team</DropdownMenuItem>
+61:           </DropdownMenuGroup>
+62:           <DropdownMenuSeparator />
+63:           <DropdownMenuItem variant='destructive' onClick={() => setOpen(true)}>
+64:             Sign out
+65:             <DropdownMenuShortcut className='text-current'>
+66:               ⇧⌘Q
+67:             </DropdownMenuShortcut>
+68:           </DropdownMenuItem>
+69:         </DropdownMenuContent>
+
+--- shadcn-admin-main/src/components/command-menu.tsx ---
+...
+2: import { useNavigate } from '@tanstack/react-router'
+3: import { ArrowRight, ChevronRight, Laptop, Moon, Sun } from 'lucide-react'
+4: import { useSearch } from '@/context/search-provider'
+5: import { useTheme } from '@/context/theme-provider'
+6: import {
+7:   CommandDialog,
+8:   CommandEmpty,
+9:   CommandGroup,
+10:   CommandInput,
+11:   CommandItem,
+12:   CommandList,
+13:   CommandSeparator,
+14: } from '@/components/ui/command'
+15: import { sidebarData } from './layout/data/sidebar-data'
+16: import { ScrollArea } from './ui/scroll-area'
+17: 
+18: export function CommandMenu() {
+19:   const navigate = useNavigate()
+20:   const { setTheme } = useTheme()
+21:   const { open, setOpen } = useSearch()
+22: 
+23:   const runCommand = React.useCallback(
+24:     (command: () => unknown) => {
+...
+27:     },
+28:     [setOpen]
+29:   )
+30: 
+31:   return (
+32:     <CommandDialog modal open={open} onOpenChange={setOpen}>
+33:       <CommandInput placeholder='Type a command or search...' />
+34:       <CommandList>
+35:         <ScrollArea type='hover' className='h-72 pe-1'>
+36:           <CommandEmpty>No results found.</CommandEmpty>
+37:           {sidebarData.navGroups.map((group) => (
+38:             <CommandGroup key={group.title} heading={group.title}>
+39:               {group.items.map((navItem, i) => {
+...
+84:               <span>System</span>
+85:             </CommandItem>
+86:           </CommandGroup>
+87:         </ScrollArea>
+88:       </CommandList>
+89:     </CommandDialog>
+90:   )
+91: }
+
+--- shadcn-admin-main/src/components/ui/command.tsx ---
+...
+1: import * as React from 'react'
+2: import { Command as CommandPrimitive } from 'cmdk'
+3: import { SearchIcon } from 'lucide-react'
+4: import { cn } from '@/lib/utils'
+5: import {
+6:   Dialog,
+7:   DialogContent,
+8:   DialogDescription,
+...
+24:       {...props}
+25:     />
+26:   )
+27: }
+28: 
+29: function CommandDialog({
+30:   title = 'Command Palette',
+31:   description = 'Search for a command to run...',
+32:   children,
+33:   className,
+34:   showCloseButton = true,
+35:   ...props
+...
+47:       </DialogHeader>
+48:       <DialogContent
+49:         className={cn('overflow-hidden p-0', className)}
+50:         showCloseButton={showCloseButton}
+51:       >
+52:         <Command className='**:data-[slot=command-input-wrapper]:h-12 [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5 **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground **:[[cmdk-group]]:px-2 **:[[cmdk-input]]:h-12 **:[[cmdk-item]]:px-2 **:[[cmdk-item]]:py-3'>
+53:           {children}
+54:         </Command>
+55:       </DialogContent>
+56:     </Dialog>
+57:   )
+58: }
+59: 
+60: function CommandInput({
+61:   className,
+62:   ...props
+63: }: React.ComponentProps<typeof CommandPrimitive.Input>) {
+64:   return (
+65:     <div
+66:       data-slot='command-input-wrapper'
+...
+113: }: React.ComponentProps<typeof CommandPrimitive.Group>) {
+114:   return (
+115:     <CommandPrimitive.Group
+116:       data-slot='command-group'
+117:       className={cn(
+118:         'overflow-hidden p-1 text-foreground **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground',
+119:         className
+120:       )}
+121:       {...props}
+122:     />
+123:   )
+124: }
+...
+168:   )
+169: }
+170: 
+171: export {
+172:   Command,
+173:   CommandDialog,
+174:   CommandInput,
+175:   CommandList,
+176:   CommandEmpty,
+177:   CommandGroup,
+178:   CommandItem,
+179:   CommandShortcut,
+180:   CommandSeparator,
+
+--- shadcn-admin-main/src/components/ui/sidebar.tsx ---
+...
+90:     return isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open)
+91:   }, [isMobile, setOpen, setOpenMobile])
+92: 
+93:   // Adds a keyboard shortcut to toggle the sidebar.
+94:   React.useEffect(() => {
+95:     const handleKeyDown = (event: KeyboardEvent) => {
+96:       if (
+97:         event.key === SIDEBAR_KEYBOARD_SHORTCUT &&
+98:         (event.metaKey || event.ctrlKey)
+99:       ) {
+100:         event.preventDefault()
+101:         toggleSidebar()
+102:       }
+103:     }
+104: 
+105:     window.addEventListener('keydown', handleKeyDown)
+106:     return () => window.removeEventListener('keydown', handleKeyDown)
+107:   }, [toggleSidebar])
+108: 
+109:   // We add a state so that we can do data-state="expanded" or "collapsed".
+110:   // This makes it easier to style the sidebar with Tailwind classes.
+111:   const state = open ? 'expanded' : 'collapsed'
+112: 
+...
+250:   )
+251: }
+252: 
+253: function SidebarTrigger({
+254:   className,
+255:   onClick,
+256:   ...props
+257: }: React.ComponentProps<typeof Button>) {
+258:   const { toggleSidebar } = useSidebar()
+259: 
+260:   return (
+261:     <Button
+262:       data-sidebar='trigger'
+263:       data-slot='sidebar-trigger'
+264:       variant='ghost'
+265:       size='icon'
+266:       className={cn('size-7', className)}
+267:       onClick={(event) => {
+268:         onClick?.(event)
+269:         toggleSidebar()
+270:       }}
+271:       {...props}
+272:     >
+273:       <PanelLeftIcon />
+274:       <span className='sr-only'>Toggle Sidebar</span>
+...
+283:     <button
+284:       data-sidebar='rail'
+285:       data-slot='sidebar-rail'
+286:       aria-label='Toggle Sidebar'
+287:       tabIndex={-1}
+288:       onClick={toggleSidebar}
+289:       title='Toggle Sidebar'
+290:       className={cn(
+291:         'absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-all ease-linear group-data-[side=left]:-inset-e-4 group-data-[side=right]:inset-s-0 after:absolute after:inset-y-0 after:inset-s-1/2 after:w-0.5 hover:after:bg-sidebar-border sm:flex',
+292:         'in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize',
+293:         '[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize',
+294:         'group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:start-full hover:group-data-[collapsible=offcanvas]:bg-sidebar',
+
+--- shadcn-admin-main/src/components/layout/team-switcher.tsx ---
+...
+59:               Teams
+60:             </DropdownMenuLabel>
+61:             {teams.map((team, index) => (
+62:               <DropdownMenuItem
+63:                 key={team.name}
+64:                 onClick={() => setActiveTeam(team)}
+65:                 className='gap-2 p-2'
+66:               >
+67:                 <div className='flex size-6 items-center justify-center rounded-sm border'>
+68:                   <team.logo className='size-4 shrink-0' />
+69:                 </div>
+70:                 {team.name}
+
+--- shadcn-admin-main/src/components/layout/nav-user.tsx ---
+...
+106:                 </DropdownMenuItem>
+107:               </DropdownMenuGroup>
+108:               <DropdownMenuSeparator />
+109:               <DropdownMenuItem
+110:                 variant='destructive'
+111:                 onClick={() => setOpen(true)}
+112:               >
+113:                 <LogOut />
+114:                 Sign out
+115:               </DropdownMenuItem>
+116:             </DropdownMenuContent>
+117:           </DropdownMenu>
+
+--- shadcn-admin-main/src/components/layout/authenticated-layout.tsx ---
+...
+1: import { Outlet } from '@tanstack/react-router'
+2: import { getCookie } from '@/lib/cookies'
+3: import { cn } from '@/lib/utils'
+4: import { LayoutProvider } from '@/context/layout-provider'
+5: import { SearchProvider } from '@/context/search-provider'
+6: import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
+7: import { AppSidebar } from '@/components/layout/app-sidebar'
+8: import { SkipToMain } from '@/components/skip-to-main'
+9: 
+10: type AuthenticatedLayoutProps = {
+11:   children?: React.ReactNode
+12: }
+13: 
+14: export function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
+15:   const defaultOpen = getCookie('sidebar_state') !== 'false'
+16:   return (
+17:     <SearchProvider>
+18:       <LayoutProvider>
+19:         <SidebarProvider defaultOpen={defaultOpen}>
+20:           <SkipToMain />
+21:           <AppSidebar />
+22:           <SidebarInset
+23:             className={cn(
+...
+35:           >
+36:             {children ?? <Outlet />}
+37:           </SidebarInset>
+38:         </SidebarProvider>
+39:       </LayoutProvider>
+40:     </SearchProvider>
+41:   )
+42: }
+
+--- shadcn-admin-main/src/components/layout/nav-group.tsx ---
+...
+69:       <SidebarMenuButton
+70:         asChild
+71:         isActive={checkIsActive(href, item)}
+72:         tooltip={item.title}
+73:       >
+74:         <Link to={item.url} onClick={() => setOpenMobile(false)}>
+75:           {item.icon && <item.icon />}
+76:           <span>{item.title}</span>
+77:           {item.badge && <NavBadge>{item.badge}</NavBadge>}
+78:         </Link>
+79:       </SidebarMenuButton>
+80:     </SidebarMenuItem>
+...
+110:               <SidebarMenuSubItem key={subItem.title}>
+111:                 <SidebarMenuSubButton
+112:                   asChild
+113:                   isActive={checkIsActive(href, subItem)}
+114:                 >
+115:                   <Link to={subItem.url} onClick={() => setOpenMobile(false)}>
+116:                     {subItem.icon && <subItem.icon />}
+117:                     <span>{subItem.title}</span>
+118:                     {subItem.badge && <NavBadge>{subItem.badge}</NavBadge>}
+119:                   </Link>
+120:                 </SidebarMenuSubButton>
+121:               </SidebarMenuSubItem>
+
+--- shadcn-admin-main/src/components/layout/app-title.tsx ---
+...
+20:           asChild
+21:         >
+22:           <div>
+23:             <Link
+24:               to='/'
+25:               onClick={() => setOpenMobile(false)}
+26:               className='grid flex-1 text-start text-sm leading-tight'
+27:             >
+28:               <span className='truncate font-bold'>Shadcn-Admin</span>
+29:               <span className='truncate text-xs'>Vite + ShadcnUI</span>
+30:             </Link>
+31:             <ToggleSidebar />
+...
+36:   )
+37: }
+38: 
+39: function ToggleSidebar({
+40:   className,
+41:   onClick,
+42:   ...props
+43: }: React.ComponentProps<typeof Button>) {
+44:   const { toggleSidebar } = useSidebar()
+45: 
+46:   return (
+47:     <Button
+48:       data-sidebar='trigger'
+49:       data-slot='sidebar-trigger'
+50:       variant='ghost'
+51:       size='icon'
+52:       className={cn('aspect-square size-8 max-md:scale-125', className)}
+53:       onClick={(event) => {
+54:         onClick?.(event)
+55:         toggleSidebar()
+56:       }}
+57:       {...props}
+58:     >
+59:       <X className='md:hidden' />
+60:       <Menu className='max-md:hidden' />
+
+--- shadcn-admin-main/src/components/data-table/pagination.tsx ---
+...
+69:         </div>
+70:         <div className='flex items-center space-x-2'>
+71:           <Button
+72:             variant='outline'
+73:             className='size-8 p-0 @max-md/content:hidden'
+74:             onClick={() => table.setPageIndex(0)}
+75:             disabled={!table.getCanPreviousPage()}
+76:           >
+77:             <span className='sr-only'>Go to first page</span>
+78:             <DoubleArrowLeftIcon className='h-4 w-4' />
+79:           </Button>
+80:           <Button
+81:             variant='outline'
+82:             className='size-8 p-0'
+83:             onClick={() => table.previousPage()}
+84:             disabled={!table.getCanPreviousPage()}
+85:           >
+86:             <span className='sr-only'>Go to previous page</span>
+87:             <ChevronLeftIcon className='h-4 w-4' />
+88:           </Button>
+89: 
+...
+94:                 <span className='px-1 text-sm text-muted-foreground'>...</span>
+95:               ) : (
+96:                 <Button
+97:                   variant={currentPage === pageNumber ? 'default' : 'outline'}
+98:                   className='h-8 min-w-8 px-2'
+99:                   onClick={() => table.setPageIndex((pageNumber as number) - 1)}
+100:                 >
+101:                   <span className='sr-only'>Go to page {pageNumber}</span>
+102:                   {pageNumber}
+103:                 </Button>
+104:               )}
+105:             </div>
+106:           ))}
+107: 
+108:           <Button
+109:             variant='outline'
+110:             className='size-8 p-0'
+111:             onClick={() => table.nextPage()}
+112:             disabled={!table.getCanNextPage()}
+113:           >
+114:             <span className='sr-only'>Go to next page</span>
+115:             <ChevronRightIcon className='h-4 w-4' />
+116:           </Button>
+117:           <Button
+118:             variant='outline'
+119:             className='size-8 p-0 @max-md/content:hidden'
+120:             onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+121:             disabled={!table.getCanNextPage()}
+122:           >
+123:             <span className='sr-only'>Go to last page</span>
+124:             <DoubleArrowRightIcon className='h-4 w-4' />
+125:           </Button>
+126:         </div>
+
+--- shadcn-admin-main/src/components/data-table/toolbar.tsx ---
+...
+66:           })}
+67:         </div>
+68:         {isFiltered && (
+69:           <Button
+70:             variant='ghost'
+71:             onClick={() => {
+72:               table.resetColumnFilters()
+73:               table.setGlobalFilter('')
+74:             }}
+75:             className='h-8 px-2 lg:px-3'
+76:           >
+77:             Reset
+
+--- shadcn-admin-main/src/components/data-table/faceted-filter.tsx ---
+...
+6: import { Button } from '@/components/ui/button'
+7: import {
+8:   Command,
+9:   CommandEmpty,
+10:   CommandGroup,
+11:   CommandInput,
+12:   CommandItem,
+13:   CommandList,
+14:   CommandSeparator,
+15: } from '@/components/ui/command'
+16: import {
+17:   Popover,
+...
+79:           )}
+80:         </Button>
+81:       </PopoverTrigger>
+82:       <PopoverContent className='w-50 p-0' align='start'>
+83:         <Command>
+84:           <CommandInput placeholder={title} />
+85:           <CommandList>
+86:             <CommandEmpty>No results found.</CommandEmpty>
+87:             <CommandGroup>
+88:               {options.map((option) => {
+89:                 const isSelected = selectedValues.has(option.value)
+90:                 return (
+
+--- shadcn-admin-main/src/components/data-table/bulk-actions.tsx ---
+...
+55: 
+56:   const handleClearSelection = () => {
+57:     table.resetRowSelection()
+58:   }
+59: 
+60:   const handleKeyDown = (event: React.KeyboardEvent) => {
+61:     const buttons = toolbarRef.current?.querySelectorAll('button')
+62:     if (!buttons) return
+63: 
+64:     const currentIndex = Array.from(buttons).findIndex(
+65:       (button) => button === document.activeElement
+66:     )
+...
+139:         ref={toolbarRef}
+140:         role='toolbar'
+141:         aria-label={`Bulk actions for ${selectedCount} selected ${entityName}${selectedCount > 1 ? 's' : ''}`}
+142:         aria-describedby='bulk-actions-description'
+143:         tabIndex={-1}
+144:         onKeyDown={handleKeyDown}
+145:         className={cn(
+146:           'fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-xl',
+147:           'transition-all delay-100 duration-300 ease-out hover:scale-105',
+148:           'focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none'
+149:         )}
+150:       >
+...
+159:           <Tooltip>
+160:             <TooltipTrigger asChild>
+161:               <Button
+162:                 variant='outline'
+163:                 size='icon'
+164:                 onClick={handleClearSelection}
+165:                 className='size-6 rounded-full'
+166:                 aria-label='Clear selection'
+167:                 title='Clear selection (Escape)'
+168:               >
+169:                 <X />
+170:                 <span className='sr-only'>Clear selection</span>
+
+--- shadcn-admin-main/src/components/data-table/column-header.tsx ---
+...
+48:               <CaretSortIcon className='ms-2 h-4 w-4' />
+49:             )}
+50:           </Button>
+51:         </DropdownMenuTrigger>
+52:         <DropdownMenuContent align='start'>
+53:           <DropdownMenuItem onClick={() => column.toggleSorting(false)}>
+54:             <ArrowUpIcon className='size-3.5 text-muted-foreground/70' />
+55:             Asc
+56:           </DropdownMenuItem>
+57:           <DropdownMenuItem onClick={() => column.toggleSorting(true)}>
+58:             <ArrowDownIcon className='size-3.5 text-muted-foreground/70' />
+59:             Desc
+60:           </DropdownMenuItem>
+61:           {column.getCanHide() && (
+62:             <>
+63:               <DropdownMenuSeparator />
+64:               <DropdownMenuItem onClick={() => column.toggleVisibility(false)}>
+65:                 <EyeNoneIcon className='size-3.5 text-muted-foreground/70' />
+66:                 Hide
+67:               </DropdownMenuItem>
+68:             </>
+69:           )}
+70:         </DropdownMenuContent>
+
+--- public/r/top-nav.json ---
+...
+8:     "lucide-react"
+9:   ],
+10:   "files": [
+11:     {
+12:       "path": "registry/components/top-nav/top-nav.tsx",
+13:       "content": "import * as React from \"react\"\nimport { Menu } from \"lucide-react\"\nimport { cn } from \"@kumo-group/ui/lib/utils\"\nimport { Button } from \"@kumo-group/ui/components/button\"\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuTrigger,\n} from \"@kumo-group/ui/components/dropdown-menu\"\n\nexport type TopNavLink = {\n  title: string\n  href: string\n  isActive?: boolean\n  disabled?: boolean\n}\n\nexport type TopNavProps = React.ComponentProps<\"nav\"> & {\n  links: TopNavLink[]\n  onNavigate?: (link: TopNavLink) => void\n}\n\nexport function TopNav({\n  className,\n  links,\n  onNavigate,\n  ...props\n}: TopNavProps) {\n  const handleNavigate = (\n    event: React.MouseEvent<HTMLAnchorElement>,\n    link: TopNavLink\n  ) => {\n    if (link.disabled) {\n      event.preventDefault()\n      return\n    }\n\n    if (onNavigate) {\n      event.preventDefault()\n      onNavigate(link)\n    }\n  }\n\n  return (\n    <>\n      <DropdownMenu modal={false}>\n        <DropdownMenuTrigger asChild>\n          <Button\n            size=\"icon\"\n            variant=\"outline\"\n            className=\"md:size-7 lg:hidden\"\n            aria-label=\"Toggle navigation menu\"\n          >\n            <Menu />\n          </Button>\n        </DropdownMenuTrigger>\n        <DropdownMenuContent side=\"bottom\" align=\"start\">\n          {links.map((link) => (\n            <DropdownMenuItem\n              key={`${link.title}-${link.href}`}\n              disabled={link.disabled}\n              asChild\n            >\n              <a\n                href={link.href}\n                aria-current={link.isActive ? \"page\" : undefined}\n                aria-disabled={link.disabled || undefined}\n                className={cn(\n                  !link.isActive && \"text-muted-foreground\",\n                  link.disabled && \"pointer-events-none opacity-50\"\n                )}\n                onClick={(event) => handleNavigate(event, link)}\n              >\n                {link.title}\n              </a>\n            </DropdownMenuItem>\n          ))}\n        </DropdownMenuContent>\n      </DropdownMenu>\n\n      <nav\n        className={cn(\n          \"hidden items-center space-x-4 lg:flex xl:space-x-6\",\n          className\n        )}\n        {...props}\n      >\n        {links.map((link) => (\n          <a\n            key={`${link.title}-${link.href}`}\n            href={link.href}\n            aria-current={link.isActive ? \"page\" : undefined}\n            aria-disabled={link.disabled || undefined}\n            onClick={(event) => handleNavigate(event, link)}\n            className={cn(\n              \"text-sm font-medium transition-colors hover:text-primary\",\n              !link.isActive && \"text-muted-foreground\",\n              link.disabled && \"pointer-events-none opacity-50\"\n            )}\n          >\n            {link.title}\n          </a>\n        ))}\n      </nav>\n    </>\n  )\n}\n",
+14:       "type": "registry:ui",
+15:       "target": "components/layout/top-nav.tsx"
+16:     }
+17:   ],
+18:   "type": "registry:ui"
+19: }
+
+--- public/r/command-menu.json ---
+...
+7:     "@kumo-group/ui"
+8:   ],
+9:   "files": [
+10:     {
+11:       "path": "registry/components/command-menu/command-menu.tsx",
+12:       "content": "import * as React from \"react\"\nimport {\n  CommandDialog,\n  CommandEmpty,\n  CommandGroup,\n  CommandInput,\n  CommandItem,\n  CommandList,\n  CommandSeparator,\n  CommandShortcut,\n} from \"@kumo-group/ui/components/command\"\n\nexport type CommandMenuItem = {\n  id: string\n  label: string\n  value?: string\n  keywords?: string[]\n  disabled?: boolean\n  icon?: React.ReactNode\n  shortcut?: string\n  onSelect: () => void\n}\n\nexport type CommandMenuGroup = {\n  id: string\n  heading: string\n  items: CommandMenuItem[]\n}\n\nexport type CommandMenuProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  groups: CommandMenuGroup[]\n  placeholder?: string\n  emptyMessage?: string\n  title?: string\n  description?: string\n}\n\nfunction CommandMenu({\n  open,\n  onOpenChange,\n  groups,\n  placeholder = \"Type a command or search...\",\n  emptyMessage = \"No results found.\",\n  title = \"Command Palette\",\n  description = \"Search for a command to run...\",\n}: CommandMenuProps) {\n  const handleSelect = React.useCallback(\n    (item: CommandMenuItem) => {\n      onOpenChange(false)\n      item.onSelect()\n    },\n    [onOpenChange]\n  )\n\n  return (\n    <CommandDialog\n      modal\n      open={open}\n      onOpenChange={onOpenChange}\n      title={title}\n      description={description}\n    >\n      <CommandInput placeholder={placeholder} />\n      <CommandList>\n        <CommandEmpty>{emptyMessage}</CommandEmpty>\n        {groups.map((group, index) => (\n          <React.Fragment key={group.id}>\n            {index > 0 && <CommandSeparator />}\n            <CommandGroup heading={group.heading}>\n              {group.items.map((item) => (\n                <CommandItem\n                  key={item.id}\n                  value={item.value ?? item.label}\n                  keywords={item.keywords}\n                  disabled={item.disabled}\n                  onSelect={() => handleSelect(item)}\n                >\n                  {item.icon}\n                  <span>{item.label}</span>\n                  {item.shortcut && (\n                    <CommandShortcut>{item.shortcut}</CommandShortcut>\n                  )}\n                </CommandItem>\n              ))}\n            </CommandGroup>\n          </React.Fragment>\n        ))}\n      </CommandList>\n    </CommandDialog>\n  )\n}\n\nexport { CommandMenu }\n",
+13:       "type": "registry:ui",
+14:       "target": "components/command-menu.tsx"
+15:     }
+16:   ],
+17:   "type": "registry:ui"
+18: }
+
+--- packages/ui/package.json ---
+...
+26:     "@radix-ui/react-slot": "^1.5.3",
+27:     "@radix-ui/react-switch": "^1.2.6",
+28:     "@radix-ui/react-tabs": "^1.1.13",
+29:     "@radix-ui/react-tooltip": "^1.4.4",
+30:     "class-variance-authority": "^0.7.1",
+31:     "cmdk": "^1.1.1",
+32:     "cn": "^0.5.2",
+33:     "date-fns": "^4.1.0",
+34:     "input-otp": "^1.4.2",
+35:     "lucide-react": "^1.92.0",
+36:     "radix-ui": "^1.8.4",
+37:     "react-day-picker": "9.14.0",
+
+--- packages/ui/src/components/command.tsx ---
+...
+1: import * as React from 'react'
+2: import { Command as CommandPrimitive } from 'cmdk'
+3: import { SearchIcon } from 'lucide-react'
+4: import { cn } from '../lib/utils'
+5: import {
+6:   Dialog,
+7:   DialogContent,
+8:   DialogDescription,
+...
+24:       {...props}
+25:     />
+26:   )
+27: }
+28: 
+29: function CommandDialog({
+30:   title = 'Command Palette',
+31:   description = 'Search for a command to run...',
+32:   children,
+33:   className,
+34:   showCloseButton = true,
+35:   ...props
+...
+47:       </DialogHeader>
+48:       <DialogContent
+49:         className={cn('overflow-hidden p-0', className)}
+50:         showCloseButton={showCloseButton}
+51:       >
+52:         <Command className='**:data-[slot=command-input-wrapper]:h-12 [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5 **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground **:[[cmdk-group]]:px-2 **:[[cmdk-input]]:h-12 **:[[cmdk-item]]:px-2 **:[[cmdk-item]]:py-3'>
+53:           {children}
+54:         </Command>
+55:       </DialogContent>
+56:     </Dialog>
+57:   )
+58: }
+59: 
+60: function CommandInput({
+61:   className,
+62:   ...props
+63: }: React.ComponentProps<typeof CommandPrimitive.Input>) {
+64:   return (
+65:     <div
+66:       data-slot='command-input-wrapper'
+...
+113: }: React.ComponentProps<typeof CommandPrimitive.Group>) {
+114:   return (
+115:     <CommandPrimitive.Group
+116:       data-slot='command-group'
+117:       className={cn(
+118:         'overflow-hidden p-1 text-foreground **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground',
+119:         className
+120:       )}
+121:       {...props}
+122:     />
+123:   )
+124: }
+...
+168:   )
+169: }
+170: 
+171: export {
+172:   Command,
+173:   CommandDialog,
+174:   CommandInput,
+175:   CommandList,
+176:   CommandEmpty,
+177:   CommandGroup,
+178:   CommandItem,
+179:   CommandShortcut,
+180:   CommandSeparator,
+
+--- packages/ui/src/components/sidebar.tsx ---
+...
+93:     return isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open)
+94:   }, [isMobile, setOpen, setOpenMobile])
+95: 
+96:   // Adds a keyboard shortcut to toggle the sidebar.
+97:   React.useEffect(() => {
+98:     const handleKeyDown = (event: KeyboardEvent) => {
+99:       if (
+100:         event.defaultPrevented ||
+101:         event.key !== SIDEBAR_KEYBOARD_SHORTCUT ||
+102:         !(event.metaKey || event.ctrlKey)
+103:       ) {
+104:         return
+105:       }
+106: 
+107:       const target = event.target
+108:       const activeElement = document.activeElement
+...
+124: 
+125:       event.preventDefault()
+126:       toggleSidebar()
+127:     }
+128: 
+129:     window.addEventListener('keydown', handleKeyDown)
+130:     return () => window.removeEventListener('keydown', handleKeyDown)
+131:   }, [toggleSidebar])
+132: 
+133:   // We add a state so that we can do data-state="expanded" or "collapsed".
+134:   // This makes it easier to style the sidebar with Tailwind classes.
+135:   const state = open ? 'expanded' : 'collapsed'
+136: 
+...
+274:   )
+275: }
+276: 
+277: function SidebarTrigger({
+278:   className,
+279:   onClick,
+280:   ...props
+281: }: React.ComponentProps<typeof Button>) {
+282:   const { toggleSidebar } = useSidebar()
+283: 
+284:   return (
+285:     <Button
+286:       data-sidebar='trigger'
+287:       data-slot='sidebar-trigger'
+288:       variant='ghost'
+289:       size='icon'
+290:       className={cn('size-7', className)}
+291:       onClick={(event) => {
+292:         onClick?.(event)
+293:         toggleSidebar()
+294:       }}
+295:       {...props}
+296:     >
+297:       <PanelLeftIcon />
+298:       <span className='sr-only'>Toggle Sidebar</span>
+...
+307:     <button
+308:       data-sidebar='rail'
+309:       data-slot='sidebar-rail'
+310:       aria-label='Toggle Sidebar'
+311:       tabIndex={-1}
+312:       onClick={toggleSidebar}
+313:       title='Toggle Sidebar'
+314:       className={cn(
+315:         'absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-all ease-linear group-data-[side=left]:-inset-e-4 group-data-[side=right]:inset-s-0 after:absolute after:inset-y-0 after:inset-s-1/2 after:w-0.5 hover:after:bg-sidebar-border sm:flex',
+316:         'in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize',
+317:         '[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize',
+318:         'group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:start-full hover:group-data-[collapsible=offcanvas]:bg-sidebar',
+
+--- packages/ui/src/components/data-table/pagination.tsx ---
+...
+69:         </div>
+70:         <div className='flex items-center space-x-2'>
+71:           <Button
+72:             variant='outline'
+73:             className='size-8 p-0 @max-md/content:hidden'
+74:             onClick={() => table.setPageIndex(0)}
+75:             disabled={!table.getCanPreviousPage()}
+76:           >
+77:             <span className='sr-only'>Go to first page</span>
+78:             <ChevronsLeft className='h-4 w-4' />
+79:           </Button>
+80:           <Button
+81:             variant='outline'
+82:             className='size-8 p-0'
+83:             onClick={() => table.previousPage()}
+84:             disabled={!table.getCanPreviousPage()}
+85:           >
+86:             <span className='sr-only'>Go to previous page</span>
+87:             <ChevronLeft className='h-4 w-4' />
+88:           </Button>
+89: 
+...
+94:                 <span className='px-1 text-sm text-muted-foreground'>...</span>
+95:               ) : (
+96:                 <Button
+97:                   variant={currentPage === pageNumber ? 'default' : 'outline'}
+98:                   className='h-8 min-w-8 px-2'
+99:                   onClick={() => table.setPageIndex((pageNumber as number) - 1)}
+100:                 >
+101:                   <span className='sr-only'>Go to page {pageNumber}</span>
+102:                   {pageNumber}
+103:                 </Button>
+104:               )}
+105:             </div>
+106:           ))}
+107: 
+108:           <Button
+109:             variant='outline'
+110:             className='size-8 p-0'
+111:             onClick={() => table.nextPage()}
+112:             disabled={!table.getCanNextPage()}
+113:           >
+114:             <span className='sr-only'>Go to next page</span>
+115:             <ChevronRight className='h-4 w-4' />
+116:           </Button>
+117:           <Button
+118:             variant='outline'
+119:             className='size-8 p-0 @max-md/content:hidden'
+120:             onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+121:             disabled={!table.getCanNextPage()}
+122:           >
+123:             <span className='sr-only'>Go to last page</span>
+124:             <ChevronsRight className='h-4 w-4' />
+125:           </Button>
+126:         </div>
+
+--- packages/ui/src/components/data-table/toolbar.tsx ---
+...
+68:           })}
+69:         </div>
+70:         {isFiltered && (
+71:           <Button
+72:             variant='ghost'
+73:             onClick={() => {
+74:               table.resetColumnFilters()
+75:               table.setGlobalFilter('')
+76:             }}
+77:             className='h-8 px-2 lg:px-3'
+78:           >
+79:             Reset
+
+--- packages/ui/src/components/data-table/faceted-filter.tsx ---
+...
+9: import { Button } from '../button'
+10: import {
+11:   Command,
+12:   CommandEmpty,
+13:   CommandGroup,
+14:   CommandInput,
+15:   CommandItem,
+16:   CommandList,
+17:   CommandSeparator,
+18: } from '../command'
+19: import {
+20:   Popover,
+...
+82:           )}
+83:         </Button>
+84:       </PopoverTrigger>
+85:       <PopoverContent className='w-50 p-0' align='start'>
+86:         <Command>
+87:           <CommandInput placeholder={title} />
+88:           <CommandList>
+89:             <CommandEmpty>No results found.</CommandEmpty>
+90:             <CommandGroup>
+91:               {options.map((option) => {
+92:                 const isSelected = selectedValues.has(option.value)
+93:                 return (
+
+--- packages/ui/src/components/data-table/bulk-actions.tsx ---
+...
+55: 
+56:   const handleClearSelection = () => {
+57:     table.resetRowSelection()
+58:   }
+59: 
+60:   const handleKeyDown = (event: React.KeyboardEvent) => {
+61:     const buttons = toolbarRef.current?.querySelectorAll('button')
+62:     if (!buttons) return
+63: 
+64:     const currentIndex = Array.from(buttons).findIndex(
+65:       (button) => button === document.activeElement
+66:     )
+...
+139:         ref={toolbarRef}
+140:         role='toolbar'
+141:         aria-label={`Bulk actions for ${selectedCount} selected ${entityName}${selectedCount > 1 ? 's' : ''}`}
+142:         aria-describedby='bulk-actions-description'
+143:         tabIndex={-1}
+144:         onKeyDown={handleKeyDown}
+145:         className={cn(
+146:           'fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-xl',
+147:           'transition-all delay-100 duration-300 ease-out hover:scale-105',
+148:           'focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none'
+149:         )}
+150:       >
+...
+159:           <Tooltip>
+160:             <TooltipTrigger asChild>
+161:               <Button
+162:                 variant='outline'
+163:                 size='icon'
+164:                 onClick={handleClearSelection}
+165:                 className='size-6 rounded-full'
+166:                 aria-label='Clear selection'
+167:                 title='Clear selection (Escape)'
+168:               >
+169:                 <X />
+170:                 <span className='sr-only'>Clear selection</span>
+
+--- packages/ui/src/components/data-table/column-header.tsx ---
+...
+48:               <ArrowUpDown className='ms-2 h-4 w-4' />
+49:             )}
+50:           </Button>
+51:         </DropdownMenuTrigger>
+52:         <DropdownMenuContent align='start'>
+53:           <DropdownMenuItem onClick={() => column.toggleSorting(false)}>
+54:             <ArrowUp className='size-3.5 text-muted-foreground/70' />
+55:             Asc
+56:           </DropdownMenuItem>
+57:           <DropdownMenuItem onClick={() => column.toggleSorting(true)}>
+58:             <ArrowDown className='size-3.5 text-muted-foreground/70' />
+59:             Desc
+60:           </DropdownMenuItem>
+61:           {column.getCanHide() && (
+62:             <>
+63:               <DropdownMenuSeparator />
+64:               <DropdownMenuItem onClick={() => column.toggleVisibility(false)}>
+65:                 <EyeOff className='size-3.5 text-muted-foreground/70' />
+66:                 Hide
+67:               </DropdownMenuItem>
+68:             </>
+69:           )}
+70:         </DropdownMenuContent>
+
+--- registry/components/command-menu/command-menu.tsx ---
+...
+1: import * as React from "react"
+2: import {
+3:   CommandDialog,
+4:   CommandEmpty,
+5:   CommandGroup,
+6:   CommandInput,
+7:   CommandItem,
+8:   CommandList,
+9:   CommandSeparator,
+10:   CommandShortcut,
+11: } from "@kumo-group/ui/components/command"
+12: 
+13: export type CommandMenuItem = {
+14:   id: string
+15:   label: string
+16:   value?: string
+17:   keywords?: string[]
+18:   disabled?: boolean
+19:   icon?: React.ReactNode
+20:   shortcut?: string
+21:   onSelect: () => void
+22: }
+23: 
+24: export type CommandMenuGroup = {
+25:   id: string
+26:   heading: string
+27:   items: CommandMenuItem[]
+28: }
+29: 
+30: export type CommandMenuProps = {
+31:   open: boolean
+32:   onOpenChange: (open: boolean) => void
+33:   groups: CommandMenuGroup[]
+34:   placeholder?: string
+35:   emptyMessage?: string
+36:   title?: string
+37:   description?: string
+38: }
+39: 
+40: function CommandMenu({
+41:   open,
+42:   onOpenChange,
+43:   groups,
+44:   placeholder = "Type a command or search...",
+45:   emptyMessage = "No results found.",
+46:   title = "Command Palette",
+47:   description = "Search for a command to run...",
+48: }: CommandMenuProps) {
+49:   const handleSelect = React.useCallback(
+50:     (item: CommandMenuItem) => {
+51:       onOpenChange(false)
+52:       item.onSelect()
+53:     },
+54:     [onOpenChange]
+55:   )
+56: 
+57:   return (
+58:     <CommandDialog
+59:       modal
+60:       open={open}
+61:       onOpenChange={onOpenChange}
+62:       title={title}
+63:       description={description}
+64:     >
+65:       <CommandInput placeholder={placeholder} />
+66:       <CommandList>
+67:         <CommandEmpty>{emptyMessage}</CommandEmpty>
+68:         {groups.map((group, index) => (
+69:           <React.Fragment key={group.id}>
+70:             {index > 0 && <CommandSeparator />}
+71:             <CommandGroup heading={group.heading}>
+...
+86:               ))}
+87:             </CommandGroup>
+88:           </React.Fragment>
+89:         ))}
+90:       </CommandList>
+91:     </CommandDialog>
+92:   )
+93: }
+94: 
+95: export { CommandMenu }
+
+--- registry/components/top-nav/top-nav.tsx ---
+...
+68:                 aria-disabled={link.disabled || undefined}
+69:                 className={cn(
+70:                   !link.isActive && "text-muted-foreground",
+71:                   link.disabled && "pointer-events-none opacity-50"
+72:                 )}
+73:                 onClick={(event) => handleNavigate(event, link)}
+74:               >
+75:                 {link.title}
+76:               </a>
+77:             </DropdownMenuItem>
+78:           ))}
+79:         </DropdownMenuContent>
+...
+90:           <a
+91:             key={`${link.title}-${link.href}`}
+92:             href={link.href}
+93:             aria-current={link.isActive ? "page" : undefined}
+94:             aria-disabled={link.disabled || undefined}
+95:             onClick={(event) => handleNavigate(event, link)}
+96:             className={cn(
+97:               "text-sm font-medium transition-colors hover:text-primary",
+98:               !link.isActive && "text-muted-foreground",
+99:               link.disabled && "pointer-events-none opacity-50"
+100:             )}
+101:           >
+
+--- apps/web/src/App.tsx ---
+...
+1: import { useState } from "react"
+2: import { SearchProvider } from "@/components/search-provider"
+3: import { UIPrimitivesShowcase } from "@/components/ui-primitives-showcase"
+4: import { Search as SearchButton } from "@/components/search"
+5: import { useTheme } from "@/components/theme-provider"
+6: import type { CommandMenuGroup } from "@/components/command-menu"
+7: import {
+8:   Blocks,
+9:   Calendar,
+10:   Home,
+11:   Inbox,
+12:   Search,
+...
+79:               {navigation.map((item) => (
+80:                 <SidebarMenuItem key={item.title}>
+81:                   <SidebarMenuButton
+82:                     isActive={active === item.title}
+83:                     tooltip={item.title}
+84:                     onClick={() => {
+85:                       onSelect(item.title)
+86:                       if (isMobile) setOpenMobile(false)
+87:                     }}
+88:                   >
+89:                     <item.icon />
+90:                     <span>{item.title}</span>
+...
+222: 
+223: export function App() {
+224:   const [active, setActive] = useState("Overview")
+225:   const { setTheme } = useTheme()
+226: 
+227:   const commandGroups: CommandMenuGroup[] = [
+228:     {
+229:       id: "navigation",
+230:       heading: "Navigation",
+231:       items: navigation.map((item) => ({
+232:         id: `navigate-${item.title.toLowerCase()}`,
+233:         label: item.title,
+...
+261:       ],
+262:     },
+263:   ]
+264: 
+265:   return (
+266:     <SearchProvider groups={commandGroups}>
+267:       <LayoutProvider>
+268:         <SidebarProvider defaultOpen={readSidebarState()}>
+269:           <SidebarNavigation active={active} onSelect={setActive} />
+270:           <DemoContent active={active} onSelect={setActive} />
+271:         </SidebarProvider>
+272:       </LayoutProvider>
+273:     </SearchProvider>
+274:   )
+275: }
+
+--- apps/web/src/components/theme-provider.tsx ---
+...
+137:       mediaQuery.removeEventListener("change", handleChange)
+138:     }
+139:   }, [theme, applyTheme])
+140: 
+141:   React.useEffect(() => {
+142:     const handleKeyDown = (event: KeyboardEvent) => {
+143:       if (event.repeat) {
+144:         return
+145:       }
+146: 
+147:       if (event.metaKey || event.ctrlKey || event.altKey) {
+148:         return
+149:       }
+150: 
+151:       if (isEditableTarget(event.target)) {
+152:         return
+153:       }
+...
+169:         localStorage.setItem(storageKey, nextTheme)
+170:         return nextTheme
+171:       })
+172:     }
+173: 
+174:     window.addEventListener("keydown", handleKeyDown)
+175: 
+176:     return () => {
+177:       window.removeEventListener("keydown", handleKeyDown)
+178:     }
+179:   }, [storageKey])
+180: 
+181:   React.useEffect(() => {
+182:     const handleStorageChange = (event: StorageEvent) => {
+183:       if (event.storageArea !== localStorage) {
+
+--- apps/web/src/components/search.tsx ---
+...
+7:   placeholder?: string
+8: }
+9: 
+10: export function Search({
+11:   className,
+12:   onClick,
+13:   placeholder = "Search commands...",
+14:   type,
+15:   ...props
+16: }: SearchProps) {
+17:   const { setOpen } = useSearch()
+18: 
+19:   return (
+20:     <button
+21:       {...props}
+22:       type={type ?? "button"}
+23:       aria-keyshortcuts="Meta+K Control+K"
+24:       onClick={(event) => {
+25:         onClick?.(event)
+26: 
+27:         if (!event.defaultPrevented) {
+28:           setOpen(true)
+29:         }
+30:       }}
+31:       className={[
+
+--- apps/web/src/components/search-provider.tsx ---
+...
+1: import * as React from "react"
+2: 
+3: import {
+4:   CommandMenu,
+5:   type CommandMenuGroup,
+6: } from "@/components/command-menu"
+7: 
+8: type SearchContextValue = {
+9:   open: boolean
+10:   setOpen: React.Dispatch<React.SetStateAction<boolean>>
+11: }
+12: 
+13: type SearchProviderProps = {
+14:   children: React.ReactNode
+15:   groups: CommandMenuGroup[]
+16:   placeholder?: string
+17:   emptyMessage?: string
+18: }
+19: 
+20: const SearchContext = React.createContext<SearchContextValue | null>(null)
+21: 
+...
+38:       '[role="combobox"]',
+39:     ].join(", ")
+40:   ) !== null
+41: }
+42: 
+43: export function SearchProvider({
+44:   children,
+45:   groups,
+46:   placeholder,
+47:   emptyMessage,
+48: }: SearchProviderProps) {
+49:   const [open, setOpen] = React.useState(false)
+50: 
+51:   React.useEffect(() => {
+52:     const handleKeyDown = (event: KeyboardEvent) => {
+53:       if (event.repeat || event.altKey) {
+54:         return
+55:       }
+56: 
+57:       if (
+58:         !(event.metaKey || event.ctrlKey) ||
+59:         event.key.toLowerCase() !== "k"
+60:       ) {
+61:         return
+62:       }
+63: 
+64:       if (isEditableTarget(event.target)) {
+...
+67: 
+68:       event.preventDefault()
+69:       setOpen((current) => !current)
+70:     }
+71: 
+72:     document.addEventListener("keydown", handleKeyDown)
+73: 
+74:     return () => {
+75:       document.removeEventListener("keydown", handleKeyDown)
+76:     }
+77:   }, [])
+78: 
+79:   const value = React.useMemo(
+80:     () => ({ open, setOpen }),
+81:     [open]
+82:   )
+83: 
+84:   return (
+85:     <SearchContext.Provider value={value}>
+86:       {children}
+87:       <CommandMenu
+88:         open={open}
+89:         onOpenChange={setOpen}
+90:         groups={groups}
+91:         placeholder={placeholder}
+92:         emptyMessage={emptyMessage}
+93:       />
+...
+97: 
+98: export function useSearch() {
+99:   const context = React.useContext(SearchContext)
+100: 
+101:   if (!context) {
+102:     throw new Error("useSearch must be used within a SearchProvider")
+103:   }
+104: 
+105:   return context
+106: }
+
+--- apps/web/src/components/config-drawer.tsx ---
+...
+87:       <Button
+88:         variant="ghost"
+89:         size="icon"
+90:         aria-label="Open appearance settings"
+91:         title="Appearance settings"
+92:         onClick={() => setOpen(true)}
+93:       >
+94:         <Settings2 className="size-4" />
+95:       </Button>
+96: 
+97:       <Sheet open={open} onOpenChange={setOpen}>
+98:         <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-md">
+...
+147:                 { value: "full", label: "Full width", description: "Use the available content width" },
+148:               ]}
+149:             />
+150: 
+151:             <div className="flex items-center justify-between border-t pt-5">
+152:               <Button variant="outline" onClick={resetAll}>
+153:                 <RotateCcw className="mr-2 size-4" />
+154:                 Reset all
+155:               </Button>
+156:               <Button variant="ghost" onClick={() => setOpen(false)}>
+157:                 Close
+158:               </Button>
+159:             </div>
+160:           </div>
+161:         </SheetContent>
+162:       </Sheet>
+
+--- apps/web/src/components/command-menu.tsx ---
+...
+1: import * as React from "react"
+2: import {
+3:   CommandDialog,
+4:   CommandEmpty,
+5:   CommandGroup,
+6:   CommandInput,
+7:   CommandItem,
+8:   CommandList,
+9:   CommandSeparator,
+10:   CommandShortcut,
+11: } from "@kumo-group/ui/components/command"
+12: 
+13: export type CommandMenuItem = {
+14:   id: string
+15:   label: string
+16:   value?: string
+17:   keywords?: string[]
+18:   disabled?: boolean
+19:   icon?: React.ReactNode
+20:   shortcut?: string
+21:   onSelect: () => void
+22: }
+23: 
+24: export type CommandMenuGroup = {
+25:   id: string
+26:   heading: string
+27:   items: CommandMenuItem[]
+28: }
+29: 
+30: export type CommandMenuProps = {
+31:   open: boolean
+32:   onOpenChange: (open: boolean) => void
+33:   groups: CommandMenuGroup[]
+34:   placeholder?: string
+35:   emptyMessage?: string
+36:   title?: string
+37:   description?: string
+38: }
+39: 
+40: function CommandMenu({
+41:   open,
+42:   onOpenChange,
+43:   groups,
+44:   placeholder = "Type a command or search...",
+45:   emptyMessage = "No results found.",
+46:   title = "Command Palette",
+47:   description = "Search for a command to run...",
+48: }: CommandMenuProps) {
+49:   const handleSelect = React.useCallback(
+50:     (item: CommandMenuItem) => {
+51:       onOpenChange(false)
+52:       item.onSelect()
+53:     },
+54:     [onOpenChange]
+55:   )
+56: 
+57:   return (
+58:     <CommandDialog
+59:       modal
+60:       open={open}
+61:       onOpenChange={onOpenChange}
+62:       title={title}
+63:       description={description}
+64:     >
+65:       <CommandInput placeholder={placeholder} />
+66:       <CommandList>
+67:         <CommandEmpty>{emptyMessage}</CommandEmpty>
+68:         {groups.map((group, index) => (
+69:           <React.Fragment key={group.id}>
+70:             {index > 0 && <CommandSeparator />}
+71:             <CommandGroup heading={group.heading}>
+...
+86:               ))}
+87:             </CommandGroup>
+88:           </React.Fragment>
+89:         ))}
+90:       </CommandList>
+91:     </CommandDialog>
+92:   )
+93: }
+94: 
+95: export { CommandMenu }
+
+--- apps/web/src/components/layout/top-nav.tsx ---
+...
+68:                 aria-disabled={link.disabled || undefined}
+69:                 className={cn(
+70:                   !link.isActive && "text-muted-foreground",
+71:                   link.disabled && "pointer-events-none opacity-50"
+72:                 )}
+73:                 onClick={(event) => handleNavigate(event, link)}
+74:               >
+75:                 {link.title}
+76:               </a>
+77:             </DropdownMenuItem>
+78:           ))}
+79:         </DropdownMenuContent>
+...
+90:           <a
+91:             key={`${link.title}-${link.href}`}
+92:             href={link.href}
+93:             aria-current={link.isActive ? "page" : undefined}
+94:             aria-disabled={link.disabled || undefined}
+95:             onClick={(event) => handleNavigate(event, link)}
+96:             className={cn(
+97:               "text-sm font-medium transition-colors hover:text-primary",
+98:               !link.isActive && "text-muted-foreground",
+99:               link.disabled && "pointer-events-none opacity-50"
+100:             )}
+101:           >
+
+--- apps/registry-test/src/App.tsx ---
+...
+205:                   { label: 'Pending', value: 'Pending' },
+206:                   { label: 'Inactive', value: 'Inactive' },
+207:                 ]}
+208:               />
+209:               <DataTableViewOptions table={table} />
+210:               <Button variant="outline" size="sm" onClick={resetData}>
+211:                 Reset table
+212:               </Button>
+213:             </div>
+214:           </>
+215:         )}
+216:         renderPagination={() => (
+...
+224:         )}
+225:         renderBulkActions={() => (
+226:           <DataTableBulkActions table={table} entityName="user">
+227:             <Button
+228:               size="sm"
+229:               onClick={() => {
+230:                 const count = table.getFilteredSelectedRowModel().rows.length
+231:                 window.alert(`${count} user(s) selected`)
+232:                 table.resetRowSelection()
+233:               }}
+234:             >
+235:               Confirm selection
+...
+259:             <SidebarGroupLabel>Components</SidebarGroupLabel>
+260:             <SidebarMenu>
+261:               <SidebarMenuItem>
+262:                 <SidebarMenuButton
+263:                   isActive={activeSection === 'buttons'}
+264:                   onClick={() => setActiveSection('buttons')}
+265:                 >
+266:                   Button
+267:                 </SidebarMenuButton>
+268:               </SidebarMenuItem>
+269:               <SidebarMenuItem>
+270:                 <SidebarMenuButton
+271:                   isActive={activeSection === 'datatable'}
+272:                   onClick={() => setActiveSection('datatable')}
+273:                 >
+274:                   Data Table
+275:                 </SidebarMenuButton>
+276:               </SidebarMenuItem>
+277:             </SidebarMenu>
+278:           </SidebarGroup>
+...
+307:                     ] as const
+308:                   ).map((variant) => (
+309:                     <Button
+310:                       key={variant}
+311:                       variant={variant}
+312:                       onClick={() => setLastClicked(variant)}
+313:                     >
+314:                       {variant}
+315:                     </Button>
+316:                   ))}
+317:                 </div>
+318: 
+...
+322:               </section>
+323: 
+324:               <section className="space-y-3">
+325:                 <h2 className="text-lg font-semibold">Button sizes</h2>
+326:                 <div className="flex flex-wrap items-center gap-3">
+327:                   <Button size="sm" onClick={() => setLastClicked('small')}>
+328:                     Small
+329:                   </Button>
+330:                   <Button size="default" onClick={() => setLastClicked('default size')}>
+331:                     Default
+332:                   </Button>
+333:                   <Button size="lg" onClick={() => setLastClicked('large')}>
+334:                     Large
+335:                   </Button>
+336:                 </div>
+337:               </section>
+338:             </>
+339:           ) : (
+
+--- apps/registry-test/src/components/command-menu.tsx ---
+...
+1: import * as React from "react"
+2: import {
+3:   CommandDialog,
+4:   CommandEmpty,
+5:   CommandGroup,
+6:   CommandInput,
+7:   CommandItem,
+8:   CommandList,
+9:   CommandSeparator,
+10:   CommandShortcut,
+11: } from "@kumo-group/ui/components/command"
+12: 
+13: export type CommandMenuItem = {
+14:   id: string
+15:   label: string
+16:   value?: string
+17:   keywords?: string[]
+18:   disabled?: boolean
+19:   icon?: React.ReactNode
+20:   shortcut?: string
+21:   onSelect: () => void
+22: }
+23: 
+24: export type CommandMenuGroup = {
+25:   id: string
+26:   heading: string
+27:   items: CommandMenuItem[]
+28: }
+29: 
+30: export type CommandMenuProps = {
+31:   open: boolean
+32:   onOpenChange: (open: boolean) => void
+33:   groups: CommandMenuGroup[]
+34:   placeholder?: string
+35:   emptyMessage?: string
+36:   title?: string
+37:   description?: string
+38: }
+39: 
+40: function CommandMenu({
+41:   open,
+42:   onOpenChange,
+43:   groups,
+44:   placeholder = "Type a command or search...",
+45:   emptyMessage = "No results found.",
+46:   title = "Command Palette",
+47:   description = "Search for a command to run...",
+48: }: CommandMenuProps) {
+49:   const handleSelect = React.useCallback(
+50:     (item: CommandMenuItem) => {
+51:       onOpenChange(false)
+52:       item.onSelect()
+53:     },
+54:     [onOpenChange]
+55:   )
+56: 
+57:   return (
+58:     <CommandDialog
+59:       modal
+60:       open={open}
+61:       onOpenChange={onOpenChange}
+62:       title={title}
+63:       description={description}
+64:     >
+65:       <CommandInput placeholder={placeholder} />
+66:       <CommandList>
+67:         <CommandEmpty>{emptyMessage}</CommandEmpty>
+68:         {groups.map((group, index) => (
+69:           <React.Fragment key={group.id}>
+70:             {index > 0 && <CommandSeparator />}
+71:             <CommandGroup heading={group.heading}>
+...
+86:               ))}
+87:             </CommandGroup>
+88:           </React.Fragment>
+89:         ))}
+90:       </CommandList>
+91:     </CommandDialog>
+92:   )
+93: }
+94: 
+95: export { CommandMenu }
+
+--- apps/registry-test/src/components/layout/top-nav.tsx ---
+...
+68:                 aria-disabled={link.disabled || undefined}
+69:                 className={cn(
+70:                   !link.isActive && "text-muted-foreground",
+71:                   link.disabled && "pointer-events-none opacity-50"
+72:                 )}
+73:                 onClick={(event) => handleNavigate(event, link)}
+74:               >
+75:                 {link.title}
+76:               </a>
+77:             </DropdownMenuItem>
+78:           ))}
+79:         </DropdownMenuContent>
+...
+90:           <a
+91:             key={`${link.title}-${link.href}`}
+92:             href={link.href}
+93:             aria-current={link.isActive ? "page" : undefined}
+94:             aria-disabled={link.disabled || undefined}
+95:             onClick={(event) => handleNavigate(event, link)}
+96:             className={cn(
+97:               "text-sm font-medium transition-colors hover:text-primary",
+98:               !link.isActive && "text-muted-foreground",
+99:               link.disabled && "pointer-events-none opacity-50"
+100:             )}
+101:           >
+
+MATCHED FILES: 65
