@@ -18,4 +18,4 @@ for (const file of [
   }
 }
 
-console.log("@kumo/ui: build output validated");
+console.log("@kumo-group/ui: build output validated");

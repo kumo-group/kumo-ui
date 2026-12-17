@@ -1,4 +1,4 @@
-import { Button } from "@kumo/ui/components/button"
+import { Button } from "@kumo-group/ui/components/button"
 
 export function App() {
   return (

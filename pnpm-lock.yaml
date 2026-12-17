@@ -23,7 +23,7 @@ importers:
 
   apps/web:
     dependencies:
-      '@kumo/ui':
+      '@kumo-group/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       class-variance-authority:
@@ -98,7 +98,7 @@ importers:
       '@fontsource-variable/geist':
         specifier: ^5.3.1
         version: 5.3.1
-      '@kumo/theme':
+      '@kumo-group/theme':
         specifier: workspace:^
         version: link:../theme
       '@radix-ui/react-alert-dialog':

@@ -1,5 +1,5 @@
 {
-  "name": "@kumo/demo",
+  "name": "@kumo-group/demo",
   "version": "0.0.1",
   "type": "module",
   "private": true,
@@ -12,7 +12,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@kumo/ui": "workspace:*",
+    "@kumo-group/ui": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cn": "^0.5.2",

@@ -8,4 +8,4 @@ for (const file of ["index.css", "tokens.css", "theme.css"]) {
   await cp(`src/${file}`, `dist/${file}`);
 }
 
-console.log("@kumo/theme: CSS files copied to dist/");
+console.log("@kumo-group/theme: CSS files copied to dist/");

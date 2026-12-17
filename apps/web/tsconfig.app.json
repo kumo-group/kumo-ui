@@ -24,7 +24,7 @@
     "noFallthroughCasesInSwitch": true,
     "paths": {
       "@/*": ["./src/*"],
-      "@kumo/ui/*": ["../../packages/ui/src/*"]
+      "@kumo-group/ui/*": ["../../packages/ui/src/*"]
     }
   },
   "include": ["src"]

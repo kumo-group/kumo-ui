@@ -1,5 +1,5 @@
 
 @import "tailwindcss";
-@import "@kumo/ui/globals.css";
+@import "@kumo-group/ui/globals.css";
 
 @source "./**/*.{ts,tsx}";

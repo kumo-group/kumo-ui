@@ -11,11 +11,11 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "components": "@kumo/ui/components",
-    "utils": "@kumo/ui/lib/utils",
-    "hooks": "@kumo/ui/hooks",
-    "lib": "@kumo/ui/lib",
-    "ui": "@kumo/ui/components"
+    "components": "@kumo-group/ui/components",
+    "utils": "@kumo-group/ui/lib/utils",
+    "hooks": "@kumo-group/ui/hooks",
+    "lib": "@kumo-group/ui/lib",
+    "ui": "@kumo-group/ui/components"
   },
   "rtl": false,
   "menuColor": "default",
