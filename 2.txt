@@ -1,0 +1,702 @@
+
+   • turbo 2.11.14
+   • Packages in scope: @kumo-group/demo, @kumo-group/theme, @kumo-group/ui, docs-ai-chat, docs-astro, docs-asyncapi, docs-base-ui, docs-changelog, docs-cli, docs-content, docs-content-collections, docs-core, docs-create-app, docs-create-app-versions, docs-epub, docs-graphql, docs-image-size, docs-json-schema, docs-language, docs-linear, docs-local-content, docs-local-html, docs-local-md, docs-mdx, docs-mdx-remote, docs-notion, docs-obsidian, docs-openapi, docs-openapi-standalone, docs-oxc-wasm, docs-preview, docs-python, docs-radix-ui, docs-sanity, docs-satteri, docs-shared, docs-shared-api, docs-stf, docs-story, docs-tailwind, docs-tsconfig, docs-twoslash, docs-typescript, docs-ui, docs-vite, registry-test
+   • Running build in 46 packages
+   • Remote caching disabled
+
+@kumo-group/ui:build: cache miss, executing 8d43322881e5081b
+docs-vite:build: cache hit, replaying logs c4bdbb0990bc0dcf
+docs-tailwind:build: cache hit, replaying logs 579d0377bcca5041
+registry-test:build: cache hit, replaying logs dc7bfa93bc76c01d
+@kumo-group/theme:build: cache hit, replaying logs 43a42f7d5549f877
+docs-stf:build: cache hit, replaying logs a90680dcb1481cdc
+docs-json-schema:build: cache hit, replaying logs b83762a5fd96c5b7
+docs-tailwind:build: [2m$ tsdown[22m
+docs-tailwind:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
+docs-tailwind:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-tailwind/tsdown.config.ts[24m 
+docs-tailwind:build: [34mℹ[39m entry: [34m./src/index.ts, ./src/typography/index.ts[39m
+docs-tailwind:build: [34mℹ[39m target: [34mes2023[39m
+docs-tailwind:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
+docs-tailwind:build: [34mℹ[39m Build start
+docs-tailwind:build: [34mℹ[39m The following entries in [34mdeps.onlyBundle[39m are not used in the bundle:
+docs-tailwind:build: - [33mcssesc[39m
+docs-tailwind:build: Consider removing them to keep your configuration clean.
+docs-tailwind:build: [34mℹ[39m [2mdist/[22m[1mtypography/index.mjs[22m    [2m154.11 kB[22m [2m│ gzip: 31.03 kB[22m
+docs-tailwind:build: [34mℹ[39m [2mdist/[22m[1mindex.mjs[22m               [2m  0.01 kB[22m [2m│ gzip:  0.03 kB[22m
+docs-tailwind:build: [34mℹ[39m [2mdist/[22m[32m[1mtypography/index.d.mts[22m[39m  [2m  0.28 kB[22m [2m│ gzip:  0.21 kB[22m
+docs-tailwind:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.mts[22m[39m             [2m  0.01 kB[22m [2m│ gzip:  0.03 kB[22m
+docs-tailwind:build: [34mℹ[39m 4 files, total: 154.41 kB
+docs-tailwind:build: [32m✔[39m Build complete in [32m3882ms[39m
+docs-vite:build: [2m$ tsdown[22m
+docs-vite:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
+docs-vite:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-vite/tsdown.config.ts[24m 
+docs-vite:build: [34mℹ[39m entry: [34msrc/index.ts[39m
+docs-vite:build: [34mℹ[39m target: [34mes2023[39m
+docs-vite:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
+docs-vite:build: [34mℹ[39m Build start
+docs-vite:build: 
+docs-vite:build: [43m WARN [49m The `tsgo` generator on TypeScript 7.0 is deprecated and will be removed in the next minor. Upgrade to TypeScript 7.1 or later.
+docs-vite:build: 
+docs-vite:build: [34mℹ[39m Emit types with [4mtypescript@7.0.2[24m
+docs-vite:build: [34mℹ[39m [2mdist/[22m[1mindex.js[22m    [2m7.22 kB[22m [2m│ gzip: 2.56 kB[22m
+docs-vite:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.ts[22m[39m  [2m0.73 kB[22m [2m│ gzip: 0.43 kB[22m
+docs-vite:build: [34mℹ[39m 2 files, total: 7.95 kB
+docs-vite:build: [33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 4.9s of the 5.1s build (97%).
+docs-vite:build: 
+docs-vite:build:   total  %build  calls   avg   max  callback
+docs-vite:build:    4.9s     96%      1  4.9s  4.9s  plugin rolldown-plugin-dts:generate · buildStart
+docs-vite:build:       -       -     14     -     -  plugin tsdown:deps · resolveId
+docs-vite:build: 
+docs-vite:build: A "-" means calls of that hook overlapped, so their times include other work.
+docs-vite:build: To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+docs-vite:build: 
+docs-vite:build: Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+docs-vite:build: 
+docs-vite:build: [32m✔[39m Build complete in [32m5137ms[39m
+docs-json-schema:build: [2m$ tsdown[22m
+docs-json-schema:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
+docs-json-schema:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-json-schema/tsdown.config.ts[24m 
+docs-json-schema:build: [34mℹ[39m entry: [34m./src/index.ts, ./src/bundle.ts, ./src/react.ts, ./src/react/client.tsx[39m
+docs-json-schema:build: [34mℹ[39m target: [34mes2023[39m
+docs-json-schema:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
+docs-json-schema:build: [34mℹ[39m Build start
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[1mreact.js[22m             [2m 7.14 kB[22m [2m│ gzip: 2.12 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[1mreact/client.js[22m      [2m 3.36 kB[22m [2m│ gzip: 1.40 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[1mbundle.js[22m            [2m 1.55 kB[22m [2m│ gzip: 0.76 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[1mindex.js[22m             [2m 0.13 kB[22m [2m│ gzip: 0.13 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22msrc-B8NdGeMF.js      [2m27.18 kB[22m [2m│ gzip: 7.78 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[32m[1mreact.d.ts[22m[39m           [2m 2.11 kB[22m [2m│ gzip: 0.80 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[32m[1mreact/client.d.ts[22m[39m    [2m 1.68 kB[22m [2m│ gzip: 0.69 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[32m[1mbundle.d.ts[22m[39m          [2m 0.58 kB[22m [2m│ gzip: 0.36 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.ts[22m[39m           [2m 0.42 kB[22m [2m│ gzip: 0.22 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[32mindex-ZZ1x1KFy.d.ts[39m  [2m 2.50 kB[22m [2m│ gzip: 1.06 kB[22m
+docs-json-schema:build: [34mℹ[39m 10 files, total: 46.66 kB
+docs-json-schema:build: src/react/client.tsx (1:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "use client" in "src/react/client.tsx" may not be preserved when bundling.
+docs-json-schema:build:    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/react/client.tsx:1:1 [38;5;246m][0m
+docs-json-schema:build:    [38;5;246m│[0m
+docs-json-schema:build:  [38;5;246m1 │[0m 'use client';
+docs-json-schema:build:  [38;5;240m  │[0m ──────┬──────  
+docs-json-schema:build:  [38;5;240m  │[0m       ╰──────── module level directive may not be preserved
+docs-json-schema:build:  [38;5;240m  │[0m 
+docs-json-schema:build:  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+docs-json-schema:build: [38;5;246m───╯[0m
+docs-json-schema:build: 
+docs-json-schema:build: [33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 4.0s of the 4.1s build (96%).
+docs-json-schema:build: 
+docs-json-schema:build:   total  %build  calls    avg   max  callback
+docs-json-schema:build:    1.4s     35%     10  145ms  1.4s  plugin rolldown-plugin-dts:generate · load
+docs-json-schema:build:       -       -     46      -     -  plugin rolldown-plugin-dts:resolver · resolveId
+docs-json-schema:build:       -       -     10      -     -  plugin rolldown-plugin-dts:fake-js · transform
+docs-json-schema:build: 
+docs-json-schema:build: A "-" means calls of that hook overlapped, so their times include other work.
+docs-json-schema:build: To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+docs-json-schema:build: 
+docs-json-schema:build: Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+docs-json-schema:build: 
+docs-json-schema:build: [32m✔[39m Build complete in [32m4246ms[39m
+registry-test:build: [2m$ tsc -b && vite build[22m
+registry-test:build: [36mvite v8.4.4 [32mbuilding client environment for production...[36m[39m
+registry-test:build: [2Kregistry-test:build: transforming (143) [2m../../node_modules/.pnpm/use-callback-ref@1.3.3_@types+react@19.3.3_react@19.3.1/node_modules/use-callback-r[2Kregistry-test:build: transforming (144) [2m../../node_modules/.pnpm/react-remove-scroll-bar@2.3.9_@types+react@19.3.3_react@19.3.1/node_modules/react-r[2Kregistry-test:build: transforming (859) [2m../../node_modules/.pnpm/lucide-react@1.92.0_@types+react@19.3.3_react@19.3.1/node_modules/lucide-react/dist[2Kregistry-test:build: [32m✓[0m 2368 modules transformed.
+registry-test:build: [2Kregistry-test:build: rendering chunks (1)...[2Kregistry-test:build: computing gzip size...
+registry-test:build: [2Kregistry-test:build: [2mdist/[0m[32mindex.html                 [0m[1;2m  0.46 kB[0m[2m │ gzip:   0.29 kB[0m
+registry-test:build: [2mdist/[0m[2massets/[0m[35mindex-D8iQp3r7.css  [0m[1;2m179.63 kB[0m[2m │ gzip:  90.93 kB[0m
+registry-test:build: [2mdist/[0m[2massets/[0m[36mindex-B4nz5_t_.js   [0m[1;2m499.89 kB[0m[2m │ gzip: 151.96 kB[0m
+registry-test:build: 
+registry-test:build: [2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[32m✓ built in 469ms[39m
+docs-cli:build: cache hit, replaying logs c5f86f7091fc098b
+docs-oxc-wasm:build: cache hit, replaying logs 1a48e1268080f450
+docs-stf:build: [2m$ tsdown[22m
+docs-stf:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
+docs-stf:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-stf/tsdown.config.ts[24m 
+docs-stf:build: [34mℹ[39m entry: [34msrc/index.ts, src/lib/utils.ts[39m
+docs-stf:build: [34mℹ[39m target: [34mes2023[39m
+docs-stf:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
+docs-stf:build: [34mℹ[39m Build start
+docs-stf:build: [34mℹ[39m [2mdist/[22m[1mindex.js[22m             [2m10.57 kB[22m [2m│ gzip: 3.08 kB[22m
+docs-stf:build: [34mℹ[39m [2mdist/[22m[1mlib/utils.js[22m         [2m 2.38 kB[22m [2m│ gzip: 0.89 kB[22m
+docs-stf:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.ts[22m[39m           [2m 4.62 kB[22m [2m│ gzip: 1.51 kB[22m
+docs-stf:build: [34mℹ[39m [2mdist/[22m[32m[1mlib/utils.d.ts[22m[39m       [2m 0.88 kB[22m [2m│ gzip: 0.39 kB[22m
+docs-stf:build: [34mℹ[39m [2mdist/[22m[32mtypes-ahxb3mv4.d.ts[39m  [2m 0.06 kB[22m [2m│ gzip: 0.07 kB[22m
+docs-stf:build: [34mℹ[39m 5 files, total: 18.52 kB
+docs-stf:build: src/index.ts (1:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "use client" in "src/index.ts" may not be preserved when bundling.
+docs-stf:build:    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/index.ts:1:1 [38;5;246m][0m
+docs-stf:build:    [38;5;246m│[0m
+docs-stf:build:  [38;5;246m1 │[0m 'use client';
+docs-stf:build:  [38;5;240m  │[0m ──────┬──────  
+docs-stf:build:  [38;5;240m  │[0m       ╰──────── module level directive may not be preserved
+docs-stf:build:  [38;5;240m  │[0m 
+docs-stf:build:  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+docs-stf:build: [38;5;246m───╯[0m
+docs-stf:build: 
+docs-stf:build: [32m✔[39m Build complete in [32m3257ms[39m
+docs-cli:build: $ tsdown
+docs-cli:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
+docs-cli:build: ℹ config file: /Users/cyclone/github/kumo-group/kumo-ui/packages/docs-cli/tsdown.config.ts 
+docs-cli:build: ℹ entry: src/codemod/index.ts, src/config.ts, src/features/ai.ts, src/features/all.ts, src/features/docs/index.ts, src/features/epub.ts, src/features/feedback.ts, src/features/home.ts, src/features/index.ts, src/features/lint.ts, src/features/llms.ts, src/features/mcp.ts, src/features/og.ts, src/features/search.ts, src/features/twoslash.ts, src/features/type-table.ts, src/features/utils.ts, src/features/webmcp.ts, src/index.ts, src/project/index.ts, src/registry/installer.ts
+docs-cli:build: ℹ target: node22
+docs-cli:build: ℹ tsconfig: tsconfig.json
+docs-cli:build: ℹ Build start
+docs-cli:build: ℹ Granting execute permission to dist/index.js
+docs-cli:build: ℹ dist/index.js                                   87.37 kB │ gzip: 23.63 kB
+docs-cli:build: ℹ dist/codemod/index.js                            1.23 kB │ gzip:  0.46 kB
+docs-cli:build: ℹ dist/features/utils.js                           0.37 kB │ gzip:  0.25 kB
+docs-cli:build: ℹ dist/project/index.js                            0.24 kB │ gzip:  0.15 kB
+docs-cli:build: ℹ dist/features/search.js                          0.16 kB │ gzip:  0.14 kB
+docs-cli:build: ℹ dist/features/llms.js                            0.15 kB │ gzip:  0.14 kB
+docs-cli:build: ℹ dist/config.js                                   0.15 kB │ gzip:  0.13 kB
+docs-cli:build: ℹ dist/features/index.js                           0.08 kB │ gzip:  0.09 kB
+docs-cli:build: ℹ dist/features/mcp.js                             0.08 kB │ gzip:  0.09 kB
+docs-cli:build: ℹ dist/registry/installer.js                       0.08 kB │ gzip:  0.09 kB
+docs-cli:build: ℹ dist/features/webmcp.js                          0.07 kB │ gzip:  0.08 kB
+docs-cli:build: ℹ dist/features/type-table.js                      0.06 kB │ gzip:  0.07 kB
+docs-cli:build: ℹ dist/features/feedback.js                        0.06 kB │ gzip:  0.07 kB
+docs-cli:build: ℹ dist/features/twoslash.js                        0.06 kB │ gzip:  0.07 kB
+docs-cli:build: ℹ dist/features/all.js                             0.05 kB │ gzip:  0.07 kB
+docs-cli:build: ℹ dist/features/docs/index.js                      0.05 kB │ gzip:  0.07 kB
+docs-cli:build: ℹ dist/features/epub.js                            0.05 kB │ gzip:  0.07 kB
+docs-cli:build: ℹ dist/features/home.js                            0.05 kB │ gzip:  0.07 kB
+docs-cli:build: ℹ dist/features/lint.js                            0.05 kB │ gzip:  0.07 kB
+docs-cli:build: ℹ dist/features/ai.js                              0.04 kB │ gzip:  0.07 kB
+docs-cli:build: ℹ dist/features/og.js                              0.04 kB │ gzip:  0.07 kB
+docs-cli:build: ℹ dist/lib-CCocKVq_.js                           457.86 kB │ gzip: 95.14 kB
+docs-cli:build: ℹ dist/dist-CyZh3YfW.js                           54.62 kB │ gzip: 12.95 kB
+docs-cli:build: ℹ dist/home-DFsX9NB_.js                           39.75 kB │ gzip: 11.68 kB
+docs-cli:build: ℹ dist/docs-nupsOri3.js                           32.17 kB │ gzip:  8.23 kB
+docs-cli:build: ℹ dist/installer-XP-Nwjrg.js                      25.22 kB │ gzip:  7.96 kB
+docs-cli:build: ℹ dist/search-xx1A1uEd.js                         16.84 kB │ gzip:  4.93 kB
+docs-cli:build: ℹ dist/route-handler.build-B2clfwP2-Dd26ltgd.js   12.47 kB │ gzip:  3.72 kB
+docs-cli:build: ℹ dist/llms-D4wP-qUJ.js                           10.59 kB │ gzip:  3.66 kB
+docs-cli:build: ℹ dist/codemod-BrgWn4Us.js                         9.88 kB │ gzip:  2.92 kB
+docs-cli:build: ℹ dist/utils-xRSCNl7W.js                           9.58 kB │ gzip:  3.41 kB
+docs-cli:build: ℹ dist/detect-VC3GBl5K.js                          8.90 kB │ gzip:  2.78 kB
+docs-cli:build: ℹ dist/shared-bKDlFFB2.js                          8.04 kB │ gzip:  2.71 kB
+docs-cli:build: ℹ dist/og-Bc_3PB-M.js                              6.25 kB │ gzip:  2.30 kB
+docs-cli:build: ℹ dist/route-DxYz72GE.js                           6.13 kB │ gzip:  2.01 kB
+docs-cli:build: ℹ dist/webmcp-UNaI87UL.js                          5.25 kB │ gzip:  2.00 kB
+docs-cli:build: ℹ dist/features-PyBjiNqM.js                        5.01 kB │ gzip:  1.77 kB
+docs-cli:build: ℹ dist/project-AGzDQsky.js                         4.79 kB │ gzip:  1.68 kB
+docs-cli:build: ℹ dist/config-qGLndw8x.js                          4.36 kB │ gzip:  1.69 kB
+docs-cli:build: ℹ dist/ai-DbNmHyte.js                              3.95 kB │ gzip:  1.71 kB
+docs-cli:build: ℹ dist/parse-Cc5hyWER-D2UMXscO.js                  3.51 kB │ gzip:  1.32 kB
+docs-cli:build: ℹ dist/lint-TnRamuM9.js                            3.36 kB │ gzip:  1.35 kB
+docs-cli:build: ℹ dist/mcp-BPY0Ng2Z.js                             2.48 kB │ gzip:  1.17 kB
+docs-cli:build: ℹ dist/twoslash-ejVn7yNV.js                        2.44 kB │ gzip:  1.08 kB
+docs-cli:build: ℹ dist/epub-2XeNXzxJ.js                            2.23 kB │ gzip:  1.09 kB
+docs-cli:build: ℹ dist/type-table-DTPghgzf.js                      1.72 kB │ gzip:  0.75 kB
+docs-cli:build: ℹ dist/feedback-BLEUH42S.js                        1.71 kB │ gzip:  0.83 kB
+docs-cli:build: ℹ dist/all-BwmzjsGb.js                             0.82 kB │ gzip:  0.39 kB
+docs-cli:build: ℹ dist/fs-Dqr1VJSD.js                              0.20 kB │ gzip:  0.16 kB
+docs-cli:build: ℹ dist/parse-Cc5hyWER-CtVXPH20.js                  0.05 kB │ gzip:  0.07 kB
+docs-cli:build: ℹ dist/registry/installer.d.ts                     5.17 kB │ gzip:  1.77 kB
+docs-cli:build: ℹ dist/features/search.d.ts                        3.73 kB │ gzip:  1.02 kB
+docs-cli:build: ℹ dist/features/llms.d.ts                          1.35 kB │ gzip:  0.67 kB
+docs-cli:build: ℹ dist/codemod/index.d.ts                          1.30 kB │ gzip:  0.49 kB
+docs-cli:build: ℹ dist/features/utils.d.ts                         0.68 kB │ gzip:  0.32 kB
+docs-cli:build: ℹ dist/features/home.d.ts                          0.52 kB │ gzip:  0.25 kB
+docs-cli:build: ℹ dist/features/ai.d.ts                            0.43 kB │ gzip:  0.21 kB
+docs-cli:build: ℹ dist/features/index.d.ts                         0.40 kB │ gzip:  0.20 kB
+docs-cli:build: ℹ dist/features/mcp.d.ts                           0.40 kB │ gzip:  0.22 kB
+docs-cli:build: ℹ dist/project/index.d.ts                          0.37 kB │ gzip:  0.20 kB
+docs-cli:build: ℹ dist/config.d.ts                                 0.33 kB │ gzip:  0.18 kB
+docs-cli:build: ℹ dist/features/webmcp.d.ts                        0.32 kB │ gzip:  0.23 kB
+docs-cli:build: ℹ dist/features/og.d.ts                            0.16 kB │ gzip:  0.15 kB
+docs-cli:build: ℹ dist/features/lint.d.ts                          0.13 kB │ gzip:  0.13 kB
+docs-cli:build: ℹ dist/features/docs/index.d.ts                    0.11 kB │ gzip:  0.12 kB
+docs-cli:build: ℹ dist/features/all.d.ts                           0.10 kB │ gzip:  0.10 kB
+docs-cli:build: ℹ dist/features/type-table.d.ts                    0.09 kB │ gzip:  0.10 kB
+docs-cli:build: ℹ dist/features/feedback.d.ts                      0.09 kB │ gzip:  0.10 kB
+docs-cli:build: ℹ dist/features/twoslash.d.ts                      0.09 kB │ gzip:  0.10 kB
+docs-cli:build: ℹ dist/features/epub.d.ts                          0.09 kB │ gzip:  0.10 kB
+docs-cli:build: ℹ dist/index.d.ts                                  0.01 kB │ gzip:  0.03 kB
+docs-cli:build: ℹ dist/index-CyjfGaEz.d.ts                        75.96 kB │ gzip: 13.15 kB
+docs-cli:build: ℹ dist/constants-Ciln6b9m-eCtO8m7W.d.ts            4.49 kB │ gzip:  1.70 kB
+docs-cli:build: ℹ dist/route-DUqh_VoC.d.ts                         4.45 kB │ gzip:  1.64 kB
+docs-cli:build: ℹ dist/index-Q4eJg7WV.d.ts                         3.30 kB │ gzip:  1.23 kB
+docs-cli:build: ℹ dist/index-C2bNiTGZ.d.ts                         3.14 kB │ gzip:  1.28 kB
+docs-cli:build: ℹ dist/connector-BpeV6cCJ.d.ts                     2.03 kB │ gzip:  0.80 kB
+docs-cli:build: ℹ dist/config-zFIGoin-.d.ts                        1.65 kB │ gzip:  0.72 kB
+docs-cli:build: ℹ 78 files, total: 941.55 kB
+docs-cli:build: ✔ Build complete in 2313ms
+@kumo-group/theme:build: [2m$ node ./scripts/build.mjs[22m
+@kumo-group/theme:build: @kumo-group/theme: CSS files copied to dist/
+docs-oxc-wasm:build: [2m$ tsdown[22m
+docs-oxc-wasm:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
+docs-oxc-wasm:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-oxc-wasm/tsdown.config.ts[24m 
+docs-oxc-wasm:build: [34mℹ[39m entry: [34m./src/index.ts[39m
+docs-oxc-wasm:build: [34mℹ[39m target: [34mes2023[39m
+docs-oxc-wasm:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
+docs-oxc-wasm:build: [34mℹ[39m Build start
+docs-oxc-wasm:build: [34mℹ[39m [2mdist/[22m[1mindex.js[22m    [2m1.21 MB[22m
+docs-oxc-wasm:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.ts[22m[39m  [2m1.56 kB[22m [2m│ gzip: 0.70 kB[22m
+docs-oxc-wasm:build: [34mℹ[39m 2 files, total: 1.21 MB
+docs-oxc-wasm:build: [32m✔[39m Build complete in [32m1727ms[39m
+docs-image-size:build: cache hit, replaying logs 6fdd9d68ed814dc4
+docs-image-size:build: [2m$ tsdown[22m
+docs-image-size:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
+docs-image-size:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-image-size/tsdown.config.ts[24m 
+docs-image-size:build: [34mℹ[39m entry: [34m./src/index.ts[39m
+docs-image-size:build: [34mℹ[39m target: [34mes2023[39m
+docs-image-size:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
+docs-image-size:build: [34mℹ[39m Build start
+docs-image-size:build: [34mℹ[39m [2mdist/[22m[1mindex.js[22m    [2m22.90 kB[22m [2m│ gzip: 7.52 kB[22m
+docs-image-size:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.ts[22m[39m  [2m 2.48 kB[22m [2m│ gzip: 1.12 kB[22m
+docs-image-size:build: [34mℹ[39m 2 files, total: 25.38 kB
+docs-image-size:build: [32m✔[39m Build complete in [32m1778ms[39m
+docs-changelog:build: cache hit, replaying logs 2caa5a33a60bfc12
+docs-create-app:build: cache hit, replaying logs 9dd4501f6eef8216
+docs-core:build: cache miss, executing 082ffdf1ac471712
+docs-create-app:build: $ pnpm run sync && tsdown
+docs-create-app:build: $ node ./scripts/sync.ts
+docs-create-app:build: updated create-fumadocs-app
+docs-create-app:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
+docs-create-app:build: ℹ config file: /Users/cyclone/github/kumo-group/kumo-ui/packages/docs-create-app/tsdown.config.ts 
+docs-create-app:build: ℹ entry: src/bin.ts, src/index.ts, src/plugins/feature.ts, src/plugins/next-use-src.ts
+docs-create-app:build: ℹ target: node22
+docs-create-app:build: ℹ tsconfig: tsconfig.json
+docs-create-app:build: ℹ Build start
+docs-create-app:build: ℹ Cleaning 13 files
+docs-create-app:build: 
+docs-create-app:build:  WARN  The `tsgo` generator on TypeScript 7.0 is deprecated and will be removed in the next minor. Upgrade to TypeScript 7.1 or later.
+docs-create-app:build: 
+docs-create-app:build: ℹ Emit types with typescript@7.0.2
+docs-create-app:build: ℹ Granting execute permission to dist/bin.js
+docs-create-app:build: ℹ dist/bin.js                      9.68 kB │ gzip: 3.08 kB
+docs-create-app:build: ℹ dist/plugins/next-use-src.js     1.59 kB │ gzip: 0.72 kB
+docs-create-app:build: ℹ dist/plugins/feature.js          0.06 kB │ gzip: 0.07 kB
+docs-create-app:build: ℹ dist/index.js                    0.05 kB │ gzip: 0.07 kB
+docs-create-app:build: ℹ dist/feature-BjUh0KxQ.js        23.78 kB │ gzip: 4.52 kB
+docs-create-app:build: ℹ dist/src-BWSMgRYL.js             4.77 kB │ gzip: 1.68 kB
+docs-create-app:build: ℹ dist/constants-B7rGIMwy.js       2.46 kB │ gzip: 0.87 kB
+docs-create-app:build: ℹ dist/plugins/feature.d.ts        0.27 kB │ gzip: 0.20 kB
+docs-create-app:build: ℹ dist/index.d.ts                  0.24 kB │ gzip: 0.16 kB
+docs-create-app:build: ℹ dist/plugins/next-use-src.d.ts   0.15 kB │ gzip: 0.15 kB
+docs-create-app:build: ℹ dist/bin.d.ts                    0.01 kB │ gzip: 0.03 kB
+docs-create-app:build: ℹ dist/index-DHK1sZ4O.d.ts         1.96 kB │ gzip: 0.77 kB
+docs-create-app:build: ℹ 12 files, total: 45.02 kB
+docs-create-app:build: ✔ Build complete in 531ms
+docs-changelog:build: [2m$ tsdown[22m
+docs-changelog:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
+docs-changelog:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-changelog/tsdown.config.ts[24m 
+docs-changelog:build: [34mℹ[39m entry: [34m./src/index.ts, ./src/github.ts[39m
+docs-changelog:build: [34mℹ[39m target: [34mes2023[39m
+docs-changelog:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
+docs-changelog:build: [34mℹ[39m Build start
+docs-changelog:build: [34mℹ[39m [2mdist/[22m[1mgithub.js[22m    [2m1.35 kB[22m [2m│ gzip: 0.70 kB[22m
+docs-changelog:build: [34mℹ[39m [2mdist/[22m[1mindex.js[22m     [2m0.01 kB[22m [2m│ gzip: 0.03 kB[22m
+docs-changelog:build: [34mℹ[39m [2mdist/[22m[32m[1mgithub.d.ts[22m[39m  [2m0.95 kB[22m [2m│ gzip: 0.46 kB[22m
+docs-changelog:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.ts[22m[39m   [2m0.35 kB[22m [2m│ gzip: 0.23 kB[22m
+docs-changelog:build: [34mℹ[39m 4 files, total: 2.65 kB
+docs-changelog:build: [32m✔[39m Build complete in [32m2516ms[39m
+docs-core:build: $ tsdown
+@kumo-group/ui:build: $ vite build && vite build --config vite.styles.config.ts && tsc -p tsconfig.build.json && node ./scripts/finish-build.mjs
+docs-core:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
+docs-core:build: ℹ config file: /Users/cyclone/github/kumo-group/kumo-ui/packages/docs-core/tsdown.config.ts 
+docs-core:build: ℹ entry: src/breadcrumb.tsx, src/content/github.ts, src/content/md.ts, src/content/md/frontmatter.ts, src/content/mdx/preset-bundler.ts, src/content/mdx/preset-runtime.ts, src/content/toc.ts, src/dynamic-link.tsx, src/framework/astro.tsx, src/framework/index.tsx, src/framework/next.tsx, src/framework/plugin.ts, src/framework/react-router.tsx, src/framework/tanstack.tsx, src/framework/waku.tsx, src/highlight/highlights.ts, src/highlight/index.ts, src/highlight/shiki.ts, src/i18n/index.ts, src/i18n/middleware.ts, src/link.tsx, src/mcp.ts, src/mdx-plugins/codeblock-utils.ts, src/mdx-plugins/index.ts, src/mdx-plugins/rehype-code.core.ts, src/mdx-plugins/rehype-code.ts, src/mdx-plugins/rehype-toc.ts, src/mdx-plugins/remark-block-id.ts, src/mdx-plugins/remark-code-tab.ts, src/mdx-plugins/remark-directive-admonition.ts, src/mdx-plugins/remark-gfm.ts, src/mdx-plugins/remark-heading.runtime.ts, src/mdx-plugins/remark-heading.ts, src/mdx-plugins/remark-image.ts, src/mdx-plugins/remark-include.ts, src/mdx-plugins/remark-llms.ts, src/mdx-plugins/remark-mdx-files.ts, src/mdx-plugins/remark-mdx-mermaid.ts, src/mdx-plugins/remark-npm.ts, src/mdx-plugins/remark-show.ts, src/mdx-plugins/remark-steps.ts, src/mdx-plugins/remark-structure.ts, src/mdx-plugins/remark-ts2js.ts, src/mdx-plugins/stringifier.ts, src/mdx-plugins/transformer-icon.ts, src/negotiation/index.ts, src/page-tree/index.ts, src/search/algolia.ts, src/search/client.ts, src/search/client/algolia.ts, src/search/client/fetch.ts, src/search/client/flexsearch-static.ts, src/search/client/meilisearch.ts, src/search/client/orama-cloud-legacy.ts, src/search/client/orama-cloud.ts, src/search/client/orama-static.ts, src/search/flexsearch.ts, src/search/index.ts, src/search/meilisearch.ts, src/search/mixedbread.ts, src/search/orama-cloud-legacy.ts, src/search/orama-cloud.ts, src/search/server.ts, src/server.browser.ts, src/server.ts, src/source/client/index.tsx, src/source/dynamic.ts, src/source/index.ts, src/source/llms.ts, src/source/plugins/lucide-icons.ts, src/source/plugins/status-badges.tsx, src/source/schema.ts, src/toc.tsx, src/utils/hast-to-jsx.ts, src/utils/use-media-query.ts, src/utils/use-on-change.ts
+docs-core:build: ℹ target: es2023
+docs-core:build: ℹ tsconfig: tsconfig.json
+docs-core:build: ℹ Build start
+docs-core:build: ℹ Cleaning 225 files
+docs-core:build: 
+docs-core:build:  WARN  The `tsgo` generator on TypeScript 7.0 is deprecated and will be removed in the next minor. Upgrade to TypeScript 7.1 or later.
+docs-core:build: 
+docs-core:build: ℹ Emit types with typescript@7.0.2
+@kumo-group/ui:build: vite v8.4.1 building client environment for production...
+@kumo-group/ui:build: transforming...
+@kumo-group/ui:build: ✓ 47 modules transformed.
+@kumo-group/ui:build: rendering chunks...
+@kumo-group/ui:build: computing gzip size...
+@kumo-group/ui:build: dist/hooks/use-dialog-state.js                 0.19 kB │ gzip: 0.16 kB
+@kumo-group/ui:build: dist/components/skeleton.js                    0.33 kB │ gzip: 0.24 kB
+@kumo-group/ui:build: dist/hooks/use-mobile.js                       0.33 kB │ gzip: 0.24 kB
+@kumo-group/ui:build: dist/lib/cookies.js                            0.42 kB │ gzip: 0.24 kB
+@kumo-group/ui:build: dist/components/sonner.js                      0.45 kB │ gzip: 0.28 kB
+@kumo-group/ui:build: dist/lib/utils.js                              0.55 kB │ gzip: 0.31 kB
+@kumo-group/ui:build: dist/components/label.js                       0.55 kB │ gzip: 0.35 kB
+@kumo-group/ui:build: dist/components/separator.js                   0.55 kB │ gzip: 0.33 kB
+@kumo-group/ui:build: dist/components/collapsible.js                 0.57 kB │ gzip: 0.25 kB
+@kumo-group/ui:build: dist/components/data-table/index.js            0.60 kB │ gzip: 0.23 kB
+@kumo-group/ui:build: dist/components/textarea.js                    0.75 kB │ gzip: 0.45 kB
+@kumo-group/ui:build: dist/components/avatar.js                      0.81 kB │ gzip: 0.37 kB
+@kumo-group/ui:build: dist/components/input.js                       0.94 kB │ gzip: 0.52 kB
+@kumo-group/ui:build: dist/components/checkbox.js                    1.11 kB │ gzip: 0.54 kB
+@kumo-group/ui:build: dist/components/switch.js                      1.11 kB │ gzip: 0.55 kB
+@kumo-group/ui:build: dist/components/date-picker.js                 1.15 kB │ gzip: 0.58 kB
+@kumo-group/ui:build: dist/components/radio-group.js                 1.23 kB │ gzip: 0.60 kB
+@kumo-group/ui:build: dist/components/data-table/view-options.js     1.25 kB │ gzip: 0.63 kB
+@kumo-group/ui:build: dist/components/popover.js                     1.32 kB │ gzip: 0.55 kB
+@kumo-group/ui:build: dist/components/alert.js                       1.33 kB │ gzip: 0.62 kB
+@kumo-group/ui:build: dist/components/command-menu.js                1.35 kB │ gzip: 0.65 kB
+@kumo-group/ui:build: dist/components/scroll-area.js                 1.38 kB │ gzip: 0.62 kB
+@kumo-group/ui:build: dist/components/badge.js                       1.42 kB │ gzip: 0.67 kB
+@kumo-group/ui:build: dist/components/tooltip.js                     1.50 kB │ gzip: 0.65 kB
+@kumo-group/ui:build: dist/components/tabs.js                        1.61 kB │ gzip: 0.65 kB
+@kumo-group/ui:build: dist/components/card.js                        1.62 kB │ gzip: 0.55 kB
+@kumo-group/ui:build: dist/components/data-table/toolbar.js          1.81 kB │ gzip: 0.76 kB
+@kumo-group/ui:build: dist/components/data-table/data-table.js       1.83 kB │ gzip: 0.77 kB
+@kumo-group/ui:build: dist/components/button.js                      1.89 kB │ gzip: 0.83 kB
+@kumo-group/ui:build: dist/components/data-table/column-header.js    1.90 kB │ gzip: 0.71 kB
+@kumo-group/ui:build: dist/components/table.js                       1.93 kB │ gzip: 0.62 kB
+@kumo-group/ui:build: dist/components/input-otp.js                   1.96 kB │ gzip: 0.79 kB
+@kumo-group/ui:build: dist/components/form.js                        2.31 kB │ gzip: 0.91 kB
+@kumo-group/ui:build: dist/hooks/use-table-url-state.js              2.54 kB │ gzip: 1.00 kB
+@kumo-group/ui:build: dist/components/alert-dialog.js                2.74 kB │ gzip: 0.84 kB
+@kumo-group/ui:build: dist/components/dialog.js                      3.14 kB │ gzip: 1.03 kB
+@kumo-group/ui:build: dist/components/sheet.js                       3.23 kB │ gzip: 0.99 kB
+@kumo-group/ui:build: dist/components/data-table/faceted-filter.js   3.30 kB │ gzip: 1.19 kB
+@kumo-group/ui:build: dist/components/command.js                     3.85 kB │ gzip: 1.22 kB
+@kumo-group/ui:build: dist/components/data-table/bulk-actions.js     4.12 kB │ gzip: 1.55 kB
+@kumo-group/ui:build: dist/components/data-table/pagination.js       4.28 kB │ gzip: 1.15 kB
+@kumo-group/ui:build: dist/components/config-drawer.js               4.59 kB │ gzip: 1.43 kB
+@kumo-group/ui:build: dist/components/select.js                      4.94 kB │ gzip: 1.53 kB
+@kumo-group/ui:build: dist/components/calendar.js                    5.30 kB │ gzip: 1.81 kB
+@kumo-group/ui:build: dist/components/dropdown-menu.js               6.24 kB │ gzip: 1.42 kB
+@kumo-group/ui:build: dist/components/sidebar.js                    16.65 kB │ gzip: 4.10 kB
+@kumo-group/ui:build: 
+@kumo-group/ui:build: ✓ built in 61ms
+docs-core:build: ℹ The following entries in deps.onlyBundle are not used in the bundle:
+docs-core:build: - npm-to-yarn
+docs-core:build: Consider removing them to keep your configuration clean.
+docs-core:build: ℹ dist/i18n/middleware.js                            66.78 kB │ gzip: 17.54 kB
+docs-core:build: ℹ dist/mdx-plugins/transformer-icon.js               21.84 kB │ gzip:  9.13 kB
+docs-core:build: ℹ dist/server.js                                     15.40 kB │ gzip:  5.22 kB
+docs-core:build: ℹ dist/utils/hast-to-jsx.js                          14.07 kB │ gzip:  5.63 kB
+docs-core:build: ℹ dist/negotiation/index.js                          11.57 kB │ gzip:  3.65 kB
+docs-core:build: ℹ dist/source/llms.js                                 8.77 kB │ gzip:  2.56 kB
+docs-core:build: ℹ dist/mdx-plugins/stringifier.js                     8.37 kB │ gzip:  2.87 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-include.js                  7.73 kB │ gzip:  2.77 kB
+docs-core:build: ℹ dist/toc.js                                         6.97 kB │ gzip:  2.36 kB
+docs-core:build: ℹ dist/search/server.js                               5.87 kB │ gzip:  1.86 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-image.js                    5.63 kB │ gzip:  2.21 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-mdx-files.js                4.90 kB │ gzip:  1.83 kB
+docs-core:build: ℹ dist/search/mixedbread.js                           4.66 kB │ gzip:  1.89 kB
+docs-core:build: ℹ dist/search/flexsearch.js                           4.03 kB │ gzip:  1.36 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-heading.js                  3.23 kB │ gzip:  1.37 kB
+docs-core:build: ℹ dist/highlight/shiki.js                             2.82 kB │ gzip:  1.05 kB
+docs-core:build: ℹ dist/search/algolia.js                              2.51 kB │ gzip:  1.01 kB
+docs-core:build: ℹ dist/mdx-plugins/rehype-code.js                     2.42 kB │ gzip:  1.00 kB
+docs-core:build: ℹ dist/search/orama-cloud.js                          2.33 kB │ gzip:  0.96 kB
+docs-core:build: ℹ dist/search/client/orama-cloud.js                   2.23 kB │ gzip:  0.91 kB
+docs-core:build: ℹ dist/search/client/orama-cloud-legacy.js            2.19 kB │ gzip:  0.90 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-directive-admonition.js     1.97 kB │ gzip:  0.81 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-ts2js.js                    1.93 kB │ gzip:  0.78 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-npm.js                      1.91 kB │ gzip:  0.82 kB
+docs-core:build: ℹ dist/search/client/orama-static.js                  1.85 kB │ gzip:  0.87 kB
+docs-core:build: ℹ dist/search/meilisearch.js                          1.84 kB │ gzip:  0.83 kB
+docs-core:build: ℹ dist/mdx-plugins/codeblock-utils.js                 1.84 kB │ gzip:  0.74 kB
+docs-core:build: ℹ dist/content/mdx/preset-bundler.js                  1.75 kB │ gzip:  0.59 kB
+docs-core:build: ℹ dist/breadcrumb.js                                  1.74 kB │ gzip:  0.73 kB
+docs-core:build: ℹ dist/content/mdx/preset-runtime.js                  1.70 kB │ gzip:  0.58 kB
+docs-core:build: ℹ dist/i18n/index.js                                  1.65 kB │ gzip:  0.57 kB
+docs-core:build: ℹ dist/search/orama-cloud-legacy.js                   1.64 kB │ gzip:  0.68 kB
+docs-core:build: ℹ dist/search/client/algolia.js                       1.63 kB │ gzip:  0.76 kB
+docs-core:build: ℹ dist/mcp.js                                         1.63 kB │ gzip:  0.71 kB
+docs-core:build: ℹ dist/search/client/flexsearch-static.js             1.63 kB │ gzip:  0.76 kB
+docs-core:build: ℹ dist/framework/tanstack.js                          1.62 kB │ gzip:  0.71 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-llms.js                     1.56 kB │ gzip:  0.77 kB
+docs-core:build: ℹ dist/framework/index.js                             1.55 kB │ gzip:  0.59 kB
+docs-core:build: ℹ dist/search/client/meilisearch.js                   1.54 kB │ gzip:  0.72 kB
+docs-core:build: ℹ dist/mdx-plugins/index.js                           1.51 kB │ gzip:  0.47 kB
+docs-core:build: ℹ dist/source/plugins/status-badges.js                1.42 kB │ gzip:  0.69 kB
+docs-core:build: ℹ dist/source/client/index.js                         1.42 kB │ gzip:  0.63 kB
+docs-core:build: ℹ dist/framework/react-router.js                      1.28 kB │ gzip:  0.61 kB
+docs-core:build: ℹ dist/content/md.js                                  1.27 kB │ gzip:  0.50 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-block-id.js                 1.26 kB │ gzip:  0.64 kB
+docs-core:build: ℹ dist/search/client/fetch.js                         1.25 kB │ gzip:  0.64 kB
+docs-core:build: ℹ dist/framework/astro.js                             1.22 kB │ gzip:  0.59 kB
+docs-core:build: ℹ dist/framework/waku.js                              1.16 kB │ gzip:  0.53 kB
+docs-core:build: ℹ dist/content/github.js                              1.06 kB │ gzip:  0.60 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-heading.runtime.js          1.05 kB │ gzip:  0.53 kB
+docs-core:build: ℹ dist/source/schema.js                               1.04 kB │ gzip:  0.42 kB
+docs-core:build: ℹ dist/dynamic-link.js                                1.00 kB │ gzip:  0.55 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-show.js                     0.87 kB │ gzip:  0.51 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-mdx-mermaid.js              0.82 kB │ gzip:  0.47 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-steps.js                    0.78 kB │ gzip:  0.45 kB
+docs-core:build: ℹ dist/highlight/index.js                             0.70 kB │ gzip:  0.36 kB
+docs-core:build: ℹ dist/utils/use-media-query.js                       0.69 kB │ gzip:  0.38 kB
+docs-core:build: ℹ dist/server.browser.js                              0.66 kB │ gzip:  0.31 kB
+docs-core:build: ℹ dist/source/plugins/lucide-icons.js                 0.66 kB │ gzip:  0.39 kB
+docs-core:build: ℹ dist/content/md/frontmatter.js                      0.63 kB │ gzip:  0.38 kB
+docs-core:build: ℹ dist/framework/next.js                              0.53 kB │ gzip:  0.29 kB
+docs-core:build: ℹ dist/search/client.js                               0.53 kB │ gzip:  0.22 kB
+docs-core:build: ℹ dist/link.js                                        0.53 kB │ gzip:  0.32 kB
+docs-core:build: ℹ dist/content/toc.js                                 0.52 kB │ gzip:  0.25 kB
+docs-core:build: ℹ dist/utils/use-on-change.js                         0.51 kB │ gzip:  0.30 kB
+docs-core:build: ℹ dist/source/index.js                                0.41 kB │ gzip:  0.23 kB
+docs-core:build: ℹ dist/search/index.js                                0.39 kB │ gzip:  0.25 kB
+docs-core:build: ℹ dist/mdx-plugins/rehype-code.core.js                0.29 kB │ gzip:  0.17 kB
+docs-core:build: ℹ dist/page-tree/index.js                             0.21 kB │ gzip:  0.16 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-structure.js                0.15 kB │ gzip:  0.12 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-code-tab.js                 0.07 kB │ gzip:  0.09 kB
+docs-core:build: ℹ dist/highlight/highlights.js                        0.07 kB │ gzip:  0.08 kB
+docs-core:build: ℹ dist/source/dynamic.js                              0.06 kB │ gzip:  0.08 kB
+docs-core:build: ℹ dist/mdx-plugins/rehype-toc.js                      0.06 kB │ gzip:  0.08 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-gfm.js                      0.05 kB │ gzip:  0.07 kB
+docs-core:build: ℹ dist/framework/plugin.js                            0.01 kB │ gzip:  0.03 kB
+docs-core:build: ℹ dist/dynamic-B40bkXWF.js                           36.92 kB │ gzip: 10.84 kB
+docs-core:build: ℹ dist/highlights-CaCtdQlG.js                        29.15 kB │ gzip:  6.70 kB
+docs-core:build: ℹ dist/rehype-code.core-BZSXTwI_.js                  19.97 kB │ gzip:  5.90 kB
+docs-core:build: ℹ dist/code-output-DWXVdVhi.js                       14.87 kB │ gzip:  5.16 kB
+docs-core:build: ℹ dist/utils-59AV9Chi.js                              8.22 kB │ gzip:  3.16 kB
+docs-core:build: ℹ dist/remark-structure-ix4vUmmC.js                   7.20 kB │ gzip:  2.61 kB
+docs-core:build: ℹ dist/hast-to-html-CsgFyx5K.js                       6.05 kB │ gzip:  2.20 kB
+docs-core:build: ℹ dist/remark-code-tab-evHhJaLb.js                    5.16 kB │ gzip:  1.90 kB
+docs-core:build: ℹ dist/utils-CSmmhMIA.js                              4.68 kB │ gzip:  1.66 kB
+docs-core:build: ℹ dist/steps-C5kvXrHr.js                              4.17 kB │ gzip:  1.72 kB
+docs-core:build: ℹ dist/rehype-toc-B0bVFhBa.js                         4.00 kB │ gzip:  1.73 kB
+docs-core:build: ℹ dist/use-search-D-jfBCCP.js                         2.98 kB │ gzip:  1.34 kB
+docs-core:build: ℹ dist/build-index-Pf_tq9tY.js                        2.19 kB │ gzip:  0.89 kB
+docs-core:build: ℹ dist/advanced-8SKrWgR9.js                           2.02 kB │ gzip:  0.82 kB
+docs-core:build: ℹ dist/parse-CsgDThRb.js                              1.86 kB │ gzip:  0.88 kB
+docs-core:build: ℹ dist/utils-BQW8csGG.js                              1.57 kB │ gzip:  0.69 kB
+docs-core:build: ℹ dist/build-doc-DuN5O6YG.js                          1.47 kB │ gzip:  0.58 kB
+docs-core:build: ℹ dist/endpoint-H7rb4eeq.js                           0.83 kB │ gzip:  0.40 kB
+docs-core:build: ℹ dist/url-BF81yL4m.js                                0.80 kB │ gzip:  0.45 kB
+docs-core:build: ℹ dist/remove-undefined-C_sjLeQT.js                   0.72 kB │ gzip:  0.34 kB
+docs-core:build: ℹ dist/rolldown-runtime-D3KUYPsf.js                   0.41 kB │ gzip:  0.28 kB
+docs-core:build: ℹ dist/icon-Bcx7RVmM.js                               0.41 kB │ gzip:  0.26 kB
+docs-core:build: ℹ dist/util-LjTEYxnT.js                               0.30 kB │ gzip:  0.21 kB
+docs-core:build: ℹ dist/is-equal-BuZW92e4.js                           0.25 kB │ gzip:  0.18 kB
+docs-core:build: ℹ dist/framework/plugin.d.ts                          3.83 kB │ gzip:  1.42 kB
+docs-core:build: ℹ dist/mdx-plugins/stringifier.d.ts                   3.79 kB │ gzip:  1.47 kB
+docs-core:build: ℹ dist/mdx-plugins/index.d.ts                         2.87 kB │ gzip:  0.82 kB
+docs-core:build: ℹ dist/search/orama-cloud.d.ts                        2.38 kB │ gzip:  0.95 kB
+docs-core:build: ℹ dist/search/mixedbread.d.ts                         2.23 kB │ gzip:  0.92 kB
+docs-core:build: ℹ dist/server.d.ts                                    2.07 kB │ gzip:  0.89 kB
+docs-core:build: ℹ dist/search/flexsearch.d.ts                         2.00 kB │ gzip:  0.81 kB
+docs-core:build: ℹ dist/source/index.d.ts                              1.64 kB │ gzip:  0.59 kB
+docs-core:build: ℹ dist/source/schema.d.ts                             1.59 kB │ gzip:  0.44 kB
+docs-core:build: ℹ dist/search/orama-cloud-legacy.d.ts                 1.54 kB │ gzip:  0.62 kB
+docs-core:build: ℹ dist/search/meilisearch.d.ts                        1.53 kB │ gzip:  0.69 kB
+docs-core:build: ℹ dist/source/plugins/status-badges.d.ts              1.34 kB │ gzip:  0.66 kB
+docs-core:build: ℹ dist/content/mdx/preset-bundler.d.ts                1.32 kB │ gzip:  0.50 kB
+docs-core:build: ℹ dist/breadcrumb.d.ts                                1.32 kB │ gzip:  0.52 kB
+docs-core:build: ℹ dist/framework/index.d.ts                           1.32 kB │ gzip:  0.54 kB
+docs-core:build: ℹ dist/content/mdx/preset-runtime.d.ts                1.22 kB │ gzip:  0.46 kB
+docs-core:build: ℹ dist/highlight/shiki.d.ts                           1.08 kB │ gzip:  0.51 kB
+docs-core:build: ℹ dist/i18n/middleware.d.ts                           1.04 kB │ gzip:  0.48 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-block-id.d.ts               1.03 kB │ gzip:  0.52 kB
+docs-core:build: ℹ dist/content/github.d.ts                            1.00 kB │ gzip:  0.53 kB
+docs-core:build: ℹ dist/search/client.d.ts                             0.99 kB │ gzip:  0.33 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-ts2js.d.ts                  0.89 kB │ gzip:  0.46 kB
+docs-core:build: ℹ dist/content/md.d.ts                                0.88 kB │ gzip:  0.37 kB
+docs-core:build: ℹ dist/search/client/orama-static.d.ts                0.87 kB │ gzip:  0.46 kB
+docs-core:build: ℹ dist/framework/astro.d.ts                           0.74 kB │ gzip:  0.42 kB
+docs-core:build: ℹ dist/mcp.d.ts                                       0.74 kB │ gzip:  0.39 kB
+docs-core:build: ℹ dist/search/client/orama-cloud-legacy.d.ts          0.72 kB │ gzip:  0.40 kB
+docs-core:build: ℹ dist/search/client/orama-cloud.d.ts                 0.71 kB │ gzip:  0.40 kB
+docs-core:build: ℹ dist/search/client/algolia.d.ts                     0.69 kB │ gzip:  0.35 kB
+docs-core:build: ℹ dist/search/client/fetch.d.ts                       0.68 kB │ gzip:  0.39 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-heading.runtime.d.ts        0.65 kB │ gzip:  0.35 kB
+docs-core:build: ℹ dist/content/toc.d.ts                               0.64 kB │ gzip:  0.28 kB
+docs-core:build: ℹ dist/toc.d.ts                                       0.57 kB │ gzip:  0.24 kB
+docs-core:build: ℹ dist/server.browser.d.ts                            0.56 kB │ gzip:  0.29 kB
+docs-core:build: ℹ dist/negotiation/index.d.ts                         0.56 kB │ gzip:  0.32 kB
+docs-core:build: ℹ dist/search/client/meilisearch.d.ts                 0.56 kB │ gzip:  0.29 kB
+docs-core:build: ℹ dist/search/server.d.ts                             0.52 kB │ gzip:  0.23 kB
+docs-core:build: ℹ dist/page-tree/index.d.ts                           0.48 kB │ gzip:  0.25 kB
+docs-core:build: ℹ dist/dynamic-link.d.ts                              0.48 kB │ gzip:  0.30 kB
+docs-core:build: ℹ dist/link.d.ts                                      0.42 kB │ gzip:  0.26 kB
+docs-core:build: ℹ dist/mdx-plugins/rehype-code.core.d.ts              0.41 kB │ gzip:  0.20 kB
+docs-core:build: ℹ dist/mdx-plugins/rehype-code.d.ts                   0.40 kB │ gzip:  0.20 kB
+docs-core:build: ℹ dist/search/client/flexsearch-static.d.ts           0.38 kB │ gzip:  0.24 kB
+docs-core:build: ℹ dist/i18n/index.d.ts                                0.36 kB │ gzip:  0.18 kB
+docs-core:build: ℹ dist/framework/tanstack.d.ts                        0.34 kB │ gzip:  0.23 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-structure.d.ts              0.32 kB │ gzip:  0.16 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-heading.d.ts                0.31 kB │ gzip:  0.17 kB
+docs-core:build: ℹ dist/utils/use-on-change.d.ts                       0.30 kB │ gzip:  0.19 kB
+docs-core:build: ℹ dist/source/plugins/lucide-icons.d.ts               0.30 kB │ gzip:  0.22 kB
+docs-core:build: ℹ dist/framework/react-router.d.ts                    0.29 kB │ gzip:  0.20 kB
+docs-core:build: ℹ dist/highlight/index.d.ts                           0.29 kB │ gzip:  0.14 kB
+docs-core:build: ℹ dist/framework/next.d.ts                            0.28 kB │ gzip:  0.20 kB
+docs-core:build: ℹ dist/framework/waku.d.ts                            0.28 kB │ gzip:  0.20 kB
+docs-core:build: ℹ dist/search/algolia.d.ts                            0.27 kB │ gzip:  0.17 kB
+docs-core:build: ℹ dist/content/md/frontmatter.d.ts                    0.27 kB │ gzip:  0.19 kB
+docs-core:build: ℹ dist/mdx-plugins/codeblock-utils.d.ts               0.26 kB │ gzip:  0.15 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-mdx-files.d.ts              0.23 kB │ gzip:  0.15 kB
+docs-core:build: ℹ dist/source/client/index.d.ts                       0.22 kB │ gzip:  0.14 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-directive-admonition.d.ts   0.20 kB │ gzip:  0.12 kB
+docs-core:build: ℹ dist/highlight/highlights.d.ts                      0.19 kB │ gzip:  0.12 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-include.d.ts                0.18 kB │ gzip:  0.13 kB
+docs-core:build: ℹ dist/search/index.d.ts                              0.18 kB │ gzip:  0.13 kB
+docs-core:build: ℹ dist/utils/use-media-query.d.ts                     0.17 kB │ gzip:  0.15 kB
+docs-core:build: ℹ dist/source/dynamic.d.ts                            0.17 kB │ gzip:  0.11 kB
+docs-core:build: ℹ dist/mdx-plugins/rehype-toc.d.ts                    0.17 kB │ gzip:  0.12 kB
+docs-core:build: ℹ dist/mdx-plugins/transformer-icon.d.ts              0.17 kB │ gzip:  0.13 kB
+docs-core:build: ℹ dist/utils/hast-to-jsx.d.ts                         0.16 kB │ gzip:  0.14 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-mdx-mermaid.d.ts            0.16 kB │ gzip:  0.11 kB
+docs-core:build: ℹ dist/source/llms.d.ts                               0.15 kB │ gzip:  0.12 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-code-tab.d.ts               0.14 kB │ gzip:  0.11 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-image.d.ts                  0.13 kB │ gzip:  0.10 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-steps.d.ts                  0.13 kB │ gzip:  0.10 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-gfm.d.ts                    0.13 kB │ gzip:  0.11 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-npm.d.ts                    0.12 kB │ gzip:  0.10 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-llms.d.ts                   0.12 kB │ gzip:  0.10 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-show.d.ts                   0.08 kB │ gzip:  0.09 kB
+docs-core:build: ℹ dist/index-DQjdmK-5.d.ts                           24.56 kB │ gzip:  6.63 kB
+docs-core:build: ℹ dist/server-C_i_Uk-m.d.ts                           5.33 kB │ gzip:  1.72 kB
+docs-core:build: ℹ dist/remark-structure-CtRSzwYv.d.ts                 3.39 kB │ gzip:  1.28 kB
+docs-core:build: ℹ dist/rehype-code.core-nUSYZ2N0.d.ts                 3.26 kB │ gzip:  1.34 kB
+docs-core:build: ℹ dist/highlights-Dhe4uSXm.d.ts                       3.25 kB │ gzip:  1.24 kB
+docs-core:build: ℹ dist/index-DtpBHdA8.d.ts                            3.15 kB │ gzip:  0.94 kB
+docs-core:build: ℹ dist/toc-BuHOTlzj.d.ts                              2.29 kB │ gzip:  0.88 kB
+docs-core:build: ℹ dist/remark-heading-Dx9b7wJP.d.ts                   2.27 kB │ gzip:  0.97 kB
+docs-core:build: ℹ dist/index-DMxrC6WS.d.ts                            2.17 kB │ gzip:  0.91 kB
+docs-core:build: ℹ dist/use-search-CToetKWo.d.ts                       2.16 kB │ gzip:  0.94 kB
+docs-core:build: ℹ dist/algolia-DJz48gm3.d.ts                          2.06 kB │ gzip:  0.78 kB
+docs-core:build: ℹ dist/definitions-BQVehOBz.d.ts                      1.64 kB │ gzip:  0.69 kB
+docs-core:build: ℹ dist/remark-llms-BDeIOcfr.d.ts                      1.63 kB │ gzip:  0.74 kB
+docs-core:build: ℹ dist/remark-image-Uw30JbTx.d.ts                     1.47 kB │ gzip:  0.69 kB
+docs-core:build: ℹ dist/remark-mdx-files-Dhz4VVRm.d.ts                 1.19 kB │ gzip:  0.58 kB
+docs-core:build: ℹ dist/rehype-code-rgzYlBDA.d.ts                      1.13 kB │ gzip:  0.55 kB
+docs-core:build: ℹ dist/heading-id-B9-ORhF1.d.ts                       1.09 kB │ gzip:  0.55 kB
+docs-core:build: ℹ dist/remark-include-BLmTiBFn.d.ts                   1.08 kB │ gzip:  0.56 kB
+docs-core:build: ℹ dist/codeblock-utils-NNzgHDLy.d.ts                  1.04 kB │ gzip:  0.46 kB
+docs-core:build: ℹ dist/index-Doib_LW9.d.ts                            0.99 kB │ gzip:  0.46 kB
+docs-core:build: ℹ dist/hast-to-jsx-HWM6KMnD.d.ts                      0.93 kB │ gzip:  0.48 kB
+docs-core:build: ℹ dist/rehype-toc-AbYBjs_O.d.ts                       0.91 kB │ gzip:  0.45 kB
+docs-core:build: ℹ dist/remark-directive-admonition-DJ5ez6TM.d.ts      0.91 kB │ gzip:  0.45 kB
+docs-core:build: ℹ dist/remark-npm-BpxQR_3m.d.ts                       0.74 kB │ gzip:  0.39 kB
+docs-core:build: ℹ dist/remark-code-tab-Bp3EItqr.d.ts                  0.70 kB │ gzip:  0.36 kB
+docs-core:build: ℹ dist/index-IKFbia2d.d.ts                            0.69 kB │ gzip:  0.38 kB
+docs-core:build: ℹ dist/index-33VLYLMT.d.ts                            0.62 kB │ gzip:  0.29 kB
+docs-core:build: ℹ dist/remark-steps-DgVGOO6n.d.ts                     0.55 kB │ gzip:  0.29 kB
+docs-core:build: ℹ dist/transformer-icon-Cmh0Ym2-.d.ts                 0.44 kB │ gzip:  0.26 kB
+docs-core:build: ℹ dist/remark-mdx-mermaid-BrK4YVTJ.d.ts               0.39 kB │ gzip:  0.24 kB
+docs-core:build: ℹ dist/remark-show-CfChQ-HI.d.ts                      0.39 kB │ gzip:  0.27 kB
+docs-core:build: ℹ dist/util-YfkucgkA.d.ts                             0.20 kB │ gzip:  0.15 kB
+docs-core:build: ℹ dist/types-Dvkw0Kd0.d.ts                            0.18 kB │ gzip:  0.14 kB
+docs-core:build: ℹ dist/remark-gfm-chhuRhmk.d.ts                       0.12 kB │ gzip:  0.09 kB
+docs-core:build: ℹ 210 files, total: 548.27 kB
+docs-core:build: src/framework/index.tsx (1:0) [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "src/framework/index.tsx" may not be preserved when bundling.
+docs-core:build:    ╭─[ src/framework/index.tsx:1:1 ]
+docs-core:build:    │
+docs-core:build:  1 │ 'use client';
+docs-core:build:    │ ──────┬──────  
+docs-core:build:    │       ╰──────── module level directive may not be preserved
+docs-core:build:    │ 
+docs-core:build:    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+docs-core:build: ───╯
+docs-core:build: 
+docs-core:build: src/framework/waku.tsx (1:0) [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "src/framework/waku.tsx" may not be preserved when bundling.
+docs-core:build:    ╭─[ src/framework/waku.tsx:1:1 ]
+docs-core:build:    │
+docs-core:build:  1 │ 'use client';
+docs-core:build:    │ ──────┬──────  
+docs-core:build:    │       ╰──────── module level directive may not be preserved
+docs-core:build:    │ 
+docs-core:build:    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+docs-core:build: ───╯
+docs-core:build: 
+docs-core:build: src/dynamic-link.tsx (1:0) [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "src/dynamic-link.tsx" may not be preserved when bundling.
+docs-core:build:    ╭─[ src/dynamic-link.tsx:1:1 ]
+docs-core:build:    │
+docs-core:build:  1 │ 'use client';
+docs-core:build:    │ ──────┬──────  
+docs-core:build:    │       ╰──────── module level directive may not be preserved
+docs-core:build:    │ 
+docs-core:build:    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+docs-core:build: ───╯
+docs-core:build: 
+docs-core:build: src/framework/astro.tsx (1:0) [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "src/framework/astro.tsx" may not be preserved when bundling.
+docs-core:build:    ╭─[ src/framework/astro.tsx:1:1 ]
+docs-core:build:    │
+docs-core:build:  1 │ 'use client';
+docs-core:build:    │ ──────┬──────  
+docs-core:build:    │       ╰──────── module level directive may not be preserved
+docs-core:build:    │ 
+docs-core:build:    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+docs-core:build: ───╯
+docs-core:build: 
+docs-core:build: src/link.tsx (1:0) [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "src/link.tsx" may not be preserved when bundling.
+docs-core:build:    ╭─[ src/link.tsx:1:1 ]
+docs-core:build:    │
+docs-core:build:  1 │ 'use client';
+docs-core:build:    │ ──────┬──────  
+docs-core:build:    │       ╰──────── module level directive may not be preserved
+docs-core:build:    │ 
+docs-core:build:    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+docs-core:build: ───╯
+docs-core:build: 
+docs-core:build: src/framework/next.tsx (1:0) [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "src/framework/next.tsx" may not be preserved when bundling.
+docs-core:build:    ╭─[ src/framework/next.tsx:1:1 ]
+docs-core:build:    │
+docs-core:build:  1 │ 'use client';
+docs-core:build:    │ ──────┬──────  
+docs-core:build:    │       ╰──────── module level directive may not be preserved
+docs-core:build:    │ 
+docs-core:build:    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+docs-core:build: ───╯
+docs-core:build: 
+docs-core:build: src/toc.tsx (1:0) [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "src/toc.tsx" may not be preserved when bundling.
+docs-core:build:    ╭─[ src/toc.tsx:1:1 ]
+docs-core:build:    │
+docs-core:build:  1 │ 'use client';
+docs-core:build:    │ ──────┬──────  
+docs-core:build:    │       ╰──────── module level directive may not be preserved
+docs-core:build:    │ 
+docs-core:build:    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+docs-core:build: ───╯
+docs-core:build: 
+docs-core:build: src/mdx-plugins/remark-image.ts (317:33) [UNRESOLVED_IMPORT] Could not resolve '@fumari/image-size' in src/mdx-plugins/remark-image.ts
+docs-core:build:      ╭─[ src/mdx-plugins/remark-image.ts:317:34 ]
+docs-core:build:      │
+docs-core:build:  317 │   const { probe } = await import('@fumari/image-size');
+docs-core:build:      │                                  ──────────┬─────────  
+docs-core:build:      │                                            ╰─────────── Module not found, treating it as an external dependency
+docs-core:build: ─────╯
+docs-core:build: 
+docs-core:build: ✔ Build complete in 958ms
+@kumo-group/ui:build: vite v8.4.1 building client environment for production...
+@kumo-group/ui:build: transforming...
+docs-mdx-remote:build: cache miss, executing 53128a72a05e7831
+docs-ui:build: cache miss, executing b8951e06eaf7c25b
+docs-local-content:build: cache miss, executing 6bcccbb15aec4172
+docs-content:build: cache miss, executing d184024d31019c70
+docs-radix-ui:build: cache miss, executing 5c35fe670a7b5d2c
+docs-epub:build: cache miss, executing 361705fe92b60113
+docs-content-collections:build: cache miss, executing 3da7b755876b29ba
+@kumo-group/ui:build: ✓ 3 modules transformed.
+@kumo-group/ui:build: rendering chunks...
+@kumo-group/ui:build: computing gzip size...
+@kumo-group/ui:build: dist/globals.css  179.72 kB │ gzip: 90.97 kB
+@kumo-group/ui:build: dist/styles.js      0.00 kB │ gzip:  0.02 kB
+@kumo-group/ui:build: 
+@kumo-group/ui:build: ✓ built in 616ms
+docs-radix-ui:build: $ tsdown
+docs-epub:build: $ tsdown
+docs-ui:build: $ tsdown
+docs-content:build: $ tsdown
+docs-local-content:build: $ tsdown
+docs-mdx-remote:build: $ tsdown
+docs-content-collections:build: $ tsdown
+docs-radix-ui:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
+docs-radix-ui:build: 
+docs-radix-ui:build:  ERROR  Error: Failed to load the config file. Try setting the --config-loader CLI flag to `tsx` or `unrun`.
+docs-radix-ui:build: 
+docs-radix-ui:build: Cannot find module '/Users/cyclone/github/kumo-group/kumo-ui/packages/shared/compile-package-translations.ts' imported from /Users/cyclone/github/kumo-group/kumo-ui/packages/docs-radix-ui/tsdown.config.ts
+docs-radix-ui:build:     at file:///Users/cyclone/github/kumo-group/kumo-ui/node_modules/.pnpm/tsdown@0.23.8_@tsdown+css@0.23.10_oxc-resolver@11.25.0_typescript@6.0.3/node_modules/tsdown/dist/options-CIk3UBRI.mjs:605:63
+docs-radix-ui:build:     at async nativeImport (file:///Users/cyclone/github/kumo-group/kumo-ui/node_modules/.pnpm/tsdown@0.23.8_@tsdown+css@0.23.10_oxc-resolver@11.25.0_typescript@6.0.3/node_modules/tsdown/dist/options-CIk3UBRI.mjs:604:14)
+docs-radix-ui:build:     at async iterateAsync (file:///Users/cyclone/github/kumo-group/kumo-ui/node_modules/.pnpm/quansync@1.0.0/node_modules/quansync/dist/src-C2Pm6gXo.js:58:28)
+docs-radix-ui:build:     at async iterateAsync (file:///Users/cyclone/github/kumo-group/kumo-ui/node_modules/.pnpm/quansync@1.0.0/node_modules/quansync/dist/src-C2Pm6gXo.js:58:28)
+docs-radix-ui:build:     at async iterateAsync (file:///Users/cyclone/github/kumo-group/kumo-ui/node_modules/.pnpm/quansync@1.0.0/node_modules/quansync/dist/src-C2Pm6gXo.js:58:28)
+docs-radix-ui:build:     at async loadConfigFile (file:///Users/cyclone/github/kumo-group/kumo-ui/node_modules/.pnpm/tsdown@0.23.8_@tsdown+css@0.23.10_oxc-resolver@11.25.0_typescript@6.0.3/node_modules/tsdown/dist/options-CIk3UBRI.mjs:526:19)
+docs-radix-ui:build:     at async resolveConfig (file:///Users/cyclone/github/kumo-group/kumo-ui/node_modules/.pnpm/tsdown@0.23.8_@tsdown+css@0.23.10_oxc-resolver@11.25.0_typescript@6.0.3/node_modules/tsdown/dist/build-ajldPEVI.mjs:96:51)
+docs-radix-ui:build:     at async build (file:///Users/cyclone/github/kumo-group/kumo-ui/node_modules/.pnpm/tsdown@0.23.8_@tsdown+css@0.23.10_oxc-resolver@11.25.0_typescript@6.0.3/node_modules/tsdown/dist/build-ajldPEVI.mjs:726:28)
+docs-radix-ui:build:     at async CAC.<anonymous> (file:///Users/cyclone/github/kumo-group/kumo-ui/node_modules/.pnpm/tsdown@0.23.8_@tsdown+css@0.23.10_oxc-resolver@11.25.0_typescript@6.0.3/node_modules/tsdown/dist/run.mjs:21:2)
+docs-radix-ui:build:     at async runCLI (file:///Users/cyclone/github/kumo-group/kumo-ui/node_modules/.pnpm/tsdown@0.23.8_@tsdown+css@0.23.10_oxc-resolver@11.25.0_typescript@6.0.3/node_modules/tsdown/dist/run.mjs:81:3)
+docs-radix-ui:build: 
+docs-radix-ui:build: [ELIFECYCLE] Command failed with exit code 1.
+docs-content:build: [ELIFECYCLE] Command failed.
+docs-ui:build: [ELIFECYCLE] Command failed.
+docs-content-collections:build: [ELIFECYCLE] Command failed.
+docs-mdx-remote:build: [ELIFECYCLE] Command failed.
+@kumo-group/ui:build: [ELIFECYCLE] Command failed.
+docs-local-content:build: [ELIFECYCLE] Command failed.
+docs-epub:build: [ELIFECYCLE] Command failed.
+
+ Tasks:    12 successful, 20 total
+Cached:    11 cached, 20 total
+  Time:    4.346s 
+Failed:    docs-radix-ui#build
+
+[ELIFECYCLE] Command failed with exit code 1.

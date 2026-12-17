@@ -2056,6 +2056,9 @@ importers:
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
+      tinyexec:
+        specifier: ^1.4.0
+        version: 1.5.1
       tsdown:
         specifier: 0.23.8
         version: 0.23.8(@tsdown/css@0.23.10)(oxc-resolver@11.25.0)(typescript@6.0.3)
