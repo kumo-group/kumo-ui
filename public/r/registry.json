@@ -38,6 +38,120 @@
         }
       ],
       "type": "registry:ui"
+    },
+    {
+      "name": "command-menu",
+      "title": "Command Menu",
+      "description": "Composable command palette with grouped commands.",
+      "dependencies": [
+        "@kumo-group/ui"
+      ],
+      "files": [
+        {
+          "path": "registry/components/command-menu/command-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/command-menu.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "header",
+      "title": "Header",
+      "description": "Page header with optional sidebar trigger and sticky scroll styling.",
+      "dependencies": [
+        "@kumo-group/ui"
+      ],
+      "files": [
+        {
+          "path": "registry/components/header/header.tsx",
+          "type": "registry:ui",
+          "target": "components/layout/header.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "top-nav",
+      "title": "Top Navigation",
+      "description": "Responsive top navigation with mobile dropdown and optional navigation callback.",
+      "dependencies": [
+        "@kumo-group/ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/components/top-nav/top-nav.tsx",
+          "type": "registry:ui",
+          "target": "components/layout/top-nav.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "data-table",
+      "title": "Data Table",
+      "description": "Composable data table components and URL-synchronized table state.",
+      "dependencies": [
+        "@kumo-group/ui",
+        "@tanstack/react-table"
+      ],
+      "files": [
+        {
+          "path": "registry/components/data-table/data-table.ts",
+          "type": "registry:ui",
+          "target": "components/data-table.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "ui-primitives",
+      "title": "UI Primitives",
+      "description": "Common composable UI primitives provided by Kumo UI.",
+      "dependencies": [
+        "@kumo-group/ui"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui-primitives/ui-primitives.ts",
+          "type": "registry:ui",
+          "target": "components/ui-primitives.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "description": "Composable responsive sidebar primitives.",
+      "dependencies": [
+        "@kumo-group/ui"
+      ],
+      "files": [
+        {
+          "path": "registry/components/sidebar/sidebar.ts",
+          "type": "registry:ui",
+          "target": "components/sidebar.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "config-drawer",
+      "title": "Config Drawer",
+      "description": "Appearance and layout configuration drawer.",
+      "dependencies": [
+        "@kumo-group/ui"
+      ],
+      "files": [
+        {
+          "path": "registry/components/config-drawer/config-drawer.ts",
+          "type": "registry:ui",
+          "target": "components/config-drawer.ts"
+        }
+      ],
+      "type": "registry:ui"
     }
   ]
 }

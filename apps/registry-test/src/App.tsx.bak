@@ -1,0 +1,103 @@
+
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from '@kumo-group/ui/components/sidebar'
+
+import { Button as KumoButton } from '@kumo-group/ui/components/button'
+
+import {
+  DataTablePagination,
+  DataTableColumnHeader,
+  DataTableToolbar,
+  DataTableBulkActions,
+  DataTableFacetedFilter,
+  DataTableViewOptions,
+} from '@kumo-group/ui/components/data-table'
+
+const dataTableExports = [
+  DataTablePagination,
+  DataTableColumnHeader,
+  DataTableToolbar,
+  DataTableBulkActions,
+  DataTableFacetedFilter,
+  DataTableViewOptions,
+]
+
+function App() {
+  return (
+      <SidebarProvider>
+        <Sidebar>
+          <SidebarHeader>
+            <div className="px-3 py-2 font-semibold">
+              Kumo UI Consumer
+            </div>
+          </SidebarHeader>
+
+          <SidebarContent>
+            <SidebarGroup>
+              <SidebarGroupLabel>Components</SidebarGroupLabel>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton isActive>
+                    Button
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton>
+                    Data Table
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+
+        <SidebarInset className="min-w-0">
+          <header className="flex h-14 shrink-0 items-center gap-3 border-b px-6">
+            <SidebarTrigger />
+            <span className="font-semibold">独立消费者测试</span>
+          </header>
+
+          <main className="min-w-0 space-y-8 p-8">
+            <section className="space-y-3">
+              <h1 className="text-2xl font-bold">Button</h1>
+              <div className="flex flex-wrap gap-3">
+                <KumoButton>Default</KumoButton>
+                <KumoButton variant="outline">Outline</KumoButton>
+                <KumoButton variant="secondary">Secondary</KumoButton>
+                <KumoButton variant="destructive">Destructive</KumoButton>
+                <KumoButton variant="ghost">Ghost</KumoButton>
+              </div>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl font-semibold">DataTable exports</h2>
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+                {dataTableExports.map((component, index) => (
+                    <div
+                        key={index}
+                        className="rounded-md border p-4 text-sm"
+                    >
+                      {component.name}
+                      <span className="ml-2 text-green-600">Imported</span>
+                    </div>
+                ))}
+              </div>
+            </section>
+          </main>
+        </SidebarInset>
+      </SidebarProvider>
+  )
+}
+
+export default App

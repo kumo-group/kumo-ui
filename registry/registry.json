@@ -1,5 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "Kumo UI",
+  "homepage": "https://github.com/kumo-group/kumo-ui",
   "items": [
     {
       "name": "utils",
@@ -34,6 +36,120 @@
           "path": "components/button/button.tsx",
           "type": "registry:ui",
           "target": "components/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-menu",
+      "type": "registry:ui",
+      "title": "Command Menu",
+      "description": "Composable command palette with grouped commands.",
+      "dependencies": [
+        "@kumo-group/ui"
+      ],
+      "files": [
+        {
+          "path": "components/command-menu/command-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/command-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header",
+      "type": "registry:ui",
+      "title": "Header",
+      "description": "Page header with optional sidebar trigger and sticky scroll styling.",
+      "dependencies": [
+        "@kumo-group/ui"
+      ],
+      "files": [
+        {
+          "path": "components/header/header.tsx",
+          "type": "registry:ui",
+          "target": "components/layout/header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "top-nav",
+      "type": "registry:ui",
+      "title": "Top Navigation",
+      "description": "Responsive top navigation with mobile dropdown and optional navigation callback.",
+      "dependencies": [
+        "@kumo-group/ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/top-nav/top-nav.tsx",
+          "type": "registry:ui",
+          "target": "components/layout/top-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "Composable data table components and URL-synchronized table state.",
+      "dependencies": [
+        "@kumo-group/ui",
+        "@tanstack/react-table"
+      ],
+      "files": [
+        {
+          "path": "components/data-table/data-table.ts",
+          "type": "registry:ui",
+          "target": "components/data-table.ts"
+        }
+      ]
+    },
+    {
+      "name": "ui-primitives",
+      "type": "registry:ui",
+      "title": "UI Primitives",
+      "description": "Common composable UI primitives provided by Kumo UI.",
+      "dependencies": [
+        "@kumo-group/ui"
+      ],
+      "files": [
+        {
+          "path": "components/ui-primitives/ui-primitives.ts",
+          "type": "registry:ui",
+          "target": "components/ui-primitives.ts"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Composable responsive sidebar primitives.",
+      "dependencies": [
+        "@kumo-group/ui"
+      ],
+      "files": [
+        {
+          "path": "components/sidebar/sidebar.ts",
+          "type": "registry:ui",
+          "target": "components/sidebar.ts"
+        }
+      ]
+    },
+    {
+      "name": "config-drawer",
+      "type": "registry:ui",
+      "title": "Config Drawer",
+      "description": "Appearance and layout configuration drawer.",
+      "dependencies": [
+        "@kumo-group/ui"
+      ],
+      "files": [
+        {
+          "path": "components/config-drawer/config-drawer.ts",
+          "type": "registry:ui",
+          "target": "components/config-drawer.ts"
         }
       ]
     }

@@ -1,19 +1,190 @@
-import { Button } from "@kumo-group/ui/components/button"
+import { useState } from "react"
+import { SearchProvider } from "@/components/search-provider"
+import { UIPrimitivesShowcase } from "@/components/ui-primitives-showcase"
+import { Search as SearchButton } from "@/components/search"
+import { useTheme } from "@/components/theme-provider"
+import type { CommandMenuGroup } from "@kumo-group/ui/components/command-menu"
+
+import { SidebarInset, SidebarProvider } from "@kumo-group/ui/components/sidebar"
+import { AppSidebar, navigation } from "@/components/app-sidebar"
+import { Header } from "@/components/layout/header"
+import { TopNav } from "@/components/layout/top-nav"
+import { LayoutProvider, useLayout } from "@/components/layout-provider"
+import { ConfigDrawer } from "@/components/config-drawer"
+
+function readSidebarState() {
+  const match = document.cookie.match(
+    /(?:^|;\s*)sidebar_state=(true|false)(?:;|$)/
+  )
+
+  return match ? match[1] === "true" : true
+}
+
+function DemoContent({
+  active,
+  onSelect,
+}: {
+  active: string
+  onSelect: (value: string) => void
+}) {
+  const { layout } = useLayout()
+
+  const contentClassName = {
+    default: "w-full p-6",
+    compact: "mx-auto w-full max-w-5xl p-4",
+    full: "w-full max-w-none p-6",
+  }[layout]
+
+  return (
+    <SidebarInset>
+      <Header className="border-b">
+        <div className="font-medium">{active}</div>
+        <TopNav
+          className="ml-4"
+          links={navigation.map((item) => ({
+            title: item.title,
+            href: "#",
+            isActive: active === item.title,
+          }))}
+          onNavigate={(link) => onSelect(link.title)}
+        />
+        <div className="ml-auto flex items-center gap-1">
+          <SearchButton />
+          <ConfigDrawer />
+        </div>
+      </Header>
+
+      <main className={`flex flex-col gap-6 ${contentClassName}`}>
+        {active === "UI Primitives" ? (
+          <UIPrimitivesShowcase />
+        ) : (
+          <>
+        <section className="space-y-2">
+          <h1 className="text-2xl font-semibold">Sidebar validation</h1>
+          <p className="text-sm text-muted-foreground">
+            Test sidebar behavior on desktop and mobile.
+          </p>
+        </section>
+
+        <section className="grid gap-4 sm:grid-cols-2">
+          <div className="rounded-lg border p-4">
+            <h2 className="mb-2 font-medium">Keyboard shortcut</h2>
+            <p className="text-sm text-muted-foreground">
+              Use Ctrl+B or Cmd+B outside editable fields.
+            </p>
+          </div>
+
+          <div className="rounded-lg border p-4">
+            <h2 className="mb-2 font-medium">Cookie persistence</h2>
+            <p className="text-sm text-muted-foreground">
+              Collapse or expand the sidebar, then refresh the page.
+            </p>
+            <p className="mt-2 break-all font-mono text-xs">
+              {document.cookie.split(";").find((item) =>
+                item.trim().startsWith("sidebar_state=")
+              ) ?? "sidebar_state not written yet"}
+            </p>
+          </div>
+        </section>
+
+        <section className="space-y-3 rounded-lg border p-4">
+          <h2 className="font-medium">Shortcut exclusion tests</h2>
+
+          <div className="space-y-1">
+            <label htmlFor="shortcut-input" className="text-sm">
+              Input
+            </label>
+            <input
+              id="shortcut-input"
+              className="w-full rounded-md border bg-background px-3 py-2 text-sm"
+              placeholder="Focus here and press Ctrl/Cmd + B"
+            />
+          </div>
+
+          <div className="space-y-1">
+            <label htmlFor="shortcut-textarea" className="text-sm">
+              Textarea
+            </label>
+            <textarea
+              id="shortcut-textarea"
+              className="w-full rounded-md border bg-background px-3 py-2 text-sm"
+              placeholder="Focus here and press Ctrl/Cmd + B"
+            />
+          </div>
+
+          <div className="space-y-1">
+            <div className="text-sm">Contenteditable</div>
+            <div
+              contentEditable="plaintext-only"
+              suppressContentEditableWarning
+              className="min-h-20 rounded-md border bg-background p-3 text-sm"
+            >
+              Focus here and press Ctrl/Cmd + B
+            </div>
+          </div>
+        </section>
+
+        <section className="rounded-lg border p-4">
+          <h2 className="mb-2 font-medium">Current selection</h2>
+          <p className="text-sm text-muted-foreground">{active}</p>
+        </section>
+          </>
+        )}
+      </main>
+    </SidebarInset>
+  )
+}
 
 export function App() {
+  const [active, setActive] = useState("Overview")
+  const { setTheme } = useTheme()
+
+  const commandGroups: CommandMenuGroup[] = [
+    {
+      id: "navigation",
+      heading: "Navigation",
+      items: navigation.map((item) => ({
+        id: `navigate-${item.title.toLowerCase()}`,
+        label: item.title,
+        keywords: [item.title, "navigation"],
+        icon: <item.icon className="size-4" />,
+        onSelect: () => setActive(item.title),
+      })),
+    },
+    {
+      id: "appearance",
+      heading: "Appearance",
+      items: [
+        {
+          id: "theme-light",
+          label: "Light theme",
+          keywords: ["theme", "appearance", "light"],
+          onSelect: () => setTheme("light"),
+        },
+        {
+          id: "theme-dark",
+          label: "Dark theme",
+          keywords: ["theme", "appearance", "dark"],
+          onSelect: () => setTheme("dark"),
+        },
+        {
+          id: "theme-system",
+          label: "System theme",
+          keywords: ["theme", "appearance", "system"],
+          onSelect: () => setTheme("system"),
+        },
+      ],
+    },
+  ]
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="text-muted-foreground font-mono text-xs">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <SearchProvider groups={commandGroups}>
+      <LayoutProvider>
+        <SidebarProvider defaultOpen={readSidebarState()}>
+          <AppSidebar active={active} onSelect={setActive} />
+          <DemoContent active={active} onSelect={setActive} />
+        </SidebarProvider>
+      </LayoutProvider>
+    </SearchProvider>
   )
 }

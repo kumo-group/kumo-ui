@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-table",
+  "title": "Data Table",
+  "description": "Composable data table components and URL-synchronized table state.",
+  "dependencies": [
+    "@kumo-group/ui",
+    "@tanstack/react-table"
+  ],
+  "files": [
+    {
+      "path": "registry/components/data-table/data-table.ts",
+      "content": "export {\n  DataTablePagination,\n  DataTableColumnHeader,\n  DataTableToolbar,\n  DataTableBulkActions,\n  DataTableFacetedFilter,\n  DataTableViewOptions,\n} from \"@kumo-group/ui/components/data-table\"\n\nexport { useTableUrlState } from \"@kumo-group/ui/hooks/use-table-url-state\"\n",
+      "type": "registry:ui",
+      "target": "components/data-table.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

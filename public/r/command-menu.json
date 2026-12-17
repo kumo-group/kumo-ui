@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-menu",
+  "title": "Command Menu",
+  "description": "Composable command palette with grouped commands.",
+  "dependencies": [
+    "@kumo-group/ui"
+  ],
+  "files": [
+    {
+      "path": "registry/components/command-menu/command-menu.tsx",
+      "content": "import * as React from \"react\"\nimport {\n  CommandDialog,\n  CommandEmpty,\n  CommandGroup,\n  CommandInput,\n  CommandItem,\n  CommandList,\n  CommandSeparator,\n  CommandShortcut,\n} from \"@kumo-group/ui/components/command\"\n\nexport type CommandMenuItem = {\n  id: string\n  label: string\n  value?: string\n  keywords?: string[]\n  disabled?: boolean\n  icon?: React.ReactNode\n  shortcut?: string\n  onSelect: () => void\n}\n\nexport type CommandMenuGroup = {\n  id: string\n  heading: string\n  items: CommandMenuItem[]\n}\n\nexport type CommandMenuProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  groups: CommandMenuGroup[]\n  placeholder?: string\n  emptyMessage?: string\n  title?: string\n  description?: string\n}\n\nfunction CommandMenu({\n  open,\n  onOpenChange,\n  groups,\n  placeholder = \"Type a command or search...\",\n  emptyMessage = \"No results found.\",\n  title = \"Command Palette\",\n  description = \"Search for a command to run...\",\n}: CommandMenuProps) {\n  const handleSelect = React.useCallback(\n    (item: CommandMenuItem) => {\n      onOpenChange(false)\n      item.onSelect()\n    },\n    [onOpenChange]\n  )\n\n  return (\n    <CommandDialog\n      modal\n      open={open}\n      onOpenChange={onOpenChange}\n      title={title}\n      description={description}\n    >\n      <CommandInput placeholder={placeholder} />\n      <CommandList>\n        <CommandEmpty>{emptyMessage}</CommandEmpty>\n        {groups.map((group, index) => (\n          <React.Fragment key={group.id}>\n            {index > 0 && <CommandSeparator />}\n            <CommandGroup heading={group.heading}>\n              {group.items.map((item) => (\n                <CommandItem\n                  key={item.id}\n                  value={item.value ?? item.label}\n                  keywords={item.keywords}\n                  disabled={item.disabled}\n                  onSelect={() => handleSelect(item)}\n                >\n                  {item.icon}\n                  <span>{item.label}</span>\n                  {item.shortcut && (\n                    <CommandShortcut>{item.shortcut}</CommandShortcut>\n                  )}\n                </CommandItem>\n              ))}\n            </CommandGroup>\n          </React.Fragment>\n        ))}\n      </CommandList>\n    </CommandDialog>\n  )\n}\n\nexport { CommandMenu }\n",
+      "type": "registry:ui",
+      "target": "components/command-menu.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
