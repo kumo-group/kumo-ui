@@ -12,7 +12,7 @@ import {
   type LayoutTab,
   type LinkItemType,
   useLinkItems,
-} from '@/layouts/shared';
+} from '@/layouts/docs-shared';
 import { TreeContextProvider } from '@/contexts/tree';
 import {
   Sidebar,
@@ -22,7 +22,7 @@ import {
   type SidebarProviderProps,
 } from './slots/sidebar';
 import { Header } from './slots/header';
-import { AIChatPanel, SkipToContent } from '@/layouts/shared/client';
+import { AIChatPanel, SkipToContent } from '@/layouts/docs-shared/client';
 import { cn } from '@/utils/cn';
 import { HeaderActions } from './slots/actions';
 

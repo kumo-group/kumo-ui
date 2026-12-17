@@ -16,12 +16,12 @@ FILES = [
 ]
 
 NEEDLES = [
-    "@fumadocs/content",
-    "fumadocs-core",
-    "fumadocs-ui",
+    "docs-content",
+    "docs-core",
+    "docs-ui",
     "fumadocs-cli",
     "fumadocs-dev",
-    "tsconfig",
+    "docs-tsconfig",
 ]
 
 
@@ -33,7 +33,7 @@ def main():
         print(value)
 
     emit("=" * 68)
-    emit("Inspect details: @fumadocs/content")
+    emit("Inspect details: docs-content")
     emit(f"Started: {datetime.now().isoformat()}")
     emit("=" * 68)
 

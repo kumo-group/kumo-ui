@@ -11,7 +11,7 @@ import {
 import { createLinkItemRenderer } from '@/components/sidebar/link-item';
 import { buttonVariants } from '@/components/ui/button';
 import { mergeRefs } from '@/utils/merge-refs';
-import { LinkItem } from '@/layouts/shared';
+import { LinkItem } from '@/layouts/docs-shared';
 import { Languages, SidebarIcon, X } from 'lucide-react';
 import { useNotebookLayout } from '../client';
 import { SidebarTabsDropdown } from '@/components/sidebar/tabs/dropdown';

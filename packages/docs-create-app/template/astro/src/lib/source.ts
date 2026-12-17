@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
-import { llms, loader } from 'fumadocs-core/source';
-import { toFumadocsSource } from '@fumadocs/astro/source';
-import { docsRoute } from './shared';
+import { llms, loader } from 'docs-core/source';
+import { toFumadocsSource } from 'docs-astro/source';
+import { docsRoute } from './docs-shared';
 
 export const source = loader(
   toFumadocsSource(await getCollection('docs'), await getCollection('meta')),

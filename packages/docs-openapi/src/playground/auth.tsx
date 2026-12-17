@@ -472,7 +472,7 @@ interface OAuthFlowState {
 }
 
 interface PlaygroundAuthState extends OAuthFlowState {
-  /** the values of security schemes, shared by the playgrounds of page */
+  /** the values of security schemes, docs-shared by the playgrounds of page */
   stf: Stf;
   /** the flow that returned to the page, until it is handled */
   returned?: ReturnedFlow;

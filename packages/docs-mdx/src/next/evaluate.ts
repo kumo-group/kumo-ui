@@ -42,7 +42,7 @@ const PackageRequest = /^[@\w][^:\\]*$/;
 let registered = false;
 
 /**
- * Compile with the SWC of Next.js and the aliases of its tsconfig like `next/jest`, then run the modules on Node.js:
+ * Compile with the SWC of Next.js and the aliases of its docs-tsconfig like `next/jest`, then run the modules on Node.js:
  * Turbopack cannot run code for its loaders.
  */
 export function createNextEvaluator(root: string, options: NextEvaluatorOptions): Evaluator {

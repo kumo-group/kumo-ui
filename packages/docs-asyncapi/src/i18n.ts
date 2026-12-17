@@ -5,6 +5,6 @@ import { type Translations as SharedTranslations, apiDocsTranslations } from 'do
 
 export type Translations = OwnTranslations & SharedTranslations;
 export function asyncapiTranslations(): TranslationExtension<keyof Translations> {
-  const shared = apiDocsTranslations();
+  const docs-shared = apiDocsTranslations();
   return { keys: [...shared.keys, ...translationKeys] as never };
 }

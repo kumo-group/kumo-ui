@@ -4579,7 +4579,7 @@ packages:
       '@types/react':
         optional: true
 
-  '@fumadocs/tailwind@0.1.5':
+  'docs-tailwind@0.1.5':
     resolution: {integrity: sha512-ohzmuLTfNNRvP6B/Xx31lWJ58xu40NcmI+6mc/jivYeOoofnmdxBKu5gCErTgOE/mUqyVv4GvYeqd9FhoLHphg==}
     peerDependencies:
       tailwindcss: ^4.0.0
@@ -4587,7 +4587,7 @@ packages:
       tailwindcss:
         optional: true
 
-  '@fumari/image-size@0.1.1':
+  'docs-image-size@0.1.1':
     resolution: {integrity: sha512-iaiV2wyzJ4mW358NX4CX3yGit+WjKYzpaQ+rldK9BjL/5jFpeV6ruWnZVq7MEyMn3Gd0DLi8g/79NZAAQaGscw==}
 
   '@fumari/json-schema-ts@1.0.2':
@@ -8574,7 +8574,7 @@ packages:
   '@vue/server-renderer@3.5.47':
     resolution: {integrity: sha512-WoHtOIi0msvWk85150TcCEWdKfeEcPO2wo8yQ0lWi1UWiNjiVWi+5ZKYhO4gHe4D5Nb0uBVBzZJOtJfS+JAstA==}
 
-  '@vue/shared@3.5.47':
+  '@vue/docs-shared@3.5.47':
     resolution: {integrity: sha512-MrIBiAoWPEs9NBg2ZElTghaUMDfpVL+Zbogw31saY9vmHXShBncOAUzuYkAVASRWB3AsDhgCcn8L9LDG7Lez2Q==}
 
   '@vueuse/core@10.11.1':
@@ -8593,10 +8593,10 @@ packages:
     resolution: {integrity: sha512-yHKFelRTdQdp7vdjXXEw68Wh9v8OgyxWm1v1aHbGM6Z4qbqHhB6QgB8MTNB76pZYh22wPeALCdr8qjShlxPBHA==}
     engines: {node: '>=22'}
 
-  '@vueuse/shared@10.11.1':
+  '@vueuse/docs-shared@10.11.1':
     resolution: {integrity: sha512-LHpC8711VFZlDaYUXEBbFBCQ7GS3dVU9mjOhhMhXP6txTV4EhYQg/KGnQuvt/sPAtoUKq7VVUnL6mVtFoL42sA==}
 
-  '@vueuse/shared@15.1.0':
+  '@vueuse/docs-shared@15.1.0':
     resolution: {integrity: sha512-JAbQLO+vOULt8MPR4oRbvstBuztTTMIX4LOfCGeBvp9JSgj5OppZDing3gKDrmlyUQvYYFSPIX4dxkfJgdsxWQ==}
     engines: {node: '>=22'}
     peerDependencies:
@@ -10023,7 +10023,7 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  fumadocs-core@16.20.6:
+  docs-core@16.20.6:
     resolution: {integrity: sha512-I5l7XSgCL+bibvkTWOisDg+84Vgz+tUfUavfjU6MszQ9VUIED+PiQJfg2skrXWZtr36ovn60CXvuT/h95efkdg==}
     peerDependencies:
       '@mdx-js/mdx': '*'
@@ -10091,12 +10091,12 @@ packages:
       zod:
         optional: true
 
-  fumadocs-ui@16.20.6:
+  docs-ui@16.20.6:
     resolution: {integrity: sha512-BMEWQpX98rjrt5AmSfO/VLS1iFB0M9ecwmfIv0Km+QnAXEfzLyb/frYUjRhlAIOkGQWdy5ML7N1tfLr5iaY1Bw==}
     peerDependencies:
       '@types/mdx': '*'
       '@types/react': '*'
-      fumadocs-core: 16.20.6
+      docs-core: 16.20.6
       next: 16.x.x
       react: ^19.2.0
       react-dom: ^19.2.0
@@ -12977,8 +12977,8 @@ packages:
   typesense-fumadocs-adapter@0.5.0:
     resolution: {integrity: sha512-5hm9t6fKdW6CCVncfChyO1KZcHWif6hSWM5l4sL6B6vkf6WcZdsT1eQfXGFGmdBq4FFANJBn/QS8crtRxlcfVQ==}
     peerDependencies:
-      fumadocs-core: ^16.0.0
-      fumadocs-ui: ^16.0.0
+      docs-core: ^16.0.0
+      docs-ui: ^16.0.0
       react: '>=19.0.0'
       react-dom: '>=19.0.0'
       typescript: '>=5'
@@ -15672,11 +15672,11 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@fumadocs/tailwind@0.1.5(tailwindcss@4.3.5)':
+  'docs-tailwind@0.1.5(tailwindcss@4.3.5)':
     optionalDependencies:
       tailwindcss: 4.3.5
 
-  '@fumari/image-size@0.1.1': {}
+  'docs-image-size@0.1.1': {}
 
   '@fumari/json-schema-ts@1.0.2(json-schema-typed@9.0.0)':
     optionalDependencies:
@@ -15705,7 +15705,7 @@ snapshots:
       '@babel/traverse': 7.29.20(supports-color@8.1.1)
       '@babel/types': 7.29.20
       '@generaltranslation/format': 0.1.11
-      '@vue/shared': 3.5.47
+      '@vue/docs-shared': 3.5.47
       enhanced-resolve: 5.27.3
       entities: 7.0.1
       es-module-lexer: 2.3.2
@@ -20090,7 +20090,7 @@ snapshots:
   '@vue/compiler-core@3.5.47':
     dependencies:
       '@babel/parser': 7.29.20
-      '@vue/shared': 3.5.47
+      '@vue/docs-shared': 3.5.47
       entities: 7.0.1
       estree-walker: 2.0.2
       source-map-js: 1.3.0
@@ -20098,7 +20098,7 @@ snapshots:
   '@vue/compiler-dom@3.5.47':
     dependencies:
       '@vue/compiler-core': 3.5.47
-      '@vue/shared': 3.5.47
+      '@vue/docs-shared': 3.5.47
 
   '@vue/compiler-sfc@3.5.47':
     dependencies:
@@ -20106,7 +20106,7 @@ snapshots:
       '@vue/compiler-core': 3.5.47
       '@vue/compiler-dom': 3.5.47
       '@vue/compiler-ssr': 3.5.47
-      '@vue/shared': 3.5.47
+      '@vue/docs-shared': 3.5.47
       estree-walker: 2.0.2
       magic-string: 0.30.21
       postcss: 8.5.35
@@ -20115,37 +20115,37 @@ snapshots:
   '@vue/compiler-ssr@3.5.47':
     dependencies:
       '@vue/compiler-dom': 3.5.47
-      '@vue/shared': 3.5.47
+      '@vue/docs-shared': 3.5.47
 
   '@vue/reactivity@3.5.47':
     dependencies:
-      '@vue/shared': 3.5.47
+      '@vue/docs-shared': 3.5.47
 
   '@vue/runtime-core@3.5.47':
     dependencies:
       '@vue/reactivity': 3.5.47
-      '@vue/shared': 3.5.47
+      '@vue/docs-shared': 3.5.47
 
   '@vue/runtime-dom@3.5.47':
     dependencies:
       '@vue/reactivity': 3.5.47
       '@vue/runtime-core': 3.5.47
-      '@vue/shared': 3.5.47
+      '@vue/docs-shared': 3.5.47
       csstype: 3.2.4
 
   '@vue/server-renderer@3.5.47':
     dependencies:
       '@vue/compiler-ssr': 3.5.47
       '@vue/runtime-dom': 3.5.47
-      '@vue/shared': 3.5.47
+      '@vue/docs-shared': 3.5.47
 
-  '@vue/shared@3.5.47': {}
+  '@vue/docs-shared@3.5.47': {}
 
   '@vueuse/core@10.11.1(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@types/web-bluetooth': 0.0.20
       '@vueuse/metadata': 10.11.1
-      '@vueuse/shared': 10.11.1(vue@3.5.47(typescript@6.0.3))
+      '@vueuse/docs-shared': 10.11.1(vue@3.5.47(typescript@6.0.3))
       vue-demi: 0.14.10(vue@3.5.47(typescript@6.0.3))
     transitivePeerDependencies:
       - '@vue/composition-api'
@@ -20155,21 +20155,21 @@ snapshots:
     dependencies:
       '@types/web-bluetooth': 0.0.22
       '@vueuse/metadata': 15.1.0
-      '@vueuse/shared': 15.1.0(vue@3.5.47(typescript@6.0.3))
+      '@vueuse/docs-shared': 15.1.0(vue@3.5.47(typescript@6.0.3))
       vue: 3.5.47(typescript@6.0.3)
 
   '@vueuse/metadata@10.11.1': {}
 
   '@vueuse/metadata@15.1.0': {}
 
-  '@vueuse/shared@10.11.1(vue@3.5.47(typescript@6.0.3))':
+  '@vueuse/docs-shared@10.11.1(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       vue-demi: 0.14.10(vue@3.5.47(typescript@6.0.3))
     transitivePeerDependencies:
       - '@vue/composition-api'
       - vue
 
-  '@vueuse/shared@15.1.0(vue@3.5.47(typescript@6.0.3))':
+  '@vueuse/docs-shared@15.1.0(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       vue: 3.5.47(typescript@6.0.3)
 
@@ -21770,9 +21770,9 @@ snapshots:
       '@fuma-translate/binding-win32-arm64-msvc': 1.0.2
       '@fuma-translate/binding-win32-x64-msvc': 1.0.2
 
-  fumadocs-core@16.20.6(@mdx-js/mdx@3.1.1(supports-color@8.1.1))(@mixedbread/sdk@0.81.0)(@modelcontextprotocol/server@2.5.0)(@orama/core@1.2.19)(@oramacloud/client@2.1.4)(@pierre/highlights@0.7.0)(@tanstack/react-router@1.170.46(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.3)(algoliasearch@5.65.1)(flexsearch@0.8.212)(lucide-react@1.92.0(@types/react@19.3.3)(react@19.3.1))(meilisearch@0.63.0)(next@16.5.0(@babel/core@7.29.7(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-router@8.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(zod@4.6.7):
+  docs-core@16.20.6(@mdx-js/mdx@3.1.1(supports-color@8.1.1))(@mixedbread/sdk@0.81.0)(@modelcontextprotocol/server@2.5.0)(@orama/core@1.2.19)(@oramacloud/client@2.1.4)(@pierre/highlights@0.7.0)(@tanstack/react-router@1.170.46(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.3)(algoliasearch@5.65.1)(flexsearch@0.8.212)(lucide-react@1.92.0(@types/react@19.3.3)(react@19.3.1))(meilisearch@0.63.0)(next@16.5.0(@babel/core@7.29.7(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-router@8.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(zod@4.6.7):
     dependencies:
-      '@fumari/image-size': 0.1.1
+      'docs-image-size': 0.1.1
       acorn: 8.19.2
       acorn-jsx: 5.3.2(acorn@8.19.2)
       estree-util-value-to-estree: 3.5.0
@@ -21817,10 +21817,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  fumadocs-ui@16.20.6(82c9cd034513458ee13f6b76665c75bf):
+  docs-ui@16.20.6(82c9cd034513458ee13f6b76665c75bf):
     dependencies:
       '@fuma-translate/react': 1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@fumadocs/tailwind': 0.1.5(tailwindcss@4.3.5)
+      'docs-tailwind': 0.1.5(tailwindcss@4.3.5)
       '@radix-ui/react-accordion': 1.3.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-collapsible': 1.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-dialog': 1.3.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -21832,7 +21832,7 @@ snapshots:
       '@radix-ui/react-tabs': 1.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       class-variance-authority: 0.7.1
       cn: 0.5.2
-      fumadocs-core: 16.20.6(@mdx-js/mdx@3.1.1(supports-color@8.1.1))(@mixedbread/sdk@0.81.0)(@modelcontextprotocol/server@2.5.0)(@orama/core@1.2.19)(@oramacloud/client@2.1.4)(@pierre/highlights@0.7.0)(@tanstack/react-router@1.170.46(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.3)(algoliasearch@5.65.1)(flexsearch@0.8.212)(lucide-react@1.92.0(@types/react@19.3.3)(react@19.3.1))(meilisearch@0.63.0)(next@16.5.0(@babel/core@7.29.7(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-router@8.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(zod@4.6.7)
+      docs-core: 16.20.6(@mdx-js/mdx@3.1.1(supports-color@8.1.1))(@mixedbread/sdk@0.81.0)(@modelcontextprotocol/server@2.5.0)(@orama/core@1.2.19)(@oramacloud/client@2.1.4)(@pierre/highlights@0.7.0)(@tanstack/react-router@1.170.46(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.3)(algoliasearch@5.65.1)(flexsearch@0.8.212)(lucide-react@1.92.0(@types/react@19.3.3)(react@19.3.1))(meilisearch@0.63.0)(next@16.5.0(@babel/core@7.29.7(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-router@8.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(zod@4.6.7)
       next-themes: 0.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -24149,7 +24149,7 @@ snapshots:
       '@internationalized/number': 3.6.10
       '@tanstack/vue-virtual': 3.14.2(vue@3.5.47(typescript@6.0.3))
       '@vueuse/core': 10.11.1(vue@3.5.47(typescript@6.0.3))
-      '@vueuse/shared': 10.11.1(vue@3.5.47(typescript@6.0.3))
+      '@vueuse/docs-shared': 10.11.1(vue@3.5.47(typescript@6.0.3))
       aria-hidden: 1.2.6
       defu: 6.1.7
       fast-deep-equal: 3.1.3
@@ -25624,8 +25624,8 @@ snapshots:
 
   typesense-fumadocs-adapter@0.5.0(068ff3f54a27e7efbf7ab6f48d75f61d):
     dependencies:
-      fumadocs-core: 16.20.6(@mdx-js/mdx@3.1.1(supports-color@8.1.1))(@mixedbread/sdk@0.81.0)(@modelcontextprotocol/server@2.5.0)(@orama/core@1.2.19)(@oramacloud/client@2.1.4)(@pierre/highlights@0.7.0)(@tanstack/react-router@1.170.46(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.3)(algoliasearch@5.65.1)(flexsearch@0.8.212)(lucide-react@1.92.0(@types/react@19.3.3)(react@19.3.1))(meilisearch@0.63.0)(next@16.5.0(@babel/core@7.29.7(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-router@8.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(zod@4.6.7)
-      fumadocs-ui: 16.20.6(82c9cd034513458ee13f6b76665c75bf)
+      docs-core: 16.20.6(@mdx-js/mdx@3.1.1(supports-color@8.1.1))(@mixedbread/sdk@0.81.0)(@modelcontextprotocol/server@2.5.0)(@orama/core@1.2.19)(@oramacloud/client@2.1.4)(@pierre/highlights@0.7.0)(@tanstack/react-router@1.170.46(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.3)(algoliasearch@5.65.1)(flexsearch@0.8.212)(lucide-react@1.92.0(@types/react@19.3.3)(react@19.3.1))(meilisearch@0.63.0)(next@16.5.0(@babel/core@7.29.7(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-router@8.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(zod@4.6.7)
+      docs-ui: 16.20.6(82c9cd034513458ee13f6b76665c75bf)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       typescript: 6.0.3
@@ -25944,7 +25944,7 @@ snapshots:
       '@vue/compiler-sfc': 3.5.47
       '@vue/runtime-dom': 3.5.47
       '@vue/server-renderer': 3.5.47
-      '@vue/shared': 3.5.47
+      '@vue/docs-shared': 3.5.47
     optionalDependencies:
       typescript: 6.0.3
 

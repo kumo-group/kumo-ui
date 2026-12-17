@@ -1,7 +1,7 @@
 'use client';
 import { Drawer } from '@base-ui/react/drawer';
 import type * as PageTree from 'docs-core/page-tree';
-import { type IconItemType, isLinkItemActive, type LinkItemType } from '@/layouts/shared';
+import { type IconItemType, isLinkItemActive, type LinkItemType } from '@/layouts/docs-shared';
 import { useTreeContext, useTreePath } from '@/contexts/tree';
 import Link from 'docs-core/link';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';

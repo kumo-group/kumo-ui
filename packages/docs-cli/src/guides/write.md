@@ -1,6 +1,6 @@
 # Write the pages
 
-Pages are MDX files in the content directory. The full syntax is at https://fumadocs.dev/docs/{framework}/markdown.md
+Pages are MDX files in the content directory. The full syntax is at https://dev.kumose.cc/docs/{framework}/markdown.md
 
 ## Syntax
 
@@ -84,16 +84,16 @@ These fail the build:
 | A code block language that Shiki doesn't know     | `bash` for commands, `text` for plain output                                                                                                          |
 | An image that is not in `public/`                 | `/dashboard.png` is the file `public/dashboard.png`                                                                                                   |
 | A `twoslash` sample with a type error             | Correct the sample from the types of the product, the error names what is wrong. `// @noErrors` only for a sample that is incomplete on purpose       |
-| A component that MDX doesn't have, like `<Steps>` | Import it from `docs-ui/components/<name>` in `components/mdx.tsx` and add it to the components there. https://fumadocs.dev/docs/ui/components.md |
+| A component that MDX doesn't have, like `<Steps>` | Import it from `docs-ui/components/<name>` in `components/mdx.tsx` and add it to the components there. https://dev.kumose.cc/docs/ui/components.md |
 
 Use these when the product calls for them:
 
 | Need                              | Use                                                                          |
 | --------------------------------- | ---------------------------------------------------------------------------- |
 | The numbered steps of a procedure | `<Steps>` and `<Step>`, added to `components/mdx.tsx` first                  |
-| The same snippet on several pages | `<include>`: https://fumadocs.dev/docs/mdx/include.md                        |
-| A flow or an architecture         | A Mermaid diagram: https://fumadocs.dev/docs/{framework}/markdown/mermaid.md |
-| Formulas                          | Math: https://fumadocs.dev/docs/{framework}/markdown/math.md                 |
+| The same snippet on several pages | `<include>`: https://dev.kumose.cc/docs/mdx/include.md                        |
+| A flow or an architecture         | A Mermaid diagram: https://dev.kumose.cc/docs/{framework}/markdown/mermaid.md |
+| Formulas                          | Math: https://dev.kumose.cc/docs/{framework}/markdown/math.md                 |
 
 ## Writing for the Reader
 
@@ -118,7 +118,7 @@ Use these when the product calls for them:
 
 ```bash
 {build}
-npx @fumadocs/cli@latest agent
+npx docs-cli@latest agent
 ```
 
 The second command prints hints on the content. Then read each page again as its reader, and delete what they would not miss.

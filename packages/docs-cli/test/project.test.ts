@@ -77,7 +77,7 @@ test('project: config API with src dir & baseUrl from lib/shared.ts', async () =
     'src/app/layout.tsx': '',
     'source.config.ts': `export const docs = defineDocs({ dir: 'content/docs', docs: { async: false } });`,
     'src/lib/shared.ts': `export const docsRoute = '/guide';`,
-    'src/lib/source.ts': `import { docsRoute } from './shared';
+    'src/lib/source.ts': `import { docsRoute } from './docs-shared';
 export const source = loader(docs.toFumadocsSource(), { baseUrl: docsRoute });`,
   });
   expect(baseDir).toBe('src');
@@ -117,7 +117,7 @@ test('project: Astro', async () => {
     'src/pages/index.astro': '',
     'src/lib/shared.ts': `export const docsRoute = '/guide';`,
     'src/lib/source.ts': `import { toFumadocsSource } from 'docs-astro/source';
-import { docsRoute } from './shared';
+import { docsRoute } from './docs-shared';
 
 export const source = loader(
   toFumadocsSource(await getCollection('docs'), await getCollection('meta')),
@@ -410,16 +410,16 @@ export const docs = defineDocs({ dir: 'content/docs', docs: { compiler: 'satteri
   await run(twoslash, {}, app);
   expect(await read(app, 'source.config.ts')).toMatchInlineSnapshot(`
     "import { defineDocs, defineConfig } from 'docs-mdx/config';
-    import { createGenerator, createFileSystemGeneratorCache } from 'fumadocs-typescript';
-    import { remarkAutoTypeTable } from '@fumadocs/satteri/remark-auto-type-table';
-    import { transformerTwoslash } from 'fumadocs-twoslash';
-    import { createFileSystemTypesCache } from 'fumadocs-twoslash/cache-fs';
+    import { createGenerator, createFileSystemGeneratorCache } from 'docs-typescript';
+    import { remarkAutoTypeTable } from 'docs-satteri/remark-auto-type-table';
+    import { transformerTwoslash } from 'docs-twoslash';
+    import { createFileSystemTypesCache } from 'docs-twoslash/cache-fs';
     import { rehypeCodeDefaultOptions } from 'docs-core/mdx-plugins';
 
     export const docs = defineDocs({ dir: 'content/docs', docs: { compiler: 'satteri' } });
 
     const generator = createGenerator({
-      cache: createFileSystemGeneratorCache('.cache/fumadocs-typescript'),
+      cache: createFileSystemGeneratorCache('.cache/docs-typescript'),
     });
 
     export default defineConfig({
@@ -461,14 +461,14 @@ export default defineConfig({
   expect(await read(app, 'source.config.ts')).toMatchInlineSnapshot(`
     "import { defineConfig, defineDocs } from 'docs-mdx/config';
     import remarkMath from 'remark-math';
-    import { remarkAutoTypeTable, createGenerator, createFileSystemGeneratorCache } from 'fumadocs-typescript';
-    import { transformerTwoslash } from 'fumadocs-twoslash';
-    import { createFileSystemTypesCache } from 'fumadocs-twoslash/cache-fs';
+    import { remarkAutoTypeTable, createGenerator, createFileSystemGeneratorCache } from 'docs-typescript';
+    import { transformerTwoslash } from 'docs-twoslash';
+    import { createFileSystemTypesCache } from 'docs-twoslash/cache-fs';
 
     export const docs = defineDocs({ dir: 'content/docs' });
 
     const generator = createGenerator({
-      cache: createFileSystemGeneratorCache('.cache/fumadocs-typescript'),
+      cache: createFileSystemGeneratorCache('.cache/docs-typescript'),
     });
 
     export default defineConfig({
@@ -496,16 +496,16 @@ export default defineConfig({
   expect(await read(app, 'source.config.ts')).toBe(config);
   expect(notes[0]).toMatchInlineSnapshot(`
     "Add \`[remarkAutoTypeTable, { generator }]\` to \`mdxOptions.remarkPlugins\` of \`defineConfig()\` in source.config.ts:
-    import { remarkAutoTypeTable, createGenerator, createFileSystemGeneratorCache } from 'fumadocs-typescript';
+    import { remarkAutoTypeTable, createGenerator, createFileSystemGeneratorCache } from 'docs-typescript';
 
     const generator = createGenerator({
-      cache: createFileSystemGeneratorCache('.cache/fumadocs-typescript'),
+      cache: createFileSystemGeneratorCache('.cache/docs-typescript'),
     });"
   `);
   expect((await run(twoslash, {}, app)).notes[0]).toMatchInlineSnapshot(`
     "Add \`transformerTwoslash({ typesCache: createFileSystemTypesCache({ dir: '.cache/twoslash' }) })\` to \`mdxOptions.rehypeCodeOptions.transformers\` of \`defineConfig()\` in source.config.ts, after \`...(rehypeCodeDefaultOptions.transformers ?? [])\`:
-    import { transformerTwoslash } from 'fumadocs-twoslash';
-    import { createFileSystemTypesCache } from 'fumadocs-twoslash/cache-fs';
+    import { transformerTwoslash } from 'docs-twoslash';
+    import { createFileSystemTypesCache } from 'docs-twoslash/cache-fs';
     import { rehypeCodeDefaultOptions } from 'docs-core/mdx-plugins';"
   `);
 

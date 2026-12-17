@@ -14,16 +14,16 @@ SOURCE = ROOT / "fumadocs-dev/packages/create-app-versions"
 TARGET = ROOT / "packages/docs-create-app-versions"
 LOG = ROOT / "1.txt"
 
-SOURCE_NAME = "create-fumadocs-versions"
+SOURCE_NAME = "docs-create-app-versions"
 TARGET_NAME = "docs-create-app-versions"
 EXPECTED_FILES = {
     "package.json",
     "CHANGELOG.md",
 }
 DEPENDENCY_MAP = {
-    "fumadocs-core": "docs-core",
-    "fumadocs-mdx": "docs-mdx",
-    "fumadocs-ui": "docs-ui",
+    "docs-core": "docs-core",
+    "docs-mdx": "docs-mdx",
+    "docs-ui": "docs-ui",
 }
 
 

@@ -6,7 +6,7 @@ import {
   getDefaultExport,
   getProperty,
   type SourceFile,
-} from '@/codemod/shared';
+} from '@/codemod/docs-shared';
 
 /**
  * Add path to the `pages` array in tanstack start vite config.

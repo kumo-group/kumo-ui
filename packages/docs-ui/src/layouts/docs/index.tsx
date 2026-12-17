@@ -7,7 +7,7 @@ import {
   type BaseLayoutProps,
   type GetLayoutTabsOptions,
   type LayoutTab,
-} from '@/layouts/shared';
+} from '@/layouts/docs-shared';
 import { type DocsSlots, LayoutBody } from './client';
 
 export interface DocsLayoutProps extends BaseLayoutProps {

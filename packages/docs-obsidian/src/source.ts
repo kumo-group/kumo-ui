@@ -125,7 +125,7 @@ export function obsidian<
   /** drop every cached file on the next snapshot */
   let flush = false;
   let vault: Promise<VaultContext> | undefined;
-  // snapshot builds mutate the shared `vaultFiles`, run them one at a time
+  // snapshot builds mutate the docs-shared `vaultFiles`, run them one at a time
   let buildQueue: Promise<unknown> = Promise.resolve();
 
   function getVault(): Promise<VaultContext> {

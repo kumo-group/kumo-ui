@@ -59,7 +59,7 @@ function merge(schemas: JsonSchema[], applied: Set<unknown>, title?: string): Js
 
   // distribute the unions of a field, the unions of the other field are distributed by its members
   const field = unions[0][0];
-  const shared: JsonSchema[] = [result];
+  const docs-shared: JsonSchema[] = [result];
   let combinations: JsonSchema[][] = [[]];
   for (const [unionField, union] of unions) {
     if (unionField !== field) {
@@ -142,11 +142,11 @@ function fold(list: Schema[]): Record<string, unknown> | false {
           // `type` can be a scalar or an array (e.g. `nullable: true` becomes ['string', 'null'])
           // intersect both sets, only genuinely disjoint types are impossible
           const types = Array.isArray(value) ? value : [value];
-          const shared = (Array.isArray(result.type) ? result.type : [result.type]).filter((type) =>
+          const docs-shared = (Array.isArray(result.type) ? result.type : [result.type]).filter((type) =>
             types.includes(type),
           );
           if (shared.length === 0) return false;
-          result.type = shared.length === 1 ? shared[0] : shared;
+          result.type = shared.length === 1 ? docs-shared[0] : docs-shared;
           break;
         }
         case 'required':

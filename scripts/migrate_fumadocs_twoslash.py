@@ -14,7 +14,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/twoslash"
 TARGET = ROOT / "packages/docs-twoslash"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "fumadocs-twoslash"
+OLD_NAME = "docs-twoslash"
 NEW_NAME = "docs-twoslash"
 
 EXPECTED_FILES = {
@@ -48,7 +48,7 @@ TEXT_REPLACEMENTS = {
         OLD_NAME: (NEW_NAME, 1),
     },
     "test/transformer.test.ts": {
-        "fumadocs-core": ("docs-core", 1),
+        "docs-core": ("docs-core", 1),
     },
 }
 
@@ -103,13 +103,13 @@ def expected_manifest() -> dict:
     dependency_maps = {
         "dependencies": {},
         "devDependencies": {
-            "fumadocs-core": "docs-core",
-            "fumadocs-ui": "docs-ui",
-            "tsconfig": "docs-tsconfig",
+            "docs-core": "docs-core",
+            "docs-ui": "docs-ui",
+            "docs-tsconfig": "docs-tsconfig",
         },
         "peerDependencies": {
-            "fumadocs-core": "docs-core",
-            "fumadocs-ui": "docs-ui",
+            "docs-core": "docs-core",
+            "docs-ui": "docs-ui",
         },
     }
 
@@ -126,8 +126,8 @@ def expected_manifest() -> dict:
 def expected_tsconfig() -> dict:
     config = read_json(SOURCE / "tsconfig.json")
 
-    if config.get("extends") != "tsconfig/react-library.json":
-        fail(f"Unexpected tsconfig extends: {config.get('extends')}")
+    if config.get("extends") != "docs-tsconfig/react-library.json":
+        fail(f"Unexpected docs-tsconfig extends: {config.get('extends')}")
 
     config["extends"] = "docs-tsconfig/react-library.json"
     return config

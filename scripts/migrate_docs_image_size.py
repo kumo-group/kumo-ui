@@ -14,7 +14,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/image-size"
 TARGET = ROOT / "packages/docs-image-size"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "@fumari/image-size"
+OLD_NAME = "docs-image-size"
 NEW_NAME = "docs-image-size"
 
 ALLOWED_CHANGES = {"package.json", "tsconfig.json"}
@@ -83,20 +83,20 @@ def prepare_package():
 
     for section in ("dependencies", "devDependencies", "peerDependencies"):
         dependencies = manifest.get(section, {})
-        if "tsconfig" in dependencies:
-            dependencies["docs-tsconfig"] = dependencies.pop("tsconfig")
+        if "docs-tsconfig" in dependencies:
+            dependencies["docs-tsconfig"] = dependencies.pop("docs-tsconfig")
 
     save_json(manifest_path, manifest)
 
     log("[3/5] Updating TypeScript configuration")
     tsconfig_path = TARGET / "tsconfig.json"
-    tsconfig = load_json(tsconfig_path)
-    if tsconfig.get("extends") != "tsconfig/base.json":
+    docs-tsconfig = load_json(tsconfig_path)
+    if tsconfig.get("extends") != "docs-tsconfig/base.json":
         raise RuntimeError(
-            f"Unexpected tsconfig extends: {tsconfig.get('extends')}"
+            f"Unexpected docs-tsconfig extends: {tsconfig.get('extends')}"
         )
-    tsconfig["extends"] = "docs-tsconfig/base.json"
-    save_json(tsconfig_path, tsconfig)
+    docs-tsconfig["extends"] = "docs-tsconfig/base.json"
+    save_json(tsconfig_path, docs-tsconfig)
 
 
 def verify_package():
@@ -113,15 +113,15 @@ def verify_package():
         target_deps = target_manifest.get(section, {})
         expected = dict(source_deps)
 
-        if "tsconfig" in expected:
-            expected["docs-tsconfig"] = expected.pop("tsconfig")
+        if "docs-tsconfig" in expected:
+            expected["docs-tsconfig"] = expected.pop("docs-tsconfig")
 
         if target_deps != expected:
             raise RuntimeError(f"{section} mismatch")
 
     target_tsconfig = load_json(TARGET / "tsconfig.json")
     if target_tsconfig.get("extends") != "docs-tsconfig/base.json":
-        raise RuntimeError("tsconfig inheritance mismatch")
+        raise RuntimeError("docs-tsconfig inheritance mismatch")
 
     source_files = {
         p.relative_to(SOURCE).as_posix()
@@ -153,7 +153,7 @@ def verify_package():
 
 def main():
     log()
-    log("Migration: @fumari/image-size -> docs-image-size")
+    log("Migration: docs-image-size -> docs-image-size")
     log(f"Started: {datetime.now().astimezone().isoformat()}")
     log(f"Repository: {ROOT}")
 

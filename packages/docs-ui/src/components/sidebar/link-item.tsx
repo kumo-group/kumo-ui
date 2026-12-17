@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'react';
 import type * as Base from './base';
 import { usePathname } from 'docs-core/framework';
-import { isLinkItemActive, type LinkItemType } from '@/layouts/shared';
+import { isLinkItemActive, type LinkItemType } from '@/layouts/docs-shared';
 
 type InternalComponents = Pick<
   typeof Base,

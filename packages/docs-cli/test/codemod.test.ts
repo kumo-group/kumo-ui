@@ -14,7 +14,7 @@ import {
   findJsxElement,
   parseSourceFile,
   prependJsxChildren,
-} from '@/codemod/shared';
+} from '@/codemod/docs-shared';
 import { addVitePlugin, wrapNextConfig } from '@/codemod/config';
 
 async function createSourceFile(templatePath: string) {

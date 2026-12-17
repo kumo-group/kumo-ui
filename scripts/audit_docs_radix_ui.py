@@ -61,9 +61,9 @@ CORE_FILES = [
     "src/layouts/notebook/page/slots/breadcrumb.tsx",
     "src/layouts/notebook/page/slots/footer.tsx",
     "src/layouts/notebook/slots/header.tsx",
-    "src/layouts/shared/client.tsx",
-    "src/layouts/shared/index.tsx",
-    "src/layouts/shared/page-actions.tsx",
+    "src/layouts/docs-shared/client.tsx",
+    "src/layouts/docs-shared/index.tsx",
+    "src/layouts/docs-shared/page-actions.tsx",
     "src/mdx.server.tsx",
     "src/mdx.tsx",
     "src/provider/astro.tsx",
@@ -160,28 +160,28 @@ def check_package_json() -> None:
     checks = [
         (
             "docs-tailwind" in dependencies
-            and "@fumadocs/tailwind" not in dependencies,
-            "Dependency @fumadocs/tailwind -> docs-tailwind",
+            and "docs-tailwind" not in dependencies,
+            "Dependency docs-tailwind -> docs-tailwind",
         ),
         (
             "docs-cli" in dev_dependencies
-            and "@fumadocs/cli" not in dev_dependencies,
-            "Dev dependency @fumadocs/cli -> docs-cli",
+            and "docs-cli" not in dev_dependencies,
+            "Dev dependency docs-cli -> docs-cli",
         ),
         (
             "docs-core" in dev_dependencies
-            and "fumadocs-core" not in dev_dependencies,
-            "Dev dependency fumadocs-core -> docs-core",
+            and "docs-core" not in dev_dependencies,
+            "Dev dependency docs-core -> docs-core",
         ),
         (
             "docs-tsconfig" in dev_dependencies
-            and "tsconfig" not in dev_dependencies,
-            "Dev dependency tsconfig -> docs-tsconfig",
+            and "docs-tsconfig" not in dev_dependencies,
+            "Dev dependency docs-tsconfig -> docs-tsconfig",
         ),
         (
             "docs-core" in peer_dependencies
-            and "fumadocs-core" not in peer_dependencies,
-            "Peer dependency fumadocs-core -> docs-core",
+            and "docs-core" not in peer_dependencies,
+            "Peer dependency docs-core -> docs-core",
         ),
     ]
 
@@ -202,12 +202,12 @@ def check_readme() -> None:
     content = read_text(TARGET / "README.md")
 
     check(
-        '"fumadocs-ui": "npm:docs-radix-ui"' in content,
+        '"docs-ui": "npm:docs-radix-ui"' in content,
         "README npm alias points to docs-radix-ui",
     )
 
     check(
-        "npm:@fumadocs/radix-ui" not in content,
+        "npm:docs-radix-ui" not in content,
         "README has no old npm alias",
     )
 
@@ -219,7 +219,7 @@ def check_registry() -> None:
         "name: 'docs/radix-ui'",
         "'docs-core': null",
         "'docs-radix-ui': null",
-        "'fumadocs-ui': 'npm:docs-radix-ui'",
+        "'docs-ui': 'npm:docs-radix-ui'",
     ]
 
     for item in required:
@@ -230,10 +230,10 @@ def check_registry() -> None:
 
     forbidden = [
         "fumadocs/radix-ui",
-        "'fumadocs-core': null",
-        "'@fumadocs/radix-ui': null",
+        "'docs-core': null",
+        "'docs-radix-ui': null",
         "npm:@docs/radix-ui",
-        "npm:@fumadocs/radix-ui",
+        "npm:docs-radix-ui",
     ]
 
     for item in forbidden:
@@ -285,7 +285,7 @@ def check_error_message_migrations() -> None:
         content = read_text(path)
 
         check(
-            "fumadocs-ui/" not in content,
+            "docs-ui/" not in content,
             f"UI error message has no old reference: {relative}",
         )
 
@@ -300,7 +300,7 @@ def main() -> int:
     LOG.write_text("", encoding="utf-8")
 
     log("=" * 68)
-    log("Audit: @fumadocs/radix-ui -> docs-radix-ui")
+    log("Audit: docs-radix-ui -> docs-radix-ui")
     log(f"Started: {datetime.now().isoformat()}")
     log(f"Repository: {ROOT}")
     log("=" * 68)
@@ -368,14 +368,14 @@ def main() -> int:
 
     check_references(
         CORE_FILES,
-        "fumadocs-core",
+        "docs-core",
         "docs-core",
         "Core reference",
     )
 
     check_references(
         TAILWIND_FILES,
-        "@fumadocs/tailwind",
+        "docs-tailwind",
         "docs-tailwind",
         "Tailwind reference",
     )

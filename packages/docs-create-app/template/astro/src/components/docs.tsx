@@ -1,13 +1,13 @@
-import { type SerializedPageTree, useFumadocsLoader } from 'fumadocs-core/source/client';
-import type { TOCItemType } from 'fumadocs-core/toc';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { type SerializedPageTree, useFumadocsLoader } from 'docs-core/source/client';
+import type { TOCItemType } from 'docs-core/toc';
+import { DocsLayout } from 'docs-ui/layouts/docs';
 import {
   DocsDescription,
   DocsPage,
   DocsTitle,
   MarkdownCopyButton,
   ViewOptionsPopover,
-} from 'fumadocs-ui/layouts/docs/page';
+} from 'docs-ui/layouts/docs/page';
 import { Provider, type ProviderProps } from '@/components/provider';
 import { baseOptions } from '@/lib/layout.shared';
 

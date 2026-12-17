@@ -5,7 +5,7 @@ import Link from 'docs-core/link';
 import { usePathname } from 'docs-core/framework';
 import { cn } from '@/utils/cn';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { isLayoutTabActive, type LayoutTab } from '../../shared';
+import { isLayoutTabActive, type LayoutTab } from '../../docs-shared';
 import { useTabsGroups, useTreePath } from '@/contexts/tree';
 
 export interface TabDropdownProps extends ComponentProps<'button'> {

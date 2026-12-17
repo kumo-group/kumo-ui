@@ -4,15 +4,16 @@
   "description": "The React.js docs framework",
   "keywords": [
     "Docs",
-    "Fumadocs"
+    "mdx",
+    "kumo"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "bugs": {
-    "url": "https://github.com/fuma-nama/fumadocs/issues"
+    "url": "https://github.com/kumo-group/kumo-ui/issues"
   },
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumo-ui",
   "files": [
     "css",
     "dist"
@@ -100,10 +101,10 @@
     "./layouts/notebook/slots/container": "./dist/layouts/notebook/slots/container.js",
     "./layouts/notebook/slots/header": "./dist/layouts/notebook/slots/header.js",
     "./layouts/notebook/slots/sidebar": "./dist/layouts/notebook/slots/sidebar.js",
-    "./layouts/shared": "./dist/layouts/shared/index.js",
-    "./layouts/shared/slots/language-select": "./dist/layouts/shared/slots/language-select.js",
-    "./layouts/shared/slots/search-trigger": "./dist/layouts/shared/slots/search-trigger.js",
-    "./layouts/shared/slots/theme-switch": "./dist/layouts/shared/slots/theme-switch.js",
+    "./layouts/docs-shared": "./dist/layouts/docs-shared/index.js",
+    "./layouts/docs-shared/slots/language-select": "./dist/layouts/docs-shared/slots/language-select.js",
+    "./layouts/docs-shared/slots/search-trigger": "./dist/layouts/docs-shared/slots/search-trigger.js",
+    "./layouts/docs-shared/slots/theme-switch": "./dist/layouts/docs-shared/slots/theme-switch.js",
     "./layouts/spacious": "./dist/layouts/spacious/index.js",
     "./layouts/spacious/page": "./dist/layouts/spacious/page/index.js",
     "./layouts/spacious/page/slots/breadcrumb": "./dist/layouts/spacious/page/slots/breadcrumb.js",
@@ -196,7 +197,7 @@
     }
   },
   "inlinedDependencies": {
-    "@fumadocs/tailwind": "0.1.5",
+    "docs-tailwind": "0.1.5",
     "@ramka/react": "0.1.1",
     "lucide-react": "1.92.0",
     "tailwindcss": "4.3.5"

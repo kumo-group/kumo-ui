@@ -1,6 +1,6 @@
 import type { TranslationPreset } from 'docs-core/i18n';
 import type { Translations as UITranslations } from 'docs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
+import type { Translations as OpenAPITranslations } from 'docs-openapi/i18n';
 import type { Translations as AsyncAPITranslations } from 'docs-asyncapi/i18n';
 import type { Translations as GraphQLTranslations } from 'docs-graphql/i18n';
 import type { Translations as StoryTranslations } from 'docs-story/i18n';
@@ -86,7 +86,7 @@ const translations = {
   'slide(image zoom)(aria-roledescription)': '幻灯片',
   '{index} of {total}(image zoom)': '第 {index} 张，共 {total} 张',
 
-  // shared API components
+  // docs-shared API components
   '1 item(playground)': '1 项',
   'Accepted(playground status info)': '已接受',
   'Add Item(playground)': '添加项目',
@@ -163,7 +163,7 @@ const translations = {
   'Variables(playground server select)': '变量',
   '{count} items(playground)': '{count} 项',
 
-  // fumadocs-openapi
+  // docs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     '将其添加到你的 OAuth 应用程序允许的重定向 URI 中。',
   'Authenticate using username and password.(OAuth dialog)': '使用用户名和密码进行验证。',

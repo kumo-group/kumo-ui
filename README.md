@@ -2,7 +2,7 @@
 
 Kumo UI is a React component library and shadcn-compatible component registry for building modern web applications.
 
-The project provides reusable UI primitives, composable components, shared hooks, and application-level building blocks. It is designed to support both package-based integration and source-level customization through the shadcn registry.
+The project provides reusable UI primitives, composable components, docs-shared hooks, and application-level building blocks. It is designed to support both package-based integration and source-level customization through the shadcn registry.
 
 ## Project Architecture
 
@@ -10,7 +10,7 @@ Kumo UI has three distinct layers:
 
 | Layer | Location | Responsibility |
 | --- | --- | --- |
-| UI package | `packages/ui` | Reusable components, hooks, utilities, and shared styles |
+| UI package | `packages/ui` | Reusable components, hooks, utilities, and docs-shared styles |
 | Theme package | `packages/theme` | Theme tokens and CSS variables |
 | Component registry | `registry` | Distributable components for shadcn CLI |
 | Web application | `apps/web` | Application-specific pages, layouts, and business logic |
@@ -20,9 +20,9 @@ Kumo UI has three distinct layers:
 
 The NPM package and the shadcn registry serve different purposes.
 
-- **NPM package** provides the shared implementation of foundational components and utilities.
+- **NPM package** provides the docs-shared implementation of foundational components and utilities.
 - **Registry** distributes composable components into consumer projects, where their source can be customized.
-- **Application code** belongs in the consuming application, not in the shared UI package.
+- **Application code** belongs in the consuming application, not in the docs-shared UI package.
 
 Avoid duplicating package implementations in registry source files. Registry entries should reference the package when a component is intended to remain centrally maintained.
 
@@ -338,7 +338,7 @@ pnpm --filter registry-test build
 - Prefer composition over large, tightly coupled components.
 - Keep business logic and application navigation in consuming applications.
 - Keep package imports explicit and stable.
-- Treat the NPM package as the source of truth for shared primitives.
+- Treat the NPM package as the source of truth for docs-shared primitives.
 - Use the registry for components that consumers should be able to customize.
 - Keep generated distribution artifacts synchronized with their source definitions.
 - Validate package consumers independently of the monorepo.

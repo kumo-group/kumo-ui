@@ -5,7 +5,7 @@ import { cn } from '@/utils/cn';
 import { usePathname } from 'docs-core/framework';
 import Link from 'docs-core/link';
 import { useIsScrollTop } from '@/utils/use-is-scroll-top';
-import type { LinkItemType } from '@/layouts/shared';
+import type { LinkItemType } from '@/layouts/docs-shared';
 import {
   Sidebar,
   SidebarProvider,
@@ -22,8 +22,8 @@ import {
   type LayoutTab,
   type BaseSlots,
   type BaseSlotsProps,
-} from '../shared';
-import { AIChatPanel, AIChatTrigger, SkipToContent } from '../shared/client';
+} from '../docs-shared';
+import { AIChatPanel, AIChatTrigger, SkipToContent } from '../docs-shared/client';
 import { TreeContextProvider, useTabsGroups } from '@/contexts/tree';
 import { Header } from './slots/header';
 import { Container } from './slots/container';

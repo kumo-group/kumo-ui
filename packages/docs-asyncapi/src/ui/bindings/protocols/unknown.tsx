@@ -1,5 +1,5 @@
 'use client';
-import { JsonValue } from '../shared';
+import { JsonValue } from '../docs-shared';
 
 export function UnknownBinding({ binding }: { binding: Record<string, unknown> }) {
   return (

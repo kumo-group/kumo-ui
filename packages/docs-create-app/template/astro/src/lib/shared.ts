@@ -1,4 +1,4 @@
-import { createGetUrl } from 'fumadocs-core/source';
+import { createGetUrl } from 'docs-core/source';
 
 export const appName = 'Astro';
 export const docsRoute = '/docs';

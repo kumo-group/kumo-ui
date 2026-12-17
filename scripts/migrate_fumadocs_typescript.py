@@ -14,7 +14,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/typescript"
 TARGET = ROOT / "packages/docs-typescript"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "fumadocs-typescript"
+OLD_NAME = "docs-typescript"
 NEW_NAME = "docs-typescript"
 
 EXPECTED_FILES = {
@@ -59,9 +59,9 @@ UI_REFERENCES = {
 }
 
 DEPENDENCY_MAP = {
-    "fumadocs-core": "docs-core",
-    "fumadocs-ui": "docs-ui",
-    "tsconfig": "docs-tsconfig",
+    "docs-core": "docs-core",
+    "docs-ui": "docs-ui",
+    "docs-tsconfig": "docs-tsconfig",
 }
 
 
@@ -121,9 +121,9 @@ def expected_manifest() -> dict:
 def expected_tsconfig() -> dict:
     config = read_json(SOURCE / "tsconfig.json")
 
-    if config.get("extends") != "tsconfig/react-library.json":
+    if config.get("extends") != "docs-tsconfig/react-library.json":
         raise RuntimeError(
-            f"Unexpected tsconfig extends: {config.get('extends')!r}"
+            f"Unexpected docs-tsconfig extends: {config.get('extends')!r}"
         )
 
     config["extends"] = "docs-tsconfig/react-library.json"
@@ -135,23 +135,23 @@ def expected_source_text(relative: str, original: str) -> str:
 
     core_count = CORE_REFERENCES.get(relative, 0)
     if core_count:
-        actual = result.count("fumadocs-core")
+        actual = result.count("docs-core")
         if actual != core_count:
             raise RuntimeError(
                 f"Unexpected Core reference count in {relative}: "
                 f"expected={core_count}, actual={actual}"
             )
-        result = result.replace("fumadocs-core", "docs-core")
+        result = result.replace("docs-core", "docs-core")
 
     ui_count = UI_REFERENCES.get(relative, 0)
     if ui_count:
-        actual = result.count("fumadocs-ui")
+        actual = result.count("docs-ui")
         if actual != ui_count:
             raise RuntimeError(
                 f"Unexpected UI reference count in {relative}: "
                 f"expected={ui_count}, actual={actual}"
             )
-        result = result.replace("fumadocs-ui", "docs-ui")
+        result = result.replace("docs-ui", "docs-ui")
 
     return result
 

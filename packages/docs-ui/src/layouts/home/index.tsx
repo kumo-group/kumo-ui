@@ -1,9 +1,9 @@
 'use client';
 
-import type { BaseLayoutProps, NavOptions } from '@/layouts/shared';
+import type { BaseLayoutProps, NavOptions } from '@/layouts/docs-shared';
 import { type ComponentProps, createContext, type FC, use } from 'react';
-import { baseSlots, useLinkItems, type BaseSlots, type BaseSlotsProps } from '@/layouts/shared';
-import type { LinkItemType } from '@/layouts/shared';
+import { baseSlots, useLinkItems, type BaseSlots, type BaseSlotsProps } from '@/layouts/docs-shared';
+import type { LinkItemType } from '@/layouts/docs-shared';
 import { Container } from './slots/container';
 import { Header } from './slots/header';
 

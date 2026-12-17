@@ -16,16 +16,16 @@ SOURCE = ROOT / "fumadocs-dev/packages/graphql"
 TARGET = ROOT / "packages/docs-graphql"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "@fumadocs/graphql"
+OLD_NAME = "docs-graphql"
 NEW_NAME = "docs-graphql"
 
 PACKAGE_MAP = {
-    "@fumadocs/json-schema": "docs-json-schema",
-    "@fumari/stf": "docs-stf",
-    "fumadocs-core": "docs-core",
-    "fumadocs-ui": "docs-ui",
-    "shared-api": "docs-shared-api",
-    "tsconfig": "docs-tsconfig",
+    "docs-json-schema": "docs-json-schema",
+    "docs-stf": "docs-stf",
+    "docs-core": "docs-core",
+    "docs-ui": "docs-ui",
+    "docs-shared-api": "docs-shared-api",
+    "docs-tsconfig": "docs-tsconfig",
 }
 
 EXPECTED_FILES = """
@@ -196,7 +196,7 @@ def replace_exact(
 def replace_module_specifiers(content: str) -> tuple[str, dict[str, int]]:
     """
     Replace package names only when they are the beginning of a quoted
-    module specifier, e.g. 'fumadocs-core/source'.
+    module specifier, e.g. 'docs-core/source'.
 
     Relative paths and ordinary prose are not changed here.
     """
@@ -248,8 +248,8 @@ def expected_tsconfig() -> dict:
     config = read_json(SOURCE / "tsconfig.json")
     old = config.get("extends")
 
-    if old != "tsconfig/react-library.json":
-        fail(f"Unexpected tsconfig extends: {old!r}")
+    if old != "docs-tsconfig/react-library.json":
+        fail(f"Unexpected docs-tsconfig extends: {old!r}")
 
     config["extends"] = "docs-tsconfig/react-library.json"
     return config
@@ -261,11 +261,11 @@ def expected_registry() -> str:
 
     # Registry dependencies are package-name object keys.
     for old, new in {
-        "fumadocs-core": "docs-core",
-        "fumadocs-ui": "docs-ui",
-        "@fumadocs/graphql": "docs-graphql",
-        "@fumadocs/json-schema": "docs-json-schema",
-        "@fumari/stf": "docs-stf",
+        "docs-core": "docs-core",
+        "docs-ui": "docs-ui",
+        "docs-graphql": "docs-graphql",
+        "docs-json-schema": "docs-json-schema",
+        "docs-stf": "docs-stf",
     }.items():
         content = replace_exact(
             content,
@@ -282,31 +282,31 @@ def expected_tsdown() -> str:
     path = SOURCE / "tsdown.config.ts"
     content = path.read_text(encoding="utf-8")
 
-    # Relative imports to the shared package.
+    # Relative imports to the docs-shared package.
     content = replace_exact(
         content,
-        "../shared/",
+        "../docs-shared/",
         "../docs-shared/",
         2,
-        "tsdown shared imports",
+        "tsdown docs-shared imports",
     )
 
-    # The shared-api source directory is embedded in a relative path.
+    # The docs-shared-api source directory is embedded in a relative path.
     content = replace_exact(
         content,
-        "../shared-api/",
+        "../docs-shared-api/",
         "../docs-shared-api/",
         1,
-        "tsdown shared-api relative path",
+        "tsdown docs-shared-api relative path",
     )
 
     # The package name in onlyBundle is a separate occurrence.
     content = replace_exact(
         content,
-        "'shared-api'",
+        "'docs-shared-api'",
         "'docs-shared-api'",
         1,
-        "tsdown shared-api bundle dependency",
+        "tsdown docs-shared-api bundle dependency",
     )
 
     return content
@@ -326,7 +326,7 @@ def expected_readme() -> str:
 
     content = replace_exact(
         content,
-        "fumadocs-core",
+        "docs-core",
         "docs-core",
         1,
         "README core package reference",
@@ -394,9 +394,9 @@ def ensure_upstream() -> None:
     if manifest.get("name") != OLD_NAME:
         fail(f"Unexpected upstream package name: {manifest.get('name')!r}")
 
-    tsconfig = read_json(SOURCE / "tsconfig.json")
-    if tsconfig.get("extends") != "tsconfig/react-library.json":
-        fail(f"Unexpected upstream tsconfig extends: {tsconfig.get('extends')!r}")
+    docs-tsconfig = read_json(SOURCE / "tsconfig.json")
+    if tsconfig.get("extends") != "docs-tsconfig/react-library.json":
+        fail(f"Unexpected upstream docs-tsconfig extends: {tsconfig.get('extends')!r}")
 
     log("Package metadata precheck PASS")
     log("TypeScript configuration precheck PASS")
@@ -487,11 +487,11 @@ def verify_registry() -> None:
     content = (TARGET / "registry/index.ts").read_text(encoding="utf-8")
 
     for old in (
-        "fumadocs-core",
-        "fumadocs-ui",
-        "@fumadocs/graphql",
-        "@fumadocs/json-schema",
-        "@fumari/stf",
+        "docs-core",
+        "docs-ui",
+        "docs-graphql",
+        "docs-json-schema",
+        "docs-stf",
     ):
         if re.search(r"['\"]" + re.escape(old) + r"['\"]\s*:", content):
             fail(f"Unmigrated registry dependency key: {old}")

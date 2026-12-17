@@ -20,7 +20,7 @@ import {
   type IOInterface,
 } from 'fuma-cli/registry/installer';
 import type { RegistryConnector } from 'fuma-cli/registry/connector';
-import { UIRegistries } from '@/commands/shared';
+import { UIRegistries } from '@/commands/docs-shared';
 import type { LoadedConfig } from '@/config';
 import { formatRoute } from '@/project/route';
 import { canPrompt, isCancel } from '@/utils/prompt';

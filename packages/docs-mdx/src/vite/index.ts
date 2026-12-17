@@ -18,7 +18,7 @@ import type { GlobalConfig } from '@/config';
 import type { PluginApi } from '@vitejs/plugin-rsc';
 
 /**
- * run modules with Vite, without a config file: the `resolve` options of the app apply, with the paths of its tsconfig
+ * run modules with Vite, without a config file: the `resolve` options of the app apply, with the paths of its docs-tsconfig
  * on Vite 8
  */
 function createViteEvaluator(root: string, resolve: UserConfig['resolve']): Evaluator {

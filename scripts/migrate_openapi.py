@@ -16,17 +16,17 @@ SOURCE = ROOT / "fumadocs-dev/packages/openapi"
 TARGET = ROOT / "packages/docs-openapi"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "fumadocs-openapi"
+OLD_NAME = "docs-openapi"
 NEW_NAME = "docs-openapi"
 
 PACKAGE_MAP = {
-    "@fumadocs/json-schema": "docs-json-schema",
-    "@fumari/stf": "docs-stf",
-    "fumadocs-core": "docs-core",
-    "fumadocs-ui": "docs-ui",
-    "shared-api": "docs-shared-api",
-    "tsconfig": "docs-tsconfig",
-    "fumadocs-openapi": "docs-openapi",
+    "docs-json-schema": "docs-json-schema",
+    "docs-stf": "docs-stf",
+    "docs-core": "docs-core",
+    "docs-ui": "docs-ui",
+    "docs-shared-api": "docs-shared-api",
+    "docs-tsconfig": "docs-tsconfig",
+    "docs-openapi": "docs-openapi",
 }
 
 EXPECTED_FILES = """
@@ -229,8 +229,8 @@ def replace_module_specifiers(content: str) -> tuple[str, dict[str, int]]:
     """
     Replace package names only at the beginning of quoted module specifiers.
     Examples:
-      'fumadocs-core/source' -> 'docs-core/source'
-      '@fumari/stf' -> 'docs-stf'
+      'docs-core/source' -> 'docs-core/source'
+      'docs-stf' -> 'docs-stf'
 
     Ordinary prose and unrelated string contents are not rewritten.
     """
@@ -288,9 +288,9 @@ def expected_manifest() -> dict:
 def expected_tsconfig() -> dict:
     config = read_json(SOURCE / "tsconfig.json")
 
-    if config.get("extends") != "tsconfig/react-library.json":
+    if config.get("extends") != "docs-tsconfig/react-library.json":
         fail(
-            "Unexpected upstream tsconfig extends: "
+            "Unexpected upstream docs-tsconfig extends: "
             f"{config.get('extends')!r}"
         )
 
@@ -302,11 +302,11 @@ def expected_registry() -> str:
     content = (SOURCE / "registry/index.ts").read_text(encoding="utf-8")
 
     registry_map = {
-        "fumadocs-core": "docs-core",
-        "fumadocs-ui": "docs-ui",
-        "fumadocs-openapi": "docs-openapi",
-        "@fumadocs/json-schema": "docs-json-schema",
-        "@fumari/stf": "docs-stf",
+        "docs-core": "docs-core",
+        "docs-ui": "docs-ui",
+        "docs-openapi": "docs-openapi",
+        "docs-json-schema": "docs-json-schema",
+        "docs-stf": "docs-stf",
     }
 
     for old, new in registry_map.items():
@@ -326,26 +326,26 @@ def expected_tsdown() -> str:
 
     content = replace_exact(
         content,
-        "../shared/",
+        "../docs-shared/",
         "../docs-shared/",
         2,
-        "tsdown shared imports",
+        "tsdown docs-shared imports",
     )
 
     content = replace_exact(
         content,
-        "../shared-api/",
+        "../docs-shared-api/",
         "../docs-shared-api/",
         1,
-        "tsdown shared-api relative path",
+        "tsdown docs-shared-api relative path",
     )
 
     content = replace_exact(
         content,
-        "'shared-api'",
+        "'docs-shared-api'",
         "'docs-shared-api'",
         1,
-        "tsdown shared-api bundle dependency",
+        "tsdown docs-shared-api bundle dependency",
     )
 
     return content
@@ -415,8 +415,8 @@ def ensure_upstream() -> None:
     if manifest.get("name") != OLD_NAME:
         fail(f"Unexpected package identity: {manifest.get('name')!r}")
 
-    tsconfig = read_json(SOURCE / "tsconfig.json")
-    if tsconfig.get("extends") != "tsconfig/react-library.json":
+    docs-tsconfig = read_json(SOURCE / "tsconfig.json")
+    if tsconfig.get("extends") != "docs-tsconfig/react-library.json":
         fail(
             "Unexpected upstream TypeScript config extends: "
             f"{tsconfig.get('extends')!r}"
@@ -591,11 +591,11 @@ def verify_registry() -> None:
     content = (TARGET / "registry/index.ts").read_text(encoding="utf-8")
 
     old_keys = (
-        "fumadocs-core",
-        "fumadocs-ui",
-        "fumadocs-openapi",
-        "@fumadocs/json-schema",
-        "@fumari/stf",
+        "docs-core",
+        "docs-ui",
+        "docs-openapi",
+        "docs-json-schema",
+        "docs-stf",
     )
 
     for old in old_keys:

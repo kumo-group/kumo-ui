@@ -1,6 +1,6 @@
 import type { TranslationPreset } from 'docs-core/i18n';
 import type { Translations as UITranslations } from 'docs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
+import type { Translations as OpenAPITranslations } from 'docs-openapi/i18n';
 import type { Translations as AsyncAPITranslations } from 'docs-asyncapi/i18n';
 import type { Translations as GraphQLTranslations } from 'docs-graphql/i18n';
 import type { Translations as StoryTranslations } from 'docs-story/i18n';
@@ -88,7 +88,7 @@ const translations = {
   'slide(image zoom)(aria-roledescription)': 'slaidi',
   '{index} of {total}(image zoom)': '{index} kati ya {total}',
 
-  // shared API components
+  // docs-shared API components
   '1 item(playground)': 'Kipengee 1',
   'Accepted(playground status info)': 'Imekubaliwa',
   'Add Item(playground)': 'Ongeza Kipengee',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'Vigeu',
   '{count} items(playground)': 'Vipengee {count}',
 
-  // fumadocs-openapi
+  // docs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'Ongeza hii kwenye URI za uelekezaji upya zinazoruhusiwa katika programu yako ya OAuth.',
   'Authenticate using username and password.(OAuth dialog)':

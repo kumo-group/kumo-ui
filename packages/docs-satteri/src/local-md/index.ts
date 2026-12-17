@@ -29,8 +29,8 @@ export interface SatteriLocalMarkdown<
    * Connect to the standalone dev server for hot reload. On Vite, prefer
    * `watchWithVite()` from `docs-local-content/dev/vite`.
    *
-   * @deprecated import `watchWithDevServer` from `@fumadocs/satteri/local-md/dev/ws`,
-   * or `watchWithVite` from `@fumadocs/satteri/local-md/dev/vite`, instead.
+   * @deprecated import `watchWithDevServer` from `docs-satteri/local-md/dev/ws`,
+   * or `watchWithVite` from `docs-satteri/local-md/dev/vite`, instead.
    */
   devServer: (url?: string) => Promise<void>;
   staticSource: <ModuleExports = Record<string, unknown>>(

@@ -1,6 +1,6 @@
 import type { TranslationPreset } from 'docs-core/i18n';
 import type { Translations as UITranslations } from 'docs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
+import type { Translations as OpenAPITranslations } from 'docs-openapi/i18n';
 import type { Translations as AsyncAPITranslations } from 'docs-asyncapi/i18n';
 import type { Translations as GraphQLTranslations } from 'docs-graphql/i18n';
 import type { Translations as StoryTranslations } from 'docs-story/i18n';
@@ -87,7 +87,7 @@ const translations = {
   'slide(image zoom)(aria-roledescription)': 'شريحة',
   '{index} of {total}(image zoom)': '{index} من {total}',
 
-  // shared API components
+  // docs-shared API components
   '1 item(playground)': 'عنصر واحد',
   'Accepted(playground status info)': 'مقبول',
   'Add Item(playground)': 'إضافة عنصر',
@@ -164,7 +164,7 @@ const translations = {
   'Variables(playground server select)': 'المتغيرات',
   '{count} items(playground)': 'عدد العناصر: {count}',
 
-  // fumadocs-openapi
+  // docs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'أضف هذا إلى عناوين URI لإعادة التوجيه المسموح بها في تطبيق OAuth الخاص بك.',
   'Authenticate using username and password.(OAuth dialog)':

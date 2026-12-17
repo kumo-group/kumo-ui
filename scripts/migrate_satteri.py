@@ -16,7 +16,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/satteri"
 TARGET = ROOT / "packages/docs-satteri"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "@fumadocs/satteri"
+OLD_NAME = "docs-satteri"
 NEW_NAME = "docs-satteri"
 
 EXPECTED_FILES = {
@@ -105,21 +105,21 @@ EXPECTED_FILES = {
 
 # 仅修改包自身的 package.json 中的依赖名称。
 DEPENDENCY_RENAMES = {
-    "@fumadocs/local-content": "docs-local-content",
-    "@fumari/image-size": "docs-image-size",
-    "@fumari/oxc-wasm": "docs-oxc-wasm",
-    "fumadocs-core": "docs-core",
-    "fumadocs-typescript": "docs-typescript",
-    "tsconfig": "docs-tsconfig",
+    "docs-local-content": "docs-local-content",
+    "docs-image-size": "docs-image-size",
+    "docs-oxc-wasm": "docs-oxc-wasm",
+    "docs-core": "docs-core",
+    "docs-typescript": "docs-typescript",
+    "docs-tsconfig": "docs-tsconfig",
 }
 
 # 源码和测试中的内部包引用。
 SOURCE_RENAMES = {
-    "@fumadocs/local-content": "docs-local-content",
-    "@fumari/image-size": "docs-image-size",
-    "@fumari/oxc-wasm": "docs-oxc-wasm",
-    "fumadocs-core": "docs-core",
-    "fumadocs-typescript": "docs-typescript",
+    "docs-local-content": "docs-local-content",
+    "docs-image-size": "docs-image-size",
+    "docs-oxc-wasm": "docs-oxc-wasm",
+    "docs-core": "docs-core",
+    "docs-typescript": "docs-typescript",
 }
 
 
@@ -188,9 +188,9 @@ def expected_manifest(source_data: dict) -> dict:
 def expected_tsconfig(source_data: dict) -> dict:
     data = json.loads(json.dumps(source_data))
 
-    if data.get("extends") != "tsconfig/base.json":
+    if data.get("extends") != "docs-tsconfig/base.json":
         fail(
-            "Unexpected tsconfig extends: "
+            "Unexpected docs-tsconfig extends: "
             f"{data.get('extends')!r}"
         )
 

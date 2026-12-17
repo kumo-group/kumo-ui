@@ -1,6 +1,6 @@
 import type { TranslationPreset } from 'docs-core/i18n';
 import type { Translations as UITranslations } from 'docs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
+import type { Translations as OpenAPITranslations } from 'docs-openapi/i18n';
 import type { Translations as AsyncAPITranslations } from 'docs-asyncapi/i18n';
 import type { Translations as GraphQLTranslations } from 'docs-graphql/i18n';
 import type { Translations as StoryTranslations } from 'docs-story/i18n';
@@ -88,7 +88,7 @@ const translations = {
   'slide(image zoom)(aria-roledescription)': '슬라이드',
   '{index} of {total}(image zoom)': '총 {total}개 중 {index}번째',
 
-  // shared API components
+  // docs-shared API components
   '1 item(playground)': '항목 1개',
   'Accepted(playground status info)': '접수됨',
   'Add Item(playground)': '항목 추가',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': '변수',
   '{count} items(playground)': '항목 {count}개',
 
-  // fumadocs-openapi
+  // docs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'OAuth 애플리케이션의 허용된 리디렉션 URI에 이 항목을 추가하세요.',
   'Authenticate using username and password.(OAuth dialog)': '사용자 이름과 비밀번호로 인증하세요.',

@@ -15,7 +15,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/base-ui"
 TARGET = ROOT / "packages/docs-base-ui"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "@fumadocs/base-ui"
+OLD_NAME = "docs-base-ui"
 NEW_NAME = "docs-base-ui"
 
 EXPECTED_FILES = {
@@ -80,7 +80,7 @@ def expected_manifest(source_data: dict) -> dict:
 
     dependencies = data.get("dependencies", {})
     if dependencies != {
-        "@fumadocs/ui": "workspace:fumadocs-ui@*"
+        "@fumadocs/ui": "workspace:docs-ui@*"
     }:
         fail(f"Unexpected dependencies: {dependencies!r}")
 

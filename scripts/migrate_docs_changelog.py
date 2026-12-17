@@ -14,7 +14,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/changelog"
 TARGET = ROOT / "packages/docs-changelog"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "@fumadocs/changelog"
+OLD_NAME = "docs-changelog"
 NEW_NAME = "docs-changelog"
 
 ALLOWED_CHANGES = {"package.json", "tsconfig.json"}
@@ -86,22 +86,22 @@ def migrate():
         "peerDependencies",
     ):
         dependencies = manifest.get(section, {})
-        if "tsconfig" in dependencies:
-            dependencies["docs-tsconfig"] = dependencies.pop("tsconfig")
+        if "docs-tsconfig" in dependencies:
+            dependencies["docs-tsconfig"] = dependencies.pop("docs-tsconfig")
 
     write_json(manifest_path, manifest)
 
     log("[3/4] Updating TypeScript inheritance")
     tsconfig_path = TARGET / "tsconfig.json"
-    tsconfig = read_json(tsconfig_path)
+    docs-tsconfig = read_json(tsconfig_path)
 
-    if tsconfig.get("extends") != "tsconfig/base.json":
+    if tsconfig.get("extends") != "docs-tsconfig/base.json":
         raise RuntimeError(
             f"Unexpected TypeScript inheritance: {tsconfig.get('extends')}"
         )
 
-    tsconfig["extends"] = "docs-tsconfig/base.json"
-    write_json(tsconfig_path, tsconfig)
+    docs-tsconfig["extends"] = "docs-tsconfig/base.json"
+    write_json(tsconfig_path, docs-tsconfig)
 
 
 def verify():
@@ -141,15 +141,15 @@ def verify():
         "peerDependencies",
     ):
         dependencies = dict(expected_manifest.get(section, {}))
-        if "tsconfig" in dependencies:
-            dependencies["docs-tsconfig"] = dependencies.pop("tsconfig")
+        if "docs-tsconfig" in dependencies:
+            dependencies["docs-tsconfig"] = dependencies.pop("docs-tsconfig")
         if section in expected_manifest:
             expected_manifest[section] = dependencies
 
     if manifest != expected_manifest:
         raise RuntimeError("Package manifest differs beyond approved changes")
 
-    tsconfig = read_json(TARGET / "tsconfig.json")
+    docs-tsconfig = read_json(TARGET / "tsconfig.json")
     if tsconfig.get("extends") != "docs-tsconfig/base.json":
         raise RuntimeError("TypeScript inheritance mismatch")
 
@@ -173,7 +173,7 @@ def verify():
 
 def main():
     log()
-    log("Migration: @fumadocs/changelog -> docs-changelog")
+    log("Migration: docs-changelog -> docs-changelog")
     log(f"Started: {datetime.now().astimezone().isoformat()}")
     log(f"Repository: {ROOT}")
 

@@ -5,7 +5,7 @@ export interface Player {
   /**
    * The name of player
    *
-   * @see https://fumadocs.dev
+   * @see https://dev.kumose.cc
    * @defaultValue Henry
    */
   name: string;

@@ -4,7 +4,7 @@ import {
   DestinationChannelBinding,
   HeadersMessageBinding,
   type ProtocolBindingDefinition,
-} from '../shared';
+} from '../docs-shared';
 import { amqpBinding } from './amqp';
 import { googlepubsubBinding } from './googlepubsub';
 import { httpBinding } from './http';

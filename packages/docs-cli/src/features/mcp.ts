@@ -14,7 +14,7 @@ import { registerSearchTool, registerSourceTools } from 'docs-core/mcp';
 import { createFromSource } from 'docs-core/search/server';
 import { docsLlms, ${ref} } from '@/lib/source';
 
-// shared by requests, the index is built on the first search
+// docs-shared by requests, the index is built on the first search
 const search = createFromSource(${ref});
 
 const handler = createMcpHandler(() => {

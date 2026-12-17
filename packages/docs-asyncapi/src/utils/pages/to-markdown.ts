@@ -143,7 +143,7 @@ export function toMarkdown(page: GeneratedPageProps, document: AsyncAPIObject): 
       messages(info.reply.messages, true);
     }
 
-    // one block declares the shared types once: the payloads of operation are the root, the rest
+    // one block declares the docs-shared types once: the payloads of operation are the root, the rest
     // are from `$defs`, and types of both ways keep the properties of both
     const code =
       Object.keys(types).length > 0 &&

@@ -37,60 +37,60 @@ EXPECTED_FILES = {
 # (原文, 新文本, 预期次数)
 RULES = {
     "package.json": [
-        ('"name": "@fumadocs/story"', '"name": "docs-story"', 1),
-        ('"@fumari/stf": "workspace:*"', '"docs-stf": "workspace:*"', 1),
-        ('"fumadocs-core":', '"docs-core":', 2),
-        ('"fumadocs-ui":', '"docs-ui":', 2),
-        ('"tsconfig": "workspace:*"', '"docs-tsconfig": "workspace:*"', 1),
+        ('"name": "docs-story"', '"name": "docs-story"', 1),
+        ('"docs-stf": "workspace:*"', '"docs-stf": "workspace:*"', 1),
+        ('"docs-core":', '"docs-core":', 2),
+        ('"docs-ui":', '"docs-ui":', 2),
+        ('"docs-tsconfig": "workspace:*"', '"docs-tsconfig": "workspace:*"', 1),
     ],
     "tsconfig.json": [
-        ('"tsconfig/react-library.json"',
+        ('"docs-tsconfig/react-library.json"',
          '"docs-tsconfig/react-library.json"', 1),
     ],
     "src/i18n.ts": [
-        ("'fumadocs-core/", "'docs-core/", 1),
+        ("'docs-core/", "'docs-core/", 1),
     ],
     "src/client/controls.tsx": [
-        ("'@fumari/stf", "'docs-stf", 2),
-        ("'fumadocs-ui/", "'docs-ui/", 1),
+        ("'docs-stf", "'docs-stf", 2),
+        ("'docs-ui/", "'docs-ui/", 1),
     ],
     "src/client/fields.tsx": [
-        ("'@fumari/stf", "'docs-stf", 2),
+        ("'docs-stf", "'docs-stf", 2),
     ],
     "src/provider.tsx": [
-        ("'@fumari/stf", "'docs-stf", 1),
+        ("'docs-stf", "'docs-stf", 1),
     ],
     "src/utils/args.ts": [
-        ("'@fumari/stf", "'docs-stf", 1),
+        ("'docs-stf", "'docs-stf", 1),
     ],
     "src/index.tsx": [
-        ("@fumadocs/story", "docs-story", 1),
+        ("docs-story", "docs-story", 1),
     ],
     "src/client/compiled.tsx": [
-        ("@fumadocs/story", "docs-story", 3),
+        ("docs-story", "docs-story", 3),
     ],
     "src/utils/generate.ts": [
-        ("@fumadocs/story", "docs-story", 2),
+        ("docs-story", "docs-story", 2),
     ],
     "src/utils/transform.ts": [
-        ("@fumadocs/story", "docs-story", 1),
+        ("docs-story", "docs-story", 1),
     ],
     "src/next/index.ts": [
-        ("@fumadocs/story", "docs-story", 2),
+        ("docs-story", "docs-story", 2),
     ],
     "src/vite/index.ts": [
-        ("@fumadocs/story", "docs-story", 1),
+        ("docs-story", "docs-story", 1),
     ],
     "src/webpack/story.ts": [
-        ("@fumadocs/story", "docs-story", 1),
+        ("docs-story", "docs-story", 1),
     ],
     "registry/index.ts": [
-        ("'fumadocs-core'", "'docs-core'", 1),
-        ("'fumadocs-ui'", "'docs-ui'", 1),
-        ("'@fumadocs/story'", "'docs-story'", 1),
-        ("'@fumari/stf'", "'docs-stf'", 1),
+        ("'docs-core'", "'docs-core'", 1),
+        ("'docs-ui'", "'docs-ui'", 1),
+        ("'docs-story'", "'docs-story'", 1),
+        ("'docs-stf'", "'docs-stf'", 1),
         (
-            "dev dependency of `@fumadocs/story`",
+            "dev dependency of `docs-story`",
             "dev dependency of `docs-story`",
             1,
         ),
@@ -172,8 +172,8 @@ def verify_package(expected):
         if name not in peer_dependencies:
             raise RuntimeError(f"Missing peer dependency: {name}")
 
-    tsconfig = (TARGET / "tsconfig.json").read_text(encoding="utf-8")
-    if '"docs-tsconfig/react-library.json"' not in tsconfig:
+    docs-tsconfig = (TARGET / "tsconfig.json").read_text(encoding="utf-8")
+    if '"docs-tsconfig/react-library.json"' not in docs-tsconfig:
         raise RuntimeError("TypeScript configuration verification failed")
 
     for relative, expected_data in expected.items():
@@ -213,7 +213,7 @@ def update_lockfile():
 
 
 def main():
-    log("Migration: @fumadocs/story -> docs-story")
+    log("Migration: docs-story -> docs-story")
     log(f"Repository: {ROOT}")
 
     if not SOURCE.is_dir():

@@ -32,7 +32,7 @@ const cacheEntry = z.object({
 
 type CacheEntry = z.infer<typeof cacheEntry>;
 
-/** the compile of a source, shared by its loads */
+/** the compile of a source, docs-shared by its loads */
 interface Compiled {
   value: string;
   load: (compiler: CompilerOptions) => Promise<LoaderOutput>;
@@ -135,7 +135,7 @@ async function compile(
 
 export function createMdxLoader({ getCore }: ConfigLoader): Loader {
   return {
-    // `file` without the bundler's context: the shared compile outlives the load
+    // `file` without the bundler's context: the docs-shared compile outlives the load
     async load({ compiler, getSource, ...file }) {
       const core = await getCore(compiler);
       // the store of this config, a later config has a new one

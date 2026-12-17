@@ -10,7 +10,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/json-schema"
 TARGET = ROOT / "packages/docs-json-schema"
 LOG = ROOT / "1.txt"
 
-OLD = "@fumadocs/json-schema"
+OLD = "docs-json-schema"
 NEW = "docs-json-schema"
 
 
@@ -52,7 +52,7 @@ def repair_references():
         content = script.read_text(encoding="utf-8")
         content = content.replace(
             'OLD_PACKAGE_NAME = "docs-json-schema"',
-            'OLD_PACKAGE_NAME = "@fumadocs/json-schema"',
+            'OLD_PACKAGE_NAME = "docs-json-schema"',
         )
         script.write_text(content, encoding="utf-8")
         log("Repaired migration script source package name.")
@@ -105,7 +105,7 @@ def verify():
         if relative.as_posix() not in ignored and not (SOURCE / relative).is_file():
             mismatches.append(f"Unexpected: {relative}")
 
-    # 检查 tsconfig 继承路径。
+    # 检查 docs-tsconfig 继承路径。
     target_tsconfig = json.loads(
         (TARGET / "tsconfig.json").read_text(encoding="utf-8")
     )
@@ -126,14 +126,14 @@ def verify():
 
     log("Package structure: PASS")
     log("Package identity: PASS")
-    log("tsconfig inheritance: PASS")
+    log("docs-tsconfig inheritance: PASS")
     log("Workspace dependency: PASS")
     log("CHANGELOG excluded from byte-for-byte comparison.")
 
 
 def main():
     log("")
-    log("Repair: @fumadocs/json-schema -> docs-json-schema")
+    log("Repair: docs-json-schema -> docs-json-schema")
     log(f"Started: {datetime.now().astimezone().isoformat()}")
     log(f"Repository: {ROOT}")
 

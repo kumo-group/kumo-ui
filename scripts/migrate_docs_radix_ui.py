@@ -64,9 +64,9 @@ CORE_FILES = [
     "src/layouts/notebook/page/slots/breadcrumb.tsx",
     "src/layouts/notebook/page/slots/footer.tsx",
     "src/layouts/notebook/slots/header.tsx",
-    "src/layouts/shared/client.tsx",
-    "src/layouts/shared/index.tsx",
-    "src/layouts/shared/page-actions.tsx",
+    "src/layouts/docs-shared/client.tsx",
+    "src/layouts/docs-shared/index.tsx",
+    "src/layouts/docs-shared/page-actions.tsx",
     "src/mdx.server.tsx",
     "src/mdx.tsx",
     "src/provider/astro.tsx",
@@ -166,7 +166,7 @@ def update_package_json(lines: list[str]) -> None:
     path = TARGET / "package.json"
     data = json.loads(path.read_text(encoding="utf-8"))
 
-    if data.get("name") not in ("@fumadocs/radix-ui", PACKAGE_NAME):
+    if data.get("name") not in ("docs-radix-ui", PACKAGE_NAME):
         raise MigrationError(
             f"Unexpected package name: {data.get('name')}"
         )
@@ -175,15 +175,15 @@ def update_package_json(lines: list[str]) -> None:
 
     dependency_maps = {
         "dependencies": {
-            "@fumadocs/tailwind": "docs-tailwind",
+            "docs-tailwind": "docs-tailwind",
         },
         "devDependencies": {
-            "@fumadocs/cli": "docs-cli",
-            "fumadocs-core": "docs-core",
-            "tsconfig": "docs-tsconfig",
+            "docs-cli": "docs-cli",
+            "docs-core": "docs-core",
+            "docs-tsconfig": "docs-tsconfig",
         },
         "peerDependencies": {
-            "fumadocs-core": "docs-core",
+            "docs-core": "docs-core",
         },
     }
 
@@ -206,14 +206,14 @@ def update_tsconfig(lines: list[str]) -> None:
     path = TARGET / "tsconfig.json"
     data = json.loads(path.read_text(encoding="utf-8"))
 
-    expected = "tsconfig/react-library.json"
+    expected = "docs-tsconfig/react-library.json"
     replacement = "docs-tsconfig/react-library.json"
 
     if data.get("extends") == expected:
         data["extends"] = replacement
     elif data.get("extends") != replacement:
         raise MigrationError(
-            f"Unexpected tsconfig extends: {data.get('extends')}"
+            f"Unexpected docs-tsconfig extends: {data.get('extends')}"
         )
 
     path.write_text(
@@ -236,22 +236,22 @@ def update_registry(lines: list[str]) -> None:
 
     replace_exact(
         relative,
-        "'fumadocs-core': null",
+        "'docs-core': null",
         "'docs-core': null",
         lines,
     )
 
     replace_exact(
         relative,
-        "'@fumadocs/radix-ui': null",
+        "'docs-radix-ui': null",
         "'docs-radix-ui': null",
         lines,
     )
 
     replace_exact(
         relative,
-        "'fumadocs-ui': 'npm:@fumadocs/radix-ui'",
-        "'fumadocs-ui': 'npm:docs-radix-ui'",
+        "'docs-ui': 'npm:docs-radix-ui'",
+        "'docs-ui': 'npm:docs-radix-ui'",
         lines,
     )
 
@@ -290,7 +290,7 @@ def verify_package(lines: list[str]) -> None:
     lines.append("Package identity: PASS")
     lines.append("Workspace dependencies: PASS")
 
-    tsconfig = json.loads(
+    docs-tsconfig = json.loads(
         (TARGET / "tsconfig.json").read_text(encoding="utf-8")
     )
 
@@ -305,7 +305,7 @@ def verify_package(lines: list[str]) -> None:
         "docs/radix-ui",
         "'docs-core': null",
         "'docs-radix-ui': null",
-        "'fumadocs-ui': 'npm:docs-radix-ui'",
+        "'docs-ui': 'npm:docs-radix-ui'",
     ):
         if expected_text not in registry:
             raise MigrationError(
@@ -317,9 +317,9 @@ def verify_package(lines: list[str]) -> None:
 
 def verify_references(lines: list[str]) -> None:
     checks = [
-        (CORE_FILES, "fumadocs-core", "docs-core"),
-        (UI_FILES, "fumadocs-ui", "docs-ui"),
-        (TAILWIND_FILES, "@fumadocs/tailwind", "docs-tailwind"),
+        (CORE_FILES, "docs-core", "docs-core"),
+        (UI_FILES, "docs-ui", "docs-ui"),
+        (TAILWIND_FILES, "docs-tailwind", "docs-tailwind"),
     ]
 
     for files, old, new in checks:
@@ -356,7 +356,7 @@ def run_lockfile(lines: list[str]) -> None:
 
 def main() -> int:
     lines = [
-        "Migration: @fumadocs/radix-ui -> docs-radix-ui",
+        "Migration: docs-radix-ui -> docs-radix-ui",
         f"Started: {datetime.now().astimezone().isoformat()}",
         f"Repository: {ROOT}",
         "",
@@ -394,22 +394,22 @@ def main() -> int:
         update_tsconfig(lines)
 
         for relative in CORE_FILES:
-            replace_exact(relative, "fumadocs-core", "docs-core", lines)
+            replace_exact(relative, "docs-core", "docs-core", lines)
 
         for relative in UI_FILES:
-            replace_exact(relative, "fumadocs-ui", "docs-ui", lines)
+            replace_exact(relative, "docs-ui", "docs-ui", lines)
 
         for relative in TAILWIND_FILES:
             replace_exact(
                 relative,
-                "@fumadocs/tailwind",
+                "docs-tailwind",
                 "docs-tailwind",
                 lines,
             )
 
         replace_exact(
             "README.md",
-            "npm:@fumadocs/radix-ui",
+            "npm:docs-radix-ui",
             "npm:docs-radix-ui",
             lines,
         )

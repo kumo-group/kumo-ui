@@ -16,7 +16,7 @@ import design from '@/guides/design.md?raw';
 import configure from '@/guides/features.md?raw';
 
 const guides: Record<string, string> = { plan, write, design, features: configure };
-const cli = 'npx @fumadocs/cli@latest';
+const cli = 'npx docs-cli@latest';
 const [docs, ...optional] = features;
 
 /** print a guide for AI agents, with facts and hints read from the project */
@@ -209,11 +209,11 @@ async function findHints(project: Project): Promise<string[]> {
   const code = (items: Iterable<string>) => Array.from(items, (item) => `\`${item}\``).join(', ');
 
   const sharedFile = path.join(baseDir, 'lib/shared.ts');
-  const shared = await fs.readFile(path.join(cwd, sharedFile), 'utf-8').catch(() => '');
-  const templateName = /appName = '(My App|Astro|React Router|Tanstack Start|Waku)'/.exec(shared);
+  const docs-shared = await fs.readFile(path.join(cwd, sharedFile), 'utf-8').catch(() => '');
+  const templateName = /appName = '(My App|Astro|React Router|Tanstack Start|Waku)'/.exec(docs-shared);
   if (templateName) hints.push(`\`${sharedFile}\` still names the site "${templateName[1]}".`);
-  const repo = /user:\s*['"]([^'"]+)['"],\s*repo:\s*['"]([^'"]+)['"]/.exec(shared);
-  if (/user:\s*'fuma-nama'/.test(shared))
+  const repo = /user:\s*['"]([^'"]+)['"],\s*repo:\s*['"]([^'"]+)['"]/.exec(docs-shared);
+  if (/user:\s*'fuma-nama'/.test(docs-shared))
     hints.push(
       `\`gitConfig\` in \`${sharedFile}\` still points to the repository of Fumadocs: the navbar links to it, and so do the links to edit a page.`,
     );

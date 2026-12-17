@@ -36,13 +36,13 @@ EXPECTED_FILES = [
 ]
 
 PACKAGE_MAP = {
-    "@fumadocs/astro": "docs-astro",
-    "@fumadocs/satteri": "docs-satteri",
-    "@fumari/oxc-wasm": "docs-oxc-wasm",
-    "fumadocs-core": "docs-core",
-    "fumadocs-ui": "docs-ui",
-    "fumadocs-mdx": "docs-mdx",
-    "tsconfig": "docs-tsconfig",
+    "docs-astro": "docs-astro",
+    "docs-satteri": "docs-satteri",
+    "docs-oxc-wasm": "docs-oxc-wasm",
+    "docs-core": "docs-core",
+    "docs-ui": "docs-ui",
+    "docs-mdx": "docs-mdx",
+    "docs-tsconfig": "docs-tsconfig",
 }
 
 TEXT_EXTENSIONS = {
@@ -238,15 +238,15 @@ def verify_tsconfig():
     data = json.loads(path.read_text(encoding="utf-8"))
 
     if data.get("extends") != "docs-tsconfig/base.json":
-        fail("tsconfig extends path was not migrated correctly")
+        fail("docs-tsconfig extends path was not migrated correctly")
 
     types = data.get("compilerOptions", {}).get("types", [])
 
     if "docs-ui/mdx" not in types:
         fail("docs-ui/mdx type reference missing")
 
-    if "fumadocs-ui/mdx" in types:
-        fail("Old fumadocs-ui/mdx type reference remains")
+    if "docs-ui/mdx" in types:
+        fail("Old docs-ui/mdx type reference remains")
 
     log("TypeScript configuration and package paths PASS")
 
@@ -315,7 +315,7 @@ def verify_lockfile():
 
 def main():
     log("=" * 72)
-    log("Migration: @fumadocs/astro -> docs-astro")
+    log("Migration: docs-astro -> docs-astro")
     log(f"Repository: {ROOT}")
     log(f"Source: {SOURCE}")
     log(f"Target: {TARGET}")
@@ -358,7 +358,7 @@ def main():
     verify_lockfile()
 
     log("=" * 72)
-    log("SUCCESS: @fumadocs/astro -> docs-astro")
+    log("SUCCESS: docs-astro -> docs-astro")
     log("=" * 72)
 
 

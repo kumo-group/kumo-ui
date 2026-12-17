@@ -1,6 +1,6 @@
 import type { TranslationPreset } from 'docs-core/i18n';
 import type { Translations as UITranslations } from 'docs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
+import type { Translations as OpenAPITranslations } from 'docs-openapi/i18n';
 import type { Translations as AsyncAPITranslations } from 'docs-asyncapi/i18n';
 import type { Translations as GraphQLTranslations } from 'docs-graphql/i18n';
 import type { Translations as StoryTranslations } from 'docs-story/i18n';
@@ -88,7 +88,7 @@ const translations = {
   'slide(image zoom)(aria-roledescription)': 'ਸਲਾਈਡ',
   '{index} of {total}(image zoom)': '{total} ਵਿੱਚੋਂ {index}',
 
-  // shared API components
+  // docs-shared API components
   '1 item(playground)': '1 ਆਈਟਮ',
   'Accepted(playground status info)': 'ਸਵੀਕਾਰ ਕੀਤਾ ਗਿਆ',
   'Add Item(playground)': 'ਆਈਟਮ ਜੋੜੋ',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'ਵੇਰੀਏਬਲ',
   '{count} items(playground)': '{count} ਆਈਟਮਾਂ',
 
-  // fumadocs-openapi
+  // docs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'ਇਸ ਨੂੰ ਆਪਣੀ OAuth ਐਪਲੀਕੇਸ਼ਨ ਦੇ ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਰੀਡਾਇਰੈਕਟ URIs ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ।',
   'Authenticate using username and password.(OAuth dialog)':

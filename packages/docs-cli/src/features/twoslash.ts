@@ -12,7 +12,7 @@ import {
   requiresMdxConfig,
 } from './utils';
 
-const css = `@import 'fumadocs-twoslash/twoslash.css';`;
+const css = `@import 'docs-twoslash/twoslash.css';`;
 
 export const twoslash: Feature = {
   id: 'twoslash',
@@ -24,19 +24,19 @@ export const twoslash: Feature = {
   detect: (project) => mdxOptionsInclude(project, 'transformerTwoslash'),
   async apply(ctx) {
     const { framework, configFile, cwd } = ctx.project;
-    ctx.addDependencies({ 'fumadocs-twoslash': null });
+    ctx.addDependencies({ 'docs-twoslash': null });
     await addMdxPlugin(ctx, ['rehypeCodeOptions', 'transformers'], {
       name: 'transformerTwoslash',
       call: "transformerTwoslash({ typesCache: createFileSystemTypesCache({ dir: '.cache/twoslash' }) })",
       init: '...(rehypeCodeDefaultOptions.transformers ?? [])',
       imports: [
-        { from: 'fumadocs-twoslash', named: ['transformerTwoslash'] },
-        { from: 'fumadocs-twoslash/cache-fs', named: ['createFileSystemTypesCache'] },
+        { from: 'docs-twoslash', named: ['transformerTwoslash'] },
+        { from: 'docs-twoslash/cache-fs', named: ['createFileSystemTypesCache'] },
         { from: 'docs-core/mdx-plugins', named: ['rehypeCodeDefaultOptions'] },
       ],
     });
     await addMdxComponents(ctx, ['...Twoslash'], {
-      from: 'fumadocs-twoslash/ui',
+      from: 'docs-twoslash/ui',
       namespace: 'Twoslash',
     });
 

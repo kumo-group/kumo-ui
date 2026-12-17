@@ -30,7 +30,7 @@ const sharedConstants = `export const docsRoute = '/docs';
 
 const source = (i18n: boolean, client: boolean) => `import { loader } from 'docs-core/source';
 import { defineDocs } from 'docs-mdx/macro';
-import { docsRoute } from './shared';
+import { docsRoute } from './docs-shared';
 ${i18n ? "import { i18n } from '@/lib/i18n';\n" : ''}
 const docs = defineDocs({
   dir: 'content/docs',
@@ -43,7 +43,7 @@ export const source = loader(docs.toFumadocsSource(), {
 
 const layoutShared = (i18n: I18nInfo | null) =>
   i18n
-    ? `import type { BaseLayoutProps } from 'docs-ui/layouts/shared';
+    ? `import type { BaseLayoutProps } from 'docs-ui/layouts/docs-shared';
 import { uiTranslations } from 'docs-ui/i18n';
 import { zhTW } from 'docs-language/zh-tw';
 import { i18n } from '@/lib/i18n';
@@ -59,7 +59,7 @@ export function baseOptions(locale: string = i18n.defaultLanguage): BaseLayoutPr
   };
 }
 `
-    : `import type { BaseLayoutProps } from 'docs-ui/layouts/shared';
+    : `import type { BaseLayoutProps } from 'docs-ui/layouts/docs-shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -120,7 +120,7 @@ ${i18n ? '  const { locale } = useI18n();\n' : ''}  const search = useStaticSear
 }
 `;
 
-function shared(input: TemplateInput, client = false): Record<string, string> {
+function docs-shared(input: TemplateInput, client = false): Record<string, string> {
   const i18n = input.i18n !== null;
   return {
     'lib/shared.ts': sharedConstants,
@@ -574,7 +574,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       'lib/source.ts': `import { getCollection } from 'astro:content';
 import { loader } from 'docs-core/source';
 import { toFumadocsSource } from 'docs-astro/source';
-import { docsRoute } from './shared';
+import { docsRoute } from './docs-shared';
 ${i18n ? i18nImport : ''}
 export const source = loader(
   toFumadocsSource(await getCollection('docs'), await getCollection('meta')),
@@ -753,7 +753,7 @@ Welcome to the docs! You can edit this page in \`content/docs/index.mdx\`.
 ## Heading
 
 <Cards>
-  <Card title="Learn more about Fumadocs" href="https://fumadocs.dev" />
+  <Card title="Learn more about Fumadocs" href="https://dev.kumose.cc" />
 </Cards>
 `;
 

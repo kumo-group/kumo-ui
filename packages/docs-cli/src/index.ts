@@ -115,7 +115,7 @@ cli
     },
   );
 
-function createClientFromDir(dir = 'https://fumadocs.dev/registry') {
+function createClientFromDir(dir = 'https://dev.kumose.cc/registry') {
   if (dir in dirShortcuts) dir = dirShortcuts[dir];
 
   return dir.startsWith('http://') || dir.startsWith('https://')

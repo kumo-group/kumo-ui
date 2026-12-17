@@ -9,11 +9,11 @@ import {
 } from '@/components/sidebar/page-tree';
 import { createLinkItemRenderer } from '@/components/sidebar/link-item';
 import { buttonVariants } from '@/components/ui/button';
-import { SearchTrigger } from '@/layouts/shared/slots/search-trigger';
+import { SearchTrigger } from '@/layouts/docs-shared/slots/search-trigger';
 import { ChevronDown, Languages, SidebarIcon } from 'lucide-react';
 import { mergeRefs } from '@/utils/merge-refs';
 import { useDocsLayout } from '../client';
-import { LinkItem } from '@/layouts/shared';
+import { LinkItem } from '@/layouts/docs-shared';
 import { SidebarTabsDropdown } from '@/components/sidebar/tabs/dropdown';
 
 const itemVariants = cva(

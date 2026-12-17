@@ -5,7 +5,7 @@ import type {
   KafkaOperationBinding,
   KafkaServerBinding,
 } from '@/types/asyncapi-3';
-import { CodeRow, createBinding, Fields, GroupRow, SchemaRow, ValueRow } from '../shared';
+import { CodeRow, createBinding, Fields, GroupRow, SchemaRow, ValueRow } from '../docs-shared';
 
 function KafkaServerBinding({ binding }: { binding: KafkaServerBinding }) {
   return (

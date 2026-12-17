@@ -21,7 +21,7 @@ export interface OperationInfo {
    * examples from the `examples` option of server, otherwise a generated one, empty when the operation cannot be sampled.
    */
   examples: OperationExample[];
-  /** index of the selected example, shared by the example cards and playground */
+  /** index of the selected example, docs-shared by the example cards and playground */
   selected: number;
   select: (index: number) => void;
 }

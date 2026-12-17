@@ -49,7 +49,7 @@ async function compileInline() {
   const scanner = new Scanner({
     sources: [
       {
-        // the shared UI is bundled into this package, its classes belong to our CSS
+        // the docs-shared UI is bundled into this package, its classes belong to our CSS
         base: path.resolve('../docs-shared-api/src/components'),
         pattern: '**/*.{ts,tsx}',
         negated: false,

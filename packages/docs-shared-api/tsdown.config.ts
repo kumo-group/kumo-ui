@@ -1,5 +1,5 @@
 import { defineConfig } from 'tsdown';
-import { packageTranslationsPlugin } from '../../fumadocs-dev/packages/shared/compile-package-translations.ts';
+import { packageTranslationsPlugin } from '../../fumadocs-dev/packages/docs-shared/compile-package-translations.ts';
 
 export default defineConfig({
   format: 'esm',
@@ -19,7 +19,7 @@ export default defineConfig({
   sourcemap: false,
   plugins: [
     packageTranslationsPlugin({
-      // `generateSchemaUI` moved to `@fumadocs/json-schema`, its labels are still our keys
+      // `generateSchemaUI` moved to `docs-json-schema`, its labels are still our keys
       input: ['src/**/*.ts', 'src/**/*.tsx', '../docs-json-schema/src/react.ts'],
     }),
   ],

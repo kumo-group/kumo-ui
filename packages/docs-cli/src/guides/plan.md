@@ -21,11 +21,11 @@ Fumadocs generates these from the sources. Set up the ones that fit before you w
 
 | The product has                                    | Tool                                                                                | Set up                                                         |
 | -------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| A TypeScript type for its options, props or config | `<auto-type-table>`: a table of its fields, with their types, defaults and comments | `npx @fumadocs/cli@latest feature type-table`                  |
-| Code samples in TypeScript                         | Twoslash: the build type-checks each sample, and the reader sees the types on hover | `npx @fumadocs/cli@latest feature twoslash`                    |
-| An OpenAPI schema                                  | An API reference with a playground                                                  | https://fumadocs.dev/docs/{framework}/integrations/openapi.md  |
-| A GraphQL schema                                   | A reference of its types and operations                                             | https://fumadocs.dev/docs/{framework}/integrations/graphql.md  |
-| An AsyncAPI schema                                 | A reference of its channels and messages                                            | https://fumadocs.dev/docs/{framework}/integrations/asyncapi.md |
+| A TypeScript type for its options, props or config | `<auto-type-table>`: a table of its fields, with their types, defaults and comments | `npx docs-cli@latest feature type-table`                  |
+| Code samples in TypeScript                         | Twoslash: the build type-checks each sample, and the reader sees the types on hover | `npx docs-cli@latest feature twoslash`                    |
+| An OpenAPI schema                                  | An API reference with a playground                                                  | https://dev.kumose.cc/docs/{framework}/integrations/openapi.md  |
+| A GraphQL schema                                   | A reference of its types and operations                                             | https://dev.kumose.cc/docs/{framework}/integrations/graphql.md  |
+| An AsyncAPI schema                                 | A reference of its channels and messages                                            | https://dev.kumose.cc/docs/{framework}/integrations/asyncapi.md |
 
 The tools read the product itself. When it is a package from npm and not in this repository, add it to the `devDependencies` of the site.
 
@@ -53,9 +53,9 @@ Most products need one flat set of pages. Use another structure only when the pr
 | The product                                                                                                   | Structure                                                                                                                                       |
 | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | Has SDKs in several programming languages, or runs on several frameworks, and the tasks are the same for each | One `[language]` folder: a page is written once and generated per language, with a switcher in the sidebar. See below                           |
-| Has parts with their own readers, like a dashboard, an API and a CLI                                          | A folder per part with `"root": true` in its `meta.json`: each part is a tab with its own sidebar. https://fumadocs.dev/docs/ui/layouts/docs.md |
-| Keeps older versions that people still use                                                                    | A folder per version with `"root": "version"`. https://fumadocs.dev/docs/{framework}/navigation.md                                              |
-| Is read in several human languages, and the user asked for translations                                       | Internationalization. https://fumadocs.dev/docs/{framework}/internationalization.md                                                             |
+| Has parts with their own readers, like a dashboard, an API and a CLI                                          | A folder per part with `"root": true` in its `meta.json`: each part is a tab with its own sidebar. https://dev.kumose.cc/docs/ui/layouts/docs.md |
+| Keeps older versions that people still use                                                                    | A folder per version with `"root": "version"`. https://dev.kumose.cc/docs/{framework}/navigation.md                                              |
+| Is read in several human languages, and the user asked for translations                                       | Internationalization. https://dev.kumose.cc/docs/{framework}/internationalization.md                                                             |
 
 Its meta file lists the values, and `root` makes the switcher:
 
@@ -128,6 +128,6 @@ A `meta.json` sets the order of a folder, and `---Name---` is a section label:
 - A page that `pages` doesn't list is hidden from the sidebar. `"..."` includes the rest.
 - Use a sub folder when a section has many pages. Its own `meta.json` sets the `title`, and leaves `index` out of `pages`: clicking the folder opens that page.
 
-More: https://fumadocs.dev/docs/headless/page-conventions.md
+More: https://dev.kumose.cc/docs/headless/page-conventions.md
 
-Then write the pages one by one with `npx @fumadocs/cli@latest agent write`.
+Then write the pages one by one with `npx docs-cli@latest agent write`.

@@ -2,15 +2,15 @@
 import { type ComponentProps, createContext, type FC, use } from 'react';
 import { type DocsLayoutProps } from '.';
 import { useIsScrollTop } from '@/utils/use-is-scroll-top';
-import { type LinkItemType } from '@/layouts/shared';
+import { type LinkItemType } from '@/layouts/docs-shared';
 import {
   baseSlots,
   type BaseSlots,
   type BaseSlotsProps,
   type LayoutTab,
   useLinkItems,
-} from '../shared';
-import { AIChatPanel, AIChatTrigger, SkipToContent } from '../shared/client';
+} from '../docs-shared';
+import { AIChatPanel, AIChatTrigger, SkipToContent } from '../docs-shared/client';
 import { TreeContextProvider } from '@/contexts/tree';
 import { Container } from './slots/container';
 import {

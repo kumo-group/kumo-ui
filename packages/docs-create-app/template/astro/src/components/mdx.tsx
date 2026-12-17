@@ -1,5 +1,5 @@
-import defaultMdxComponents from 'fumadocs-ui/mdx';
-import { DocsBody } from 'fumadocs-ui/layouts/docs/page';
+import defaultMdxComponents from 'docs-ui/mdx';
+import { DocsBody } from 'docs-ui/layouts/docs/page';
 import type { MDXComponents } from 'mdx/types';
 
 export function getMDXComponents(components?: MDXComponents) {

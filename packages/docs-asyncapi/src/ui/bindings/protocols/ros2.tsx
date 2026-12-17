@@ -1,6 +1,6 @@
 'use client';
 import type { Ros2OperationBinding, Ros2ServerBinding } from '@/types/asyncapi-3';
-import { CodeRow, createBinding, Fields, GroupRow, ValueRow } from '../shared';
+import { CodeRow, createBinding, Fields, GroupRow, ValueRow } from '../docs-shared';
 
 function Ros2ServerBinding({ binding }: { binding: Ros2ServerBinding }) {
   return (

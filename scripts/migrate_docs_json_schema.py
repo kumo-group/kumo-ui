@@ -20,7 +20,7 @@ LOG_FILE = ROOT / "1.txt"
 EXPECTED_SOURCE_NAME = "docs-json-schema"
 TARGET_NAME = "docs-json-schema"
 
-OLD_PACKAGE_NAME = "@fumadocs/json-schema"
+OLD_PACKAGE_NAME = "docs-json-schema"
 NEW_PACKAGE_NAME = "docs-json-schema"
 
 EXCLUDED_DIRS = {
@@ -122,13 +122,13 @@ def update_target_manifest() -> None:
         if not isinstance(dependencies, dict):
             continue
 
-        if "tsconfig" in dependencies:
+        if "docs-tsconfig" in dependencies:
             if "docs-tsconfig" in dependencies:
                 raise MigrationError(
-                    f"Both tsconfig and docs-tsconfig exist in {section}."
+                    f"Both docs-tsconfig and docs-tsconfig exist in {section}."
                 )
 
-            dependencies["docs-tsconfig"] = dependencies.pop("tsconfig")
+            dependencies["docs-tsconfig"] = dependencies.pop("docs-tsconfig")
 
     path.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
@@ -143,12 +143,12 @@ def update_target_tsconfig() -> None:
 
     content = path.read_text(encoding="utf-8")
     updated = content.replace(
-        '"tsconfig/base.json"',
+        '"docs-tsconfig/base.json"',
         '"docs-tsconfig/base.json"',
     )
 
-    if updated == content and '"tsconfig/base.json"' in content:
-        raise MigrationError("Failed to update tsconfig reference.")
+    if updated == content and '"docs-tsconfig/base.json"' in content:
+        raise MigrationError("Failed to update docs-tsconfig reference.")
 
     path.write_text(updated, encoding="utf-8")
 
@@ -226,8 +226,8 @@ def verify_package() -> None:
     if manifest.get("name") != TARGET_NAME:
         raise MigrationError("Migrated package name verification failed.")
 
-    if "tsconfig" in manifest.get("devDependencies", {}):
-        raise MigrationError("Old tsconfig dependency still exists.")
+    if "docs-tsconfig" in manifest.get("devDependencies", {}):
+        raise MigrationError("Old docs-tsconfig dependency still exists.")
 
     if (
         manifest.get("devDependencies", {}).get("docs-tsconfig")
@@ -235,8 +235,8 @@ def verify_package() -> None:
     ):
         raise MigrationError("docs-tsconfig workspace dependency verification failed.")
 
-    tsconfig = (TARGET / "tsconfig.json").read_text(encoding="utf-8")
-    if '"docs-tsconfig/base.json"' not in tsconfig:
+    docs-tsconfig = (TARGET / "tsconfig.json").read_text(encoding="utf-8")
+    if '"docs-tsconfig/base.json"' not in docs-tsconfig:
         raise MigrationError("docs-tsconfig extends verification failed.")
 
 

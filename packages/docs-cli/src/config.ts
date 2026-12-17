@@ -101,7 +101,7 @@ export async function createConfigSchema(cwd = process.cwd()) {
         );
 
       return {
-        $schema: input.$schema ?? 'node_modules/@fumadocs/cli/dist/schema.json',
+        $schema: input.$schema ?? 'node_modules/docs-cli/dist/schema.json',
         aliases: {
           uiDir: shadcn.ui ?? './components/ui',
           componentsDir: shadcn.components ?? './components',

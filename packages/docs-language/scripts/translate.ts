@@ -96,8 +96,8 @@ const locales = [
 /** the comment of each package's keys in presets, and its folder: its build writes the keys */
 const packages: Record<string, string> = {
   'docs-ui': 'ui',
-  'shared API components': 'shared-api',
-  'fumadocs-openapi': 'openapi',
+  'docs-shared API components': 'docs-shared-api',
+  'docs-openapi': 'openapi',
   'docs-asyncapi': 'asyncapi',
   'docs-graphql': 'graphql',
   'docs-story': 'story',
@@ -106,7 +106,7 @@ const packages: Record<string, string> = {
 
 const header = `import type { TranslationPreset } from 'docs-core/i18n';
 import type { Translations as UITranslations } from 'docs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
+import type { Translations as OpenAPITranslations } from 'docs-openapi/i18n';
 import type { Translations as AsyncAPITranslations } from 'docs-asyncapi/i18n';
 import type { Translations as GraphQLTranslations } from 'docs-graphql/i18n';
 import type { Translations as StoryTranslations } from 'docs-story/i18n';

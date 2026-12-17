@@ -1,6 +1,6 @@
 'use client';
 import type { WsChannelBinding } from '@/types/asyncapi-3';
-import { createBinding, Fields, ValueRow } from '../shared';
+import { createBinding, Fields, ValueRow } from '../docs-shared';
 
 // `query` and `headers` are parameters of the connection, rendered with the other parameters
 function WsChannelBinding({ binding }: { binding: WsChannelBinding }) {

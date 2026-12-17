@@ -55,7 +55,7 @@ def replace_if_present(relative: str, old: str, new: str) -> None:
 
 def main() -> None:
     log("")
-    log("Repair: fumadocs-ui -> docs-ui")
+    log("Repair: docs-ui -> docs-ui")
     log("Started: " + datetime.now().astimezone().isoformat())
     log("Repository: " + str(ROOT))
 
@@ -73,10 +73,10 @@ def main() -> None:
     log("[1/4] Resuming exact source reference replacements")
 
     for relative in migration.CORE_FILES:
-        replace_if_present(relative, "fumadocs-core/", "docs-core/")
+        replace_if_present(relative, "docs-core/", "docs-core/")
 
     for relative in migration.UI_DIAGNOSTIC_FILES:
-        replace_if_present(relative, "fumadocs-ui/", "docs-ui/")
+        replace_if_present(relative, "docs-ui/", "docs-ui/")
 
     log("[2/4] Verifying package metadata")
 
@@ -89,15 +89,15 @@ def main() -> None:
     for section in ("dependencies", "devDependencies", "peerDependencies"):
         deps = manifest.get(section, {})
         for name in (
-            "@fumadocs/tailwind",
-            "@fumadocs/cli",
-            "fumadocs-core",
-            "tsconfig",
+            "docs-tailwind",
+            "docs-cli",
+            "docs-core",
+            "docs-tsconfig",
         ):
             if name in deps:
                 fail(f"Old workspace dependency remains: {section}.{name}")
 
-    tsconfig = json.loads(
+    docs-tsconfig = json.loads(
         (TARGET / "tsconfig.json").read_text(encoding="utf-8")
     )
     if tsconfig.get("extends") != "docs-tsconfig/react-library.json":
@@ -127,12 +127,12 @@ def main() -> None:
 
     for relative in migration.CORE_FILES:
         content = (TARGET / relative).read_text(encoding="utf-8")
-        if "fumadocs-core/" in content:
+        if "docs-core/" in content:
             fail(f"Old core import remains: {relative}")
 
     for relative in migration.UI_DIAGNOSTIC_FILES:
         content = (TARGET / relative).read_text(encoding="utf-8")
-        if "fumadocs-ui/" in content:
+        if "docs-ui/" in content:
             fail(f"Old UI diagnostic path remains: {relative}")
 
     log("Complete file tree integrity: PASS")

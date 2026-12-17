@@ -17,12 +17,12 @@ TARGET = ROOT / "packages/docs-mdx"
 LOG = ROOT / "1.txt"
 
 PACKAGE_MAP = {
-    "fumadocs-mdx": "docs-mdx",
-    "@fumari/oxc-wasm": "docs-oxc-wasm",
-    "@fumadocs/satteri": "docs-satteri",
-    "@fumadocs/vite": "docs-vite",
-    "fumadocs-core": "docs-core",
-    "tsconfig": "docs-tsconfig",
+    "docs-mdx": "docs-mdx",
+    "docs-oxc-wasm": "docs-oxc-wasm",
+    "docs-satteri": "docs-satteri",
+    "docs-vite": "docs-vite",
+    "docs-core": "docs-core",
+    "docs-tsconfig": "docs-tsconfig",
 }
 
 EXPECTED_FILES = """
@@ -162,7 +162,7 @@ def migrate_manifest(
 ) -> str:
     data = json.loads(source_text)
 
-    if data.get("name") != "fumadocs-mdx":
+    if data.get("name") != "docs-mdx":
         fail(f"Unexpected upstream package name: {data.get('name')!r}")
 
     data["name"] = "docs-mdx"
@@ -205,29 +205,29 @@ def migrate_manifest(
 def migrate_tsconfig(source_text: str) -> str:
     data = json.loads(source_text)
 
-    if data.get("extends") != "tsconfig/base.json":
-        fail(f"Unexpected tsconfig extends: {data.get('extends')!r}")
+    if data.get("extends") != "docs-tsconfig/base.json":
+        fail(f"Unexpected docs-tsconfig extends: {data.get('extends')!r}")
 
     data["extends"] = "docs-tsconfig/base.json"
 
     compiler_options = data.get("compilerOptions", {})
     paths = compiler_options.get("paths", {})
 
-    if paths.get("fumadocs-mdx/macro") != ["./src/macro/index.ts"]:
-        fail("Unexpected fumadocs-mdx/macro path mapping")
+    if paths.get("docs-mdx/macro") != ["./src/macro/index.ts"]:
+        fail("Unexpected docs-mdx/macro path mapping")
 
-    if paths.get("@fumadocs/satteri/*") != ["../satteri/dist/*"]:
-        fail("Unexpected @fumadocs/satteri/* path mapping")
+    if paths.get("docs-satteri/*") != ["../satteri/dist/*"]:
+        fail("Unexpected docs-satteri/* path mapping")
 
-    paths["docs-mdx/macro"] = paths.pop("fumadocs-mdx/macro")
-    paths.pop("@fumadocs/satteri/*")
+    paths["docs-mdx/macro"] = paths.pop("docs-mdx/macro")
+    paths.pop("docs-satteri/*")
     paths["docs-satteri/*"] = ["../docs-satteri/dist/*"]
 
     compiler_options["paths"] = paths
 
     types = compiler_options.get("types", [])
     compiler_options["types"] = [
-        "docs-satteri" if item == "@fumadocs/satteri" else item
+        "docs-satteri" if item == "docs-satteri" else item
         for item in types
     ]
 
@@ -369,8 +369,8 @@ def verify_manifest() -> None:
         fail("Package name is not docs-mdx")
 
     peer_meta = actual.get("peerDependenciesMeta", {})
-    if "@fumadocs/satteri" in peer_meta:
-        fail("Old @fumadocs/satteri key remains in peerDependenciesMeta")
+    if "docs-satteri" in peer_meta:
+        fail("Old docs-satteri key remains in peerDependenciesMeta")
     if "docs-satteri" not in peer_meta:
         fail("docs-satteri peerDependenciesMeta entry is missing")
 
@@ -466,8 +466,8 @@ def update_lockfile() -> None:
     if not re.search(r"(?m)^  packages/docs-mdx:\s*$", content):
         fail("docs-mdx importer not found in pnpm-lock.yaml")
 
-    if re.search(r"(?m)^  packages/fumadocs-mdx:\s*$", content):
-        fail("Old fumadocs-mdx importer remains in pnpm-lock.yaml")
+    if re.search(r"(?m)^  packages/docs-mdx:\s*$", content):
+        fail("Old docs-mdx importer remains in pnpm-lock.yaml")
 
     log("Lockfile importer PASS")
 
@@ -476,7 +476,7 @@ def main() -> int:
     LOG.write_text("", encoding="utf-8")
 
     log("=" * 72)
-    log("Migration: fumadocs-mdx -> docs-mdx")
+    log("Migration: docs-mdx -> docs-mdx")
     log(f"Repository: {ROOT}")
     log(f"Source: {SOURCE}")
     log(f"Target: {TARGET}")
@@ -511,7 +511,7 @@ def main() -> int:
         update_lockfile()
 
         log("=" * 72)
-        log("SUCCESS: fumadocs-mdx -> docs-mdx")
+        log("SUCCESS: docs-mdx -> docs-mdx")
         log("=" * 72)
         return 0
 

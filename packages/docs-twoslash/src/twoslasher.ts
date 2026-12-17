@@ -635,7 +635,7 @@ function analyze(
       let contextual = literal && checker.getContextualType(literal);
       if (contextual) contextual = checker.getNonNullableType(contextual);
       const property = contextual && checker.getPropertyOfType(contextual, symbol.name);
-      // for unions, only properties shared by all members are meaningful
+      // for unions, only properties docs-shared by all members are meaningful
       if (
         contextual &&
         property &&

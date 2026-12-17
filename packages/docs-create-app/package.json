@@ -7,10 +7,10 @@
     "Fumadocs",
     "react"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumo-ui",
   "bin": "./dist/bin.js",
   "files": [
     "dist",

@@ -4,12 +4,13 @@
   "description": "The Fuma Content adapter for Fumadocs",
   "keywords": [
     "Docs",
-    "Fumadocs"
+    "mdx",
+    "kumo"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumo-ui",
   "files": [
     "dist"
   ],

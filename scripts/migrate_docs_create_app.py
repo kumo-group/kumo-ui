@@ -14,7 +14,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/create-app"
 TARGET = ROOT / "packages/docs-create-app"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "create-fumadocs-app"
+OLD_NAME = "docs-create-app"
 NEW_NAME = "docs-create-app"
 
 ALLOWED_CHANGES = {
@@ -28,8 +28,8 @@ ALLOWED_CHANGES = {
 }
 
 DEPENDENCY_MAPPING = {
-    "@fumadocs/cli": "docs-cli",
-    "tsconfig": "docs-tsconfig",
+    "docs-cli": "docs-cli",
+    "docs-tsconfig": "docs-tsconfig",
 }
 
 RELATIVE_PACKAGE_MAPPING = {
@@ -116,7 +116,7 @@ def transform_manifest(source):
 def transform_tsconfig(source):
     config = json.loads(json.dumps(source))
 
-    if config.get("extends") != "tsconfig/base.json":
+    if config.get("extends") != "docs-tsconfig/base.json":
         raise RuntimeError(
             f"Unexpected TypeScript inheritance: {config.get('extends')}"
         )
@@ -138,7 +138,7 @@ def transform_readme(content):
     )
     content = replace_exact(
         content,
-        "npx create-fumadocs-app",
+        "npx docs-create-app",
         "npx docs-create-app",
     )
     content = replace_exact(
@@ -156,20 +156,20 @@ def transform_readme(content):
 
 def transform_bin(content):
     for old in (
-        "@fumadocs/cli/features/ai",
-        "@fumadocs/cli/features/lint",
-        "@fumadocs/cli/features/og",
-        "@fumadocs/cli/features/search",
+        "docs-cli/features/ai",
+        "docs-cli/features/lint",
+        "docs-cli/features/og",
+        "docs-cli/features/search",
     ):
         content = replace_exact(
             content,
             old,
-            old.replace("@fumadocs/cli", "docs-cli"),
+            old.replace("docs-cli", "docs-cli"),
         )
 
     content = replace_exact(
         content,
-        "cac('create-fumadocs-app')",
+        "cac('docs-create-app')",
         "cac('docs-create-app')",
     )
     return content
@@ -177,14 +177,14 @@ def transform_bin(content):
 
 def transform_feature(content):
     for old in (
-        "@fumadocs/cli/config",
-        "@fumadocs/cli/features",
-        "@fumadocs/cli/project",
+        "docs-cli/config",
+        "docs-cli/features",
+        "docs-cli/project",
     ):
         content = replace_exact(
             content,
             old,
-            old.replace("@fumadocs/cli", "docs-cli"),
+            old.replace("docs-cli", "docs-cli"),
         )
     return content
 
@@ -237,8 +237,8 @@ def migrate():
 
     log("[3/4] Updating TypeScript, CLI references and package paths")
 
-    tsconfig = transform_tsconfig(read_json(SOURCE / "tsconfig.json"))
-    write_json(TARGET / "tsconfig.json", tsconfig)
+    docs-tsconfig = transform_tsconfig(read_json(SOURCE / "tsconfig.json"))
+    write_json(TARGET / "tsconfig.json", docs-tsconfig)
 
     for relative, transform in TEXT_TRANSFORMS.items():
         source_path = SOURCE / relative
@@ -330,7 +330,7 @@ def verify():
 
 def main():
     log()
-    log("Migration: create-fumadocs-app -> docs-create-app")
+    log("Migration: docs-create-app -> docs-create-app")
     log(f"Started: {datetime.now().astimezone().isoformat()}")
     log(f"Repository: {ROOT}")
 

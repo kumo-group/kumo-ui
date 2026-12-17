@@ -14,7 +14,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/linear"
 TARGET = ROOT / "packages/docs-linear"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "@fumadocs/linear"
+OLD_NAME = "docs-linear"
 NEW_NAME = "docs-linear"
 
 EXPECTED_FILES = {
@@ -110,8 +110,8 @@ def expected_manifest() -> str:
         deps = data.get(section, {})
 
         for old, new in (
-            ("fumadocs-core", "docs-core"),
-            ("fumadocs-ui", "docs-ui"),
+            ("docs-core", "docs-core"),
+            ("docs-ui", "docs-ui"),
         ):
             if old in deps:
                 if new in deps:
@@ -121,24 +121,24 @@ def expected_manifest() -> str:
                 deps[new] = deps.pop(old)
 
     dev = data.get("devDependencies", {})
-    if "tsconfig" not in dev:
-        raise RuntimeError("Missing tsconfig devDependency")
+    if "docs-tsconfig" not in dev:
+        raise RuntimeError("Missing docs-tsconfig devDependency")
     if "docs-tsconfig" in dev:
         raise RuntimeError("docs-tsconfig already exists upstream")
 
-    dev["docs-tsconfig"] = dev.pop("tsconfig")
+    dev["docs-tsconfig"] = dev.pop("docs-tsconfig")
 
     return json_text(data)
 
 
 def expected_tsconfig() -> str:
     text = (SOURCE / "tsconfig.json").read_text(encoding="utf-8")
-    old = '"tsconfig/react-library.json"'
+    old = '"docs-tsconfig/react-library.json"'
     new = '"docs-tsconfig/react-library.json"'
 
     if text.count(old) != 1:
         raise RuntimeError(
-            f"Unexpected tsconfig extends count: {text.count(old)}"
+            f"Unexpected docs-tsconfig extends count: {text.count(old)}"
         )
 
     return text.replace(old, new)
@@ -150,7 +150,7 @@ def expected_source_text(relative: str) -> str:
     if relative in CORE_REFERENCES:
         text = replace_exact(
             text,
-            "fumadocs-core",
+            "docs-core",
             "docs-core",
             CORE_REFERENCES[relative],
             relative,
@@ -159,7 +159,7 @@ def expected_source_text(relative: str) -> str:
     if relative in UI_REFERENCES:
         text = replace_exact(
             text,
-            "fumadocs-ui",
+            "docs-ui",
             "docs-ui",
             UI_REFERENCES[relative],
             relative,
@@ -168,7 +168,7 @@ def expected_source_text(relative: str) -> str:
     if relative in SELF_REFERENCES:
         text = replace_exact(
             text,
-            "[@fumadocs/linear]",
+            "[docs-linear]",
             "[docs-linear]",
             SELF_REFERENCES[relative],
             relative,
@@ -268,13 +268,13 @@ def verify() -> None:
 
     for section in ("devDependencies", "peerDependencies"):
         deps = manifest.get(section, {})
-        if "fumadocs-core" in deps or "fumadocs-ui" in deps:
+        if "docs-core" in deps or "docs-ui" in deps:
             raise RuntimeError(
                 f"Old workspace dependency remains in {section}"
             )
 
     dev = manifest.get("devDependencies", {})
-    if "tsconfig" in dev or "docs-tsconfig" not in dev:
+    if "docs-tsconfig" in dev or "docs-tsconfig" not in dev:
         raise RuntimeError("TypeScript workspace dependency verification failed")
 
     log("Package identity and workspace dependencies: PASS")

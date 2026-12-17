@@ -22,7 +22,7 @@ export interface EpubExportAPI {
  *
  * @example
  * ```ts
- * import { createEpubExportAPI } from 'fumadocs-epub';
+ * import { createEpubExportAPI } from 'docs-epub';
  * import { source } from '@/lib/source';
  *
  * export const { GET } = createEpubExportAPI({
@@ -110,7 +110,7 @@ function pathToFileUrl(filePath: string): string {
  *
  * @example
  * ```ts
- * import { exportEpub } from 'fumadocs-epub';
+ * import { exportEpub } from 'docs-epub';
  * import { source } from '@/lib/source';
  *
  * const buffer = await exportEpub({

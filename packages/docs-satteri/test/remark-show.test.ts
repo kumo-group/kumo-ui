@@ -383,7 +383,7 @@ test('Remark Show: branches with included files', async () => {
   const markdown = (props: object) => server.renderToMarkdown(createElement(page._markdown, props));
 
   expect(await markdown({ edition: 'pro' })).toBe(
-    '# Page [#page]\n\nWaku.\n\n## Shared [#shared]\n\nShared text.\n\n## Inner [#inner]\n\nIncluded branch.\n\nEnd.',
+    '# Page [#page]\n\nWaku.\n\n## Shared [#docs-shared]\n\nShared text.\n\n## Inner [#inner]\n\nIncluded branch.\n\nEnd.',
   );
   expect(await markdown({})).toBe('# Page [#page]\n\n## Inner [#inner]\n\nEnd.');
   await fs.rm(dir, { recursive: true });

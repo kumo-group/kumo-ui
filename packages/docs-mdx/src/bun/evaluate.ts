@@ -9,14 +9,14 @@ import { NodeModulesRegex } from '@/macro/options';
  * Bundle the module with Bun into `outDir`, then import it. Packages in `node_modules` are imported by their paths: a
  * workspace package can't resolve its own dependencies from `outDir`.
  *
- * @param tsconfig - the tsconfig of the app, in place of the ones that Bun finds
+ * @param docs-tsconfig - the docs-tsconfig of the app, in place of the ones that Bun finds
  */
-export function createBunEvaluator(outDir: string, tsconfig?: string): Evaluator {
+export function createBunEvaluator(outDir: string, docs-tsconfig?: string): Evaluator {
   return async (entry, { transform, compiler } = {}) => {
     const { outputs } = await Bun.build({
       entrypoints: [entry],
       target: 'bun',
-      tsconfig,
+      docs-tsconfig,
       plugins: [
         {
           name: 'docs-mdx:evaluate',

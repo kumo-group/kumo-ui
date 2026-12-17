@@ -180,7 +180,7 @@ describe('inputs of several schemas', () => {
     expect(examples.a['query:b']).toBeUndefined();
     expect(examples.b['query:b'][0].name).toBe('B');
 
-    const shared = await load(['query X { item { x } }'], {
+    const docs-shared = await load(['query X { item { x } }'], {
       a: 'type Query { item: A } type A { x: Int }',
       b: 'type Query { item: B } type B { y: Int }',
     });

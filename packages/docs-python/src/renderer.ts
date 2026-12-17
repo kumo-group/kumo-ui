@@ -30,7 +30,7 @@ export interface PythonRendererResult {
 export interface PythonRenderer {
   structuredData: StructuredData;
   /**
-   * Fumadocs UI's default MDX components and `fumadocs-python/components`
+   * Fumadocs UI's default MDX components and `docs-python/components`
    * are included, pass your own to override them.
    */
   render: (components?: MDXComponents) => Promise<PythonRendererResult>;

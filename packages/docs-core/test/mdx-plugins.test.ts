@@ -356,7 +356,7 @@ test('Remark Image: Without Import', async () => {
 test('Remark Image: `publicDir` with URL', async () => {
   const content = await fs.readFile(path.resolve(cwd, './fixtures/remark-image-public-dir.md'));
   const processor = remark().use(remarkImage, {
-    publicDir: 'https://fumadocs.dev',
+    publicDir: 'https://dev.kumose.cc',
     useImport: false,
   });
 
@@ -1245,7 +1245,7 @@ test('Remark Show: steps and tabs go on through branches', async () => {
 ### Done [step]
 
 \`\`\`ts tab="source.config.ts"
-shared
+docs-shared
 \`\`\`
 
 <show when={props.framework === "waku"}>

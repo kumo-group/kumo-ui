@@ -7,7 +7,7 @@ import {
   Fields,
   HeadersMessageBinding,
   ValueRow,
-} from '../shared';
+} from '../docs-shared';
 
 function JmsServerBinding({ binding }: { binding: JmsServerBinding }) {
   return (

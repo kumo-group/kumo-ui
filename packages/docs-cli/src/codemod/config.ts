@@ -8,7 +8,7 @@ import {
   getProperty,
   getStringValue,
   type SourceFile,
-} from './shared';
+} from './docs-shared';
 
 /**
  * The options object of a config file, e.g. the argument of `defineConfig({ ... })`, or the object in `export default { ... }`

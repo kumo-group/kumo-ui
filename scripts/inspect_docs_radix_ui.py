@@ -28,14 +28,14 @@ REFERENCE_PATTERN = re.compile(
 )
 
 NEEDLES = (
-    "@fumadocs/radix-ui",
-    "fumadocs-ui",
-    "fumadocs-core",
-    "@fumadocs/tailwind",
-    "@fumadocs/cli",
-    "tsconfig/",
-    "../shared",
-    "../../shared",
+    "docs-radix-ui",
+    "docs-ui",
+    "docs-core",
+    "docs-tailwind",
+    "docs-cli",
+    "docs-tsconfig/",
+    "../docs-shared",
+    "../../docs-shared",
 )
 
 
@@ -49,7 +49,7 @@ def main() -> int:
     def out(value: str = "") -> None:
         lines.append(value)
 
-    out("Inspection: @fumadocs/radix-ui -> docs-radix-ui")
+    out("Inspection: docs-radix-ui -> docs-radix-ui")
     out(f"Repository: {ROOT}")
     out(f"Source: {SOURCE}")
     out()
@@ -113,8 +113,8 @@ def main() -> int:
                 specifier.startswith(".")
                 or specifier.startswith("@fumadocs/")
                 or specifier.startswith("fumadocs-")
-                or specifier == "fumadocs-core"
-                or specifier.startswith("tsconfig/")
+                or specifier == "docs-core"
+                or specifier.startswith("docs-tsconfig/")
             ):
                 found.add(specifier)
 

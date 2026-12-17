@@ -1,6 +1,6 @@
 import type { TranslationPreset } from 'docs-core/i18n';
 import type { Translations as UITranslations } from 'docs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
+import type { Translations as OpenAPITranslations } from 'docs-openapi/i18n';
 import type { Translations as AsyncAPITranslations } from 'docs-asyncapi/i18n';
 import type { Translations as GraphQLTranslations } from 'docs-graphql/i18n';
 import type { Translations as StoryTranslations } from 'docs-story/i18n';
@@ -88,7 +88,7 @@ const translations = {
   'slide(image zoom)(aria-roledescription)': 'слајд',
   '{index} of {total}(image zoom)': '{index} од {total}',
 
-  // shared API components
+  // docs-shared API components
   '1 item(playground)': '1 ставка',
   'Accepted(playground status info)': 'Прифатено',
   'Add Item(playground)': 'Додајте ставка',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'Променливи',
   '{count} items(playground)': '{count} елементи',
 
-  // fumadocs-openapi
+  // docs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'Додајте го ова во дозволените URI за пренасочување на вашата OAuth апликација.',
   'Authenticate using username and password.(OAuth dialog)':

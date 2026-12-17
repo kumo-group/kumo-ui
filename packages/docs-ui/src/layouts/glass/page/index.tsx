@@ -139,4 +139,4 @@ export function PageLastUpdate({
   );
 }
 
-export { MarkdownCopyButton, ViewOptionsPopover } from '@/layouts/shared/page-actions';
+export { MarkdownCopyButton, ViewOptionsPopover } from '@/layouts/docs-shared/page-actions';

@@ -2,4 +2,4 @@
 
 The React.js docs framework.
 
-[Read Documentation](https://fumadocs.dev/docs/ui)
+[Read Documentation](https://dev.kumose.cc/docs/ui)

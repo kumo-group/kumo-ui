@@ -24,7 +24,7 @@ export function createUIRegistry({
     'type-table': 'components/type-table.tsx',
     'ai/page-actions': {
       description: 'Common page actions',
-      entry: 'layouts/shared/page-actions.tsx',
+      entry: 'layouts/docs-shared/page-actions.tsx',
     },
     'layouts/docs': {
       unlisted: true,
@@ -63,7 +63,7 @@ export function createUIRegistry({
       'components/{banner,callout,card,codeblock,files,github-info,heading,image-zoom,inline-toc,steps,type-table}.tsx':
         { type: 'components' },
       'utils/{cn,merge-refs,urls,hotkey}.ts': { type: 'lib' },
-      'layouts/shared/page-actions.tsx': {
+      'layouts/docs-shared/page-actions.tsx': {
         type: 'components',
         target: '<dir>/ai/page-actions.tsx',
       },

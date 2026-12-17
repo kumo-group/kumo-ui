@@ -178,7 +178,7 @@ export function createContentStorageBuilder(loaderConfig: ResolvedLoaderConfig) 
 
   function makeStorage(locale: string | typeof EmptyLang, inherit?: ContentStorage) {
     const storage = new FileSystem(inherit) as ContentStorage;
-    // over the fallback language, the files shared by every language, then those of the language
+    // over the fallback language, the files docs-shared by every language, then those of the language
     for (const lang of ['$', locale] as const)
       for (const [storageKey, file] of fileMap.get(lang) ?? []) storage.write(storageKey, file);
 

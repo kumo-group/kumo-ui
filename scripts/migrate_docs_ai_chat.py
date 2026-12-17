@@ -15,7 +15,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/ai-chat"
 TARGET = ROOT / "packages/docs-ai-chat"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "@fumadocs/ai-chat"
+OLD_NAME = "docs-ai-chat"
 NEW_NAME = "docs-ai-chat"
 
 EXPECTED_FILES = {
@@ -87,9 +87,9 @@ def expected_content(relative: str, original: str) -> str:
         manifest["name"] = NEW_NAME
 
         dependency_mapping = {
-            "fumadocs-core": "docs-core",
-            "fumadocs-ui": "docs-ui",
-            "tsconfig": "docs-tsconfig",
+            "docs-core": "docs-core",
+            "docs-ui": "docs-ui",
+            "docs-tsconfig": "docs-tsconfig",
         }
 
         for section in (
@@ -109,7 +109,7 @@ def expected_content(relative: str, original: str) -> str:
     if relative == "tsconfig.json":
         config = json.loads(original)
 
-        if config.get("extends") != "tsconfig/react-library.json":
+        if config.get("extends") != "docs-tsconfig/react-library.json":
             fail(f"Unexpected TypeScript inheritance: {config.get('extends')}")
 
         config["extends"] = "docs-tsconfig/react-library.json"
@@ -129,8 +129,8 @@ def expected_content(relative: str, original: str) -> str:
         text = original
 
         for old, new in (
-            ("'fumadocs-core': null", "'docs-core': null"),
-            ("'fumadocs-ui': null", "'docs-ui': null"),
+            ("'docs-core': null", "'docs-core': null"),
+            ("'docs-ui': null", "'docs-ui': null"),
         ):
             if text.count(old) != 1:
                 fail(f"Unexpected registry reference count in {relative}: {old}")
@@ -143,16 +143,16 @@ def expected_content(relative: str, original: str) -> str:
 
         for old, new in (
             (
-                "../shared/compile-package-translations.ts",
-                "../../fumadocs-dev/packages/shared/compile-package-translations.ts",
+                "../docs-shared/compile-package-translations.ts",
+                "../../fumadocs-dev/packages/docs-shared/compile-package-translations.ts",
             ),
             (
-                "../shared/vendor-plugin.ts",
-                "../../fumadocs-dev/packages/shared/vendor-plugin.ts",
+                "../docs-shared/vendor-plugin.ts",
+                "../../fumadocs-dev/packages/docs-shared/vendor-plugin.ts",
             ),
         ):
             if text.count(old) != 1:
-                fail(f"Unexpected shared build helper reference in {relative}: {old}")
+                fail(f"Unexpected docs-shared build helper reference in {relative}: {old}")
             text = text.replace(old, new, 1)
 
         return text
@@ -160,12 +160,12 @@ def expected_content(relative: str, original: str) -> str:
     if relative in SOURCE_IMPORT_FILES:
         text = original
         text = replace_required(
-            text, "fumadocs-core/", "docs-core/", relative
+            text, "docs-core/", "docs-core/", relative
         )
 
         if relative in ("src/index.tsx", "src/markdown.tsx"):
             text = replace_required(
-                text, "fumadocs-ui/", "docs-ui/", relative
+                text, "docs-ui/", "docs-ui/", relative
             )
 
         return text
@@ -253,11 +253,11 @@ def migrate(expected: dict[str, str]) -> None:
         "peerDependencies",
     ):
         dependencies = manifest.get(section, {})
-        for old in ("fumadocs-core", "fumadocs-ui", "tsconfig"):
+        for old in ("docs-core", "docs-ui", "docs-tsconfig"):
             if old in dependencies:
                 fail(f"Old workspace dependency remains: {section}.{old}")
 
-    tsconfig = read_json(TARGET / "tsconfig.json")
+    docs-tsconfig = read_json(TARGET / "tsconfig.json")
     if tsconfig.get("extends") != "docs-tsconfig/react-library.json":
         fail("TypeScript inheritance verification failed")
 
@@ -273,15 +273,15 @@ def migrate(expected: dict[str, str]) -> None:
 
     for relative in SOURCE_IMPORT_FILES:
         content = (TARGET / relative).read_text(encoding="utf-8")
-        if "fumadocs-core/" in content:
+        if "docs-core/" in content:
             fail(f"Old core import remains: {relative}")
         if relative in ("src/index.tsx", "src/markdown.tsx"):
-            if "fumadocs-ui/" in content:
+            if "docs-ui/" in content:
                 fail(f"Old UI import remains: {relative}")
 
     tsdown = (TARGET / "tsdown.config.ts").read_text(encoding="utf-8")
-    if "../shared/" in tsdown:
-        fail("Old shared build helper path remains")
+    if "../docs-shared/" in tsdown:
+        fail("Old docs-shared build helper path remains")
 
     log("File inventory: PASS")
     log("Package identity: PASS")

@@ -7,7 +7,7 @@ import {
   getDefaultExport,
   getProperty,
   type SourceFile,
-} from '@/codemod/shared';
+} from '@/codemod/docs-shared';
 
 /**
  * filter items in a specific array initializer in the prerender function

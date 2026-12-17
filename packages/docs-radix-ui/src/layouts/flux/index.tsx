@@ -9,14 +9,14 @@ import {
   type GetLayoutTabsOptions,
   type LayoutTab,
   useLinkItems,
-} from '@/layouts/shared';
+} from '@/layouts/docs-shared';
 import { TreeContextProvider } from '@/contexts/tree';
 import { type ComponentProps, createContext, type FC, type ReactNode, use, useMemo } from 'react';
 import { cn } from '@/utils/cn';
 import { TabDropdown, type TabDropdownProps } from './slots/tab-dropdown';
 import { buttonVariants } from '@/components/ui/button';
 import { Languages } from 'lucide-react';
-import { LinkItem, type LinkItemType } from '@/layouts/shared';
+import { LinkItem, type LinkItemType } from '@/layouts/docs-shared';
 import { RemoveScroll } from 'react-remove-scroll';
 import { useSearchContext } from '@/contexts/search';
 import {

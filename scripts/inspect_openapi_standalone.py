@@ -31,7 +31,7 @@ EXPECTED_FILES = {
 PACKAGE_PATTERN = re.compile(
     r"(?<![A-Za-z0-9_.-])"
     r"(@fumadocs/[A-Za-z0-9_-]+|@fumari/[A-Za-z0-9_-]+|"
-    r"fumadocs-[A-Za-z0-9_-]+|tsconfig)"
+    r"fumadocs-[A-Za-z0-9_-]+|docs-tsconfig)"
     r"(?![A-Za-z0-9_.-])"
 )
 
@@ -53,7 +53,7 @@ def main():
     LOG.write_text("", encoding="utf-8")
 
     emit("=" * 80)
-    emit("Inspection: @fumadocs/openapi-standalone -> docs-openapi-standalone")
+    emit("Inspection: docs-openapi-standalone -> docs-openapi-standalone")
     emit(f"Time: {datetime.now().astimezone().isoformat(timespec='seconds')}")
     emit(f"Repository: {ROOT}")
     emit(f"Source: {SOURCE}")
@@ -103,9 +103,9 @@ def main():
     emit(json.dumps(manifest, ensure_ascii=False, indent=2))
 
     section("tsconfig.json")
-    tsconfig = SOURCE / "tsconfig.json"
+    docs-tsconfig = SOURCE / "tsconfig.json"
     if tsconfig.exists():
-        emit(read_text(tsconfig))
+        emit(read_text(docs-tsconfig))
     else:
         emit("MISSING")
 
@@ -166,7 +166,7 @@ def main():
                 name.startswith("@fumadocs/")
                 or name.startswith("@fumari/")
                 or name.startswith("fumadocs-")
-                or name == "tsconfig"
+                or name == "docs-tsconfig"
             ):
                 emit(f"{key}: {name} = {version}")
 

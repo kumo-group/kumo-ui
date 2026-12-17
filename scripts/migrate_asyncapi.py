@@ -15,7 +15,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/asyncapi"
 TARGET = ROOT / "packages/docs-asyncapi"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "@fumadocs/asyncapi"
+OLD_NAME = "docs-asyncapi"
 NEW_NAME = "docs-asyncapi"
 
 EXPECTED_FILES = set("""
@@ -110,24 +110,24 @@ vitest.config.ts
 """.split())
 
 DEPENDENCY_RENAMES = {
-    "@fumadocs/json-schema": "docs-json-schema",
-    "@fumari/stf": "docs-stf",
-    "fumadocs-core": "docs-core",
-    "fumadocs-ui": "docs-ui",
-    "shared-api": "docs-shared-api",
-    "tsconfig": "docs-tsconfig",
+    "docs-json-schema": "docs-json-schema",
+    "docs-stf": "docs-stf",
+    "docs-core": "docs-core",
+    "docs-ui": "docs-ui",
+    "docs-shared-api": "docs-shared-api",
+    "docs-tsconfig": "docs-tsconfig",
 }
 
 SOURCE_RENAMES = {
-    "@fumadocs/json-schema": "docs-json-schema",
-    "@fumari/stf": "docs-stf",
-    "fumadocs-core": "docs-core",
-    "fumadocs-ui": "docs-ui",
-    "shared-api": "docs-shared-api",
+    "docs-json-schema": "docs-json-schema",
+    "docs-stf": "docs-stf",
+    "docs-core": "docs-core",
+    "docs-ui": "docs-ui",
+    "docs-shared-api": "docs-shared-api",
 }
 
 CONFIG_RENAMES = {
-    "../shared/": "../docs-shared/",
+    "../docs-shared/": "../docs-shared/",
 }
 
 
@@ -200,9 +200,9 @@ def expected_manifest(source_data: dict) -> dict:
 def expected_tsconfig(source_data: dict) -> dict:
     data = json.loads(json.dumps(source_data))
 
-    if data.get("extends") != "tsconfig/react-library.json":
+    if data.get("extends") != "docs-tsconfig/react-library.json":
         fail(
-            "Unexpected tsconfig extends: "
+            "Unexpected docs-tsconfig extends: "
             f"{data.get('extends')!r}"
         )
 

@@ -1,4 +1,4 @@
-import { addElements, find, getProperty, type SourceFile } from './shared';
+import { addElements, find, getProperty, type SourceFile } from './docs-shared';
 
 /**
  * Add patterns to the `matcher` of `export const config` in a Next.js proxy (middleware) file

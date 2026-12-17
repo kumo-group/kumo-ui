@@ -2,7 +2,7 @@ import { Scanner } from '@tailwindcss/oxide';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { defineConfig } from 'tsdown';
-import { vendorPlugin } from '../../fumadocs-dev/packages/shared/vendor-plugin.ts';
+import { vendorPlugin } from '../../fumadocs-dev/packages/docs-shared/vendor-plugin.ts';
 
 export default defineConfig({
   plugins: [vendorPlugin()],

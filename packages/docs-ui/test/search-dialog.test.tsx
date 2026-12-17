@@ -6,7 +6,7 @@ import { createRoot } from 'react-dom/client';
 import { FrameworkProvider } from 'docs-core/framework';
 import * as base from '../src/components/dialog/search';
 import { SearchProvider, useSearchContext } from '../src/contexts/search';
-import { FullSearchTrigger, SearchTrigger } from '../src/layouts/shared/slots/search-trigger';
+import { FullSearchTrigger, SearchTrigger } from '../src/layouts/docs-shared/slots/search-trigger';
 
 function SearchDialog(props: Omit<ComponentProps<typeof base.SearchDialog>, 'dialogHandle'>) {
   return <base.SearchDialog {...props} dialogHandle={useSearchContext().dialogHandle} />;

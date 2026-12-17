@@ -1,11 +1,11 @@
-import type { BaseLayoutProps } from 'docs-ui/layouts/shared';
+import type { BaseLayoutProps } from 'docs-ui/layouts/docs-shared';
 import z from 'zod';
 
 type Awaitable<T> = T | Promise<T>;
 
 export const layoutConfigSchema = z.object({
   /**
-   * the shared options for layouts.
+   * the docs-shared options for layouts.
    */
   base: z
     .custom<() => Awaitable<BaseLayoutProps>>()

@@ -518,7 +518,7 @@ export const search: Feature<{ provider: SearchProvider }> = {
       if (searchRoute) await ctx.write(searchRoute, provider.searchRoute[framework]);
       else
         ctx.note(
-          'Create the search route with `createMixedbreadSearchAPI`, see https://fumadocs.dev/docs/headless/search/mixedbread.',
+          'Create the search route with `createMixedbreadSearchAPI`, see https://dev.kumose.cc/docs/headless/search/mixedbread.',
         );
     } else if (searchRoute) {
       await removeDefaultSearch(ctx, searchRoute);
@@ -560,7 +560,7 @@ export const search: Feature<{ provider: SearchProvider }> = {
     for (const key of provider.publicEnv) ctx.env(env.prefix + key, '');
     for (const key of provider.privateEnv) ctx.env(key, '');
     ctx.note(
-      `Fill the ${provider.label} keys in \`.env.local\`, the search index is synced after each build.\nSee https://fumadocs.dev/docs/headless/search/${name}.`,
+      `Fill the ${provider.label} keys in \`.env.local\`, the search index is synced after each build.\nSee https://dev.kumose.cc/docs/headless/search/${name}.`,
     );
   },
 };

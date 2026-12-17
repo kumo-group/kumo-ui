@@ -1,6 +1,6 @@
 import type { TranslationPreset } from 'docs-core/i18n';
 import type { Translations as UITranslations } from 'docs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
+import type { Translations as OpenAPITranslations } from 'docs-openapi/i18n';
 import type { Translations as AsyncAPITranslations } from 'docs-asyncapi/i18n';
 import type { Translations as GraphQLTranslations } from 'docs-graphql/i18n';
 import type { Translations as StoryTranslations } from 'docs-story/i18n';
@@ -88,7 +88,7 @@ const translations = {
   'slide(image zoom)(aria-roledescription)': 'காட்சித்தாள்',
   '{index} of {total}(image zoom)': '{total} இல் {index}',
 
-  // shared API components
+  // docs-shared API components
   '1 item(playground)': '1 உருப்படி',
   'Accepted(playground status info)': 'ஏற்கப்பட்டது',
   'Add Item(playground)': 'உருப்படியைச் சேருங்கள்',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'மாறிகள்',
   '{count} items(playground)': '{count} உருப்படிகள்',
 
-  // fumadocs-openapi
+  // docs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'உங்கள் OAuth பயன்பாட்டின் அனுமதிக்கப்பட்ட திசைமாற்று URI-களில் இதைச் சேருங்கள்.',
   'Authenticate using username and password.(OAuth dialog)':

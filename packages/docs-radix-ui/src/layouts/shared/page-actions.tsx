@@ -11,7 +11,7 @@ import { useTranslations } from '@fuma-translate/react';
 const cache = new Map<string, string>();
 
 /**
- * see https://fumadocs.dev/docs/integrations/llms#page-actions to customize.
+ * see https://dev.kumose.cc/docs/integrations/llms#page-actions to customize.
  */
 export function MarkdownCopyButton({
   markdownUrl: _markdownUrl,
@@ -69,7 +69,7 @@ export function MarkdownCopyButton({
 }
 
 /**
- * see https://fumadocs.dev/docs/integrations/llms#page-actions to customize.
+ * see https://dev.kumose.cc/docs/integrations/llms#page-actions to customize.
  */
 export function ViewOptionsPopover({
   markdownUrl,

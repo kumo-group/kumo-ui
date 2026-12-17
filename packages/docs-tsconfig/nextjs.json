@@ -1,5 +1,5 @@
 {
-  "$schema": "https://json.schemastore.org/tsconfig",
+  "$schema": "https://json.schemastore.org/docs-tsconfig",
   "display": "Next.js",
   "extends": "./base.json",
   "compilerOptions": {

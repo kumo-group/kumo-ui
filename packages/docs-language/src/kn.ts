@@ -1,6 +1,6 @@
 import type { TranslationPreset } from 'docs-core/i18n';
 import type { Translations as UITranslations } from 'docs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
+import type { Translations as OpenAPITranslations } from 'docs-openapi/i18n';
 import type { Translations as AsyncAPITranslations } from 'docs-asyncapi/i18n';
 import type { Translations as GraphQLTranslations } from 'docs-graphql/i18n';
 import type { Translations as StoryTranslations } from 'docs-story/i18n';
@@ -88,7 +88,7 @@ const translations = {
   'slide(image zoom)(aria-roledescription)': 'ಸ್ಲೈಡ್',
   '{index} of {total}(image zoom)': '{total} ರಲ್ಲಿ {index}',
 
-  // shared API components
+  // docs-shared API components
   '1 item(playground)': '1 ಅಂಶ',
   'Accepted(playground status info)': 'ಸ್ವೀಕರಿಸಲಾಗಿದೆ',
   'Add Item(playground)': 'ಅಂಶ ಸೇರಿಸಿ',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'ಚರಗಳು',
   '{count} items(playground)': '{count} ಅಂಶಗಳು',
 
-  // fumadocs-openapi
+  // docs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'ನಿಮ್ಮ OAuth ಅಪ್ಲಿಕೇಶನ್‌ನ ಅನುಮತಿಸಲಾದ ಮರುನಿರ್ದೇಶನ URI ಗಳಿಗೆ ಇದನ್ನು ಸೇರಿಸಿ.',
   'Authenticate using username and password.(OAuth dialog)':

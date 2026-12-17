@@ -364,7 +364,7 @@ describe('Merge object schemas', () => {
       }),
     ).toEqual({ type: 'string' });
 
-    // two overlapping type arrays keep the shared member
+    // two overlapping type arrays keep the docs-shared member
     expect(
       mergeAllOf({
         allOf: [{ type: ['string', 'null'] }, { type: ['string', 'number'] }],

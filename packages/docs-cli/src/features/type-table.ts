@@ -4,7 +4,7 @@ import { docs } from './docs';
 import { addMdxComponents, addMdxPlugin, mdxOptionsInclude, requiresMdxConfig } from './utils';
 
 const generator = `const generator = createGenerator({
-  cache: createFileSystemGeneratorCache('.cache/fumadocs-typescript'),
+  cache: createFileSystemGeneratorCache('.cache/docs-typescript'),
 });`;
 
 export const typeTable: Feature = {
@@ -19,13 +19,13 @@ export const typeTable: Feature = {
     const named = ['createGenerator', 'createFileSystemGeneratorCache'];
     const imports: ImportSpec[] = satteri
       ? [
-          { from: 'fumadocs-typescript', named },
-          { from: '@fumadocs/satteri/remark-auto-type-table', named: ['remarkAutoTypeTable'] },
+          { from: 'docs-typescript', named },
+          { from: 'docs-satteri/remark-auto-type-table', named: ['remarkAutoTypeTable'] },
         ]
-      : [{ from: 'fumadocs-typescript', named: ['remarkAutoTypeTable', ...named] }];
+      : [{ from: 'docs-typescript', named: ['remarkAutoTypeTable', ...named] }];
 
-    ctx.addDependencies({ 'fumadocs-typescript': null });
-    if (satteri) ctx.addDependencies({ '@fumadocs/satteri': null });
+    ctx.addDependencies({ 'docs-typescript': null });
+    if (satteri) ctx.addDependencies({ 'docs-satteri': null });
     await addMdxPlugin(ctx, [satteri ? 'mdastPlugins' : 'remarkPlugins'], {
       name: 'remarkAutoTypeTable',
       call: satteri ? 'remarkAutoTypeTable({ generator })' : '[remarkAutoTypeTable, { generator }]',

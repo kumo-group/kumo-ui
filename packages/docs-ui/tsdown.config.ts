@@ -64,7 +64,7 @@ export async function compileInline() {
       },
       {
         base: path.resolve('src'),
-        pattern: 'layouts/shared/**/*.{ts,tsx}',
+        pattern: 'layouts/docs-shared/**/*.{ts,tsx}',
         negated: false,
       },
       {

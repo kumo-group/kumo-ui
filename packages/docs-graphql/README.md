@@ -1,6 +1,6 @@
 # Fumadocs GraphQL
 
-Generate API reference docs from GraphQL schemas for [Fumadocs](https://fumadocs.dev), with an interactive playground.
+Generate API reference docs from GraphQL schemas for [Fumadocs](https://dev.kumose.cc), with an interactive playground.
 
 ```bash
 npm i docs-graphql graphql
@@ -110,4 +110,4 @@ Pass options to `staticSource()` to control the generated pages:
 - `playground`: interactive playground shown on operation pages — `url` (GraphQL endpoint, operations are sent over HTTP POST), `fetcher` (replace the default fetcher, e.g. to proxy requests), or `render` (replace the playground UI).
 - `shikiOptions`, `components`, and `content`/`schemaUI` render slots for deeper customisation.
 
-See [Fumadocs docs](https://fumadocs.dev) for more.
+See [Fumadocs docs](https://dev.kumose.cc) for more.

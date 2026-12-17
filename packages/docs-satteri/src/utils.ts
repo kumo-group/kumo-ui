@@ -117,7 +117,7 @@ type CodeNode = PositionedNode & {
   value?: unknown;
 };
 
-/** the shared code output, on the stringifier of Sätteri */
+/** the docs-shared code output, on the stringifier of Sätteri */
 export function createCodeOutput(
   ctx: MdastVisitorContext,
   options: Pick<CodeOutputOptions<CodeNode>, 'target' | 'isStatic' | 'keep'>,

@@ -3,7 +3,7 @@ import { getSource } from '@/lib/source';
 import type { DocsLayoutProps } from 'docs-ui/layouts/docs';
 import type { HomeLayoutProps } from 'docs-ui/layouts/home';
 import { FumadocsLogo } from '@/components/logo';
-import type { BaseLayoutProps } from 'docs-ui/layouts/shared';
+import type { BaseLayoutProps } from 'docs-ui/layouts/docs-shared';
 import { getConfigRuntime } from '@/config/load-runtime';
 
 export function layoutConfig(config: ParsedAppConfig) {

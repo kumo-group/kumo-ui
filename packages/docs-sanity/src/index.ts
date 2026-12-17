@@ -16,7 +16,7 @@ interface BaseSanityOptions<Doc extends BaseDoc> {
   /** document name for docs pages */
   docType: string;
 
-  /** generate [virtual file path](https://fumadocs.dev/docs/headless/source-api/source#static-source) from document */
+  /** generate [virtual file path](https://dev.kumose.cc/docs/headless/source-api/source#static-source) from document */
   generatePath?: (doc: ShallowDoc<Doc>) => string;
 
   /** base directory for the virutal file paths */

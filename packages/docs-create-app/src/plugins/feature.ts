@@ -14,7 +14,7 @@ export function feature<O extends object>(feature: Feature<O>, options: O): Temp
 
       await runFeature(feature, options, {
         project,
-        connector: new HttpRegistryConnector('https://fumadocs.dev/registry'),
+        connector: new HttpRegistryConnector('https://dev.kumose.cc/registry'),
         versions: depVersions,
         io: { log: this.log, installDependencies: false, confirmOverwrite: async () => true },
       });

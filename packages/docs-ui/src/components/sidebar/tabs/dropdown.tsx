@@ -6,7 +6,7 @@ import { usePathname } from 'docs-core/framework';
 import { cn } from '@/utils/cn';
 import { useSidebar } from '@/components/sidebar/base';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { isLayoutTabActive, type LayoutTab } from '@/layouts/shared';
+import { isLayoutTabActive, type LayoutTab } from '@/layouts/docs-shared';
 import { useTabsGroups, useTreePath } from '@/contexts/tree';
 
 export type SidebarTabWithProps = LayoutTab;

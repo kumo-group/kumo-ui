@@ -13,10 +13,10 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
-    "@fumadocs/astro": "workspace:*",
+    "docs-astro": "workspace:*",
     "astro": "^7.4.14",
-    "fumadocs-core": "workspace:*",
-    "fumadocs-ui": "workspace:*",
+    "docs-core": "workspace:*",
+    "docs-ui": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sharp": "^0.35.6",

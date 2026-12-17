@@ -47,7 +47,7 @@ export interface PlaygroundClientOptions extends PlaygroundOptions {
    * `ctx.renderDefault(schema)` renders the default input with another schema, like an `enum` of values loaded at runtime.
    *
    * for updating values, use:
-   * - the `Custom.useController()` from `fumadocs-openapi/ui/playground/client`.
+   * - the `Custom.useController()` from `docs-openapi/ui/playground/client`.
    *
    * Recommended types packages: `json-schema-typed`.
    */

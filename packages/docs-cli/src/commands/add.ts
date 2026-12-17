@@ -1,7 +1,7 @@
 import { autocompleteMultiselect, outro, spinner, type Option } from '@clack/prompts';
 import { canPrompt, isCancel } from '@/utils/prompt';
 import { styleText } from 'node:util';
-import { UIRegistries } from '@/commands/shared';
+import { UIRegistries } from '@/commands/docs-shared';
 import type { RegistryConnector } from 'fuma-cli/registry/connector';
 import type { InstallTarget } from 'fuma-cli/registry/installer';
 import type { ManifestComponent } from 'fuma-cli/registry/schema';

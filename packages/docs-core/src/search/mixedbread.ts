@@ -1,6 +1,6 @@
 import type { SortedResult } from '@/search';
 import type Mixedbread from '@mixedbread/sdk';
-import type { SearchFilterCondition } from '@mixedbread/sdk/resources/shared';
+import type { SearchFilterCondition } from '@mixedbread/sdk/resources/docs-shared';
 import type { ScoredTextInputChunk } from '@mixedbread/sdk/resources/stores';
 import { createEndpoint } from '@/search/server/endpoint';
 import type { SearchAPI } from '@/search/server';

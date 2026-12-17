@@ -18,7 +18,7 @@ import { createPageTreeRenderer } from '@/components/sidebar/page-tree';
 import { createLinkItemRenderer } from '@/components/sidebar/link-item';
 import { buttonVariants } from '@/components/ui/button';
 import { useTabsGroups, useTreePath } from '@/contexts/tree';
-import { isLayoutTabActive, type LayoutTab, LinkItem } from '@/layouts/shared';
+import { isLayoutTabActive, type LayoutTab, LinkItem } from '@/layouts/docs-shared';
 import { cn } from '@/utils/cn';
 import { useSpaciousLayout } from '..';
 

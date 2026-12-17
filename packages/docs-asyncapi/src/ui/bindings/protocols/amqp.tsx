@@ -4,7 +4,7 @@ import type {
   AmqpMessageBinding,
   AmqpOperationBinding,
 } from '@/types/asyncapi-3';
-import { CodeRow, createBinding, Fields, GroupRow, ValueRow } from '../shared';
+import { CodeRow, createBinding, Fields, GroupRow, ValueRow } from '../docs-shared';
 
 function formatAmqpIs(value?: string) {
   if (value === 'queue') return 'Queue';

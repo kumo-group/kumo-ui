@@ -1,6 +1,6 @@
 'use client';
 import type { SolaceOperationBinding, SolaceServerBinding } from '@/types/asyncapi-3';
-import { CodeRow, createBinding, Fields, GroupRow, SchemaRow, ValueRow } from '../shared';
+import { CodeRow, createBinding, Fields, GroupRow, SchemaRow, ValueRow } from '../docs-shared';
 
 function formatDeliveryMode(value?: string) {
   if (value === 'direct') return 'Direct';

@@ -14,7 +14,7 @@ SKIP = {
 }
 
 PATTERNS = [
-    ("旧包名", re.compile(r"fumadocs-core|@fumadocs/|@fumari/")),
+    ("旧包名", re.compile(r"docs-core|@fumadocs/|@fumari/")),
     ("旧命名空间", re.compile(r"fumadocs|fumari")),
 ]
 

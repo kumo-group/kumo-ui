@@ -59,11 +59,11 @@ EXPECTED_FILES = {
 }
 
 PACKAGE_MAP = {
-    "fumadocs-preview": "docs-preview",
-    "@fumadocs/ai-chat": "docs-ai-chat",
-    "@fumadocs/vite": "docs-vite",
-    "fumadocs-core": "docs-core",
-    "fumadocs-ui": "docs-ui",
+    "docs-preview": "docs-preview",
+    "docs-ai-chat": "docs-ai-chat",
+    "docs-vite": "docs-vite",
+    "docs-core": "docs-core",
+    "docs-ui": "docs-ui",
 }
 
 TEXT_EXTENSIONS = {
@@ -268,7 +268,7 @@ def verify_manifest():
 
 
 def verify_config():
-    # This package intentionally has no shared tsconfig dependency.
+    # This package intentionally has no docs-shared docs-tsconfig dependency.
     config = load_json(TARGET / "tsconfig.json")
 
     if config.get("compilerOptions", {}).get("paths") != {
@@ -311,17 +311,17 @@ def verify_old_references():
 
 
 def verify_unmigrated_language_reference():
-    # @fumadocs/language belongs to migration item 41.
+    # docs-language belongs to migration item 41.
     # It must not be renamed as part of this package migration.
     changelog = (TARGET / "CHANGELOG.md").read_text(encoding="utf-8")
 
-    if "@fumadocs/language" not in changelog:
+    if "docs-language" not in changelog:
         raise RuntimeError(
-            "Expected unmigrated @fumadocs/language reference "
+            "Expected unmigrated docs-language reference "
             "was unexpectedly changed or removed"
         )
 
-    log("Future package reference @fumadocs/language preserved PASS")
+    log("Future package reference docs-language preserved PASS")
 
 
 def verify_upstream_unchanged(snapshot):
@@ -373,7 +373,7 @@ def main():
     LOG.write_text("", encoding="utf-8")
 
     log("=" * 80)
-    log("Migration: fumadocs-preview -> docs-preview")
+    log("Migration: docs-preview -> docs-preview")
     log(f"Started: {datetime.now().astimezone().isoformat(timespec='seconds')}")
     log(f"Repository: {ROOT}")
     log(f"Source: {SOURCE}")
@@ -419,7 +419,7 @@ def main():
         update_lockfile()
 
         section("MIGRATION SUCCESS")
-        log("SUCCESS: fumadocs-preview -> docs-preview")
+        log("SUCCESS: docs-preview -> docs-preview")
         return 0
 
     except Exception as exc:

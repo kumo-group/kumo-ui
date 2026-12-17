@@ -14,7 +14,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/core"
 TARGET = ROOT / "packages/docs-core"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "fumadocs-core"
+OLD_NAME = "docs-core"
 NEW_NAME = "docs-core"
 
 ALLOWED_CHANGES = {
@@ -85,9 +85,9 @@ def migrate():
     manifest["name"] = NEW_NAME
 
     dependency_mapping = {
-        "@fumari/image-size": "docs-image-size",
-        "@fumari/oxc-wasm": "docs-oxc-wasm",
-        "tsconfig": "docs-tsconfig",
+        "docs-image-size": "docs-image-size",
+        "docs-oxc-wasm": "docs-oxc-wasm",
+        "docs-tsconfig": "docs-tsconfig",
     }
 
     for section in (
@@ -109,15 +109,15 @@ def migrate():
     log("[3/4] Updating TypeScript inheritance and README")
 
     tsconfig_path = TARGET / "tsconfig.json"
-    tsconfig = read_json(tsconfig_path)
+    docs-tsconfig = read_json(tsconfig_path)
 
-    if tsconfig.get("extends") != "tsconfig/react-library.json":
+    if tsconfig.get("extends") != "docs-tsconfig/react-library.json":
         raise RuntimeError(
             f"Unexpected TypeScript inheritance: {tsconfig.get('extends')}"
         )
 
-    tsconfig["extends"] = "docs-tsconfig/react-library.json"
-    write_json(tsconfig_path, tsconfig)
+    docs-tsconfig["extends"] = "docs-tsconfig/react-library.json"
+    write_json(tsconfig_path, docs-tsconfig)
 
     readme_path = TARGET / "README.md"
     readme = readme_path.read_text(encoding="utf-8")
@@ -169,9 +169,9 @@ def verify():
     expected["name"] = NEW_NAME
 
     dependency_mapping = {
-        "@fumari/image-size": "docs-image-size",
-        "@fumari/oxc-wasm": "docs-oxc-wasm",
-        "tsconfig": "docs-tsconfig",
+        "docs-image-size": "docs-image-size",
+        "docs-oxc-wasm": "docs-oxc-wasm",
+        "docs-tsconfig": "docs-tsconfig",
     }
 
     for section in (
@@ -189,7 +189,7 @@ def verify():
             "Package manifest differs beyond approved changes"
         )
 
-    tsconfig = read_json(TARGET / "tsconfig.json")
+    docs-tsconfig = read_json(TARGET / "tsconfig.json")
     if tsconfig.get("extends") != "docs-tsconfig/react-library.json":
         raise RuntimeError("TypeScript inheritance mismatch")
 
@@ -224,7 +224,7 @@ def verify():
 
 def main():
     log()
-    log("Migration: fumadocs-core -> docs-core")
+    log("Migration: docs-core -> docs-core")
     log(f"Started: {datetime.now().astimezone().isoformat()}")
     log(f"Repository: {ROOT}")
 

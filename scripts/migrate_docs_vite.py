@@ -14,7 +14,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/vite"
 TARGET = ROOT / "packages/docs-vite"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "@fumadocs/vite"
+OLD_NAME = "docs-vite"
 NEW_NAME = "docs-vite"
 
 ALLOWED_CHANGES = {
@@ -99,22 +99,22 @@ def migrate():
         "peerDependencies",
     ):
         dependencies = manifest.get(section, {})
-        if "tsconfig" in dependencies:
-            dependencies["docs-tsconfig"] = dependencies.pop("tsconfig")
+        if "docs-tsconfig" in dependencies:
+            dependencies["docs-tsconfig"] = dependencies.pop("docs-tsconfig")
 
     write_json(manifest_path, manifest)
 
     log("[3/5] Updating TypeScript inheritance")
     tsconfig_path = TARGET / "tsconfig.json"
-    tsconfig = read_json(tsconfig_path)
+    docs-tsconfig = read_json(tsconfig_path)
 
-    if tsconfig.get("extends") != "tsconfig/react-library.json":
+    if tsconfig.get("extends") != "docs-tsconfig/react-library.json":
         raise RuntimeError(
             f"Unexpected TypeScript inheritance: {tsconfig.get('extends')}"
         )
 
-    tsconfig["extends"] = "docs-tsconfig/react-library.json"
-    write_json(tsconfig_path, tsconfig)
+    docs-tsconfig["extends"] = "docs-tsconfig/react-library.json"
+    write_json(tsconfig_path, docs-tsconfig)
 
     log("[4/5] Updating framework package detection")
     index_path = TARGET / "src/index.ts"
@@ -179,15 +179,15 @@ def verify():
         "peerDependencies",
     ):
         dependencies = dict(expected_manifest.get(section, {}))
-        if "tsconfig" in dependencies:
-            dependencies["docs-tsconfig"] = dependencies.pop("tsconfig")
+        if "docs-tsconfig" in dependencies:
+            dependencies["docs-tsconfig"] = dependencies.pop("docs-tsconfig")
         if section in expected_manifest:
             expected_manifest[section] = dependencies
 
     if manifest != expected_manifest:
         raise RuntimeError("Package manifest differs beyond approved changes")
 
-    tsconfig = read_json(TARGET / "tsconfig.json")
+    docs-tsconfig = read_json(TARGET / "tsconfig.json")
     if tsconfig.get("extends") != "docs-tsconfig/react-library.json":
         raise RuntimeError("TypeScript inheritance mismatch")
 
@@ -225,7 +225,7 @@ def verify():
 
 def main():
     log()
-    log("Migration: @fumadocs/vite -> docs-vite")
+    log("Migration: docs-vite -> docs-vite")
     log(f"Started: {datetime.now().astimezone().isoformat()}")
     log(f"Repository: {ROOT}")
 

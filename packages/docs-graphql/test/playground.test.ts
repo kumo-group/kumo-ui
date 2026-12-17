@@ -11,10 +11,10 @@ import {
 } from 'graphql';
 import { createElement as h } from 'react';
 import { renderToString } from 'react-dom/server';
-import { type JsonSchema, sample, stringify } from '@fumadocs/json-schema';
+import { type JsonSchema, sample, stringify } from 'docs-json-schema';
 import { StfProvider, useStf } from 'docs-stf';
-import { FieldRows } from 'shared-api/components/playground/fields';
-import { SchemaProvider } from 'shared-api/components/playground/schema';
+import { FieldRows } from 'docs-shared-api/components/playground/fields';
+import { SchemaProvider } from 'docs-shared-api/components/playground/schema';
 import { buildSchemaFromSDL } from '@/utils/build-schema';
 import { executeGraphQL } from '@/playground/fetcher';
 import { inputTypeToJsonSchema } from '@/playground/json-schema';
@@ -373,7 +373,7 @@ describe('inputTypeToJsonSchema', () => {
     expect(stringify(order.properties!._and, { alias: true })).toBe('array<order_bool_exp>');
     expect(sample(order, { skipNonRequired: true })).toEqual({});
 
-    // the shared form opens one level at a time
+    // the docs-shared form opens one level at a time
     function Form() {
       const stf = useStf({ defaultValues: { where: {} } });
 

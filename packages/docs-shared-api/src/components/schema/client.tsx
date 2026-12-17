@@ -388,7 +388,7 @@ function Breadcrumbs({
   return (
     // margins instead of paddings, so `clientWidth` is the space of crumbs
     <div className="relative ms-1.5 me-1 flex h-9 min-w-0 flex-1 items-center font-mono text-[0.8125rem]">
-      {/* space is shared equally, so only the crumbs longer than their share truncate */}
+      {/* space is docs-shared equally, so only the crumbs longer than their share truncate */}
       <ol className="grid min-w-0 auto-cols-[minmax(0,max-content)] grid-flow-col items-center">
         {crumbs}
       </ol>

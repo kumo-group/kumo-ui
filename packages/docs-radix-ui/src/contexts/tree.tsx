@@ -3,7 +3,7 @@ import * as PageTree from 'docs-core/page-tree';
 import { usePathname } from 'docs-core/framework';
 import { type ReactNode, useMemo, useRef, createContext, use } from 'react';
 import { searchPath } from 'docs-core/breadcrumb';
-import type { LayoutTab } from '@/layouts/shared';
+import type { LayoutTab } from '@/layouts/docs-shared';
 
 type MakeRequired<O, K extends keyof O> = Omit<O, K> & Pick<Required<O>, K>;
 

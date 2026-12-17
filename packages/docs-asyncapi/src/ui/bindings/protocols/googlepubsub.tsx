@@ -1,6 +1,6 @@
 'use client';
 import type { GooglepubsubChannelBinding, GooglepubsubMessageBinding } from '@/types/asyncapi-3';
-import { CodeRow, createBinding, Fields, GroupRow, TagsRow, ValueRow } from '../shared';
+import { CodeRow, createBinding, Fields, GroupRow, TagsRow, ValueRow } from '../docs-shared';
 
 function GooglepubsubChannelBinding({ binding }: { binding: GooglepubsubChannelBinding }) {
   const { schemaSettings } = binding;

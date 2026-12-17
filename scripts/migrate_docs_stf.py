@@ -13,7 +13,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/stf"
 TARGET = ROOT / "packages/docs-stf"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "@fumari/stf"
+OLD_NAME = "docs-stf"
 NEW_NAME = "docs-stf"
 
 ALLOWED_CHANGES = {
@@ -88,23 +88,23 @@ def migrate():
         "peerDependencies",
     ):
         dependencies = manifest.get(section, {})
-        if "tsconfig" in dependencies:
-            dependencies["docs-tsconfig"] = dependencies.pop("tsconfig")
+        if "docs-tsconfig" in dependencies:
+            dependencies["docs-tsconfig"] = dependencies.pop("docs-tsconfig")
 
     write_json(manifest_path, manifest)
 
     log("[3/4] Updating TypeScript inheritance")
     tsconfig_path = TARGET / "tsconfig.json"
-    tsconfig = read_json(tsconfig_path)
+    docs-tsconfig = read_json(tsconfig_path)
 
-    expected_extends = "tsconfig/react-library.json"
+    expected_extends = "docs-tsconfig/react-library.json"
     if tsconfig.get("extends") != expected_extends:
         raise RuntimeError(
-            f"Unexpected tsconfig inheritance: {tsconfig.get('extends')}"
+            f"Unexpected docs-tsconfig inheritance: {tsconfig.get('extends')}"
         )
 
-    tsconfig["extends"] = "docs-tsconfig/react-library.json"
-    write_json(tsconfig_path, tsconfig)
+    docs-tsconfig["extends"] = "docs-tsconfig/react-library.json"
+    write_json(tsconfig_path, docs-tsconfig)
 
 
 def verify():
@@ -144,13 +144,13 @@ def verify():
         "peerDependencies",
     ):
         expected = dict(source_manifest.get(section, {}))
-        if "tsconfig" in expected:
-            expected["docs-tsconfig"] = expected.pop("tsconfig")
+        if "docs-tsconfig" in expected:
+            expected["docs-tsconfig"] = expected.pop("docs-tsconfig")
 
         if manifest.get(section, {}) != expected:
             raise RuntimeError(f"{section} mismatch")
 
-    tsconfig = read_json(TARGET / "tsconfig.json")
+    docs-tsconfig = read_json(TARGET / "tsconfig.json")
     if tsconfig.get("extends") != "docs-tsconfig/react-library.json":
         raise RuntimeError("TypeScript inheritance mismatch")
 
@@ -166,7 +166,7 @@ def verify():
 
 def main():
     log()
-    log("Migration: @fumari/stf -> docs-stf")
+    log("Migration: docs-stf -> docs-stf")
     log(f"Started: {datetime.now().astimezone().isoformat()}")
     log(f"Repository: {ROOT}")
 

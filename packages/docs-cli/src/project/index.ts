@@ -3,7 +3,7 @@ import path from 'node:path';
 import { detectFramework, detectPackageManager } from 'fuma-cli/detect';
 import { isFumapress, type LoadedConfig } from '@/config';
 import { exists } from '@/utils/fs';
-import { find, parseSourceFile } from '@/codemod/shared';
+import { find, parseSourceFile } from '@/codemod/docs-shared';
 
 export type PackageManager = NonNullable<Awaited<ReturnType<typeof detectPackageManager>>>['name'];
 
@@ -205,8 +205,8 @@ async function detectSource(
   // e.g. `baseUrl: docsRoute` from `lib/shared.ts`
   const ref = /baseUrl:\s*(\w+)/.exec(source)?.[1];
   if (!baseUrl && ref) {
-    const shared = (await read(path.join(baseDir, 'lib/shared.ts'))) ?? '';
-    baseUrl = new RegExp(`${ref}\\s*=\\s*['"]([^'"]*)['"]`).exec(shared)?.[1];
+    const docs-shared = (await read(path.join(baseDir, 'lib/shared.ts'))) ?? '';
+    baseUrl = new RegExp(`${ref}\\s*=\\s*['"]([^'"]*)['"]`).exec(docs-shared)?.[1];
   }
 
   return {

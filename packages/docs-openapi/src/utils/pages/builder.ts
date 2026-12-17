@@ -126,7 +126,7 @@ export function fromSchema(
 ): OutputEntry[] {
   const files: OutputEntry[] = [];
   const { toPages } = config;
-  // the magic proxy of document, shared with its pages, `dereferenceShallow` resolves its refs lazily
+  // the magic proxy of document, docs-shared with its pages, `dereferenceShallow` resolves its refs lazily
   const document = dereferenceBundledDocument(bundled).dereferenced;
 
   toPages({

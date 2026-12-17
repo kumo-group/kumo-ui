@@ -1,6 +1,6 @@
 import type { TranslationPreset } from 'docs-core/i18n';
 import type { Translations as UITranslations } from 'docs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
+import type { Translations as OpenAPITranslations } from 'docs-openapi/i18n';
 import type { Translations as AsyncAPITranslations } from 'docs-asyncapi/i18n';
 import type { Translations as GraphQLTranslations } from 'docs-graphql/i18n';
 import type { Translations as StoryTranslations } from 'docs-story/i18n';
@@ -88,7 +88,7 @@ const translations = {
   'slide(image zoom)(aria-roledescription)': 'ibe ngosi',
   '{index} of {total}(image zoom)': "{index} n'ime {total}",
 
-  // shared API components
+  // docs-shared API components
   '1 item(playground)': 'Ihe 1',
   'Accepted(playground status info)': 'Anabatala',
   'Add Item(playground)': 'Tinye ihe',
@@ -164,7 +164,7 @@ const translations = {
   'Variables(playground server select)': 'Agbanwe agbanwe',
   '{count} items(playground)': 'Ihe {count}',
 
-  // fumadocs-openapi
+  // docs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     "Tinye nke a na URI ntugharị ndị anabatara n'ime ngwa OAuth gị.",
   'Authenticate using username and password.(OAuth dialog)':

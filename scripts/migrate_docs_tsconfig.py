@@ -1,6 +1,6 @@
 
 #!/usr/bin/env python3
-"""Migrate Fumadocs tsconfig package into the Kumo workspace."""
+"""Migrate Fumadocs docs-tsconfig package into the Kumo workspace."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "fumadocs-dev/packages/tsconfig"
+SOURCE = ROOT / "fumadocs-dev/packages/docs-tsconfig"
 TARGET = ROOT / "packages/docs-tsconfig"
 LOG_FILE = ROOT / "1.txt"
 
@@ -24,7 +24,7 @@ EXPECTED_FILES = {
     "react-library.json",
 }
 
-EXPECTED_SOURCE_NAME = "tsconfig"
+EXPECTED_SOURCE_NAME = "docs-tsconfig"
 TARGET_NAME = "docs-tsconfig"
 
 
@@ -95,7 +95,7 @@ def check_source() -> dict:
 
 def migrate() -> None:
     LOG_FILE.write_text(
-        f"Migration: tsconfig -> {TARGET_NAME}\n"
+        f"Migration: docs-tsconfig -> {TARGET_NAME}\n"
         f"Started: {datetime.now().astimezone().isoformat()}\n"
         f"Repository: {ROOT}\n\n",
         encoding="utf-8",

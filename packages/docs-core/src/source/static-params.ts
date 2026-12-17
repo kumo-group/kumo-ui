@@ -44,7 +44,7 @@ export function getStaticParams(
   if (names.length === 0) return;
   const slash = file.lastIndexOf('/');
   const parts = file.slice(slash + 1).split('.');
-  // like the storage, the files of its language, then those shared by every language, then the default ones
+  // like the storage, the files of its language, then those docs-shared by every language, then the default ones
   const metaNames =
     parts.length > 2 ? [`meta.${parts.at(-2)}`, 'meta.$', 'meta'] : ['meta', 'meta.$'];
 

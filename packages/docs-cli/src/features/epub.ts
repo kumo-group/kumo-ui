@@ -8,7 +8,7 @@ import { registerReactRouterRoutes, requiresMarkdown, type SourceRef, sourceRef 
 
 /** Astro inlines `import.meta.env` at build time, `getSecret()` reads secrets at runtime */
 const api = ({ dynamic, ref }: SourceRef, astro: boolean) => `import { ${ref} } from '@/lib/source';
-import { createEpubExportAPI } from 'fumadocs-epub';${astro ? "\nimport { getSecret } from 'astro:env/server';" : ''}
+import { createEpubExportAPI } from 'docs-epub';${astro ? "\nimport { getSecret } from 'astro:env/server';" : ''}
 
 const api = createEpubExportAPI({
   ${ref === 'source' ? 'source' : `source: ${ref}`},${dynamic ? '\n  getMarkdown: (page) => page.data.content,' : ''}
@@ -37,7 +37,7 @@ export const epub: Feature = {
     project.static ? 'the export route needs a server at runtime' : requiresMarkdown(project),
   async apply(ctx) {
     const { baseDir, framework } = ctx.project;
-    ctx.addDependencies({ 'fumadocs-epub': null });
+    ctx.addDependencies({ 'docs-epub': null });
 
     const route = formatRoute({ segments: ['export/epub'] }, framework, null);
     await ctx.write(

@@ -14,7 +14,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/epub"
 TARGET = ROOT / "packages/docs-epub"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "fumadocs-epub"
+OLD_NAME = "docs-epub"
 NEW_NAME = "docs-epub"
 
 EXPECTED_FILES = {
@@ -94,18 +94,18 @@ def expected_manifest():
         ("devDependencies", dev),
         ("peerDependencies", peer),
     ):
-        if "fumadocs-core" not in dependencies:
-            raise RuntimeError(f"Missing {section}/fumadocs-core")
+        if "docs-core" not in dependencies:
+            raise RuntimeError(f"Missing {section}/docs-core")
         if "docs-core" in dependencies:
             raise RuntimeError(f"Unexpected existing docs-core in {section}")
-        dependencies["docs-core"] = dependencies.pop("fumadocs-core")
+        dependencies["docs-core"] = dependencies.pop("docs-core")
 
-    if "tsconfig" not in dev:
-        raise RuntimeError("Missing devDependencies/tsconfig")
+    if "docs-tsconfig" not in dev:
+        raise RuntimeError("Missing devDependencies/docs-tsconfig")
     if "docs-tsconfig" in dev:
         raise RuntimeError("Unexpected existing docs-tsconfig")
 
-    dev["docs-tsconfig"] = dev.pop("tsconfig")
+    dev["docs-tsconfig"] = dev.pop("docs-tsconfig")
 
     return source, expected
 
@@ -113,7 +113,7 @@ def expected_manifest():
 def expected_tsconfig():
     source = read_json(SOURCE / "tsconfig.json")
 
-    if source.get("extends") != "tsconfig/base.json":
+    if source.get("extends") != "docs-tsconfig/base.json":
         raise RuntimeError(
             f"Unexpected TypeScript inheritance: {source.get('extends')}"
         )
@@ -125,7 +125,7 @@ def expected_tsconfig():
 
 def expected_source_text(relative):
     content = (SOURCE / relative).read_text(encoding="utf-8")
-    count = content.count("fumadocs-core")
+    count = content.count("docs-core")
 
     if count != CORE_REFERENCES[relative]:
         raise RuntimeError(
@@ -133,7 +133,7 @@ def expected_source_text(relative):
             f"Core references, found {count}"
         )
 
-    return content.replace("fumadocs-core", "docs-core")
+    return content.replace("docs-core", "docs-core")
 
 
 def prepare_target():
@@ -268,7 +268,7 @@ def verify():
         raise RuntimeError("docs-tsconfig workspace dependency mismatch")
 
     if actual["peerDependencies"].get("docs-core") != (
-        source_manifest["peerDependencies"]["fumadocs-core"]
+        source_manifest["peerDependencies"]["docs-core"]
     ):
         raise RuntimeError("docs-core peer dependency range mismatch")
 
@@ -308,8 +308,8 @@ def main():
     source_manifest, manifest = expected_manifest()
     apply_json("package.json", source_manifest, manifest)
 
-    source_tsconfig, tsconfig = expected_tsconfig()
-    apply_json("tsconfig.json", source_tsconfig, tsconfig)
+    source_tsconfig, docs-tsconfig = expected_tsconfig()
+    apply_json("tsconfig.json", source_tsconfig, docs-tsconfig)
 
     for relative in CORE_REFERENCES:
         apply_text(relative)

@@ -15,7 +15,7 @@ import { cva } from 'class-variance-authority';
 import Link from 'docs-core/link';
 import { NavigationMenu as Primitive } from '@base-ui/react/navigation-menu';
 import { cn } from '@/utils/cn';
-import { type LinkItemType, LinkItem } from '@/layouts/shared';
+import { type LinkItemType, LinkItem } from '@/layouts/docs-shared';
 import { buttonVariants } from '@/components/ui/button';
 import { ChevronDown, Languages } from 'lucide-react';
 import { useIsScrollTop } from '@/utils/use-is-scroll-top';

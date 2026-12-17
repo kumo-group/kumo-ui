@@ -1,6 +1,6 @@
 import type { TranslationPreset } from 'docs-core/i18n';
 import type { Translations as UITranslations } from 'docs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
+import type { Translations as OpenAPITranslations } from 'docs-openapi/i18n';
 import type { Translations as AsyncAPITranslations } from 'docs-asyncapi/i18n';
 import type { Translations as GraphQLTranslations } from 'docs-graphql/i18n';
 import type { Translations as StoryTranslations } from 'docs-story/i18n';
@@ -88,7 +88,7 @@ const translations = {
   'slide(image zoom)(aria-roledescription)': 'slide',
   '{index} of {total}(image zoom)': '{index} sa {total}',
 
-  // shared API components
+  // docs-shared API components
   '1 item(playground)': '1 aytem',
   'Accepted(playground status info)': 'Tinanggap',
   'Add Item(playground)': 'Magdagdag ng Aytem',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'Mga Variable',
   '{count} items(playground)': '{count} item',
 
-  // fumadocs-openapi
+  // docs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'Idagdag ito sa mga pinapayagang redirect URI ng inyong OAuth application.',
   'Authenticate using username and password.(OAuth dialog)':

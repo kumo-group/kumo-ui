@@ -319,7 +319,7 @@ export const llms: Feature = {
     // SPA mode only serves prerendered files
     if (ctx.project.static && (framework === 'react-router' || framework === 'tanstack-start'))
       ctx.note(
-        'Prerender the files of `docsLlms`, see https://fumadocs.dev/docs/integrations/llms#static-output.',
+        'Prerender the files of `docsLlms`, see https://dev.kumose.cc/docs/integrations/llms#static-output.',
       );
     ctx.note(
       `Add page actions to your docs page with \`MarkdownCopyButton\` and \`ViewOptionsPopover\` from 'docs-ui/layouts/docs/page', the Markdown URL of a page is \`${prefix}\${page.url}.md\`.`,

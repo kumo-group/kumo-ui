@@ -11,9 +11,9 @@ import {
 } from 'react';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/utils/cn';
-import { LinkItem, type LinkItemType, type MenuItemType } from '@/layouts/shared';
+import { LinkItem, type LinkItemType, type MenuItemType } from '@/layouts/docs-shared';
 import { useNotebookLayout } from '../client';
-import { type LayoutTab, isLayoutTabActive } from '@/layouts/shared';
+import { type LayoutTab, isLayoutTabActive } from '@/layouts/docs-shared';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { usePathname } from 'docs-core/framework';
 import Link from 'docs-core/link';

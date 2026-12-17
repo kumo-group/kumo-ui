@@ -1,4 +1,4 @@
-import type { LayoutTab, GetLayoutTabsOptions } from '@/layouts/shared';
+import type { LayoutTab, GetLayoutTabsOptions } from '@/layouts/docs-shared';
 import type * as PageTree from 'docs-core/page-tree';
 
 export type SidebarTab = LayoutTab;

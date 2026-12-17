@@ -15,7 +15,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/content-collections"
 TARGET = ROOT / "packages/docs-content-collections"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "@fumadocs/content-collections"
+OLD_NAME = "docs-content-collections"
 NEW_NAME = "docs-content-collections"
 
 EXPECTED_FILES = {
@@ -97,11 +97,11 @@ def transform_manifest(source: bytes) -> bytes:
 
     replacements = {
         "devDependencies": {
-            "fumadocs-core": "docs-core",
-            "tsconfig": "docs-tsconfig",
+            "docs-core": "docs-core",
+            "docs-tsconfig": "docs-tsconfig",
         },
         "peerDependencies": {
-            "fumadocs-core": "docs-core",
+            "docs-core": "docs-core",
         },
     }
 
@@ -123,14 +123,14 @@ def transform_manifest(source: bytes) -> bytes:
 def transform_tsconfig(source: bytes) -> bytes:
     data = read_json(source, "tsconfig.json")
 
-    old = "tsconfig/base.json"
+    old = "docs-tsconfig/base.json"
     new = "docs-tsconfig/base.json"
 
     if data.get("extends") == old:
         data["extends"] = new
     elif data.get("extends") != new:
         raise MigrationError(
-            f"Unexpected tsconfig extends: {data.get('extends')}"
+            f"Unexpected docs-tsconfig extends: {data.get('extends')}"
         )
 
     return json_bytes(data)
@@ -138,7 +138,7 @@ def transform_tsconfig(source: bytes) -> bytes:
 
 def transform_core_import(relative: str, source: bytes) -> bytes:
     content = source.decode("utf-8")
-    count = content.count("fumadocs-core")
+    count = content.count("docs-core")
 
     expected = CORE_IMPORT_COUNTS[relative]
 
@@ -148,7 +148,7 @@ def transform_core_import(relative: str, source: bytes) -> bytes:
         )
 
     if count:
-        content = content.replace("fumadocs-core", "docs-core")
+        content = content.replace("docs-core", "docs-core")
 
     return content.encode("utf-8")
 
@@ -242,7 +242,7 @@ def verify(source_files: dict[str, bytes]):
     if OLD_NAME in str(manifest):
         raise MigrationError("Old package identity remains in manifest")
 
-    tsconfig = read_json(target_files["tsconfig.json"], "target tsconfig.json")
+    docs-tsconfig = read_json(target_files["tsconfig.json"], "target tsconfig.json")
 
     if tsconfig.get("extends") != "docs-tsconfig/base.json":
         raise MigrationError("TypeScript inheritance verification failed")
@@ -255,7 +255,7 @@ def verify(source_files: dict[str, bytes]):
                 f"Core reference verification failed: {relative}"
             )
 
-        if "fumadocs-core" in content:
+        if "docs-core" in content:
             raise MigrationError(
                 f"Old Core reference remains: {relative}"
             )
@@ -322,7 +322,7 @@ def update_lockfile():
 def main():
     log()
     log(
-        "Migration: @fumadocs/content-collections "
+        "Migration: docs-content-collections "
         "-> docs-content-collections"
     )
     log(f"Started: {datetime.now().astimezone().isoformat()}")

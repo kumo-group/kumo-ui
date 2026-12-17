@@ -85,7 +85,7 @@ export const ai: Feature<{ provider: AIProvider }> = {
       );
     } else if (!wired) {
       ctx.note(
-        'Pass the AI chat to your docs layout, see https://fumadocs.dev/docs/integrations/llms#ask-ai.',
+        'Pass the AI chat to your docs layout, see https://dev.kumose.cc/docs/integrations/llms#ask-ai.',
       );
     }
     ctx.note(`Set ${providers[provider].env} in \`.env.local\`.`);

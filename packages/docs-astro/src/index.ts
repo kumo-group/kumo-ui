@@ -23,7 +23,7 @@ import { applySatteriPreset, type DefaultSatteriOptions } from 'docs-satteri/pre
 import { remarkInclude } from 'docs-satteri/remark-include';
 import { remarkLlms, type LLMsOptions } from 'docs-satteri/remark-llms';
 import { islandPlugin } from './island-plugin';
-import { dataKey, frontmatterQuery, metaQuery } from './shared';
+import { dataKey, frontmatterQuery, metaQuery } from './docs-shared';
 import { output } from './sitemap';
 import type * as RuntimeConfig from 'virtual:fumadocs/config';
 

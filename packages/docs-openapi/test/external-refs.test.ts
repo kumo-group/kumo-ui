@@ -97,7 +97,7 @@ paths:
   expect(resolve(parent.properties!.parent)).toBe(category);
 });
 
-// https://github.com/fuma-nama/fumadocs/issues/3515
+// https://github.com/kumo-group/kumo-ui/issues/3515
 test('upgrades OpenAPI 3.0 schemas from external files', async () => {
   const { rootFile } = await writeExternalFixtures(
     {

@@ -5,7 +5,7 @@ import type { Registry } from 'fuma-cli/compiler';
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
 
 /**
- * the UI of API pages, shared by the integrations.
+ * the UI of API pages, docs-shared by the integrations.
  */
 export const registry: Registry = {
   name: 'api-docs',

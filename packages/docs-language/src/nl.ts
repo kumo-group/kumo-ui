@@ -1,6 +1,6 @@
 import type { TranslationPreset } from 'docs-core/i18n';
 import type { Translations as UITranslations } from 'docs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
+import type { Translations as OpenAPITranslations } from 'docs-openapi/i18n';
 import type { Translations as AsyncAPITranslations } from 'docs-asyncapi/i18n';
 import type { Translations as GraphQLTranslations } from 'docs-graphql/i18n';
 import type { Translations as StoryTranslations } from 'docs-story/i18n';
@@ -88,7 +88,7 @@ const translations = {
   'slide(image zoom)(aria-roledescription)': 'dia',
   '{index} of {total}(image zoom)': '{index} van {total}',
 
-  // shared API components
+  // docs-shared API components
   '1 item(playground)': '1 item',
   'Accepted(playground status info)': 'Geaccepteerd',
   'Add Item(playground)': 'Item toevoegen',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'Variabelen',
   '{count} items(playground)': '{count} elementen',
 
-  // fumadocs-openapi
+  // docs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     "Voeg dit toe aan de toegestane omleidings-URI's van uw OAuth-toepassing.",
   'Authenticate using username and password.(OAuth dialog)':

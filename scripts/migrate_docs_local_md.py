@@ -13,7 +13,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/local-md"
 TARGET = ROOT / "packages/docs-local-md"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "@fumadocs/local-md"
+OLD_NAME = "docs-local-md"
 NEW_NAME = "docs-local-md"
 
 EXPECTED_FILES = {
@@ -120,14 +120,14 @@ def transform_manifest(source):
 
     replacements = {
         "dependencies": {
-            "@fumadocs/local-content": "docs-local-content",
+            "docs-local-content": "docs-local-content",
         },
         "devDependencies": {
-            "fumadocs-core": "docs-core",
-            "tsconfig": "docs-tsconfig",
+            "docs-core": "docs-core",
+            "docs-tsconfig": "docs-tsconfig",
         },
         "peerDependencies": {
-            "fumadocs-core": "docs-core",
+            "docs-core": "docs-core",
         },
     }
 
@@ -153,7 +153,7 @@ def transform_manifest(source):
 def transform_tsconfig(source):
     config = json.loads(json.dumps(source))
 
-    if config.get("extends") != "tsconfig/base.json":
+    if config.get("extends") != "docs-tsconfig/base.json":
         raise RuntimeError(
             f"Unexpected TypeScript inheritance: {config.get('extends')}"
         )
@@ -166,7 +166,7 @@ def transform_text(relative, content):
     if relative in CORE_COUNTS:
         content = replace_exact(
             content,
-            "fumadocs-core",
+            "docs-core",
             "docs-core",
             CORE_COUNTS[relative],
         )
@@ -174,7 +174,7 @@ def transform_text(relative, content):
     if relative in LOCAL_CONTENT_COUNTS:
         content = replace_exact(
             content,
-            "@fumadocs/local-content",
+            "docs-local-content",
             "docs-local-content",
             LOCAL_CONTENT_COUNTS[relative],
         )
@@ -227,7 +227,7 @@ def verify_source():
     for relative, expected in CORE_COUNTS.items():
         content = (SOURCE / relative).read_text(encoding="utf-8")
 
-        if content.count("fumadocs-core") != expected:
+        if content.count("docs-core") != expected:
             raise RuntimeError(
                 f"Unexpected Core reference count: {relative}"
             )
@@ -235,7 +235,7 @@ def verify_source():
     for relative, expected in LOCAL_CONTENT_COUNTS.items():
         content = (SOURCE / relative).read_text(encoding="utf-8")
 
-        if content.count("@fumadocs/local-content") != expected:
+        if content.count("docs-local-content") != expected:
             raise RuntimeError(
                 f"Unexpected local-content reference count: {relative}"
             )
@@ -328,7 +328,7 @@ def verify():
     if "docs-core" not in manifest["peerDependencies"]:
         raise RuntimeError("Core peerDependency verification failed")
 
-    tsconfig = read_json(TARGET / "tsconfig.json")
+    docs-tsconfig = read_json(TARGET / "tsconfig.json")
 
     if tsconfig.get("extends") != "docs-tsconfig/base.json":
         raise RuntimeError("TypeScript configuration verification failed")
@@ -390,7 +390,7 @@ def update_lockfile():
 
 def main():
     log()
-    log("Migration: @fumadocs/local-md -> docs-local-md")
+    log("Migration: docs-local-md -> docs-local-md")
     log(f"Started: {datetime.now().astimezone().isoformat()}")
     log(f"Repository: {ROOT}")
 

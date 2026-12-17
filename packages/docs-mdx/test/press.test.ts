@@ -73,8 +73,8 @@ describe('mdxPlugin()', () => {
     expect(link.type).toBe(a);
     expect(link.props.href).toBe('/#intro');
     expect(
-      (Link({ href: 'https://fumadocs.dev' }) as ReactElement<ComponentProps<'a'>>).props.href,
-    ).toBe('https://fumadocs.dev');
+      (Link({ href: 'https://dev.kumose.cc' }) as ReactElement<ComponentProps<'a'>>).props.href,
+    ).toBe('https://dev.kumose.cc');
   });
 
   test('leaves other pages to other plugins', async () => {

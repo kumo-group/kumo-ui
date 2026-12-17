@@ -65,7 +65,7 @@ def replace_exact(content: str, old: str, new: str, relative: str) -> str:
 def transform_package(content: str) -> str:
     data = json.loads(content)
 
-    if data.get("name") not in ("@fumadocs/content", PACKAGE_NAME):
+    if data.get("name") not in ("docs-content", PACKAGE_NAME):
         raise MigrationError(
             f"Unexpected package name: {data.get('name')}"
         )
@@ -74,11 +74,11 @@ def transform_package(content: str) -> str:
 
     dependency_maps = {
         "devDependencies": {
-            "fumadocs-core": "docs-core",
-            "tsconfig": "docs-tsconfig",
+            "docs-core": "docs-core",
+            "docs-tsconfig": "docs-tsconfig",
         },
         "peerDependencies": {
-            "fumadocs-core": "docs-core",
+            "docs-core": "docs-core",
         },
     }
 
@@ -104,14 +104,14 @@ def transform_package(content: str) -> str:
 def transform_tsconfig(content: str) -> str:
     data = json.loads(content)
 
-    old = "tsconfig/base.json"
+    old = "docs-tsconfig/base.json"
     new = "docs-tsconfig/base.json"
 
     if data.get("extends") == old:
         data["extends"] = new
     elif data.get("extends") != new:
         raise MigrationError(
-            f"Unexpected tsconfig extends: {data.get('extends')}"
+            f"Unexpected docs-tsconfig extends: {data.get('extends')}"
         )
 
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
@@ -121,7 +121,7 @@ def transform_source(relative: str, content: str) -> str:
     if relative in ("src/index.ts", "src/runtime.ts"):
         content = replace_exact(
             content,
-            "fumadocs-core",
+            "docs-core",
             "docs-core",
             relative,
         )
@@ -129,7 +129,7 @@ def transform_source(relative: str, content: str) -> str:
     if relative == "src/index.ts":
         content = replace_exact(
             content,
-            "@fumadocs/content/runtime",
+            "docs-content/runtime",
             "docs-content/runtime",
             relative,
         )
@@ -244,21 +244,21 @@ def verify(expected: dict[str, bytes]) -> None:
             )
 
         if section == "devDependencies" and (
-            "fumadocs-core" in dependencies or "tsconfig" in dependencies
+            "docs-core" in dependencies or "docs-tsconfig" in dependencies
         ):
             raise MigrationError(f"Old dependency remains in {section}")
 
-    tsconfig = json.loads(
+    docs-tsconfig = json.loads(
         (TARGET / "tsconfig.json").read_text(encoding="utf-8")
     )
 
     if tsconfig.get("extends") != "docs-tsconfig/base.json":
-        raise MigrationError("tsconfig verification failed")
+        raise MigrationError("docs-tsconfig verification failed")
 
     index = (TARGET / "src/index.ts").read_text(encoding="utf-8")
     runtime = (TARGET / "src/runtime.ts").read_text(encoding="utf-8")
 
-    for old in ("fumadocs-core", "@fumadocs/content/runtime"):
+    for old in ("docs-core", "docs-content/runtime"):
         if old in index or old in runtime:
             raise MigrationError(f"Old source reference remains: {old}")
 
@@ -288,7 +288,7 @@ def update_lockfile(lines: list[str]) -> None:
 
 def main() -> int:
     lines = [
-        "Migration: @fumadocs/content -> docs-content",
+        "Migration: docs-content -> docs-content",
         f"Started: {datetime.now().astimezone().isoformat()}",
         f"Repository: {ROOT}",
         "",

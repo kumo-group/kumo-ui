@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
-import fumadocs from '@fumadocs/astro';
+import fumadocs from 'docs-astro';
 
 export default defineConfig({
   integrations: [

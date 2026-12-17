@@ -10,7 +10,7 @@ function release(tag: string, data: object = {}) {
     prerelease: false,
     created_at: '2026-10-09T10:00:00Z',
     published_at: '2026-10-09T10:08:15Z',
-    html_url: `https://github.com/fuma-nama/fumadocs/releases/tag/${tag}`,
+    html_url: `https://github.com/kumo-group/kumo-ui/releases/tag/${tag}`,
     ...data,
   };
 }
@@ -30,7 +30,7 @@ afterEach(() => {
 test('releases to entries', async () => {
   const fetch = mockReleases([
     release('docs-asyncapi@0.4.4'),
-    release('cli@16.2.18', { name: 'create-fumadocs-app@16.2.18', prerelease: true }),
+    release('cli@16.2.18', { name: 'docs-create-app@16.2.18', prerelease: true }),
     release('v1.0.0', { name: 'Big Release', body: '', published_at: null }),
     release('fumadocs@16.17.2', { draft: true }),
   ]);
@@ -42,16 +42,16 @@ test('releases to entries', async () => {
         title: 'docs-asyncapi@0.4.4',
         date: new Date('2026-10-09T10:08:15Z'),
         versions: [{ name: 'docs-asyncapi', version: '0.4.4' }],
-        url: 'https://github.com/fuma-nama/fumadocs/releases/tag/@fumadocs/asyncapi@0.4.4',
+        url: 'https://github.com/kumo-group/kumo-ui/releases/tag/docs-asyncapi@0.4.4',
         content: 'notes of docs-asyncapi@0.4.4',
         prerelease: false,
       },
       {
         id: 'cli@16.2.18',
-        title: 'create-fumadocs-app@16.2.18',
+        title: 'docs-create-app@16.2.18',
         date: new Date('2026-10-09T10:08:15Z'),
-        versions: [{ name: 'create-fumadocs-app', version: '16.2.18' }],
-        url: 'https://github.com/fuma-nama/fumadocs/releases/tag/cli@16.2.18',
+        versions: [{ name: 'docs-create-app', version: '16.2.18' }],
+        url: 'https://github.com/kumo-group/kumo-ui/releases/tag/cli@16.2.18',
         content: 'notes of cli@16.2.18',
         prerelease: true,
       },
@@ -60,7 +60,7 @@ test('releases to entries', async () => {
         title: 'Big Release',
         date: new Date('2026-10-09T10:00:00Z'),
         versions: undefined,
-        url: 'https://github.com/fuma-nama/fumadocs/releases/tag/v1.0.0',
+        url: 'https://github.com/kumo-group/kumo-ui/releases/tag/v1.0.0',
         content: undefined,
         prerelease: false,
       },

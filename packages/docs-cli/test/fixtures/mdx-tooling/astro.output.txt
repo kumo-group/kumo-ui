@@ -3,14 +3,14 @@
 ",
   "astro.config.mjs": "import { defineConfig } from 'astro/config';
 import fumadocs from 'docs-astro';
-import { createGenerator, createFileSystemGeneratorCache } from 'fumadocs-typescript';
-import { remarkAutoTypeTable } from '@fumadocs/satteri/remark-auto-type-table';
-import { transformerTwoslash } from 'fumadocs-twoslash';
-import { createFileSystemTypesCache } from 'fumadocs-twoslash/cache-fs';
+import { createGenerator, createFileSystemGeneratorCache } from 'docs-typescript';
+import { remarkAutoTypeTable } from 'docs-satteri/remark-auto-type-table';
+import { transformerTwoslash } from 'docs-twoslash';
+import { createFileSystemTypesCache } from 'docs-twoslash/cache-fs';
 import { rehypeCodeDefaultOptions } from 'docs-core/mdx-plugins';
 
 const generator = createGenerator({
-  cache: createFileSystemGeneratorCache('.cache/fumadocs-typescript'),
+  cache: createFileSystemGeneratorCache('.cache/docs-typescript'),
 });
 
 export default defineConfig({
@@ -31,16 +31,16 @@ export default defineConfig({
   "package.json": "{
   "dependencies": {
     "astro": "7.4.2",
-    "fumadocs-typescript": "latest",
-    "@fumadocs/satteri": "latest",
-    "fumadocs-twoslash": "latest"
+    "docs-typescript": "latest",
+    "docs-satteri": "latest",
+    "docs-twoslash": "latest"
   }
 }
 ",
   "src/components/mdx.tsx": "import defaultMdxComponents from 'docs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 import { TypeTable } from 'docs-ui/components/type-table';
-import * as Twoslash from 'fumadocs-twoslash/ui';
+import * as Twoslash from 'docs-twoslash/ui';
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
@@ -53,7 +53,7 @@ export function getMDXComponents(components?: MDXComponents) {
 ",
   "src/styles/global.css": "@import 'tailwindcss';
 @import 'docs-ui/css/neutral.css';
-@import 'fumadocs-twoslash/twoslash.css';
+@import 'docs-twoslash/twoslash.css';
 
 html {
   scrollbar-gutter: stable;

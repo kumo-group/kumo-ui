@@ -23,7 +23,7 @@ CORE_FILES = [
     "src/provider/react-router.tsx",
     "src/provider/tanstack.tsx",
     "src/provider/waku.tsx",
-    "src/layouts/shared/index.tsx",
+    "src/layouts/docs-shared/index.tsx",
     "src/layouts/docs/index.tsx",
     "src/layouts/flux/index.tsx",
     "src/layouts/glass/index.tsx",
@@ -51,8 +51,8 @@ CORE_FILES = [
     "src/components/type-table.tsx",
     "src/contexts/i18n.tsx",
     "src/contexts/tree.tsx",
-    "src/layouts/shared/client.tsx",
-    "src/layouts/shared/page-actions.tsx",
+    "src/layouts/docs-shared/client.tsx",
+    "src/layouts/docs-shared/page-actions.tsx",
     "src/layouts/docs/client.tsx",
     "src/layouts/docs/page/index.tsx",
     "src/layouts/flux/page/index.tsx",
@@ -130,7 +130,7 @@ def replace_exact(relative: str, old: str, new: str) -> None:
 
 def main() -> None:
     log("")
-    log("Migration: fumadocs-ui -> docs-ui")
+    log("Migration: docs-ui -> docs-ui")
     log("Started: " + datetime.now().astimezone().isoformat())
     log("Repository: " + str(ROOT))
 
@@ -169,7 +169,7 @@ def main() -> None:
     manifest_path = TARGET / "package.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
-    if manifest.get("name") != "fumadocs-ui":
+    if manifest.get("name") != "docs-ui":
         fail("Unexpected upstream package name")
 
     manifest["name"] = "docs-ui"
@@ -177,10 +177,10 @@ def main() -> None:
     for section in ("dependencies", "devDependencies", "peerDependencies"):
         deps = manifest.get(section, {})
         for old, new in (
-            ("@fumadocs/tailwind", "docs-tailwind"),
-            ("@fumadocs/cli", "docs-cli"),
-            ("fumadocs-core", "docs-core"),
-            ("tsconfig", "docs-tsconfig"),
+            ("docs-tailwind", "docs-tailwind"),
+            ("docs-cli", "docs-cli"),
+            ("docs-core", "docs-core"),
+            ("docs-tsconfig", "docs-tsconfig"),
         ):
             if old in deps:
                 deps[new] = deps.pop(old)
@@ -192,43 +192,43 @@ def main() -> None:
 
     log("[3/5] Updating TypeScript and registry metadata")
     tsconfig_path = TARGET / "tsconfig.json"
-    tsconfig = json.loads(tsconfig_path.read_text(encoding="utf-8"))
-    if tsconfig.get("extends") != "tsconfig/react-library.json":
-        fail("Unexpected tsconfig extends value")
-    tsconfig["extends"] = "docs-tsconfig/react-library.json"
+    docs-tsconfig = json.loads(tsconfig_path.read_text(encoding="utf-8"))
+    if tsconfig.get("extends") != "docs-tsconfig/react-library.json":
+        fail("Unexpected docs-tsconfig extends value")
+    docs-tsconfig["extends"] = "docs-tsconfig/react-library.json"
     tsconfig_path.write_text(
-        json.dumps(tsconfig, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(docs-tsconfig, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
     registry_path = TARGET / "registry/index.ts"
     registry = registry_path.read_text(encoding="utf-8")
     expected_registry = (
-        "    'fumadocs-core': null,",
-        "    'fumadocs-ui': null,",
+        "    'docs-core': null,",
+        "    'docs-ui': null,",
     )
     for old in expected_registry:
         if old not in registry:
             fail(f"Registry dependency not found: {old}")
     registry = registry.replace(
-        "    'fumadocs-core': null,",
+        "    'docs-core': null,",
         "    'docs-core': null,",
     )
     registry = registry.replace(
-        "    'fumadocs-ui': null,",
+        "    'docs-ui': null,",
         "    'docs-ui': null,",
     )
     registry_path.write_text(registry, encoding="utf-8")
 
     for relative in CORE_FILES:
-        replace_exact(relative, "fumadocs-core/", "docs-core/")
+        replace_exact(relative, "docs-core/", "docs-core/")
 
     for relative in UI_DIAGNOSTIC_FILES:
         path = TARGET / relative
         content = path.read_text(encoding="utf-8")
-        if "fumadocs-ui/" in content:
+        if "docs-ui/" in content:
             path.write_text(
-                content.replace("fumadocs-ui/", "docs-ui/"),
+                content.replace("docs-ui/", "docs-ui/"),
                 encoding="utf-8",
             )
 
@@ -254,11 +254,11 @@ def main() -> None:
 
     for section in ("dependencies", "devDependencies", "peerDependencies"):
         deps = manifest.get(section, {})
-        for name in ("@fumadocs/tailwind", "@fumadocs/cli", "fumadocs-core", "tsconfig"):
+        for name in ("docs-tailwind", "docs-cli", "docs-core", "docs-tsconfig"):
             if name in deps:
                 fail(f"Old workspace dependency remains: {section}.{name}")
 
-    tsconfig = json.loads((TARGET / "tsconfig.json").read_text(encoding="utf-8"))
+    docs-tsconfig = json.loads((TARGET / "tsconfig.json").read_text(encoding="utf-8"))
     if tsconfig.get("extends") != "docs-tsconfig/react-library.json":
         fail("TypeScript inheritance verification failed")
 
@@ -268,12 +268,12 @@ def main() -> None:
 
     for relative in CORE_FILES:
         content = (TARGET / relative).read_text(encoding="utf-8")
-        if "fumadocs-core/" in content:
+        if "docs-core/" in content:
             fail(f"Old core import remains: {relative}")
 
     for relative in UI_DIAGNOSTIC_FILES:
         content = (TARGET / relative).read_text(encoding="utf-8")
-        if "fumadocs-ui/" in content:
+        if "docs-ui/" in content:
             fail(f"Old UI diagnostic path remains: {relative}")
 
     log("Package identity: PASS")

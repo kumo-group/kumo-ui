@@ -1,6 +1,6 @@
 import { navigate } from 'astro:transitions/client';
 import type { ReactNode } from 'react';
-import { RootProvider } from 'fumadocs-ui/provider/astro';
+import { RootProvider } from 'docs-ui/provider/astro';
 import SearchDialog from '@/components/search';
 
 export interface ProviderProps {

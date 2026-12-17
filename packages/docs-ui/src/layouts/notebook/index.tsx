@@ -8,7 +8,7 @@ import {
   type NavOptions,
   type BaseLayoutProps,
   getLayoutTabs,
-} from '@/layouts/shared';
+} from '@/layouts/docs-shared';
 import { type DocsSlots, LayoutBody } from './client';
 
 export interface DocsLayoutProps extends Omit<BaseLayoutProps, 'nav'> {

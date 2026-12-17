@@ -58,79 +58,79 @@ EXPECTED_FILES = {
 # (原文, 迁移后文本, 预期出现次数)
 REPLACEMENTS = {
     "package.json": [
-        ('"name": "fumadocs-obsidian"',
+        ('"name": "docs-obsidian"',
          '"name": "docs-obsidian"', 1),
-        ('"fumadocs-obsidian": "./dist/bin.js"',
+        ('"docs-obsidian": "./dist/bin.js"',
          '"docs-obsidian": "./dist/bin.js"', 1),
-        ('"@fumadocs/local-content": "workspace:*"',
+        ('"docs-local-content": "workspace:*"',
          '"docs-local-content": "workspace:*"', 1),
-        ('"fumadocs-core":',
+        ('"docs-core":',
          '"docs-core":', 2),
-        ('"tsconfig": "workspace:*"',
+        ('"docs-tsconfig": "workspace:*"',
          '"docs-tsconfig": "workspace:*"', 1),
     ],
     "tsconfig.json": [
-        ('"tsconfig/react-library.json"',
+        ('"docs-tsconfig/react-library.json"',
          '"docs-tsconfig/react-library.json"', 1),
     ],
     "src/bin.ts": [
-        ("'@fumadocs/local-content/dev/ws/server'",
+        ("'docs-local-content/dev/ws/server'",
          "'docs-local-content/dev/ws/server'", 1),
-        ("name: 'fumadocs-obsidian'",
+        ("name: 'docs-obsidian'",
          "name: 'docs-obsidian'", 1),
     ],
     "src/build-storage.ts": [
-        ("'fumadocs-core/content/md/frontmatter'",
+        ("'docs-core/content/md/frontmatter'",
          "'docs-core/content/md/frontmatter'", 1),
     ],
     "src/dev/vite.ts": [
-        ("'@fumadocs/local-content/",
+        ("'docs-local-content/",
          "'docs-local-content/", 2),
     ],
     "src/dev/ws.ts": [
-        ("'@fumadocs/local-content/",
+        ("'docs-local-content/",
          "'docs-local-content/", 2),
     ],
     "src/press.ts": [
-        ("'fumadocs-core/",
+        ("'docs-core/",
          "'docs-core/", 2),
     ],
     "src/remark/remark-block-id.ts": [
-        ("'fumadocs-core/",
+        ("'docs-core/",
          "'docs-core/", 1),
     ],
     "src/remark/remark-convert.ts": [
-        ("'fumadocs-core/",
+        ("'docs-core/",
          "'docs-core/", 1),
     ],
     "src/remark/remark-wikilinks.ts": [
-        ("'fumadocs-core/",
+        ("'docs-core/",
          "'docs-core/", 1),
     ],
     "src/renderer.ts": [
-        ("'fumadocs-core/",
+        ("'docs-core/",
          "'docs-core/", 3),
-        ("fumadocs-obsidian/client",
+        ("docs-obsidian/client",
          "docs-obsidian/client", 1),
     ],
     "src/source.ts": [
-        ("'@fumadocs/local-content'",
+        ("'docs-local-content'",
          "'docs-local-content'", 1),
-        ("'fumadocs-core/",
+        ("'docs-core/",
          "'docs-core/", 9),
-        ("fumadocs-obsidian",
+        ("docs-obsidian",
          "docs-obsidian", 4),
     ],
     "test/index.test.ts": [
-        ("'fumadocs-core/",
+        ("'docs-core/",
          "'docs-core/", 1),
     ],
     "test/press.test.tsx": [
-        ("'fumadocs-core/",
+        ("'docs-core/",
          "'docs-core/", 2),
     ],
     "tsdown.config.ts": [
-        ("'fumadocs-obsidian': './src/bin.ts'",
+        ("'docs-obsidian': './src/bin.ts'",
          "'docs-obsidian': './src/bin.ts'", 1),
     ],
 }
@@ -189,7 +189,7 @@ def transform(relative: str, original: bytes) -> bytes:
 
 
 def main():
-    log("Migration: fumadocs-obsidian -> docs-obsidian")
+    log("Migration: docs-obsidian -> docs-obsidian")
     log(f"Repository: {ROOT}")
 
     if not SOURCE.is_dir():
@@ -258,8 +258,8 @@ def main():
         if value not in package:
             raise RuntimeError(f"Package metadata verification failed: {value}")
 
-    tsconfig = (TARGET / "tsconfig.json").read_text(encoding="utf-8")
-    if '"docs-tsconfig/react-library.json"' not in tsconfig:
+    docs-tsconfig = (TARGET / "tsconfig.json").read_text(encoding="utf-8")
+    if '"docs-tsconfig/react-library.json"' not in docs-tsconfig:
         raise RuntimeError("TypeScript configuration verification failed")
 
     # 所有未声明修改的文件必须与上游完全一致。

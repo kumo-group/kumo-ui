@@ -20,7 +20,7 @@ import type { ComponentProps, CSSProperties, MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { buttonVariants } from '@/components/ui/button';
 import { useI18n } from '@/contexts/i18n';
-import { LinkItem } from '@/layouts/shared';
+import { LinkItem } from '@/layouts/docs-shared';
 import { cn } from '@/utils/cn';
 import { useSpaciousLayout } from '..';
 

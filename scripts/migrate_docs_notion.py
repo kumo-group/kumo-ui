@@ -15,7 +15,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/notion"
 TARGET = ROOT / "packages/docs-notion"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "@fumadocs/notion"
+OLD_NAME = "docs-notion"
 NEW_NAME = "docs-notion"
 
 EXPECTED_FILES = {
@@ -102,9 +102,9 @@ def transform_package(original: str) -> str:
     manifest["name"] = NEW_NAME
 
     mapping = {
-        "fumadocs-core": "docs-core",
-        "fumadocs-ui": "docs-ui",
-        "tsconfig": "docs-tsconfig",
+        "docs-core": "docs-core",
+        "docs-ui": "docs-ui",
+        "docs-tsconfig": "docs-tsconfig",
     }
 
     for section in ("devDependencies", "dependencies", "peerDependencies"):
@@ -123,16 +123,16 @@ def transform_package(original: str) -> str:
 def transform_tsconfig(original: str) -> str:
     config = json.loads(original)
 
-    if config.get("extends") != "tsconfig/react-library.json":
-        fail(f"Unexpected tsconfig extends: {config.get('extends')}")
+    if config.get("extends") != "docs-tsconfig/react-library.json":
+        fail(f"Unexpected docs-tsconfig extends: {config.get('extends')}")
 
     config["extends"] = "docs-tsconfig/react-library.json"
     return json.dumps(config, ensure_ascii=False, indent=2) + "\n"
 
 
 def transform_tsdown(original: str) -> str:
-    old = "../shared/vendor-plugin.ts"
-    new = "../../fumadocs-dev/packages/shared/vendor-plugin.ts"
+    old = "../docs-shared/vendor-plugin.ts"
+    new = "../../fumadocs-dev/packages/docs-shared/vendor-plugin.ts"
 
     if original.count(old) != 1:
         fail("Unexpected vendor-plugin reference count in tsdown.config.ts")
@@ -144,28 +144,28 @@ def transform_source(relative: str, original: str) -> str:
     text = original
 
     core_count = CORE_REFERENCES.get(relative, 0)
-    actual_core = text.count("fumadocs-core")
+    actual_core = text.count("docs-core")
 
     if actual_core != core_count:
         fail(
-            f"Unexpected fumadocs-core reference count in {relative}: "
+            f"Unexpected docs-core reference count in {relative}: "
             f"expected={core_count}, actual={actual_core}"
         )
 
     if core_count:
-        text = text.replace("fumadocs-core", "docs-core")
+        text = text.replace("docs-core", "docs-core")
 
     ui_count = UI_REFERENCES.get(relative, 0)
-    actual_ui = text.count("fumadocs-ui")
+    actual_ui = text.count("docs-ui")
 
     if actual_ui != ui_count:
         fail(
-            f"Unexpected fumadocs-ui reference count in {relative}: "
+            f"Unexpected docs-ui reference count in {relative}: "
             f"expected={ui_count}, actual={actual_ui}"
         )
 
     if ui_count:
-        text = text.replace("fumadocs-ui", "docs-ui")
+        text = text.replace("docs-ui", "docs-ui")
 
     return text
 
@@ -261,27 +261,27 @@ def migrate(expected: dict[str, str]) -> None:
 
     for section in ("devDependencies", "dependencies", "peerDependencies"):
         deps = manifest.get(section, {})
-        for old in ("fumadocs-core", "fumadocs-ui", "tsconfig"):
+        for old in ("docs-core", "docs-ui", "docs-tsconfig"):
             if old in deps:
                 fail(f"Old dependency remains: {section}.{old}")
 
-    tsconfig = read_json(TARGET / "tsconfig.json")
+    docs-tsconfig = read_json(TARGET / "tsconfig.json")
     if tsconfig.get("extends") != "docs-tsconfig/react-library.json":
         fail("TypeScript configuration verification failed")
 
     for relative in CORE_REFERENCES:
         content = (TARGET / relative).read_text(encoding="utf-8")
-        if "fumadocs-core" in content:
+        if "docs-core" in content:
             fail(f"Old Core reference remains: {relative}")
 
     for relative in UI_REFERENCES:
         content = (TARGET / relative).read_text(encoding="utf-8")
-        if "fumadocs-ui" in content:
+        if "docs-ui" in content:
             fail(f"Old UI reference remains: {relative}")
 
     tsdown = (TARGET / "tsdown.config.ts").read_text(encoding="utf-8")
-    if "../shared/vendor-plugin.ts" in tsdown:
-        fail("Old shared vendor plugin path remains")
+    if "../docs-shared/vendor-plugin.ts" in tsdown:
+        fail("Old docs-shared vendor plugin path remains")
 
     log("File inventory: PASS")
     log("Package identity: PASS")

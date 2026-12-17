@@ -80,8 +80,8 @@ test('Find Projection', () => {
   // no page at the same relative path
   expect(findProjection(v1, version('v3', []), page)).toBeUndefined();
   // page outside of `from`
-  const shared: Item = { type: 'page', name: 'Shared', url: '/docs/v1/shared', $ref: 'shared.mdx' };
-  expect(findProjection(v1, v2, shared)).toBeUndefined();
+  const docs-shared: Item = { type: 'page', name: 'Shared', url: '/docs/v1/docs-shared', $ref: 'shared.mdx' };
+  expect(findProjection(v1, v2, docs-shared)).toBeUndefined();
   // without file paths
   expect(findProjection({ ...v1, $ref: undefined }, v2, page)).toBeUndefined();
 });
@@ -205,12 +205,12 @@ test('Breadcrumbs', () => {
 });
 
 test('I18n: Format URL', () => {
-  expect(DefaultFormatter.get(new NextURL('https://fumadocs.dev/en'))).toBe('en');
-  expect(DefaultFormatter.get(new NextURL('https://fumadocs.dev/en/test'))).toBe('en');
-  expect(DefaultFormatter.get(new NextURL('https://fumadocs.dev'))).toBeUndefined();
+  expect(DefaultFormatter.get(new NextURL('https://dev.kumose.cc/en'))).toBe('en');
+  expect(DefaultFormatter.get(new NextURL('https://dev.kumose.cc/en/test'))).toBe('en');
+  expect(DefaultFormatter.get(new NextURL('https://dev.kumose.cc'))).toBeUndefined();
   expect(
     DefaultFormatter.get(
-      new NextURL('https://fumadocs.dev/docs', {
+      new NextURL('https://dev.kumose.cc/docs', {
         nextConfig: {
           basePath: '/docs',
         },
@@ -219,7 +219,7 @@ test('I18n: Format URL', () => {
   ).toBeUndefined();
   expect(
     DefaultFormatter.get(
-      new NextURL('https://fumadocs.dev/docs/en/test', {
+      new NextURL('https://dev.kumose.cc/docs/en/test', {
         nextConfig: {
           basePath: '/docs',
         },
@@ -227,35 +227,35 @@ test('I18n: Format URL', () => {
     ),
   ).toBe('en');
 
-  expect(DefaultFormatter.add(new NextURL('https://fumadocs.dev'), 'cn').href).toBe(
-    'https://fumadocs.dev/cn/',
+  expect(DefaultFormatter.add(new NextURL('https://dev.kumose.cc'), 'cn').href).toBe(
+    'https://dev.kumose.cc/cn/',
   );
   expect(
     DefaultFormatter.add(
-      new NextURL('https://fumadocs.dev/docs', {
+      new NextURL('https://dev.kumose.cc/docs', {
         nextConfig: {
           basePath: '/docs',
         },
       }),
       'cn',
     ).href,
-  ).toBe('https://fumadocs.dev/docs/cn/');
+  ).toBe('https://dev.kumose.cc/docs/cn/');
 
-  expect(DefaultFormatter.remove(new NextURL('https://fumadocs.dev/en')).href).toBe(
-    'https://fumadocs.dev/',
+  expect(DefaultFormatter.remove(new NextURL('https://dev.kumose.cc/en')).href).toBe(
+    'https://dev.kumose.cc/',
   );
-  expect(DefaultFormatter.remove(new NextURL('https://fumadocs.dev/en/test/hello')).href).toBe(
-    'https://fumadocs.dev/test/hello',
+  expect(DefaultFormatter.remove(new NextURL('https://dev.kumose.cc/en/test/hello')).href).toBe(
+    'https://dev.kumose.cc/test/hello',
   );
   expect(
     DefaultFormatter.remove(
-      new NextURL('https://fumadocs.dev/docs/en', {
+      new NextURL('https://dev.kumose.cc/docs/en', {
         nextConfig: {
           basePath: '/docs',
         },
       }),
     ).href,
-  ).toBe('https://fumadocs.dev/docs/');
+  ).toBe('https://dev.kumose.cc/docs/');
 });
 
 test('I18n: Ignore unsupported locale cookies', () => {
@@ -265,13 +265,13 @@ test('I18n: Ignore unsupported locale cookies', () => {
     hideLocale: 'always',
   });
   const rewriteOf = (cookie: string) => {
-    const request = new NextRequest('https://fumadocs.dev/docs', { headers: { cookie } });
+    const request = new NextRequest('https://dev.kumose.cc/docs', { headers: { cookie } });
     const res = middleware(request, {} as NextFetchEvent) as Response;
     return res.headers.get('x-middleware-rewrite');
   };
 
-  expect(rewriteOf('FD_LOCALE=fr')).toBe('https://fumadocs.dev/fr/docs');
-  expect(rewriteOf('FD_LOCALE=de')).toBe('https://fumadocs.dev/en/docs');
+  expect(rewriteOf('FD_LOCALE=fr')).toBe('https://dev.kumose.cc/fr/docs');
+  expect(rewriteOf('FD_LOCALE=de')).toBe('https://dev.kumose.cc/en/docs');
 });
 
 const tree: Root = {

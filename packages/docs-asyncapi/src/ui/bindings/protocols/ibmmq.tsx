@@ -4,7 +4,7 @@ import type {
   IbmmqMessageBinding,
   IbmmqServerBinding,
 } from '@/types/asyncapi-3';
-import { CodeRow, createBinding, Fields, GroupRow, Row, ValueRow } from '../shared';
+import { CodeRow, createBinding, Fields, GroupRow, Row, ValueRow } from '../docs-shared';
 
 function IbmmqServerBinding({ binding }: { binding: IbmmqServerBinding }) {
   return (

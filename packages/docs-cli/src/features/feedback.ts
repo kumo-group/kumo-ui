@@ -50,7 +50,7 @@ export const feedback: Feature = {
       );
     }
     ctx.note(
-      'Handle the feedback in `onSendAction`, e.g. report it to GitHub Discussions: https://fumadocs.dev/docs/integrations/feedback.',
+      'Handle the feedback in `onSendAction`, e.g. report it to GitHub Discussions: https://dev.kumose.cc/docs/integrations/feedback.',
     );
   },
 };

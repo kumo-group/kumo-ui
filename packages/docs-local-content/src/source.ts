@@ -50,8 +50,8 @@ export interface LocalSource<Page extends PageData, Meta extends MetaData> exten
   /** drop every parsed file and source cache */
   invalidateAll: () => void;
   /**
-   * @deprecated import `watchWithDevServer` from `@fumadocs/local-content/dev/ws`,
-   * or `watchWithVite` from `@fumadocs/local-content/dev/vite`, instead.
+   * @deprecated import `watchWithDevServer` from `docs-local-content/dev/ws`,
+   * or `watchWithVite` from `docs-local-content/dev/vite`, instead.
    */
   devServer: (url?: string) => Promise<void>;
 }

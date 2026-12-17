@@ -11,8 +11,8 @@ import { NodeModulesRegex } from '@/macro/options';
  * their paths: a workspace package can't resolve its own dependencies from `outDir`.
  */
 export function createRolldownEvaluator(outDir: string): Evaluator {
-  // the aliases of an explicit tsconfig apply to every module, `true` leaves out the files it doesn't include, like MDX
-  const tsconfig = existsSync('tsconfig.json') ? path.resolve('tsconfig.json') : true;
+  // the aliases of an explicit docs-tsconfig apply to every module, `true` leaves out the files it doesn't include, like MDX
+  const docs-tsconfig = existsSync('tsconfig.json') ? path.resolve('tsconfig.json') : true;
 
   return async (entry, { transform, compiler } = {}) => {
     const { build } = await import('rolldown');
@@ -20,7 +20,7 @@ export function createRolldownEvaluator(outDir: string): Evaluator {
     await build({
       input: entry,
       platform: 'node',
-      tsconfig,
+      docs-tsconfig,
       // resolve like Node.js, which runs the output
       resolve: { conditionNames: ['node', 'import'], mainFields: ['main'] },
       transform: { jsx: 'react-jsx' },

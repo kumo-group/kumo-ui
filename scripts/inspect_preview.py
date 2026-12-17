@@ -1,6 +1,6 @@
 
 #!/usr/bin/env python3
-"""Migrate @fumadocs/language to docs-language."""
+"""Migrate docs-language to docs-language."""
 
 from __future__ import annotations
 
@@ -20,15 +20,15 @@ LOG = ROOT / "1.txt"
 EXPECTED_FILE_COUNT = 84
 
 PACKAGE_MAP = {
-    "@fumadocs/language": "docs-language",
-    "@fumadocs/ai-chat": "docs-ai-chat",
-    "@fumadocs/asyncapi": "docs-asyncapi",
-    "@fumadocs/graphql": "docs-graphql",
-    "@fumadocs/story": "docs-story",
-    "fumadocs-core": "docs-core",
-    "fumadocs-openapi": "docs-openapi",
-    "fumadocs-ui": "docs-ui",
-    "tsconfig": "docs-tsconfig",
+    "docs-language": "docs-language",
+    "docs-ai-chat": "docs-ai-chat",
+    "docs-asyncapi": "docs-asyncapi",
+    "docs-graphql": "docs-graphql",
+    "docs-story": "docs-story",
+    "docs-core": "docs-core",
+    "docs-openapi": "docs-openapi",
+    "docs-ui": "docs-ui",
+    "docs-tsconfig": "docs-tsconfig",
 }
 
 CONSUMER_FILES = {
@@ -77,7 +77,7 @@ def inventory(directory):
 def transform_manifest(source):
     result = json.loads(json.dumps(source))
 
-    if result.get("name") != "@fumadocs/language":
+    if result.get("name") != "docs-language":
         fail(f"Unexpected package name: {result.get('name')!r}")
 
     result["name"] = "docs-language"
@@ -117,8 +117,8 @@ def transform_manifest(source):
 def transform_tsconfig(source):
     result = json.loads(json.dumps(source))
 
-    if result.get("extends") != "tsconfig/base.json":
-        fail(f"Unexpected tsconfig extends: {result.get('extends')!r}")
+    if result.get("extends") != "docs-tsconfig/base.json":
+        fail(f"Unexpected docs-tsconfig extends: {result.get('extends')!r}")
 
     result["extends"] = "docs-tsconfig/base.json"
     return result
@@ -147,7 +147,7 @@ def expected_content(relative, source_bytes):
 
     if relative == "CHANGELOG.md":
         return source_bytes.replace(
-            b"@fumadocs/language",
+            b"docs-language",
             b"docs-language",
         )
 
@@ -233,7 +233,7 @@ def migrate_consumers():
             fail(f"Required consumer file is missing: {relative}")
 
         original = read_text(path)
-        old = "@fumadocs/language"
+        old = "docs-language"
         new = "docs-language"
 
         old_count = original.count(old)
@@ -324,10 +324,10 @@ def verify_tsconfig():
     target = read_json(TARGET / "tsconfig.json")
 
     if target != transform_tsconfig(source):
-        fail("Migrated tsconfig does not match expected configuration")
+        fail("Migrated docs-tsconfig does not match expected configuration")
 
     if target.get("extends") != "docs-tsconfig/base.json":
-        fail("tsconfig base path was not migrated")
+        fail("docs-tsconfig base path was not migrated")
 
     log("TypeScript configuration PASS")
 
@@ -335,7 +335,7 @@ def verify_tsconfig():
 def verify_changelog():
     source = source_snapshot["CHANGELOG.md"]
     expected = source.replace(
-        b"@fumadocs/language",
+        b"docs-language",
         b"docs-language",
     )
     actual = (TARGET / "CHANGELOG.md").read_bytes()
@@ -350,7 +350,7 @@ def verify_consumers():
     for relative, expected_count in CONSUMER_FILES.items():
         content = read_text(ROOT / relative)
 
-        if "@fumadocs/language" in content:
+        if "docs-language" in content:
             fail(f"Old consumer reference remains: {relative}")
 
         if content.count("docs-language") != expected_count:
@@ -411,7 +411,7 @@ def main():
 
     try:
         log("=" * 80)
-        log("Migration: @fumadocs/language -> docs-language")
+        log("Migration: docs-language -> docs-language")
         log(f"Started: {datetime.now().astimezone().isoformat()}")
         log(f"Repository: {ROOT}")
         log(f"Source: {SOURCE}")
@@ -445,7 +445,7 @@ def main():
         update_lockfile()
 
         section("MIGRATION SUCCESS")
-        log("SUCCESS: @fumadocs/language -> docs-language")
+        log("SUCCESS: docs-language -> docs-language")
 
     except Exception as exc:
         log()

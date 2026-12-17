@@ -33,13 +33,13 @@ EXPECTED_FILES = {
 }
 
 PACKAGE_MAP = {
-    "@fumadocs/openapi-standalone": "docs-openapi-standalone",
-    "@fumadocs/tailwind": "docs-tailwind",
-    "@fumadocs/satteri": "docs-satteri",
-    "fumadocs-core": "docs-core",
-    "fumadocs-openapi": "docs-openapi",
-    "fumadocs-ui": "docs-ui",
-    "tsconfig": "docs-tsconfig",
+    "docs-openapi-standalone": "docs-openapi-standalone",
+    "docs-tailwind": "docs-tailwind",
+    "docs-satteri": "docs-satteri",
+    "docs-core": "docs-core",
+    "docs-openapi": "docs-openapi",
+    "docs-ui": "docs-ui",
+    "docs-tsconfig": "docs-tsconfig",
 }
 
 TEXT_EXTENSIONS = {
@@ -256,7 +256,7 @@ def verify_tsconfig():
 
     if config.get("extends") != "docs-tsconfig/react-library.json":
         raise RuntimeError(
-            f"Unexpected tsconfig extends: {config.get('extends')}"
+            f"Unexpected docs-tsconfig extends: {config.get('extends')}"
         )
 
     log("TypeScript configuration PASS")
@@ -340,7 +340,7 @@ def main():
     LOG.write_text("", encoding="utf-8")
 
     log("=" * 80)
-    log("Migration: @fumadocs/openapi-standalone -> docs-openapi-standalone")
+    log("Migration: docs-openapi-standalone -> docs-openapi-standalone")
     log(f"Started: {datetime.now().astimezone().isoformat(timespec='seconds')}")
     log(f"Repository: {ROOT}")
     log(f"Source: {SOURCE}")
@@ -390,7 +390,7 @@ def main():
         update_lockfile()
 
         section("MIGRATION SUCCESS")
-        log("SUCCESS: @fumadocs/openapi-standalone -> docs-openapi-standalone")
+        log("SUCCESS: docs-openapi-standalone -> docs-openapi-standalone")
         return 0
 
     except Exception as exc:

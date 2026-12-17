@@ -17,21 +17,21 @@ LOG_FILE = ROOT / "1.txt"
 
 # 精确包名映射。保留独立第三方依赖 @fumari/json-schema-ts。
 MAPPING = {
-    "@fumari/oxc-wasm": "docs-oxc-wasm",
-    "@fumari/image-size": "docs-image-size",
-    "@fumari/stf": "docs-stf",
+    "docs-oxc-wasm": "docs-oxc-wasm",
+    "docs-image-size": "docs-image-size",
+    "docs-stf": "docs-stf",
 
-    "@fumadocs/base-ui": "docs-base-ui",
-    "@fumadocs/radix-ui": "docs-radix-ui",
-    "@fumadocs/asyncapi": "docs-asyncapi",
-    "@fumadocs/graphql": "docs-graphql",
-    "@fumadocs/story": "docs-story",
-    "@fumadocs/ai-chat": "docs-ai-chat",
-    "@fumadocs/astro": "docs-astro",
+    "docs-base-ui": "docs-base-ui",
+    "docs-radix-ui": "docs-radix-ui",
+    "docs-asyncapi": "docs-asyncapi",
+    "docs-graphql": "docs-graphql",
+    "docs-story": "docs-story",
+    "docs-ai-chat": "docs-ai-chat",
+    "docs-astro": "docs-astro",
 
-    "fumadocs-core": "docs-core",
-    "fumadocs-ui": "docs-ui",
-    "fumadocs-mdx": "docs-mdx",
+    "docs-core": "docs-core",
+    "docs-ui": "docs-ui",
+    "docs-mdx": "docs-mdx",
 }
 
 # 只排除生成产物和依赖目录，不限制源码文件扩展名。
@@ -45,7 +45,7 @@ SKIP_DIRS = {
     ".next",
 }
 
-# 包名之后允许出现 /，以匹配 fumadocs-core/search/server 等子路径。
+# 包名之后允许出现 /，以匹配 docs-core/search/server 等子路径。
 # 前后边界避免误改更长的包名或普通标识符。
 PATTERNS = [
     (

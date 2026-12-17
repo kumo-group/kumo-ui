@@ -2,7 +2,7 @@
   "name": "docs-create-app-versions",
   "version": "16.3.24",
   "private": true,
-  "description": "Used to track dependency versions in create-fumadocs-app",
+  "description": "Used to track dependency versions in docs-create-app",
   "dependencies": {
     "@biomejs/biome": "^2.6.10",
     "@mixedbread/sdk": "^0.81.0",

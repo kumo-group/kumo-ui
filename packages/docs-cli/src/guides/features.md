@@ -8,4 +8,4 @@ The CLI sets up a feature: it adds the routes and components, and connects them 
 
 The command prints what is left to do under "What is Next?", like an environment variable to set. Do those steps, then run `{build}`.
 
-For a feature the CLI doesn't set up, like a blog or a changelog, find its page in https://fumadocs.dev/llms.txt
+For a feature the CLI doesn't set up, like a blog or a changelog, find its page in https://dev.kumose.cc/llms.txt

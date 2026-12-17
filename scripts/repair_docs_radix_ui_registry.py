@@ -24,8 +24,8 @@ def main() -> int:
     replacements = [
         ("'@docs/radix-ui': null", "'docs-radix-ui': null"),
         (
-            "'fumadocs-ui': 'npm:@docs/radix-ui'",
-            "'fumadocs-ui': 'npm:docs-radix-ui'",
+            "'docs-ui': 'npm:@docs/radix-ui'",
+            "'docs-ui': 'npm:docs-radix-ui'",
         ),
     ]
 
@@ -48,7 +48,7 @@ def main() -> int:
         "name: 'docs/radix-ui'",
         "'docs-core': null",
         "'docs-radix-ui': null",
-        "'fumadocs-ui': 'npm:docs-radix-ui'",
+        "'docs-ui': 'npm:docs-radix-ui'",
     ]
 
     for item in required:

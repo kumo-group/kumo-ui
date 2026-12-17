@@ -4,7 +4,7 @@ import { type ComponentProps, Fragment, useState } from 'react';
 import { cva } from 'class-variance-authority';
 import Link from 'docs-core/link';
 import { cn } from '@/utils/cn';
-import { type LinkItemType, LinkItem } from '@/layouts/shared';
+import { type LinkItemType, LinkItem } from '@/layouts/docs-shared';
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -18,7 +18,7 @@ import { buttonVariants } from '@/components/ui/button';
 import { ChevronDown, Languages } from 'lucide-react';
 import { useIsScrollTop } from '@/utils/use-is-scroll-top';
 import { useHomeLayout } from '..';
-import type { NavOptions } from '@/layouts/shared';
+import type { NavOptions } from '@/layouts/docs-shared';
 import { useTranslations } from '@fuma-translate/react';
 
 export const navItemVariants = cva('[&_svg]:size-4', {

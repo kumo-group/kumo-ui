@@ -10,11 +10,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "fumadocs-dev/packages/shared"
+SOURCE = ROOT / "fumadocs-dev/packages/docs-shared"
 TARGET = ROOT / "packages/docs-shared"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "shared"
+OLD_NAME = "docs-shared"
 NEW_NAME = "docs-shared"
 
 EXPECTED_FILES = {
@@ -39,31 +39,31 @@ EXPECTED_FILES = {
 # Each count is checked against the upstream source before any modification.
 TEXT_REPLACEMENTS = {
     "structured-records.ts": {
-        "fumadocs-core": 2,
+        "docs-core": 2,
     },
     "heading-id.ts": {
-        "fumadocs-core": 1,
+        "docs-core": 1,
     },
     "local-md.ts": {
-        "fumadocs-core": 4,
-        "@fumadocs/local-content": 1,
+        "docs-core": 4,
+        "docs-local-content": 1,
     },
     "structured-data.ts": {
-        "fumadocs-core": 2,
+        "docs-core": 2,
     },
     "code-output.ts": {
-        "fumadocs-core": 5,
+        "docs-core": 5,
     },
     "frontmatter-code.ts": {
-        "fumadocs-core": 1,
+        "docs-core": 1,
     },
 }
 
 PACKAGE_REPLACEMENTS = {
-    "@fumadocs/cli": "docs-cli",
-    "@fumadocs/local-content": "docs-local-content",
-    "fumadocs-core": "docs-core",
-    "tsconfig": "docs-tsconfig",
+    "docs-cli": "docs-cli",
+    "docs-local-content": "docs-local-content",
+    "docs-core": "docs-core",
+    "docs-tsconfig": "docs-tsconfig",
 }
 
 CHANGED_FILES = {
@@ -129,9 +129,9 @@ def expected_manifest() -> dict:
 def expected_tsconfig() -> dict:
     config = read_json(SOURCE / "tsconfig.json")
 
-    if config.get("extends") != "tsconfig/base.json":
+    if config.get("extends") != "docs-tsconfig/base.json":
         fail(
-            "Unexpected tsconfig extends: "
+            "Unexpected docs-tsconfig extends: "
             f"{config.get('extends')!r}"
         )
 
@@ -151,8 +151,8 @@ def expected_text(relative: str, original: str) -> str:
     result = original
     for old in TEXT_REPLACEMENTS[relative]:
         new = {
-            "fumadocs-core": "docs-core",
-            "@fumadocs/local-content": "docs-local-content",
+            "docs-core": "docs-core",
+            "docs-local-content": "docs-local-content",
         }[old]
         result = result.replace(old, new)
 
@@ -319,7 +319,7 @@ def verify_lockfile() -> None:
 
 def main() -> None:
     log("=" * 72)
-    log("Migration: shared -> docs-shared")
+    log("Migration: docs-shared -> docs-shared")
     log(f"Repository: {ROOT}")
     log("=" * 72)
 
@@ -343,7 +343,7 @@ def main() -> None:
     verify_lockfile()
 
     log("=" * 72)
-    log("SUCCESS: shared -> docs-shared")
+    log("SUCCESS: docs-shared -> docs-shared")
     log(f"Source: {SOURCE}")
     log(f"Target: {TARGET}")
     log("=" * 72)

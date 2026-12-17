@@ -4,15 +4,16 @@
   "description": "Fumadocs UI on Radix UI, maintained for compatibility only",
   "keywords": [
     "Docs",
-    "Fumadocs"
+    "mdx",
+    "kumo"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "bugs": {
-    "url": "https://github.com/fuma-nama/fumadocs/issues"
+    "url": "https://github.com/kumo-group/kumo-ui/issues"
   },
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumo-ui",
   "files": [
     "css",
     "dist"
@@ -101,10 +102,10 @@
     "./layouts/notebook/slots/container": "./dist/layouts/notebook/slots/container.js",
     "./layouts/notebook/slots/header": "./dist/layouts/notebook/slots/header.js",
     "./layouts/notebook/slots/sidebar": "./dist/layouts/notebook/slots/sidebar.js",
-    "./layouts/shared": "./dist/layouts/shared/index.js",
-    "./layouts/shared/slots/language-select": "./dist/layouts/shared/slots/language-select.js",
-    "./layouts/shared/slots/search-trigger": "./dist/layouts/shared/slots/search-trigger.js",
-    "./layouts/shared/slots/theme-switch": "./dist/layouts/shared/slots/theme-switch.js",
+    "./layouts/docs-shared": "./dist/layouts/docs-shared/index.js",
+    "./layouts/docs-shared/slots/language-select": "./dist/layouts/docs-shared/slots/language-select.js",
+    "./layouts/docs-shared/slots/search-trigger": "./dist/layouts/docs-shared/slots/search-trigger.js",
+    "./layouts/docs-shared/slots/theme-switch": "./dist/layouts/docs-shared/slots/theme-switch.js",
     "./mdx": {
       "types": "./dist/mdx.d.ts",
       "node": "./dist/mdx.server.js",

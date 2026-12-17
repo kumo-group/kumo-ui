@@ -1,6 +1,6 @@
 'use client';
 import type { NatsOperationBinding } from '@/types/asyncapi-3';
-import { CodeRow, createBinding, Fields } from '../shared';
+import { CodeRow, createBinding, Fields } from '../docs-shared';
 
 function NatsOperationBinding({ binding }: { binding: NatsOperationBinding }) {
   return (

@@ -491,7 +491,7 @@ test.each(['dot', 'dir'] as const)('static source in every language, %s parser',
     baseUrl: '/docs',
     i18n: { languages: ['en', 'de'], defaultLanguage: 'en', fallbackLanguage: null, parser },
   });
-  // pages and `meta.json` are shared without fallback
+  // pages and `meta.json` are docs-shared without fallback
   expect(pageTree.de.children[0]).toMatchObject({
     children: [{ name: 'Operations' }, { name: 'Events' }, { name: 'Tickets' }],
   });
@@ -518,7 +518,7 @@ test('generates one `meta.json` for multiple schemas', async () => {
   expect(JSON.parse(metas[0].content)).toEqual({ pages: ['listUsers', 'listInvoices'] });
 });
 
-test('static source lists folders shared by multiple schemas once', async () => {
+test('static source lists folders docs-shared by multiple schemas once', async () => {
   const { files } = await twoSchemas().staticSource({
     groupBy: 'tag',
     meta: { folderStyle: 'separator' },

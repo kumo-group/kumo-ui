@@ -1,6 +1,6 @@
 'use client';
 import type { HttpMessageBinding, HttpOperationBinding } from '@/types/asyncapi-3';
-import { createBinding, Fields, SchemaRow, ValueRow } from '../shared';
+import { createBinding, Fields, SchemaRow, ValueRow } from '../docs-shared';
 
 // `query` is rendered with the other parameters of the operation
 function HttpOperationBinding({ binding }: { binding: HttpOperationBinding }) {

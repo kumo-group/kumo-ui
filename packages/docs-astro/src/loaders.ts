@@ -15,7 +15,7 @@ import {
 import { metaSchema, pageSchema } from 'docs-core/source/schema';
 import { features, loaders, root } from 'virtual:fumadocs/config';
 import { hasFrontmatterCode, metaModule } from '../../docs-shared/frontmatter-code';
-import { frontmatterQuery, metaQuery } from './shared';
+import { frontmatterQuery, metaQuery } from './docs-shared';
 import type { ExtractedReference } from './source';
 
 function getOptions(collection: string) {

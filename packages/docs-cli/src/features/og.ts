@@ -159,7 +159,7 @@ export const og: Feature<{ engine: Engine }> = {
       throw new Error('next/og is only available on Next.js');
     if (engine === 'takumi') ctx.addDependencies({ 'takumi-js': null });
 
-    const shared = path.join(baseDir, 'lib/shared.ts');
+    const docs-shared = path.join(baseDir, 'lib/shared.ts');
     const imageRoute = await sharedRoute(
       ctx,
       'docsImageRoute',
@@ -167,7 +167,7 @@ export const og: Feature<{ engine: Engine }> = {
     );
     const added = await addPageUrl(ctx, 'getPageImageUrl', imageUrl(ext(engine), i18n !== null));
     if (!added && engine === 'takumi') {
-      await ctx.source(shared, (file) => {
+      await ctx.source(docs-shared, (file) => {
         file.s.replaceAll('image.png', 'image.webp');
       });
     }
@@ -203,12 +203,12 @@ export const og: Feature<{ engine: Engine }> = {
       );
     } else if (ctx.project.static && framework === 'tanstack-start') {
       ctx.note(
-        'TanStack Start prerenders responses as text, which breaks images. Prerender the image routes with Nitro instead, see https://fumadocs.dev/docs/integrations/og/takumi.',
+        'TanStack Start prerenders responses as text, which breaks images. Prerender the image routes with Nitro instead, see https://dev.kumose.cc/docs/integrations/og/takumi.',
       );
     }
 
     ctx.note(
-      "The image URL of a page is `getPageImageUrl(page).url` from '@/lib/shared', reference it in the page metadata (e.g. `og:image`).",
+      "The image URL of a page is `getPageImageUrl(page).url` from '@/lib/docs-shared', reference it in the page metadata (e.g. `og:image`).",
     );
   },
 };

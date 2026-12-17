@@ -15,7 +15,7 @@ def main():
         print(value)
 
     out("=" * 68)
-    out("Inspect: @fumadocs/content -> docs-content")
+    out("Inspect: docs-content -> docs-content")
     out(f"Started: {datetime.now().isoformat()}")
     out(f"Repository: {ROOT}")
     out("=" * 68)
@@ -68,12 +68,12 @@ def main():
 
     out("\n[5] References inside source package")
     needles = (
-        "@fumadocs/content",
+        "docs-content",
         "fumadocs-content",
         "@fumadocs/core",
-        "fumadocs-core",
-        "@fumadocs/tsconfig",
-        "tsconfig",
+        "docs-core",
+        "@fumadocs/docs-tsconfig",
+        "docs-tsconfig",
     )
     for path in sorted(SOURCE.rglob("*")):
         if not path.is_file() or path.suffix not in {
@@ -101,10 +101,10 @@ def main():
             content = path.read_text(encoding="utf-8")
         except OSError:
             continue
-        if "@fumadocs/content" in content:
+        if "docs-content" in content:
             out(f"{path.relative_to(ROOT)}")
             for number, line in enumerate(content.splitlines(), 1):
-                if "@fumadocs/content" in line:
+                if "docs-content" in line:
                     out(f"  {number}: {line.strip()}")
 
     out("\nInspection complete. No files were modified.")

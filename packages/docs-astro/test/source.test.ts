@@ -11,7 +11,7 @@ import { loader } from 'docs-core/source';
 import { pageSchema } from 'docs-core/source/schema';
 import { afterAll, expect, it, vi } from 'vitest';
 import fumadocs from '@/index';
-import { frontmatterQuery } from '@/shared';
+import { frontmatterQuery } from '@/docs-shared';
 import { toFumadocsSource, type MetaEntry, type PageEntry } from '@/source';
 
 const config = vi.hoisted(() => ({

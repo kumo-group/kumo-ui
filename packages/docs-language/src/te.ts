@@ -1,6 +1,6 @@
 import type { TranslationPreset } from 'docs-core/i18n';
 import type { Translations as UITranslations } from 'docs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
+import type { Translations as OpenAPITranslations } from 'docs-openapi/i18n';
 import type { Translations as AsyncAPITranslations } from 'docs-asyncapi/i18n';
 import type { Translations as GraphQLTranslations } from 'docs-graphql/i18n';
 import type { Translations as StoryTranslations } from 'docs-story/i18n';
@@ -88,7 +88,7 @@ const translations = {
   'slide(image zoom)(aria-roledescription)': 'స్లైడ్',
   '{index} of {total}(image zoom)': '{total}లో {index}',
 
-  // shared API components
+  // docs-shared API components
   '1 item(playground)': '1 అంశం',
   'Accepted(playground status info)': 'ఆమోదించబడింది',
   'Add Item(playground)': 'అంశాన్ని జోడించండి',
@@ -164,7 +164,7 @@ const translations = {
   'Variables(playground server select)': 'చరరాశులు',
   '{count} items(playground)': '{count} అంశాలు',
 
-  // fumadocs-openapi
+  // docs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'దీన్ని మీ OAuth అప్లికేషన్‌లో అనుమతించిన దారిమళ్లింపు URIలకు జోడించండి.',
   'Authenticate using username and password.(OAuth dialog)':

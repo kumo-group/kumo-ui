@@ -114,7 +114,7 @@ test('composition discriminates union members (allOf-composed tagged union)', ()
   expect(members.findIndex((m) => matches(m, { kind: 'a', a: 1 }))).toBe(0);
 });
 
-test('a shared base schema is checked in every union member', () => {
+test('a docs-shared base schema is checked in every union member', () => {
   const base: JsonSchema = { type: 'object', required: ['id'] };
   const schema: JsonSchema = {
     oneOf: [

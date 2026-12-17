@@ -157,7 +157,7 @@ export const webmcp: Feature = {
     );
 
     ctx.note(
-      'WebMCP is experimental, test it with the `#enable-webmcp-testing` flag of Chrome. The `search_docs` tool uses the search API route, see https://fumadocs.dev/docs/integrations/llms#webmcp.',
+      'WebMCP is experimental, test it with the `#enable-webmcp-testing` flag of Chrome. The `search_docs` tool uses the search API route, see https://dev.kumose.cc/docs/integrations/llms#webmcp.',
     );
   },
 };

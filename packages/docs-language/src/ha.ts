@@ -1,6 +1,6 @@
 import type { TranslationPreset } from 'docs-core/i18n';
 import type { Translations as UITranslations } from 'docs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
+import type { Translations as OpenAPITranslations } from 'docs-openapi/i18n';
 import type { Translations as AsyncAPITranslations } from 'docs-asyncapi/i18n';
 import type { Translations as GraphQLTranslations } from 'docs-graphql/i18n';
 import type { Translations as StoryTranslations } from 'docs-story/i18n';
@@ -88,7 +88,7 @@ const translations = {
   'slide(image zoom)(aria-roledescription)': 'hoton nuni',
   '{index} of {total}(image zoom)': '{index} cikin {total}',
 
-  // shared API components
+  // docs-shared API components
   '1 item(playground)': 'Abu 1',
   'Accepted(playground status info)': 'An Karɓa',
   'Add Item(playground)': 'Ƙara Abu',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': 'Masu Sauyawa',
   '{count} items(playground)': 'Abubuwa {count}',
 
-  // fumadocs-openapi
+  // docs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'A ƙara wannan cikin URIs na turawa da aka amince da su a manhajar OAuth ɗinku.',
   'Authenticate using username and password.(OAuth dialog)':

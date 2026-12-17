@@ -4,15 +4,16 @@
   "description": "Mirror of Fumadocs UI, use `docs-ui` instead",
   "keywords": [
     "Docs",
-    "Fumadocs"
+    "mdx",
+    "kumo"
   ],
-  "homepage": "https://fumadocs.dev",
+  "homepage": "https://dev.kumose.cc",
   "bugs": {
-    "url": "https://github.com/fuma-nama/fumadocs/issues"
+    "url": "https://github.com/kumo-group/kumo-ui/issues"
   },
   "license": "MIT",
   "author": "Fuma Nama",
-  "repository": "github:fuma-nama/fumadocs",
+  "repository": "github:kumo-group/kumo-ui",
   "files": [
     "dist"
   ],

@@ -13,7 +13,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/local-content"
 TARGET = ROOT / "packages/docs-local-content"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "@fumadocs/local-content"
+OLD_NAME = "docs-local-content"
 NEW_NAME = "docs-local-content"
 
 ALLOWED_CHANGES = {
@@ -69,8 +69,8 @@ def transform_manifest(source):
         deps = manifest.get(section, {})
 
         for old, new in (
-            ("fumadocs-core", "docs-core"),
-            ("tsconfig", "docs-tsconfig"),
+            ("docs-core", "docs-core"),
+            ("docs-tsconfig", "docs-tsconfig"),
         ):
             if old not in deps:
                 continue
@@ -86,7 +86,7 @@ def transform_manifest(source):
 def transform_tsconfig(source):
     config = json.loads(json.dumps(source))
 
-    if config.get("extends") != "tsconfig/base.json":
+    if config.get("extends") != "docs-tsconfig/base.json":
         raise RuntimeError(
             f"Unexpected TypeScript inheritance: {config.get('extends')}"
         )
@@ -98,7 +98,7 @@ def transform_tsconfig(source):
 def transform_core_import(content):
     return replace_exact(
         content,
-        "from 'fumadocs-core/source'",
+        "from 'docs-core/source'",
         "from 'docs-core/source'",
         expected=1,
     )
@@ -107,7 +107,7 @@ def transform_core_import(content):
 def transform_react_import(content):
     return replace_exact(
         content,
-        "from 'fumadocs-core/framework'",
+        "from 'docs-core/framework'",
         "from 'docs-core/framework'",
         expected=1,
     )
@@ -233,7 +233,7 @@ def verify():
 
 def main():
     log()
-    log("Migration: @fumadocs/local-content -> docs-local-content")
+    log("Migration: docs-local-content -> docs-local-content")
     log(f"Started: {datetime.now().astimezone().isoformat()}")
     log(f"Repository: {ROOT}")
 

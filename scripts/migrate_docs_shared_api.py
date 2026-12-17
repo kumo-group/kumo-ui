@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "fumadocs-dev/packages/shared-api"
+SOURCE = ROOT / "fumadocs-dev/packages/docs-shared-api"
 TARGET = ROOT / "packages/docs-shared-api"
 LOG = ROOT / "1.txt"
 
@@ -65,21 +65,21 @@ EXPECTED_FILES = {
 # 每条规则：(原文, 替换文本, 预期次数)
 RULES = {
     "package.json": [
-        ('"name": "shared-api"', '"name": "docs-shared-api"', 1),
+        ('"name": "docs-shared-api"', '"name": "docs-shared-api"', 1),
         (
-            '"@fumadocs/json-schema": "workspace:*"',
+            '"docs-json-schema": "workspace:*"',
             '"docs-json-schema": "workspace:*"',
             1,
         ),
         (
-            '"@fumari/stf": "workspace:*"',
+            '"docs-stf": "workspace:*"',
             '"docs-stf": "workspace:*"',
             1,
         ),
-        ('"fumadocs-core":', '"docs-core":', 2),
-        ('"fumadocs-ui":', '"docs-ui":', 2),
+        ('"docs-core":', '"docs-core":', 2),
+        ('"docs-ui":', '"docs-ui":', 2),
         (
-            '"tsconfig": "workspace:*"',
+            '"docs-tsconfig": "workspace:*"',
             '"docs-tsconfig": "workspace:*"',
             1,
         ),
@@ -87,23 +87,23 @@ RULES = {
 
     "tsconfig.json": [
         (
-            '"tsconfig/react-library.json"',
+            '"docs-tsconfig/react-library.json"',
             '"docs-tsconfig/react-library.json"',
             1,
         ),
     ],
 
     "registry/index.ts": [
-        ("'fumadocs-core'", "'docs-core'", 1),
-        ("'fumadocs-ui'", "'docs-ui'", 1),
-        ("'@fumadocs/json-schema'", "'docs-json-schema'", 1),
-        ("'@fumari/stf'", "'docs-stf'", 1),
+        ("'docs-core'", "'docs-core'", 1),
+        ("'docs-ui'", "'docs-ui'", 1),
+        ("'docs-json-schema'", "'docs-json-schema'", 1),
+        ("'docs-stf'", "'docs-stf'", 1),
     ],
 
     "tsdown.config.ts": [
         (
-            "'../shared/compile-package-translations.ts'",
-            "'../../fumadocs-dev/packages/shared/compile-package-translations.ts'",
+            "'../docs-shared/compile-package-translations.ts'",
+            "'../../fumadocs-dev/packages/docs-shared/compile-package-translations.ts'",
             1,
         ),
         (
@@ -114,61 +114,61 @@ RULES = {
     ],
 
     "src/components/playground/fields.tsx": [
-        ("'@fumari/stf'", "'docs-stf'", 1),
-        ("'@fumari/stf/lib/utils'", "'docs-stf/lib/utils'", 1),
-        ("'@fumadocs/json-schema'", "'docs-json-schema'", 1),
-        ("'fumadocs-ui/", "'docs-ui/", 2),
+        ("'docs-stf'", "'docs-stf'", 1),
+        ("'docs-stf/lib/utils'", "'docs-stf/lib/utils'", 1),
+        ("'docs-json-schema'", "'docs-json-schema'", 1),
+        ("'docs-ui/", "'docs-ui/", 2),
     ],
 
     "src/components/playground/json-editor.tsx": [
-        ("'@fumari/stf'", "'docs-stf'", 1),
+        ("'docs-stf'", "'docs-stf'", 1),
     ],
 
     "src/components/playground/panels.tsx": [
-        ("'@fumari/stf'", "'docs-stf'", 1),
-        ("'@fumari/stf/lib/utils'", "'docs-stf/lib/utils'", 1),
-        ("'fumadocs-ui/", "'docs-ui/", 2),
+        ("'docs-stf'", "'docs-stf'", 1),
+        ("'docs-stf/lib/utils'", "'docs-stf/lib/utils'", 1),
+        ("'docs-ui/", "'docs-ui/", 2),
     ],
 
     "src/components/playground/param-input.tsx": [
-        ("'@fumari/stf'", "'docs-stf'", 1),
-        ("'@fumadocs/json-schema'", "'docs-json-schema'", 1),
+        ("'docs-stf'", "'docs-stf'", 1),
+        ("'docs-json-schema'", "'docs-json-schema'", 1),
     ],
 
     "src/components/playground/schema.tsx": [
-        ("'@fumadocs/json-schema'", "'docs-json-schema'", 1),
-        ("'@fumari/stf'", "'docs-stf'", 1),
-        ("'@fumari/stf/lib/utils'", "'docs-stf/lib/utils'", 1),
+        ("'docs-json-schema'", "'docs-json-schema'", 1),
+        ("'docs-stf'", "'docs-stf'", 1),
+        ("'docs-stf/lib/utils'", "'docs-stf/lib/utils'", 1),
     ],
 
     "src/components/playground/server-select.tsx": [
-        ("'@fumari/stf'", "'docs-stf'", 1),
+        ("'docs-stf'", "'docs-stf'", 1),
     ],
 
     "src/components/schema/client.tsx": [
-        ("'fumadocs-ui/", "'docs-ui/", 2),
-        ("'@fumadocs/json-schema/", "'docs-json-schema/", 2),
+        ("'docs-ui/", "'docs-ui/", 2),
+        ("'docs-json-schema/", "'docs-json-schema/", 2),
     ],
 
     "src/components/schema/index.tsx": [
-        ("'@fumadocs/json-schema/", "'docs-json-schema/", 1),
+        ("'docs-json-schema/", "'docs-json-schema/", 1),
     ],
 
     "src/i18n.ts": [
-        ("'fumadocs-core/", "'docs-core/", 1),
+        ("'docs-core/", "'docs-core/", 1),
     ],
 
     "src/source.ts": [
-        ("'fumadocs-core/", "'docs-core/", 1),
+        ("'docs-core/", "'docs-core/", 1),
     ],
 
     "test/playground.test.tsx": [
-        ("'@fumari/stf'", "'docs-stf'", 1),
+        ("'docs-stf'", "'docs-stf'", 1),
     ],
 
     "test/schema.test.tsx": [
-        ("'@fumadocs/json-schema/", "'docs-json-schema/", 1),
-        ("'fumadocs-core/", "'docs-core/", 1),
+        ("'docs-json-schema/", "'docs-json-schema/", 1),
+        ("'docs-core/", "'docs-core/", 1),
     ],
 }
 
@@ -254,8 +254,8 @@ def verify_package():
                 f"Missing peer dependency: {name}"
             )
 
-    tsconfig = (TARGET / "tsconfig.json").read_text(encoding="utf-8")
-    if '"docs-tsconfig/react-library.json"' not in tsconfig:
+    docs-tsconfig = (TARGET / "tsconfig.json").read_text(encoding="utf-8")
+    if '"docs-tsconfig/react-library.json"' not in docs-tsconfig:
         raise RuntimeError("TypeScript configuration verification failed")
 
 
@@ -263,7 +263,7 @@ def verify_build_paths():
     config = (TARGET / "tsdown.config.ts").read_text(encoding="utf-8")
 
     expected_paths = (
-        "../../fumadocs-dev/packages/shared/compile-package-translations.ts",
+        "../../fumadocs-dev/packages/docs-shared/compile-package-translations.ts",
         "../docs-json-schema/src/react.ts",
     )
 
@@ -275,7 +275,7 @@ def verify_build_paths():
 
     shared_helper = (
         ROOT
-        / "fumadocs-dev/packages/shared/compile-package-translations.ts"
+        / "fumadocs-dev/packages/docs-shared/compile-package-translations.ts"
     )
     json_schema_source = (
         ROOT / "packages/docs-json-schema/src/react.ts"
@@ -328,7 +328,7 @@ def update_lockfile():
 
 
 def main():
-    log("Migration: shared-api -> docs-shared-api")
+    log("Migration: docs-shared-api -> docs-shared-api")
     log(f"Repository: {ROOT}")
 
     if not SOURCE.is_dir():
@@ -430,7 +430,7 @@ def main():
     update_lockfile()
 
     log("Migration result: SUCCESS")
-    log("Source: fumadocs-dev/packages/shared-api")
+    log("Source: fumadocs-dev/packages/docs-shared-api")
     log("Target: packages/docs-shared-api")
 
 

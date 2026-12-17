@@ -161,7 +161,7 @@ describe('createLocalSource', () => {
   test('invalidates the files depending on a changed file', async () => {
     const parsed: string[] = [];
     const notified: string[] = [];
-    const shared = path.join(dir, '../shared.md');
+    const docs-shared = path.join(dir, '../shared.md');
     let includes = true;
     const source = createLocalSource({
       dir,
@@ -170,7 +170,7 @@ describe('createLocalSource', () => {
         include: ['*.md'],
         async parse(file) {
           parsed.push(file.path);
-          if (includes && file.path === 'guide.md') file.addDependency(shared);
+          if (includes && file.path === 'guide.md') file.addDependency(docs-shared);
           return { type: 'page', data: { title: file.path } };
         },
       },
@@ -178,10 +178,10 @@ describe('createLocalSource', () => {
 
     await source.staticSource();
     source.onDependency((file) => notified.push(file));
-    expect(notified).toEqual([shared]);
+    expect(notified).toEqual([docs-shared]);
 
     parsed.length = 0;
-    expect(source.invalidateFile(shared)).toBe(true);
+    expect(source.invalidateFile(docs-shared)).toBe(true);
     await source.staticSource();
     expect(parsed).toEqual(['guide.md']);
 
@@ -189,7 +189,7 @@ describe('createLocalSource', () => {
     includes = false;
     source.invalidateFile(path.join(dir, 'guide.md'));
     await source.staticSource();
-    expect(source.invalidateFile(shared)).toBe(false);
+    expect(source.invalidateFile(docs-shared)).toBe(false);
   });
 
   test('invalidateFile reports whether the source uses a file', () => {

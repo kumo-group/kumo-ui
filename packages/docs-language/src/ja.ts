@@ -1,6 +1,6 @@
 import type { TranslationPreset } from 'docs-core/i18n';
 import type { Translations as UITranslations } from 'docs-ui/i18n';
-import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
+import type { Translations as OpenAPITranslations } from 'docs-openapi/i18n';
 import type { Translations as AsyncAPITranslations } from 'docs-asyncapi/i18n';
 import type { Translations as GraphQLTranslations } from 'docs-graphql/i18n';
 import type { Translations as StoryTranslations } from 'docs-story/i18n';
@@ -88,7 +88,7 @@ const translations = {
   'slide(image zoom)(aria-roledescription)': 'スライド',
   '{index} of {total}(image zoom)': '{total} 枚中 {index} 枚目',
 
-  // shared API components
+  // docs-shared API components
   '1 item(playground)': '1 件',
   'Accepted(playground status info)': '受理済み',
   'Add Item(playground)': '項目を追加',
@@ -165,7 +165,7 @@ const translations = {
   'Variables(playground server select)': '変数',
   '{count} items(playground)': '{count} 件',
 
-  // fumadocs-openapi
+  // docs-openapi
   'Add this to the allowed redirect URIs of your OAuth application.(OAuth dialog)':
     'OAuth アプリケーションの許可済みリダイレクト URI に追加してください。',
   'Authenticate using username and password.(OAuth dialog)': 'ユーザー名とパスワードで認証します。',

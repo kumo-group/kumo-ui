@@ -91,7 +91,7 @@ export function toMetaFiles<E extends Entry<E>>(
 function toRelativePath(dir: string, path: string): string {
   const from = PathUtils.splitPath(dir);
   const to = PathUtils.splitPath(path);
-  let shared = 0;
-  while (shared < from.length && from[shared] === to[shared]) shared++;
-  return '../'.repeat(from.length - shared) + to.slice(shared).join('/');
+  let docs-shared = 0;
+  while (docs-shared < from.length && from[docs-shared] === to[docs-shared]) docs-shared++;
+  return '../'.repeat(from.length - docs-shared) + to.slice(docs-shared).join('/');
 }

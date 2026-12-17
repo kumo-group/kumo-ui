@@ -14,7 +14,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/sanity"
 TARGET = ROOT / "packages/docs-sanity"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "@fumadocs/sanity"
+OLD_NAME = "docs-sanity"
 NEW_NAME = "docs-sanity"
 
 EXPECTED_FILES = {
@@ -61,8 +61,8 @@ UI_REFERENCES = {
 
 REGISTRY_REFERENCES = {
     "registry/index.ts": {
-        "'fumadocs-core'": "'docs-core'",
-        "'fumadocs-ui'": "'docs-ui'",
+        "'docs-core'": "'docs-core'",
+        "'docs-ui'": "'docs-ui'",
     }
 }
 
@@ -110,9 +110,9 @@ def expected_manifest(source: dict) -> dict:
         dependencies = result.get(section, {})
 
         for old, new in (
-            ("fumadocs-core", "docs-core"),
-            ("fumadocs-ui", "docs-ui"),
-            ("tsconfig", "docs-tsconfig"),
+            ("docs-core", "docs-core"),
+            ("docs-ui", "docs-ui"),
+            ("docs-tsconfig", "docs-tsconfig"),
         ):
             if old in dependencies:
                 dependencies[new] = dependencies.pop(old)
@@ -123,9 +123,9 @@ def expected_manifest(source: dict) -> dict:
 def expected_tsconfig(source: dict) -> dict:
     result = json.loads(json.dumps(source))
 
-    if result.get("extends") != "tsconfig/react-library.json":
+    if result.get("extends") != "docs-tsconfig/react-library.json":
         raise RuntimeError(
-            f"Unexpected tsconfig extends: {result.get('extends')}"
+            f"Unexpected docs-tsconfig extends: {result.get('extends')}"
         )
 
     result["extends"] = "docs-tsconfig/react-library.json"
@@ -136,26 +136,26 @@ def expected_text(relative: str, original: str) -> str:
     result = original
 
     if relative in CORE_REFERENCES:
-        count = result.count("fumadocs-core")
+        count = result.count("docs-core")
         expected = CORE_REFERENCES[relative]
 
         if count != expected:
             raise RuntimeError(
-                f"{relative}: fumadocs-core expected {expected}, got {count}"
+                f"{relative}: docs-core expected {expected}, got {count}"
             )
 
-        result = result.replace("fumadocs-core", "docs-core")
+        result = result.replace("docs-core", "docs-core")
 
     if relative in UI_REFERENCES:
-        count = result.count("fumadocs-ui")
+        count = result.count("docs-ui")
         expected = UI_REFERENCES[relative]
 
         if count != expected:
             raise RuntimeError(
-                f"{relative}: fumadocs-ui expected {expected}, got {count}"
+                f"{relative}: docs-ui expected {expected}, got {count}"
             )
 
-        result = result.replace("fumadocs-ui", "docs-ui")
+        result = result.replace("docs-ui", "docs-ui")
 
     for old, new in REGISTRY_REFERENCES.get(relative, {}).items():
         count = result.count(old)
@@ -189,8 +189,8 @@ def prepare_target() -> None:
     manifest = read_json(SOURCE / "package.json")
     expected_manifest(manifest)
 
-    tsconfig = read_json(SOURCE / "tsconfig.json")
-    expected_tsconfig(tsconfig)
+    docs-tsconfig = read_json(SOURCE / "tsconfig.json")
+    expected_tsconfig(docs-tsconfig)
 
     # Validate every expected source reference before copying.
     for relative in set(CORE_REFERENCES) | set(UI_REFERENCES) | set(
@@ -281,10 +281,10 @@ def verify() -> None:
 
     log("Package metadata: PASS")
 
-    tsconfig = read_json(TARGET / "tsconfig.json")
+    docs-tsconfig = read_json(TARGET / "tsconfig.json")
     expected_config = expected_tsconfig(read_json(SOURCE / "tsconfig.json"))
 
-    if tsconfig != expected_config:
+    if docs-tsconfig != expected_config:
         raise RuntimeError("TypeScript configuration verification failed.")
 
     log("TypeScript configuration: PASS")
@@ -364,7 +364,7 @@ def verify_lockfile() -> None:
 def main() -> int:
     log("")
     log("=" * 72)
-    log("Migration: @fumadocs/sanity -> docs-sanity")
+    log("Migration: docs-sanity -> docs-sanity")
     log(f"Repository: {ROOT}")
     log("=" * 72)
 
@@ -388,7 +388,7 @@ def main() -> int:
     verify_lockfile()
 
     log("")
-    log("SUCCESS: @fumadocs/sanity -> docs-sanity")
+    log("SUCCESS: docs-sanity -> docs-sanity")
     log(f"Source: {SOURCE}")
     log(f"Target: {TARGET}")
 

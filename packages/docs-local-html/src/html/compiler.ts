@@ -180,7 +180,7 @@ export async function processHtml(
     return out;
   }
 
-  // copies the children of `parent` (the input may be cached and shared, so it is never
+  // copies the children of `parent` (the input may be cached and docs-shared, so it is never
   // mutated), dropping unwanted tags, attributes, and `position` — unused, and most of the tree
   function cleanChildren(parent: Element | Root, inBlock: boolean): ElementContent[] {
     const out: ElementContent[] = [];

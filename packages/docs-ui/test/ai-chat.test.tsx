@@ -7,7 +7,7 @@ import { DocsLayout as Docs } from '../src/layouts/docs';
 import { DocsLayout as Notebook } from '../src/layouts/notebook';
 import { DocsLayout as Glass } from '../src/layouts/glass';
 import { DocsLayout as Spacious } from '../src/layouts/spacious';
-import type { AIChatOptions } from '../src/layouts/shared';
+import type { AIChatOptions } from '../src/layouts/docs-shared';
 
 const tree: PageTree.Root = { name: 'Docs', children: [] };
 

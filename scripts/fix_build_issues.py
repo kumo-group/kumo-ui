@@ -25,7 +25,7 @@ TEXT_EXTENSIONS = {
     ".html", ".sh", ".py", ".toml",
 }
 
-OLD_PACKAGE = re.compile(r"fumadocs-core|@fumadocs/|@fumari/")
+OLD_PACKAGE = re.compile(r"docs-core|@fumadocs/|@fumari/")
 IMPORT = re.compile(
     r"""(?:from\s*|import\s*(?:\(\s*)?|require\s*\(\s*)["']([^"']+)["']"""
 )

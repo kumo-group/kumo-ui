@@ -4,19 +4,19 @@
   "package.json": "{
   "dependencies": {
     "@tanstack/react-start": "2.0.0",
-    "fumadocs-typescript": "latest",
-    "fumadocs-twoslash": "latest"
+    "docs-typescript": "latest",
+    "docs-twoslash": "latest"
   }
 }
 ",
   "source.config.ts": "import { defineConfig } from 'docs-mdx/config';
-import { remarkAutoTypeTable, createGenerator, createFileSystemGeneratorCache } from 'fumadocs-typescript';
-import { transformerTwoslash } from 'fumadocs-twoslash';
-import { createFileSystemTypesCache } from 'fumadocs-twoslash/cache-fs';
+import { remarkAutoTypeTable, createGenerator, createFileSystemGeneratorCache } from 'docs-typescript';
+import { transformerTwoslash } from 'docs-twoslash';
+import { createFileSystemTypesCache } from 'docs-twoslash/cache-fs';
 import { rehypeCodeDefaultOptions } from 'docs-core/mdx-plugins';
 
 const generator = createGenerator({
-  cache: createFileSystemGeneratorCache('.cache/fumadocs-typescript'),
+  cache: createFileSystemGeneratorCache('.cache/docs-typescript'),
 });
 
 export default defineConfig({
@@ -34,7 +34,7 @@ export default defineConfig({
   "src/components/mdx.tsx": "import defaultMdxComponents from 'docs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 import { TypeTable } from 'docs-ui/components/type-table';
-import * as Twoslash from 'fumadocs-twoslash/ui';
+import * as Twoslash from 'docs-twoslash/ui';
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
@@ -47,7 +47,7 @@ export function getMDXComponents(components?: MDXComponents) {
 ",
   "src/styles/app.css": "@import 'tailwindcss';
 @import 'docs-ui/css/neutral.css';
-@import 'fumadocs-twoslash/twoslash.css';
+@import 'docs-twoslash/twoslash.css';
 
 html {
   scrollbar-gutter: stable;

@@ -1,6 +1,6 @@
 'use client';
 import type { Mqtt5ServerBinding } from '@/types/asyncapi-3';
-import { createBinding, Fields, SchemaRow } from '../shared';
+import { createBinding, Fields, SchemaRow } from '../docs-shared';
 
 function Mqtt5ServerBinding({ binding }: { binding: Mqtt5ServerBinding }) {
   return (

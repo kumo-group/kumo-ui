@@ -1,5 +1,5 @@
 This is a React Router application generated with
-[Create Fumadocs](https://github.com/fuma-nama/fumadocs).
+[Create Fumadocs](https://github.com/kumo-group/kumo-ui).
 
 Run development server:
 

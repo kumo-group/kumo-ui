@@ -11,8 +11,8 @@ import {
   type LayoutTab,
   type LinkItemType,
   useLinkItems,
-} from '@/layouts/shared';
-import { AIChatPanel, SkipToContent } from '@/layouts/shared/client';
+} from '@/layouts/docs-shared';
+import { AIChatPanel, SkipToContent } from '@/layouts/docs-shared/client';
 import { TreeContextProvider } from '@/contexts/tree';
 import { createContext, type FC, use, useMemo } from 'react';
 import {

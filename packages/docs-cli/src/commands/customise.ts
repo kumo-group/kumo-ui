@@ -6,7 +6,7 @@ import { styleText } from 'node:util';
 import { parseSourceFile } from '@/codemod';
 import { frameworks } from '@/project';
 import type { InstallTarget } from 'fuma-cli/registry/installer';
-import { UIRegistries } from '@/commands/shared';
+import { UIRegistries } from '@/commands/docs-shared';
 import { LoadedConfig } from '@/config';
 import { RegistryConnector } from 'fuma-cli/registry/connector';
 import { FumadocsComponentInstaller } from '@/registry/installer';

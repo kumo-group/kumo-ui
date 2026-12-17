@@ -2,4 +2,4 @@
 
 The core library for Kumo Docs.
 
-📘 Learn More: [Documentation](https://fumadocs.dev)
+📘 Learn More: [Documentation](https://dev.kumose.cc)

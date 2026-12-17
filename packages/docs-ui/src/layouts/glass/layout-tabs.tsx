@@ -4,7 +4,7 @@ import { useTranslations } from '@fuma-translate/react';
 import { usePathname } from 'docs-core/framework';
 import { ChevronsUpDown } from 'lucide-react';
 import { type ComponentProps, useState } from 'react';
-import { type LayoutTab, isLayoutTabActive } from '../shared';
+import { type LayoutTab, isLayoutTabActive } from '../docs-shared';
 import { cn } from '@/utils/cn';
 import Link from 'docs-core/link';
 

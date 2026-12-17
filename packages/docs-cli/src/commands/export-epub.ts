@@ -48,7 +48,7 @@ export async function exportEpub(options: { output?: string; framework: string }
   }
 
   const pkg = await readPackageJson(cwd);
-  // Check for fumadocs-epub dependency
+  // Check for docs-epub dependency
   if (!pkg) {
     console.error(
       styleText('red', 'Cannot read or parse package.json. Ensure it exists and is valid JSON.'),
@@ -56,14 +56,14 @@ export async function exportEpub(options: { output?: string; framework: string }
     process.exit(1);
   }
   const deps = { ...pkg.dependencies, ...pkg.devDependencies };
-  if (!deps['fumadocs-epub']) {
+  if (!deps['docs-epub']) {
     console.log(styleText('yellow', '\nInstalling fumadocs-epub...'));
     const packageManager = process.env.npm_execpath?.includes('pnpm')
       ? 'pnpm'
       : process.env.npm_execpath?.includes('bun')
         ? 'bun'
         : 'npm';
-    const installCmd = `${packageManager} add fumadocs-epub`;
+    const installCmd = `${packageManager} add docs-epub`;
     try {
       await execAsync(installCmd, { cwd });
     } catch (err: unknown) {

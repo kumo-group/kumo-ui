@@ -1,6 +1,6 @@
 import { defineConfig } from 'tsdown';
-import { packageTranslationsPlugin } from '../../fumadocs-dev/packages/shared/compile-package-translations.ts';
-import { vendorPlugin } from '../../fumadocs-dev/packages/shared/vendor-plugin.ts';
+import { packageTranslationsPlugin } from '../../fumadocs-dev/packages/docs-shared/compile-package-translations.ts';
+import { vendorPlugin } from '../../fumadocs-dev/packages/docs-shared/vendor-plugin.ts';
 
 export default defineConfig({
   format: 'esm',

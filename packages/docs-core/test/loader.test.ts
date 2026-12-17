@@ -218,7 +218,7 @@ test('Loader: base slugs', () => {
   ]);
 });
 
-test('Loader: base slugs with shared i18n pages', () => {
+test('Loader: base slugs with docs-shared i18n pages', () => {
   const result = loader(
     {
       files: [{ type: 'page', path: 'shared.$.mdx', data: { title: 'Shared' } }],
@@ -233,8 +233,8 @@ test('Loader: base slugs with shared i18n pages', () => {
     },
   );
 
-  expect(result.getPage(['framework', 'shared'], 'en')?.slugs).toEqual(['framework', 'shared']);
-  expect(result.getPage(['framework', 'shared'], 'cn')?.slugs).toEqual(['framework', 'shared']);
+  expect(result.getPage(['framework', 'docs-shared'], 'en')?.slugs).toEqual(['framework', 'docs-shared']);
+  expect(result.getPage(['framework', 'docs-shared'], 'cn')?.slugs).toEqual(['framework', 'docs-shared']);
 });
 
 test('Loader: custom slugs with `next`', () => {
@@ -1103,7 +1103,7 @@ test('Loader: a dynamic folder takes its meta files like a static folder', () =>
       'EN',
       'Guide',
     ],
-    // shared pages take the meta file of each language
+    // docs-shared pages take the meta file of each language
     [
       [
         { type: 'meta', path: 'meta.$.json', data: { title: 'Shared' } },
@@ -1146,7 +1146,7 @@ test('Loader: a dynamic folder takes its meta files like a static folder', () =>
     }
 });
 
-test('Loader: a file of the language comes first, then a shared file, then a static file', () => {
+test('Loader: a file of the language comes first, then a docs-shared file, then a static file', () => {
   const astro = [{ framework: 'astro' }];
   const cases: { files: VirtualFile[]; en?: string; cn?: string }[] = [
     {
@@ -1220,7 +1220,7 @@ test('Static params of a dynamic file', () => {
   expect(getStaticParams('[framework]/deploy.cn.mdx', { readStaticParams })).toEqual([
     { framework: 'waku' },
   ]);
-  // then those shared by every language
+  // then those docs-shared by every language
   expect(
     getStaticParams('[pm]/install.cn.mdx', {
       readStaticParams: (path) => (path === '[pm]/meta.$' ? [{ pm: 'npm' }] : undefined),

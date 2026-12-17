@@ -99,7 +99,7 @@ export const docs: Feature<{ i18n: boolean }> = {
     if (framework !== 'astro') await suppressHydrationWarning(ctx);
     if (framework === 'react-router') await configureRoutes(ctx, i18n);
 
-    const tsconfig = await fs
+    const docs-tsconfig = await fs
       .readFile(path.join(project.cwd, 'tsconfig.json'), 'utf-8')
       .catch(() => '');
     if (!tsconfig.includes('"@/*"')) {
@@ -109,12 +109,12 @@ export const docs: Feature<{ i18n: boolean }> = {
     }
     if (project.static && framework === 'tanstack-start') {
       ctx.note(
-        'In SPA mode, prerender the docs pages and search index, see https://fumadocs.dev/docs/manual-installation/tanstack-start.',
+        'In SPA mode, prerender the docs pages and search index, see https://dev.kumose.cc/docs/manual-installation/tanstack-start.',
       );
     }
     if (i18n && framework === 'react-router') {
       ctx.note(
-        'When prerendering, list the docs pages with `source.getPages().map((page) => page.url)` instead of globbing content files, see https://fumadocs.dev/docs/internationalization/react-router.',
+        'When prerendering, list the docs pages with `source.getPages().map((page) => page.url)` instead of globbing content files, see https://dev.kumose.cc/docs/internationalization/react-router.',
       );
     }
     if (framework === 'astro') {
@@ -131,13 +131,13 @@ export const docs: Feature<{ i18n: boolean }> = {
     }
     if (i18n) {
       ctx.note(
-        `Languages are configured in \`lib/i18n.ts\`, translated content uses a locale suffix like \`index.cn.mdx\`.\nUI translations: https://fumadocs.dev/docs/internationalization#translations`,
+        `Languages are configured in \`lib/i18n.ts\`, translated content uses a locale suffix like \`index.cn.mdx\`.\nUI translations: https://dev.kumose.cc/docs/internationalization#translations`,
       );
     }
     ctx.note(
       `Start the dev server and open ${i18n && !i18n.optionalLocale ? '/en/docs' : '/docs'} to see your docs.`,
     );
-    ctx.note('Using an AI agent? https://fumadocs.dev/llms.txt lists every docs page as Markdown.');
+    ctx.note('Using an AI agent? https://dev.kumose.cc/llms.txt lists every docs page as Markdown.');
   },
 };
 
@@ -150,7 +150,7 @@ async function configureProxy(ctx: FeatureContext) {
   }
 
   ctx.note(
-    `A proxy already exists at ${existing}, handle the docs locale there. Fumadocs provides \`createI18nMiddleware\` from 'docs-core/i18n/middleware', see https://fumadocs.dev/docs/internationalization/next.`,
+    `A proxy already exists at ${existing}, handle the docs locale there. Fumadocs provides \`createI18nMiddleware\` from 'docs-core/i18n/middleware', see https://dev.kumose.cc/docs/internationalization/next.`,
   );
 }
 
@@ -206,11 +206,11 @@ async function configureBundler(ctx: FeatureContext) {
 
   if (framework === 'next') {
     ctx.note(
-      "Wrap your Next.js config with `createMDX()` from 'docs-mdx/next', see https://fumadocs.dev/docs/mdx/next.",
+      "Wrap your Next.js config with `createMDX()` from 'docs-mdx/next', see https://dev.kumose.cc/docs/mdx/next.",
     );
   } else if (framework === 'astro') {
     ctx.note(
-      'Add the integrations of Fumadocs to your Astro config, see https://fumadocs.dev/docs/manual-installation/astro.',
+      'Add the integrations of Fumadocs to your Astro config, see https://dev.kumose.cc/docs/manual-installation/astro.',
     );
   } else {
     ctx.note(

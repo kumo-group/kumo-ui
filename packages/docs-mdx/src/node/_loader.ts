@@ -55,7 +55,7 @@ export const initialize: InitializeHook<NodeLoaderOptions> = (options) => {
   const core = createCore({
     environment: 'node-loader',
     ...options,
-    // Node.js cannot run TypeScript with JSX and the aliases of tsconfig, Rolldown can
+    // Node.js cannot run TypeScript with JSX and the aliases of docs-tsconfig, Rolldown can
     evaluate: createRolldownEvaluator(path.resolve(options.outDir ?? _Defaults.outDir)),
   });
 

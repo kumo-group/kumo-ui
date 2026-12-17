@@ -10,9 +10,9 @@ It is not an application scaffold and must not become a copy of the complete sha
 
 The repository has three architectural layers:
 
-1. `packages/ui`: shared component implementations, hooks, utilities, and styles.
+1. `packages/ui`: docs-shared component implementations, hooks, utilities, and styles.
 2. `registry`: shadcn-compatible distribution definitions and source files.
-3. `apps`: applications that consume and demonstrate the shared package.
+3. `apps`: applications that consume and demonstrate the docs-shared package.
 
 Keep these boundaries intact.
 
@@ -20,9 +20,9 @@ Keep these boundaries intact.
 
 ### NPM package
 
-`packages/ui` is the source of truth for shared foundational components.
+`packages/ui` is the source of truth for docs-shared foundational components.
 
-When changing a shared primitive:
+When changing a docs-shared primitive:
 
 - Modify its implementation in `packages/ui/src`.
 - Preserve the public package subpath where possible.
@@ -31,7 +31,7 @@ When changing a shared primitive:
 
 ### Theme package
 
-`packages/theme` owns shared theme tokens and CSS variables.
+`packages/theme` owns docs-shared theme tokens and CSS variables.
 
 Do not scatter duplicate theme definitions across applications or components.
 
@@ -41,7 +41,7 @@ Do not scatter duplicate theme definitions across applications or components.
 
 Registry components may either:
 
-- Re-export or depend on a shared NPM package component.
+- Re-export or depend on a docs-shared NPM package component.
 - Provide a composable component intended to be copied into a consumer project.
 
 Choose the distribution model deliberately. Do not duplicate foundational package source without a clear reason.
@@ -87,7 +87,7 @@ Do not make visual changes based only on assumptions. Inspect the relevant compo
 
 ## 5. Styling
 
-- The shared stylesheet is exported as `@kumo-group/ui/globals.css`.
+- The docs-shared stylesheet is exported as `@kumo-group/ui/globals.css`.
 - The project uses Tailwind CSS 4.
 - Shared design tokens belong in `packages/theme`.
 - Component styles should use the existing token system.

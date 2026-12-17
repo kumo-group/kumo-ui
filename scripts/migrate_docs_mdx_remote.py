@@ -14,7 +14,7 @@ SOURCE = ROOT / "fumadocs-dev/packages/mdx-remote"
 TARGET = ROOT / "packages/docs-mdx-remote"
 LOG = ROOT / "1.txt"
 
-OLD_NAME = "@fumadocs/mdx-remote"
+OLD_NAME = "docs-mdx-remote"
 NEW_NAME = "docs-mdx-remote"
 
 EXPECTED_FILES = {
@@ -44,23 +44,23 @@ EXPECTED_FILES = {
 
 TEXT_TRANSFORMS = {
     "src/compile.ts": {
-        "fumadocs-core/mdx-plugins": (
+        "docs-core/mdx-plugins": (
             "docs-core/mdx-plugins",
             1,
         ),
-        "fumadocs-core/toc": (
+        "docs-core/toc": (
             "docs-core/toc",
             1,
         ),
     },
     "src/index.ts": {
-        "fumadocs-core/toc": (
+        "docs-core/toc": (
             "docs-core/toc",
             1,
         ),
     },
     "src/utils.ts": {
-        "fumadocs-core/content/md/frontmatter": (
+        "docs-core/content/md/frontmatter": (
             "docs-core/content/md/frontmatter",
             1,
         ),
@@ -122,19 +122,19 @@ def expected_manifest():
 
     move_dependency(
         expected["devDependencies"],
-        "fumadocs-core",
+        "docs-core",
         "docs-core",
         "devDependencies",
     )
     move_dependency(
         expected["devDependencies"],
-        "tsconfig",
+        "docs-tsconfig",
         "docs-tsconfig",
         "devDependencies",
     )
     move_dependency(
         expected["peerDependencies"],
-        "fumadocs-core",
+        "docs-core",
         "docs-core",
         "peerDependencies",
     )
@@ -146,7 +146,7 @@ def expected_tsconfig():
     source = read_json(SOURCE / "tsconfig.json")
     expected = deepcopy(source)
 
-    if source.get("extends") != "tsconfig/base.json":
+    if source.get("extends") != "docs-tsconfig/base.json":
         raise RuntimeError(
             f"Unexpected TypeScript inheritance: {source.get('extends')}"
         )
@@ -262,8 +262,8 @@ def migrate():
     source_manifest, manifest = expected_manifest()
     apply_json_file("package.json", source_manifest, manifest)
 
-    source_tsconfig, tsconfig = expected_tsconfig()
-    apply_json_file("tsconfig.json", source_tsconfig, tsconfig)
+    source_tsconfig, docs-tsconfig = expected_tsconfig()
+    apply_json_file("tsconfig.json", source_tsconfig, docs-tsconfig)
 
     for relative in TEXT_TRANSFORMS:
         apply_text_file(relative)
@@ -314,7 +314,7 @@ def verify():
         raise RuntimeError("docs-tsconfig workspace dependency mismatch")
 
     if actual["peerDependencies"].get("docs-core") != (
-        source_manifest["peerDependencies"]["fumadocs-core"]
+        source_manifest["peerDependencies"]["docs-core"]
     ):
         raise RuntimeError("docs-core peer dependency range mismatch")
 

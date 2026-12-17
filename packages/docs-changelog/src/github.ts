@@ -79,7 +79,7 @@ export async function githubReleases({
   const entries: GitHubChangelogEntry[] = [];
   for (const release of (await res.json()) as Release[]) {
     if (release.draft) continue;
-    // titles name the package of grouped releases, like `create-fumadocs-app@1.0.0` tagged `cli@1.0.0`
+    // titles name the package of grouped releases, like `docs-create-app@1.0.0` tagged `cli@1.0.0`
     const version = parseVersion(release.name ?? '') ?? parseVersion(release.tag_name);
 
     entries.push({

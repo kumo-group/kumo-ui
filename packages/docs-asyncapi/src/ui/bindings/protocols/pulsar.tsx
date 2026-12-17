@@ -1,6 +1,6 @@
 'use client';
 import type { PulsarChannelBinding, PulsarServerBinding } from '@/types/asyncapi-3';
-import { CodeRow, createBinding, Fields, GroupRow, ValueRow } from '../shared';
+import { CodeRow, createBinding, Fields, GroupRow, ValueRow } from '../docs-shared';
 
 function formatPersistence(value?: string) {
   if (value === 'persistent') return 'Persistent';

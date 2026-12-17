@@ -65,7 +65,7 @@ test('refuses private networks by default', async () => {
 });
 
 test('never reuses connections opened elsewhere', async () => {
-  // leaves a keep-alive socket to the server in the shared pool of `node:http`
+  // leaves a keep-alive socket to the server in the docs-shared pool of `node:http`
   await new Promise((resolve) =>
     get(`http://localhost:${port}`, (res) => res.resume().on('end', resolve)),
   );

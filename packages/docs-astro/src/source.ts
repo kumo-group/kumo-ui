@@ -9,7 +9,7 @@ import type { StructuredData } from 'docs-core/mdx-plugins/remark-structure';
 import type { TOCItemType } from 'docs-core/toc';
 import { pageOutputs, recordsOf, renderMarkdown, type PageOutputs } from './mdx-runtime';
 import { readStructuredData, renderStructuredData } from '../../docs-shared/structured-data';
-import { dataKey } from './shared';
+import { dataKey } from './docs-shared';
 
 /** an entry of Astro content collections */
 type DataEntry = NonNullable<ReturnType<DataStore['get']>>;

@@ -53,7 +53,7 @@ interface MarkdownSourceConfig<
 }
 
 /**
- * The local Markdown source of `@fumadocs/local-md` and its Sätteri port, they differ in the compiler.
+ * The local Markdown source of `docs-local-md` and its Sätteri port, they differ in the compiler.
  *
  * A source of Markdown files and meta files. A page is a function of its params: its file compiles once, and the
  * content and outputs of the page at some params read them as props.

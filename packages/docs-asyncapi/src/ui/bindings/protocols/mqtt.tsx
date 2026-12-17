@@ -4,7 +4,7 @@ import type {
   MqttOperationBinding,
   MqttServerBinding,
 } from '@/types/asyncapi-3';
-import { CodeRow, createBinding, Fields, GroupRow, SchemaRow, ValueRow } from '../shared';
+import { CodeRow, createBinding, Fields, GroupRow, SchemaRow, ValueRow } from '../docs-shared';
 
 function formatQos(value?: number) {
   if (value === 0) return 'At most once (0)';

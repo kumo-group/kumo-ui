@@ -1,6 +1,6 @@
 'use client';
 import type { SnsChannelBinding, SnsOperationBinding } from '@/types/asyncapi-3';
-import { CodeRow, createBinding, Fields, GroupRow, JsonRow, TagsRow, ValueRow } from '../shared';
+import { CodeRow, createBinding, Fields, GroupRow, JsonRow, TagsRow, ValueRow } from '../docs-shared';
 
 function Identifier({
   label,

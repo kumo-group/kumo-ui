@@ -4,7 +4,7 @@ import { applySatteriPreset } from '@/preset';
 import { createHighlights } from 'docs-core/highlight/highlights';
 import { rehypeCodeFromHighlighter } from '@/rehype-code';
 
-describe('@fumadocs/satteri', () => {
+describe('docs-satteri', () => {
   it('does not leak mutable compile data between files', async () => {
     const options = await applySatteriPreset({
       data: {},

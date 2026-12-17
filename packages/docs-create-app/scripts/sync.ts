@@ -79,7 +79,7 @@ async function main() {
     }),
   );
 
-  console.log('updated create-fumadocs-app');
+  console.log('updated docs-create-app');
 }
 
 void main();

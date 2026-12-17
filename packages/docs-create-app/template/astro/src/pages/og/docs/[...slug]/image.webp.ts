@@ -1,7 +1,7 @@
 import type { APIRoute, GetStaticPaths, InferGetStaticPropsType } from 'astro';
-import { generateOGImage } from 'fumadocs-ui/og/takumi';
+import { generateOGImage } from 'docs-ui/og/takumi';
 import { source } from '@/lib/source';
-import { appName } from '@/lib/shared';
+import { appName } from '@/lib/docs-shared';
 
 export const prerender = true;
 

@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps, FC, ReactNode } from 'react';
 import { createContext, use, useMemo } from 'react';
-import type { StaticImport } from 'next/dist/shared/lib/get-img-props';
+import type { StaticImport } from 'next/dist/docs-shared/lib/get-img-props';
 
 export interface ImageProps extends Omit<ComponentProps<'img'>, 'src'> {
   sizes?: string;

@@ -105,7 +105,7 @@ export function toAttributeValue(code: string, expression?: Expression) {
   return { type: 'mdxJsxAttributeValueExpression' as const, value: code, data: { estree } };
 }
 
-/** the shared code output, on the stringifier of mdast: estree expressions of replacements go in by placeholders */
+/** the docs-shared code output, on the stringifier of mdast: estree expressions of replacements go in by placeholders */
 export function createCodeOutput(
   file: VFile,
   options: Pick<CodeOutputOptions<Nodes>, 'target' | 'isStatic' | 'keep'>,

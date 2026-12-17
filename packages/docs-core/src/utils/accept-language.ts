@@ -11,7 +11,7 @@ interface Match {
   quality: number;
   /** exact tag > spec prefix > tag prefix > wildcard */
   specificity: number;
-  /** length of the prefix shared by the tag and its spec */
+  /** length of the prefix docs-shared by the tag and its spec */
   overlap: number;
   order: number;
 }

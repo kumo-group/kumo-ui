@@ -17,8 +17,8 @@ export const registry: Registry = {
   files: {
     'client/with-control.tsx': { type: 'components', target: '<dir>/story/index.tsx' },
     'client/{controls,fields}.tsx': { type: 'components', target: '<dir>/story/*' },
-    // Story has its own copy of the shared primitives
-    'client/components/select.tsx': { alias: '../../shared-api/src/components/select' },
+    // Story has its own copy of the docs-shared primitives
+    'client/components/select.tsx': { alias: '../../docs-shared-api/src/components/select' },
     'utils/cn.ts': { alias: '../../ui/src/utils/cn' },
   },
   dependencies: {
