@@ -1,10 +1,5 @@
-Synchronize pnpm workspace dependencies
+Fix docs-mdx-remote package import
 Repository: /Users/cyclone/github/kumo-group/kumo-ui
-$ pnpm install --frozen-lockfile --ignore-scripts
-Scope: all 47 workspace projects
-✓ Lockfile passes supply-chain policies (verified 2m ago)
-Lockfile is up to date, resolution step is skipped
-Already up to date
-
-Done in 1.4s using pnpm v11.25.0
-Workspace dependency synchronization: PASS
+[FIX] fumadocs-core/toc -> docs-core/toc
+[VERIFY] PASS
+修复完成，请运行 pnpm run build。
