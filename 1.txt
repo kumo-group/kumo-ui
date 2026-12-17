@@ -1,63 +1,10 @@
-Fix remaining migrated package references
+Synchronize pnpm workspace dependencies
 Repository: /Users/cyclone/github/kumo-group/kumo-ui
-[docs-core] @fumari/oxc-wasm -> docs-oxc-wasm
-[docs-ui] Added tinyexec ^1.4.0
-[verify] PASS
+$ pnpm install --frozen-lockfile --ignore-scripts
 Scope: all 47 workspace projects
-✓ Lockfile passes supply-chain policies (verified 5m ago)
-Progress: resolved 1, reused 0, downloaded 0, added 0
-Progress: resolved 145, reused 1, downloaded 0, added 0
-Progress: resolved 188, reused 1, downloaded 0, added 0
-Progress: resolved 208, reused 1, downloaded 0, added 0
-Progress: resolved 302, reused 1, downloaded 0, added 0
-Progress: resolved 630, reused 1, downloaded 0, added 0
-Progress: resolved 883, reused 1, downloaded 0, added 0
-Progress: resolved 1391, reused 1, downloaded 0, added 0
-Progress: resolved 1811, reused 1, downloaded 0, added 0
-Progress: resolved 2159, reused 1, downloaded 0, added 0
-[WARN] 3 deprecated subdependencies found: dts-resolver@3.0.0, lodash.isequal@4.5.0, uuid@9.0.1
-Progress: resolved 2159, reused 1, downloaded 0, added 0, done
-[WARN] Issues with peer dependencies found. Run "pnpm peers check" to list them.
+✓ Lockfile passes supply-chain policies (verified 2m ago)
+Lockfile is up to date, resolution step is skipped
+Already up to date
 
-Done in 14.3s using pnpm v11.25.0
-diff --git a/packages/docs-core/src/mdx-plugins/remark-ts2js.ts b/packages/docs-core/src/mdx-plugins/remark-ts2js.ts
-index 40ff544..5d58210 100644
---- a/packages/docs-core/src/mdx-plugins/remark-ts2js.ts
-+++ b/packages/docs-core/src/mdx-plugins/remark-ts2js.ts
-@@ -1,6 +1,6 @@
- import type { Transformer } from 'unified';
- import type { Nodes, Root } from 'mdast';
--import { stripTypes } from '@fumari/oxc-wasm';
-+import { stripTypes } from 'docs-oxc-wasm';
- import { generateCodeBlockTabs, parseCodeBlockAttributes } from '@/mdx-plugins/codeblock-utils';
- import { walk } from './utils';
- 
-diff --git a/packages/docs-ui/package.json b/packages/docs-ui/package.json
-index 14e9416..0aa00bf 100644
---- a/packages/docs-ui/package.json
-+++ b/packages/docs-ui/package.json
-@@ -169,7 +169,8 @@
-     "tsdown": "0.23.8",
-     "docs-cli": "workspace:*",
-     "docs-core": "workspace:*",
--    "docs-tsconfig": "workspace:*"
-+    "docs-tsconfig": "workspace:*",
-+    "tinyexec": "^1.4.0"
-   },
-   "peerDependencies": {
-     "@types/mdx": "*",
-diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
-index d37611d..525f432 100644
---- a/pnpm-lock.yaml
-+++ b/pnpm-lock.yaml
-@@ -2640,6 +2640,9 @@ importers:
-       tailwindcss:
-         specifier: ^4.3.5
-         version: 4.3.5
-+      tinyexec:
-+        specifier: ^1.4.0
-+        version: 1.5.1
-       tsdown:
-         specifier: 0.23.8
-         version: 0.23.8(@tsdown/css@0.23.10)(oxc-resolver@11.25.0)(typescript@6.0.3)
-修复完成，请重新运行 pnpm run build。
+Done in 1.4s using pnpm v11.25.0
+Workspace dependency synchronization: PASS
