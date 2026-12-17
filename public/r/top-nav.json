@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "top-nav",
+  "title": "Top Navigation",
+  "description": "Responsive top navigation with mobile dropdown and optional navigation callback.",
+  "dependencies": [
+    "@kumo-group/ui",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/components/top-nav/top-nav.tsx",
+      "content": "import * as React from \"react\"\nimport { Menu } from \"lucide-react\"\nimport { cn } from \"@kumo-group/ui/lib/utils\"\nimport { Button } from \"@kumo-group/ui/components/button\"\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuTrigger,\n} from \"@kumo-group/ui/components/dropdown-menu\"\n\nexport type TopNavLink = {\n  title: string\n  href: string\n  isActive?: boolean\n  disabled?: boolean\n}\n\nexport type TopNavProps = React.ComponentProps<\"nav\"> & {\n  links: TopNavLink[]\n  onNavigate?: (link: TopNavLink) => void\n}\n\nexport function TopNav({\n  className,\n  links,\n  onNavigate,\n  ...props\n}: TopNavProps) {\n  const handleNavigate = (\n    event: React.MouseEvent<HTMLAnchorElement>,\n    link: TopNavLink\n  ) => {\n    if (link.disabled) {\n      event.preventDefault()\n      return\n    }\n\n    if (onNavigate) {\n      event.preventDefault()\n      onNavigate(link)\n    }\n  }\n\n  return (\n    <>\n      <DropdownMenu modal={false}>\n        <DropdownMenuTrigger asChild>\n          <Button\n            size=\"icon\"\n            variant=\"outline\"\n            className=\"md:size-7 lg:hidden\"\n            aria-label=\"Toggle navigation menu\"\n          >\n            <Menu />\n          </Button>\n        </DropdownMenuTrigger>\n        <DropdownMenuContent side=\"bottom\" align=\"start\">\n          {links.map((link) => (\n            <DropdownMenuItem\n              key={`${link.title}-${link.href}`}\n              disabled={link.disabled}\n              asChild\n            >\n              <a\n                href={link.href}\n                aria-current={link.isActive ? \"page\" : undefined}\n                aria-disabled={link.disabled || undefined}\n                className={cn(\n                  !link.isActive && \"text-muted-foreground\",\n                  link.disabled && \"pointer-events-none opacity-50\"\n                )}\n                onClick={(event) => handleNavigate(event, link)}\n              >\n                {link.title}\n              </a>\n            </DropdownMenuItem>\n          ))}\n        </DropdownMenuContent>\n      </DropdownMenu>\n\n      <nav\n        className={cn(\n          \"hidden items-center space-x-4 lg:flex xl:space-x-6\",\n          className\n        )}\n        {...props}\n      >\n        {links.map((link) => (\n          <a\n            key={`${link.title}-${link.href}`}\n            href={link.href}\n            aria-current={link.isActive ? \"page\" : undefined}\n            aria-disabled={link.disabled || undefined}\n            onClick={(event) => handleNavigate(event, link)}\n            className={cn(\n              \"text-sm font-medium transition-colors hover:text-primary\",\n              !link.isActive && \"text-muted-foreground\",\n              link.disabled && \"pointer-events-none opacity-50\"\n            )}\n          >\n            {link.title}\n          </a>\n        ))}\n      </nav>\n    </>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "components/layout/top-nav.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

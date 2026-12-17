@@ -77,6 +77,10 @@ export {
 } from "@kumo-group/ui/components/switch"
 
 export {
+  Toaster,
+} from "@kumo-group/ui/components/sonner"
+
+export {
   Tabs,
   TabsList,
   TabsTrigger,

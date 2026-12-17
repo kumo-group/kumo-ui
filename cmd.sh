@@ -1,7 +1,3 @@
 #!/usr/bin/env bash
 
-diff -u registry/components/button/button.tsx apps/web/src/components/ui/button.tsx
-
-cat registry/components/button/button.ts
-
-cat apps/web/src/components/ui/button.tsx
+sed -n '1,280p' packages/ui/src/components/sidebar.tsx

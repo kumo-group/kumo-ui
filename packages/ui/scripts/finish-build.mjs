@@ -1,10 +1,9 @@
-
-import { rm, access } from "node:fs/promises";
+import { access, readFile, rm } from "node:fs/promises";
 
 await rm("dist/styles.js", { force: true });
 await rm("dist/styles.js.map", { force: true });
 
-for (const file of [
+const requiredFiles = [
   "dist/globals.css",
   "dist/components/button.js",
   "dist/components/button.d.ts",
@@ -12,7 +11,11 @@ for (const file of [
   "dist/components/data-table/index.d.ts",
   "dist/components/sidebar.js",
   "dist/components/sidebar.d.ts",
-]) {
+  "dist/components/sonner.js",
+  "dist/components/sonner.d.ts",
+];
+
+for (const file of requiredFiles) {
   try {
     await access(file);
   } catch {
@@ -20,4 +23,28 @@ for (const file of [
   }
 }
 
+const exports = [
+  "DataTablePagination",
+  "DataTableColumnHeader",
+  "DataTableToolbar",
+  "DataTableBulkActions",
+  "DataTableFacetedFilter",
+  "DataTableViewOptions",
+];
+
+for (const file of [
+  "dist/components/data-table/index.d.ts",
+  "dist/components/data-table/index.js",
+]) {
+  const content = await readFile(file, "utf8");
+  const missing = exports.filter(
+    (name) => !new RegExp(`\\b${name}\\b`).test(content),
+  );
+
+  if (missing.length) {
+    throw new Error(`Invalid exports in ${file}: ${missing.join(", ")}`);
+  }
+}
+
 console.log("@kumo-group/ui: build output validated");
+console.log("@kumo-group/ui: DataTable exports validated (6)");

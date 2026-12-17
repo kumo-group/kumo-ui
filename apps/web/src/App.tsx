@@ -30,6 +30,8 @@ import {
 } from "@kumo-group/ui/components/sidebar"
 import { Header } from "@/components/layout/header"
 import { TopNav } from "@/components/layout/top-nav"
+import { LayoutProvider, useLayout } from "@/components/layout-provider"
+import { ConfigDrawer } from "@/components/config-drawer"
 
 function readSidebarState() {
   const match = document.cookie.match(
@@ -56,9 +58,10 @@ function SidebarNavigation({
   onSelect: (value: string) => void
 }) {
   const { isMobile, setOpenMobile } = useSidebar()
+  const { variant, collapsible } = useLayout()
 
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar variant={variant} collapsible={collapsible}>
       <SidebarHeader>
         <div className="flex h-8 items-center gap-2 px-2 font-semibold">
           <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
@@ -109,6 +112,13 @@ function DemoContent({
   active: string
   onSelect: (value: string) => void
 }) {
+  const { layout } = useLayout()
+
+  const contentClassName = {
+    default: "w-full p-6",
+    compact: "mx-auto w-full max-w-5xl p-4",
+    full: "w-full max-w-none p-6",
+  }[layout]
 
   return (
     <SidebarInset>
@@ -123,12 +133,13 @@ function DemoContent({
           }))}
           onNavigate={(link) => onSelect(link.title)}
         />
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-1">
           <SearchButton />
+          <ConfigDrawer />
         </div>
       </Header>
 
-      <main className="flex flex-col gap-6 p-6">
+      <main className={`flex flex-col gap-6 ${contentClassName}`}>
         {active === "UI Primitives" ? (
           <UIPrimitivesShowcase />
         ) : (
@@ -253,10 +264,12 @@ export function App() {
 
   return (
     <SearchProvider groups={commandGroups}>
-      <SidebarProvider defaultOpen={readSidebarState()}>
-        <SidebarNavigation active={active} onSelect={setActive} />
-        <DemoContent active={active} onSelect={setActive} />
-      </SidebarProvider>
+      <LayoutProvider>
+        <SidebarProvider defaultOpen={readSidebarState()}>
+          <SidebarNavigation active={active} onSelect={setActive} />
+          <DemoContent active={active} onSelect={setActive} />
+        </SidebarProvider>
+      </LayoutProvider>
     </SearchProvider>
   )
 }

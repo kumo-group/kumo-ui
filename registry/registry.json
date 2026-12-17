@@ -13,7 +13,7 @@
       ],
       "files": [
         {
-          "path": "registry/lib/utils.ts",
+          "path": "lib/utils.ts",
           "type": "registry:lib",
           "target": "src/lib/utils.ts"
         }
@@ -33,7 +33,7 @@
       ],
       "files": [
         {
-          "path": "registry/components/button/button.tsx",
+          "path": "components/button/button.tsx",
           "type": "registry:ui",
           "target": "components/ui/button.tsx"
         }
@@ -49,7 +49,7 @@
       ],
       "files": [
         {
-          "path": "registry/components/command-menu/command-menu.tsx",
+          "path": "components/command-menu/command-menu.tsx",
           "type": "registry:ui",
           "target": "components/command-menu.tsx"
         }
@@ -65,7 +65,7 @@
       ],
       "files": [
         {
-          "path": "registry/components/header/header.tsx",
+          "path": "components/header/header.tsx",
           "type": "registry:ui",
           "target": "components/layout/header.tsx"
         }
@@ -82,7 +82,7 @@
       ],
       "files": [
         {
-          "path": "registry/components/top-nav/top-nav.tsx",
+          "path": "components/top-nav/top-nav.tsx",
           "type": "registry:ui",
           "target": "components/layout/top-nav.tsx"
         }
@@ -99,7 +99,7 @@
       ],
       "files": [
         {
-          "path": "registry/components/data-table/data-table.ts",
+          "path": "components/data-table/data-table.ts",
           "type": "registry:ui",
           "target": "components/data-table.ts"
         }
@@ -115,7 +115,7 @@
       ],
       "files": [
         {
-          "path": "registry/components/ui-primitives/ui-primitives.ts",
+          "path": "components/ui-primitives/ui-primitives.ts",
           "type": "registry:ui",
           "target": "components/ui-primitives.ts"
         }

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "header",
+  "title": "Header",
+  "description": "Page header with optional sidebar trigger and sticky scroll styling.",
+  "dependencies": [
+    "@kumo-group/ui"
+  ],
+  "files": [
+    {
+      "path": "registry/components/header/header.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"@kumo-group/ui/lib/utils\"\nimport { Separator } from \"@kumo-group/ui/components/separator\"\nimport { SidebarTrigger } from \"@kumo-group/ui/components/sidebar\"\n\nexport type HeaderProps = React.ComponentProps<\"header\"> & {\n  fixed?: boolean\n  showSidebarTrigger?: boolean\n}\n\nexport function Header({\n  className,\n  fixed = false,\n  showSidebarTrigger = true,\n  children,\n  ...props\n}: HeaderProps) {\n  const [offset, setOffset] = React.useState(0)\n\n  React.useEffect(() => {\n    const onScroll = () => setOffset(window.scrollY)\n    onScroll()\n    window.addEventListener(\"scroll\", onScroll, { passive: true })\n    return () => window.removeEventListener(\"scroll\", onScroll)\n  }, [])\n\n  const elevated = fixed && offset > 10\n\n  return (\n    <header\n      data-slot=\"header\"\n      className={cn(\n        \"z-50 h-16\",\n        fixed && \"sticky top-0 w-full\",\n        elevated ? \"shadow\" : \"shadow-none\",\n        className\n      )}\n      {...props}\n    >\n      <div\n        className={cn(\n          \"relative flex h-full items-center gap-3 p-4 sm:gap-4\",\n          elevated &&\n            \"after:absolute after:inset-0 after:-z-10 after:bg-background/20 after:backdrop-blur-lg\"\n        )}\n      >\n        {showSidebarTrigger && (\n          <>\n            <SidebarTrigger\n              variant=\"outline\"\n              className=\"max-md:scale-125\"\n            />\n            <Separator orientation=\"vertical\" className=\"h-6\" />\n          </>\n        )}\n        {children}\n      </div>\n    </header>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "components/layout/header.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

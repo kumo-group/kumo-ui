@@ -18,5 +18,8 @@
   "packageManager": "pnpm@11.25.0",
   "engines": {
     "node": ">=20.19.0"
+  },
+  "registries": {
+    "@kumo": "http://localhost:4173/r/{name}.json"
   }
 }
