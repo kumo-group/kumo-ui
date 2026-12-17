@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useCallback, useMemo } from 'react'
 import type {
   ColumnFiltersState,
   OnChangeFn,
@@ -202,7 +202,7 @@ export function useTableUrlState(
     })
   }
 
-  const ensurePageInRange = (
+  const ensurePageInRange = useCallback((
     pageCount: number,
     opts: { resetTo?: 'first' | 'last' } = { resetTo: 'first' }
   ) => {
@@ -227,7 +227,7 @@ export function useTableUrlState(
         }),
       })
     }
-  }
+  }, [search, navigate, pageKey, defaultPage])
 
   return {
     globalFilter: globalFilterEnabled ? (globalFilter ?? '') : undefined,
