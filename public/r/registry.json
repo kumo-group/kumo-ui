@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "kumo",
+  "homepage": "https://github.com/kumo-group/kumo-ui",
+  "items": [
+    {
+      "name": "utils",
+      "description": "Kumo utility functions.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "src/lib/utils.ts"
+        }
+      ],
+      "type": "registry:lib"
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "description": "Kumo Button component.",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+
+{
+  "name": "@kumo/theme",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./index.css": "./src/index.css",
+    "./tokens.css": "./src/tokens.css"
+  }
+}

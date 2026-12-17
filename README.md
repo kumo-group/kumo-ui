@@ -20,7 +20,4 @@ To use the components in your app, import them from the `ui` package.
 import { Button } from "@kumo/ui/components/button";
 ```
 
-cat packages/ui/components.json
-cat apps/web/components.json
-cat packages/theme/package.json 2>/dev/null
-cat registry.json
+

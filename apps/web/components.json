@@ -12,10 +12,10 @@
   "iconLibrary": "lucide",
   "aliases": {
     "components": "@/components",
+    "utils": "@/lib/utils",
     "hooks": "@/hooks",
     "lib": "@/lib",
-    "utils": "@kumo/ui/lib/utils",
-    "ui": "@kumo/ui/components"
+    "ui": "@/components/ui"
   },
   "rtl": false,
   "menuColor": "default",

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "kumo",
+  "homepage": "https://github.com/kumo-group/kumo-ui",
+  "include": [
+    "registry/registry.json"
+  ]
+}
