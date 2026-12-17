@@ -878,7 +878,7 @@ packages:
     resolution: {integrity: sha512-BzLbXaNxkhF8o0MQ7HNTHvEQVAZl6eP498EhmGHH58VxglIpNH7SdjW6g81XLgD+dA+BRUH1DsU9Ra7uFxgnpg==}
 
   '@kumo-group/ui@file:../../../../../tmp/kumo-group-ui-0.1.1.tgz':
-    resolution: {integrity: sha512-BUHMxaAfm+Yo22dNecr2yyFJso6u/k2hs/uPxhXkXyMn+R2hnwDQzUdXwnlPAtVkVm4OppzkaP97ZdRlmO01aQ==, tarball: file:../../../../../tmp/kumo-group-ui-0.1.1.tgz}
+    resolution: {integrity: sha512-naKBk0vexk1q/anQom14fRDl6zMzw6gbWjegN3cCdKmTS0rGBykTvVG7f10lBfQzUVD4OCb08Nerr++1mD5V0Q==, tarball: file:../../../../../tmp/kumo-group-ui-0.1.1.tgz}
     version: 0.1.1
     peerDependencies:
       '@tanstack/react-table': ^8.21.3
@@ -4146,6 +4146,7 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       react-hook-form: 7.93.0(@types/react@19.3.3)(react@19.3.1)
       shadcn: 4.24.1
+      sonner: 2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       tw-animate-css: 1.5.0
       zod: 4.6.7
     transitivePeerDependencies:

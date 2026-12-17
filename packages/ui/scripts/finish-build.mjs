@@ -24,6 +24,7 @@ for (const file of requiredFiles) {
 }
 
 const exports = [
+  "DataTable",
   "DataTablePagination",
   "DataTableColumnHeader",
   "DataTableToolbar",

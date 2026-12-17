@@ -1,6 +1,5 @@
 import * as React from 'react'
 import {
-  flexRender,
   getCoreRowModel,
   getFacetedRowModel,
   getFacetedUniqueValues,
@@ -31,6 +30,7 @@ import {
 import { Button } from '@kumo-group/ui/components/button'
 
 import {
+  DataTable,
   DataTableBulkActions,
   DataTableColumnHeader,
   DataTableFacetedFilter,
@@ -175,112 +175,68 @@ function DataTableDemo() {
 
   return (
     <div className="space-y-4">
-      <DataTableToolbar
+      <DataTable
         table={table}
-        searchPlaceholder="Search users..."
-        searchKey="name"
-        filters={[
-          {
-            columnId: 'status',
-            title: 'Status',
-            options: [
-              { label: 'Active', value: 'Active' },
-              { label: 'Pending', value: 'Pending' },
-              { label: 'Inactive', value: 'Inactive' },
-            ],
-          },
-        ]}
+        renderToolbar={() => (
+          <>
+            <DataTableToolbar
+              table={table}
+              searchPlaceholder="Search users..."
+              searchKey="name"
+              filters={[
+                {
+                  columnId: 'status',
+                  title: 'Status',
+                  options: [
+                    { label: 'Active', value: 'Active' },
+                    { label: 'Pending', value: 'Pending' },
+                    { label: 'Inactive', value: 'Inactive' },
+                  ],
+                },
+              ]}
+            />
+
+            <div className="flex flex-wrap gap-2">
+              <DataTableFacetedFilter
+                column={table.getColumn('status')}
+                title="Status filter"
+                options={[
+                  { label: 'Active', value: 'Active' },
+                  { label: 'Pending', value: 'Pending' },
+                  { label: 'Inactive', value: 'Inactive' },
+                ]}
+              />
+              <DataTableViewOptions table={table} />
+              <Button variant="outline" size="sm" onClick={resetData}>
+                Reset table
+              </Button>
+            </div>
+          </>
+        )}
+        renderPagination={() => (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-muted-foreground">
+              {table.getFilteredSelectedRowModel().rows.length} of{' '}
+              {table.getFilteredRowModel().rows.length} row(s) selected.
+            </p>
+            <DataTablePagination table={table} />
+          </div>
+        )}
+        renderBulkActions={() => (
+          <DataTableBulkActions table={table} entityName="user">
+            <Button
+              size="sm"
+              onClick={() => {
+                const count = table.getFilteredSelectedRowModel().rows.length
+                window.alert(`${count} user(s) selected`)
+                table.resetRowSelection()
+              }}
+            >
+              Confirm selection
+            </Button>
+          </DataTableBulkActions>
+        )}
       />
-
-      <DataTableBulkActions table={table} entityName="user">
-        <Button
-          size="sm"
-          onClick={() => {
-            const count = table.getFilteredSelectedRowModel().rows.length
-            window.alert(`${count} user(s) selected`)
-            table.resetRowSelection()
-          }}
-        >
-          Confirm selection
-        </Button>
-      </DataTableBulkActions>
-
-      <div className="overflow-x-auto rounded-md border">
-        <table className="w-full text-sm">
-          <thead className="bg-muted/50">
-            {table.getHeaderGroups().map((group) => (
-              <tr key={group.id} className="border-b">
-                {group.headers.map((header) => (
-                  <th
-                    key={header.id}
-                    className="h-11 px-4 text-left font-medium"
-                  >
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext(),
-                        )}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-          <tbody>
-            {table.getRowModel().rows.length ? (
-              table.getRowModel().rows.map((row) => (
-                <tr
-                  key={row.id}
-                  data-state={row.getIsSelected() ? 'selected' : undefined}
-                  className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted"
-                >
-                  {row.getVisibleCells().map((cell) => (
-                    <td key={cell.id} className="px-4 py-3">
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext(),
-                      )}
-                    </td>
-                  ))}
-                </tr>
-              ))
-            ) : (
-              <tr>
-                <td
-                  colSpan={columns.length}
-                  className="h-24 text-center text-muted-foreground"
-                >
-                  No results.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground">
-          {table.getFilteredSelectedRowModel().rows.length} of{' '}
-          {table.getFilteredRowModel().rows.length} row(s) selected.
-        </p>
-        <DataTablePagination table={table} />
-      </div>
-
-      <div className="flex flex-wrap gap-2">
-        <DataTableFacetedFilter
-          column={table.getColumn('status')}
-          title="Status filter"
-          options={[
-            { label: 'Active', value: 'Active' },
-            { label: 'Pending', value: 'Pending' },
-            { label: 'Inactive', value: 'Inactive' },
-          ]}
-        />
-        <DataTableViewOptions table={table} />
-        <Button variant="outline" size="sm" onClick={resetData}>
-          Reset table
-        </Button>
-      </div>
     </div>
   )
 }
