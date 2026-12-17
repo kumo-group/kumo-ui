@@ -198,3 +198,113 @@ registry/
 
 
 `shadcn-admin-main/` 暂时不动，等阶段 8 验收后再删除。
+
+------------
+已经从 GitHub 读取到 `migration-audit.md`。这份报告确认扫描了上游 **84 个 TypeScript 文件**，过程为只读，没有修改源码或配置。
+
+先说审计里最重要的结论：
+
+1. **现有 Button 不能直接视为上游实现**：两边文件都存在，但内容不同（上游 58 行，Kumo 66 行）。
+2. **全局样式差异很大**：上游 `index.css` 87 行，Kumo `globals.css` 只有 11 行。
+3. **Theme 文件也存在差异**：报告显示上游 `theme.css` 102 行，但 Kumo 对应文件 0 行。这里需要结合实际文件确认它是空文件还是脚本统计异常。
+4. 上游的依赖缺口主要集中在 Radix UI、TanStack Router/Table、`cmdk`、`react-hook-form`、`sonner` 等；不能一次性把上游整个 `package.json` 的依赖都搬过来，应该按组件依赖闭包补齐。
+5. 报告没有发现未解析的相对路径或 alias import，但它也明确说明解析器是轻量实现，不能把“未发现”当成完整的编译验证。
+
+## **阶段 0：迁移清单**
+
+我的建议是：**先迁移视觉基准和基础组件，再迁移复合组件；不把整个 shadcn-admin 项目搬进来。**
+
+### **1. Theme 和全局样式：第一优先级**
+
+| 上游文件                   | Kumo 目标                              | 处理方式                                    |
+| ---------------------- | ------------------------------------ | --------------------------------------- |
+| `src/styles/theme.css` | `packages/theme/src/`                | 以原版 token 为基准迁移                         |
+| `src/styles/index.css` | `packages/ui/src/styles/globals.css` | 对照后复用上游全局规则                             |
+| 上游 CSS 引用关系            | Kumo CSS 入口                          | 保留 Tailwind v4 和 `tw-animate-css` 的组织方式 |
+
+这里不建议先改造 Theme，也不建议现在设计一套自己的 token 系统。上游已有的 OKLCH 变量、暗色模式、sidebar token 和基础样式就是我们要复用的视觉基准。
+
+### **2. 基础 UI：优先原样迁移**
+
+上游共有 29 个 `ui` 组件文件。建议先按依赖关系迁移：
+
+| 组件                                | 依赖重点                                    |
+| --------------------------------- | --------------------------------------- |
+| Button                            | Radix Slot、CVA、cn                       |
+| Input、Textarea、Label              | 基础样式和 cn                                |
+| Badge、Card、Alert                  | CVA、cn                                  |
+| Separator、Skeleton                | 基础组件                                    |
+| Dialog、AlertDialog、Sheet          | Radix Dialog 系列                         |
+| DropdownMenu、Popover、Tooltip      | 对应 Radix 包                              |
+| Select、Checkbox、RadioGroup、Switch | 对应 Radix 包                              |
+| Tabs、Collapsible、ScrollArea       | 对应 Radix 包                              |
+| Table、Avatar                      | 基础组件                                    |
+| Command                           | cmdk、Dialog                             |
+| Calendar、InputOTP、Form            | date picker、input-otp、react-hook-form 等 |
+
+**Button 不建议保留一份 Kumo 自定义实现，再另建一份上游实现。** 应该以 Kumo 的包结构为落点，将上游版本作为实现基准，必要时只修改 import 路径和包导出。
+
+### **3. Provider 和独立组件**
+
+建议迁移：
+
+- `theme-provider`
+- `layout-provider`
+- `use-mobile`
+- `use-dialog-state`
+- `confirm-dialog`
+- `password-input`
+- `date-picker`
+- `long-text`
+- `theme-switch`
+
+其中 Provider 可以先保留上游实现和行为，不急着抽象成通用主题引擎。
+
+### **4. 复合组件**
+
+按此前确定的顺序：
+
+| 顺序 | 组件           | 需要处理的边界                       |
+| -- | ------------ | ----------------------------- |
+| 1  | DataTable    | TanStack Table、列定义、业务数据由消费者提供 |
+| 2  | CommandMenu  | 路由跳转、搜索数据由消费者提供               |
+| 3  | AppSidebar   | 导航数据、用户信息、团队信息由消费者提供          |
+| 4  | ConfigDrawer | Provider、布局配置和图标资源            |
+
+这些组件的视觉和交互尽量复用上游实现，业务数据和路由不要跟着上游一起搬。
+
+### **5. 依赖补齐策略**
+
+审计发现的依赖缺口比较多，但不应该一次性安装全部依赖。
+
+例如：
+
+- 迁移 Dialog 时再补对应 Radix Dialog 依赖。
+- 迁移 Command 时补 `cmdk`。
+- 迁移 DataTable 时补 `@tanstack/react-table` 和 `@radix-ui/react-icons`。
+- 迁移 DatePicker 时补 `date-fns`、`react-day-picker`。
+- 迁移 Form 时补 `react-hook-form`、`@hookform/resolvers`。
+- 迁移通知组件时再补 `sonner`。
+
+测试依赖与运行时依赖分开处理，不为迁移组件而安装上游全部测试工具。
+
+## **迁移边界**
+
+有三个地方需要坚持：
+
+1. `packages/ui` 是 workspace 共享包，内部组件使用包内路径和导出。
+2. `registry/` 是分发给消费者的源码，不能依赖消费者安装 `@kumo/ui` 才能工作；它需要自己的相对路径和 utils。
+3. `shadcn-admin-main/` 暂时保留，所有组件迁移、Registry 同步和验收完成后再删除。
+
+另外，报告中的 import resolver 没发现未解析路径，并不代表 TypeScript 构建一定没有问题；每个迁移批次仍然需要跑 typecheck 和 build。
+
+## **我的执行建议**
+
+阶段 0 的审计结果已经足以确定迁移方向。下一步进入阶段 1，先处理 CSS，不碰其他组件：
+
+1. 读取 Kumo 当前 `packages/theme`、`packages/ui` 的 CSS 入口和 package exports。
+2. 与上游 `theme.css`、`index.css` 逐项核对。
+3. 给出准确的文件替换/调整脚本。
+4. 执行后跑构建验证。
+
+**先把上游视觉基准完整落到 Kumo，再迁移 Button 和其他基础组件。** 这样后面的组件不需要在一套尚未确定的样式体系上反复调整。

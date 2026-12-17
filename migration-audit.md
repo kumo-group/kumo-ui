@@ -1,4 +1,4 @@
-# Kumo UI / shadcn-admin migration audit
+    # Kumo UI / shadcn-admin migration audit
 
 - Kumo root: `/Users/cyclone/github/kumo-group/kumo-ui`
 - Upstream directory: `/Users/cyclone/github/kumo-group/kumo-ui/shadcn-admin-main`
