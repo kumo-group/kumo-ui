@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar",
+  "title": "Sidebar",
+  "description": "Composable responsive sidebar primitives.",
+  "dependencies": [
+    "@kumo-group/ui"
+  ],
+  "files": [
+    {
+      "path": "registry/components/sidebar/sidebar.ts",
+      "content": "export * from \"@kumo-group/ui/components/sidebar\"\n",
+      "type": "registry:ui",
+      "target": "components/sidebar.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

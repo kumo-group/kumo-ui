@@ -120,6 +120,38 @@
         }
       ],
       "type": "registry:ui"
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "description": "Composable responsive sidebar primitives.",
+      "dependencies": [
+        "@kumo-group/ui"
+      ],
+      "files": [
+        {
+          "path": "registry/components/sidebar/sidebar.ts",
+          "type": "registry:ui",
+          "target": "components/sidebar.ts"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "config-drawer",
+      "title": "Config Drawer",
+      "description": "Appearance and layout configuration drawer.",
+      "dependencies": [
+        "@kumo-group/ui"
+      ],
+      "files": [
+        {
+          "path": "registry/components/config-drawer/config-drawer.ts",
+          "type": "registry:ui",
+          "target": "components/config-drawer.ts"
+        }
+      ],
+      "type": "registry:ui"
     }
   ]
 }

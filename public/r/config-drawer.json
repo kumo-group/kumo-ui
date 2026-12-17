@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "config-drawer",
+  "title": "Config Drawer",
+  "description": "Appearance and layout configuration drawer.",
+  "dependencies": [
+    "@kumo-group/ui"
+  ],
+  "files": [
+    {
+      "path": "registry/components/config-drawer/config-drawer.ts",
+      "content": "export { ConfigDrawer } from \"@kumo-group/ui/components/config-drawer\"\nexport type { ConfigDrawerProps } from \"@kumo-group/ui/components/config-drawer\"\n",
+      "type": "registry:ui",
+      "target": "components/config-drawer.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

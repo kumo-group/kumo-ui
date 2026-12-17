@@ -1,6 +1,28 @@
-Documentation update
-2026-12-17T19:05:42.255167
-PASS: README.md updated
-PASS: AGENTS.md created
-PASS: documentation files verified
-FILES: README.md, AGENTS.md
+
+[OK] No legacy Button path references in registry-test source/config
+[OK] No legacy Button path references in registry-test source/config
+[REMOVED] apps/registry-test/@/components/ui/button.tsx
+[REMOVED] apps/registry-test/@/lib/utils.ts
+[REMOVED DIR] apps/registry-test/@/components/ui
+[REMOVED DIR] apps/registry-test/@/components
+[REMOVED DIR] apps/registry-test/@/lib
+[REMOVED DIR] apps/registry-test/@
+[OK] Legacy alias directory removed
+$ eslint .
+
+/Users/cyclone/github/kumo-group/kumo-ui/apps/registry-test/src/App.tsx
+  150:17  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/cyclone/github/kumo-group/kumo-ui/apps/registry-test/src/App.tsx:150:17
+  148 |     React.useState<VisibilityState>({})
+  149 |
+> 150 |   const table = useReactTable({
+      |                 ^^^^^^^^^^^^^ TanStack Table's `useReactTable()` API returns functions that cannot be memoized safely
+  151 |     data,
+  152 |     columns,
+  153 |     state: {  react-hooks/incompatible-library
+
+✖ 1 problem (0 errors, 1 warning)
+
