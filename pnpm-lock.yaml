@@ -878,7 +878,7 @@ packages:
     resolution: {integrity: sha512-BzLbXaNxkhF8o0MQ7HNTHvEQVAZl6eP498EhmGHH58VxglIpNH7SdjW6g81XLgD+dA+BRUH1DsU9Ra7uFxgnpg==}
 
   '@kumo-group/ui@file:../../../../../tmp/kumo-group-ui-0.1.1.tgz':
-    resolution: {integrity: sha512-naKBk0vexk1q/anQom14fRDl6zMzw6gbWjegN3cCdKmTS0rGBykTvVG7f10lBfQzUVD4OCb08Nerr++1mD5V0Q==, tarball: file:../../../../../tmp/kumo-group-ui-0.1.1.tgz}
+    resolution: {integrity: sha512-+UCguOsagGnpA626VeC4DPSdTXkrC6cKgrQIkptsA7Mqksuv/qDSaMOv1R6vx6vPP/RyimgRz3eW4hLz3b5vpg==, tarball: file:../../../../../tmp/kumo-group-ui-0.1.1.tgz}
     version: 0.1.1
     peerDependencies:
       '@tanstack/react-table': ^8.21.3

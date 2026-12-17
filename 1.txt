@@ -1,4 +1,6 @@
-PASS: added CommandMenu and ConfigDrawer imports
-PASS: added interactive consumer demos
-PASS: added consumer navigation entries
-PASS: added CommandMenu and ConfigDrawer pages
+Documentation update
+2026-12-17T19:05:42.255167
+PASS: README.md updated
+PASS: AGENTS.md created
+PASS: documentation files verified
+FILES: README.md, AGENTS.md
