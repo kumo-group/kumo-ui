@@ -52,15 +52,29 @@ for (const file of [
 }
 
 
-for (const file of [
-  "dist/components/command-menu.d.ts",
-  "dist/components/config-drawer.js",
-  "dist/components/config-drawer.d.ts",
-  "dist/components/command-menu.js",
-]) {
-  const content = await readFile(file, "utf8");
-  if (!content.includes("CommandMenu")) {
-    throw new Error(`CommandMenu export missing in ${file}`);
+const exportChecks = [
+  {
+    files: [
+      "dist/components/command-menu.js",
+      "dist/components/command-menu.d.ts",
+    ],
+    symbol: "CommandMenu",
+  },
+  {
+    files: [
+      "dist/components/config-drawer.js",
+      "dist/components/config-drawer.d.ts",
+    ],
+    symbol: "ConfigDrawer",
+  },
+];
+
+for (const check of exportChecks) {
+  for (const file of check.files) {
+    const content = await readFile(file, "utf8");
+    if (!content.includes(check.symbol)) {
+      throw new Error(`${check.symbol} export missing in ${file}`);
+    }
   }
 }
 

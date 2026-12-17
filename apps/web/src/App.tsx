@@ -4,16 +4,8 @@ import { UIPrimitivesShowcase } from "@/components/ui-primitives-showcase"
 import { Search as SearchButton } from "@/components/search"
 import { useTheme } from "@/components/theme-provider"
 import type { CommandMenuGroup } from "@kumo-group/ui/components/command-menu"
-import {
-  Blocks,
-  Calendar,
-  Home,
-  Inbox,
-  Search,
-  Settings,
-} from "lucide-react"
 
-import { SidebarProvider } from "@kumo-group/ui/components/sidebar"
+import { SidebarInset, SidebarProvider } from "@kumo-group/ui/components/sidebar"
 import { AppSidebar, navigation } from "@/components/app-sidebar"
 import { Header } from "@/components/layout/header"
 import { TopNav } from "@/components/layout/top-nav"
