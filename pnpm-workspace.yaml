@@ -6,8 +6,10 @@ catalog:
   rolldown: ~1.4.0
 
 allowBuilds:
+  '@parcel/watcher': set this to true or false
   esbuild: true
   msw: false
+  vue-demi: set this to true or false
 
 minimumReleaseAgeExclude:
   - '@kumo-group/theme@0.1.0'
