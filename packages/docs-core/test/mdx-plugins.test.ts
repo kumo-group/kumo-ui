@@ -556,7 +556,7 @@ test('Remark LLMs: keep the authored source', async () => {
     '  Unwrapped **content**.',
     '',
     '  ```npm',
-    '  npm i fumadocs-core',
+    '  npm i docs-core',
     '  ```',
     '</Unwrap>',
     '',
@@ -609,7 +609,7 @@ test('Remark LLMs: keep the authored source', async () => {
     Unwrapped **content**.
 
     \`\`\`npm
-    npm i fumadocs-core
+    npm i docs-core
     \`\`\`
 
     - Item:
@@ -1009,7 +1009,7 @@ After the branch.
   );
   // the generated imports of `fumadocs-core/server`, from the source
   const body = String(code).replace(
-    /await import\([^)]*"fumadocs-core\/server"\)\)?/g,
+    /await import\([^)]*"docs-core\/server"\)\)?/g,
     'arguments[0]._server',
   );
   const mod = await run(body, { ...runtime, _server: server } as never);
@@ -1097,7 +1097,7 @@ Text {<kit.Tag>x</kit.Tag>} <Kept icon={<Icon />} {...{ extra: <Extra /> }} />
     },
   );
   const body = String(code).replace(
-    /await import\([^)]*"fumadocs-core\/server"\)\)?/g,
+    /await import\([^)]*"docs-core\/server"\)\)?/g,
     'arguments[0]._server',
   );
   const mod = await run(body, { ...runtime, _server: server } as never);
@@ -1305,7 +1305,7 @@ b
     },
   );
   const body = String(code).replace(
-    /await import\([^)]*"fumadocs-core\/server"\)\)?/g,
+    /await import\([^)]*"docs-core\/server"\)\)?/g,
     'arguments[0]._server',
   );
   const mod = await run(body, { ...runtime, _server: server } as never);

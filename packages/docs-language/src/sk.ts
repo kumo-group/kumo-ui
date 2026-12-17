@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Slovenčina',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Opýtať sa AI',
   'Back to Home(404 not found page)': 'Späť na úvod',
   'Choose a language(language switcher)': 'Vyberte jazyk',
@@ -261,7 +261,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Dostanete kód, ktorý zadáte na overovacej stránke.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'Kľúč API',
   'Address Parameters(operation page)': 'Parametre adresy',
   'Asymmetric encryption(security scheme)': 'Asymetrické šifrovanie',
@@ -343,7 +343,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} vám odosiela tieto správy',
   '{length} bytes(playground)': '{length} bajtov',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} ďalších',
   'Argument of(type page)': 'Argument pre',
   'Arguments(graphql schema ui)': 'Argumenty',
@@ -404,7 +404,7 @@ const translations = {
   'Variables(operation page)': 'Premenné',
   'Waiting for events.(graphql playground)': 'Čaká sa na udalosti.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 položka',
   'Add Item(story arguments form)': 'Pridať položku',
   'Back(story controls)': 'Späť',
@@ -427,7 +427,7 @@ const translations = {
   'Variant(story controls)': 'Variant',
   '{count} items(story arguments form)': 'Počet položiek: {count}',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 výsledok',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Odpovede vychádzajú z dokumentácie, AI môže robiť chyby.',

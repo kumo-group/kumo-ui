@@ -29,7 +29,7 @@ afterEach(() => {
 
 test('releases to entries', async () => {
   const fetch = mockReleases([
-    release('@fumadocs/asyncapi@0.4.4'),
+    release('docs-asyncapi@0.4.4'),
     release('cli@16.2.18', { name: 'create-fumadocs-app@16.2.18', prerelease: true }),
     release('v1.0.0', { name: 'Big Release', body: '', published_at: null }),
     release('fumadocs@16.17.2', { draft: true }),
@@ -38,12 +38,12 @@ test('releases to entries', async () => {
   expect(await githubReleases({ owner: 'fuma-nama', repo: 'fumadocs', token: 'secret' })).toEqual({
     entries: [
       {
-        id: '@fumadocs/asyncapi@0.4.4',
-        title: '@fumadocs/asyncapi@0.4.4',
+        id: 'docs-asyncapi@0.4.4',
+        title: 'docs-asyncapi@0.4.4',
         date: new Date('2026-10-09T10:08:15Z'),
-        versions: [{ name: '@fumadocs/asyncapi', version: '0.4.4' }],
+        versions: [{ name: 'docs-asyncapi', version: '0.4.4' }],
         url: 'https://github.com/fuma-nama/fumadocs/releases/tag/@fumadocs/asyncapi@0.4.4',
-        content: 'notes of @fumadocs/asyncapi@0.4.4',
+        content: 'notes of docs-asyncapi@0.4.4',
         prerelease: false,
       },
       {

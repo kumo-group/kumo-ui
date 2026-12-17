@@ -134,7 +134,7 @@ export const docs = defineDocs({ dir: directory as string });`,
       code: '{ "name": "demo" }',
       file: path.join(root, 'data.json'),
       cfg: 'data.json',
-      registerKey: 'fumadocs-mdx:test',
+      registerKey: 'docs-mdx:test',
     });
 
     expect(result).toBeNull();
@@ -145,7 +145,7 @@ export const docs = defineDocs({ dir: directory as string });`,
       code: await fs.readFile(consumerFile, 'utf-8'),
       file: consumerFile,
       cfg: path.relative(root, consumerFile),
-      registerKey: 'fumadocs-mdx:test',
+      registerKey: 'docs-mdx:test',
     });
 
     expect(result).toContain('function createOptions(');
@@ -166,7 +166,7 @@ export const docs = defineDocs({
 });`,
       file: sourceFile,
       cfg: path.relative(root, sourceFile),
-      registerKey: 'fumadocs-mdx:test',
+      registerKey: 'docs-mdx:test',
     });
 
     expect(result).toContain('function createOptions(');
@@ -183,7 +183,7 @@ export const docs = defineDocs({ docs: options });
 export type DefineDocs = typeof defineDocs;`,
       file: sourceFile,
       cfg: path.relative(root, sourceFile),
-      registerKey: 'fumadocs-mdx:test',
+      registerKey: 'docs-mdx:test',
     });
 
     expect(result).toContain('enum Format');
@@ -423,7 +423,7 @@ describe('config evaluation', () => {
 
     const counts = await Promise.all(
       Array.from({ length: 8 }, async () => {
-        const registerKey = `fumadocs-mdx:test:${randomUUID()}`;
+        const registerKey = `docs-mdx:test:${randomUUID()}`;
         const key = Symbol.for(registerKey);
         let count = 0;
 

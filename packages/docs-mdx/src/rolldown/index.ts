@@ -60,7 +60,7 @@ export default async function mdx(
     const matcher = createMacroMatcher(root, macroOptions);
 
     plugins.push({
-      name: 'fumadocs-mdx:macro',
+      name: 'docs-mdx:macro',
       transform: {
         filter: {
           id: { exclude: NodeModulesRegex },
@@ -114,14 +114,14 @@ export default async function mdx(
       },
     },
     {
-      name: 'fumadocs-mdx:mdx',
+      name: 'docs-mdx:mdx',
       transform: {
         filter: { id: mdxLoaderGlob },
         handler: mdxLoader.transform,
       },
     },
     {
-      name: 'fumadocs-mdx:meta',
+      name: 'docs-mdx:meta',
       transform: {
         filter: { id: metaLoaderGlob },
         handler: metaLoader.transform,

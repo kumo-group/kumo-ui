@@ -24,7 +24,7 @@
 
 ### Chinese translations of AI chat
 
-- `zhTW()` and `zhCN()` translate `@fumadocs/ai-chat`.
+- `zhTW()` and `zhCN()` translate `docs-ai-chat`.
 
 ### Japanese language pack
 
@@ -348,8 +348,8 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [0cc1fac]
 - Updated dependencies [74102c5]
 - Updated dependencies [779efff]
-  - fumadocs-core@16.10.0
+  - docs-core@16.10.0
   - fumadocs-openapi@11.0.0
-  - fumadocs-ui@16.10.0
-  - @fumadocs/asyncapi@0.0.1
-  - @fumadocs/story@1.1.0
+  - docs-ui@16.10.0
+  - docs-asyncapi@0.0.1
+  - docs-story@1.1.0

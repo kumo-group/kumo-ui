@@ -101,7 +101,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - dd74f03: Support usage without `next-sanity`
 - 015e496: Expose `renderToc()`
-  - fumadocs-core@16.8.6
+  - docs-core@16.8.6
 
 ## 0.0.2
 

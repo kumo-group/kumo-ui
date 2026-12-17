@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'ქართული',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'ჰკითხეთ AI-ს',
   'Back to Home(404 not found page)': 'მთავარ გვერდზე დაბრუნება',
   'Choose a language(language switcher)': 'აირჩიეთ ენა',
@@ -262,7 +262,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'მიიღებთ კოდს, რომელიც დადასტურების გვერდზე უნდა შეიყვანოთ.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API გასაღები',
   'Address Parameters(operation page)': 'მისამართის პარამეტრები',
   'Asymmetric encryption(security scheme)': 'ასიმეტრიული დაშიფვრა',
@@ -345,7 +345,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} ამ შეტყობინებებს თქვენ გიგზავნით',
   '{length} bytes(playground)': '{length} ბაიტი',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': 'კიდევ +{count}',
   'Argument of(type page)': 'არგუმენტად გამოიყენება',
   'Arguments(graphql schema ui)': 'არგუმენტები',
@@ -404,7 +404,7 @@ const translations = {
   'Variables(operation page)': 'ცვლადები',
   'Waiting for events.(graphql playground)': 'მოვლენების მოლოდინში.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 ელემენტი',
   'Add Item(story arguments form)': 'დაამატეთ ელემენტი',
   'Back(story controls)': 'უკან',
@@ -427,7 +427,7 @@ const translations = {
   'Variant(story controls)': 'ვარიანტი',
   '{count} items(story arguments form)': '{count} ელემენტი',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 შედეგი',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'პასუხები დოკუმენტაციას ეფუძნება, AI-მ შეიძლება შეცდომები დაუშვას.',

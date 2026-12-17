@@ -17,7 +17,7 @@ import {
   useOperation,
   useResponseExamples,
 } from '@/operation';
-import { DataEngine } from '@fumari/stf';
+import { DataEngine } from 'docs-stf';
 import { useAuthFields, usePlaygroundAuth } from '@/playground/auth';
 import { createCodeUsageGeneratorRegistry } from '@/requests/generators';
 import { registerDefault } from '@/requests/generators/all';

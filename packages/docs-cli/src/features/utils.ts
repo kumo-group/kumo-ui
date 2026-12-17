@@ -114,11 +114,11 @@ export async function registerReactRouterRoutes(
   return added;
 }
 
-/** features reading page Markdown need the collections of Fumadocs MDX or `@fumadocs/astro`, or a runtime source exposing `page.data.content` */
+/** features reading page Markdown need the collections of Fumadocs MDX or `docs-astro`, or a runtime source exposing `page.data.content` */
 export function requiresMarkdown({ source }: Project): true | string {
   if (source.dynamic) return true;
   if (source.collections === null)
-    return 'requires Fumadocs MDX, `@fumadocs/astro` or a runtime content source';
+    return 'requires Fumadocs MDX, `docs-astro` or a runtime content source';
   return (
     source.processedMarkdown ||
     `requires processed Markdown, remove \`includeProcessedMarkdown: false\` in ${source.collections}`
@@ -190,11 +190,11 @@ export async function findCssEntry({ cwd, baseDir, info }: Project): Promise<str
   if (specifier.startsWith('.')) return path.join(path.dirname(rootFile), specifier);
 }
 
-/** features adding MDX plugins edit the config of Fumadocs MDX or `@fumadocs/astro` */
+/** features adding MDX plugins edit the config of Fumadocs MDX or `docs-astro` */
 export function requiresMdxConfig({ source }: Project): true | string {
   return (
     source.collections !== null ||
-    'requires Fumadocs MDX or `@fumadocs/astro`, other content sources take MDX plugins in their own compile options'
+    'requires Fumadocs MDX or `docs-astro`, other content sources take MDX plugins in their own compile options'
   );
 }
 

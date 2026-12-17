@@ -52,7 +52,7 @@ The export route now returns a standards-compatible attachment header for Unicod
 ### Fewer dependencies
 
 - Removed unused and type-only dependencies.
-- `fumadocs-twoslash` takes `@types/hast` as an optional peer dependency, like `fumadocs-core`.
+- `fumadocs-twoslash` takes `@types/hast` as an optional peer dependency, like `docs-core`.
 
 ## fumadocs-epub@1.2.6
 
@@ -81,7 +81,7 @@ The export route now returns a standards-compatible attachment header for Unicod
 - The remark and rehype plugins no longer slow down quadratically on large documents, like `rehypeToc()` taking 17 ms instead of 239 ms on a 5 MB page.
 - `fumadocs-epub` removes every unresolved image, the second of two adjacent ones was kept.
 - Sätteri: headings with expression props, like `<Badge value={1} />` or local images, compile again, without these elements in their `toc` entry.
-- Sätteri: `remarkStructure()` records every node type listed in `types`, like `fumadocs-core`. A blockquote is one search record instead of two. In the Markdown, includes and type tables stay inside their list item or blockquote, heading IDs no longer break setext and closed ATX headings, and nested replacements no longer duplicate the source after them.
+- Sätteri: `remarkStructure()` records every node type listed in `types`, like `docs-core`. A blockquote is one search record instead of two. In the Markdown, includes and type tables stay inside their list item or blockquote, heading IDs no longer break setext and closed ATX headings, and nested replacements no longer duplicate the source after them.
 
 ## fumadocs-epub@1.2.2
 
@@ -134,7 +134,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 2d8f596: fix `npm pack` skipping nested `node_modules`
 - Updated dependencies [2d8f596]
-  - fumadocs-core@16.7.14
+  - docs-core@16.7.14
 
 ## 1.0.1
 
@@ -142,4 +142,4 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 690ddb9: bundle more deps
 - Updated dependencies [690ddb9]
-  - fumadocs-core@16.7.13
+  - docs-core@16.7.13

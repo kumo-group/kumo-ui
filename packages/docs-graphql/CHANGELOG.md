@@ -1,4 +1,4 @@
-## @fumadocs/graphql@0.6.0
+## docs-graphql@0.6.0
 
 ### Removed deprecated APIs
 
@@ -17,17 +17,17 @@
 - `createHighlights()` passes its options to Highlights (`theme`, `themes`, `defaultColor`, `cssVariablePrefix`, `tokenizeMaxLineLength`, `langs`), accepts theme names or `@pierre/highlights` theme objects, and renames `shikiTransformers` to `transformers`.
 - `highlight()`, `highlightHast()` and `ServerCodeBlock` accept `HighlightsOptions` directly or a `highlighter` instance, removing Shiki-only options like `engine`.
 - Refactored `DynamicCodeBlock` of `dynamic-codeblock.core` to take a `highlighter` and `components`.
-- `fumadocs-python` highlights with Highlights by default and requires `fumadocs-core` 17.
+- `fumadocs-python` highlights with Highlights by default and requires `docs-core` 17.
 - `@fumadocs/local-html` and `fumadocs-twoslash` no longer need `shiki`.
 
-## @fumadocs/graphql@0.5.8
+## docs-graphql@0.5.8
 
 ### Description under the title on API pages
 
 - The description of an operation follows its title, before the endpoint bar. It applies to pages that group several operations too.
 - Fixed the missing space between an operation title and the endpoint bar on grouped OpenAPI pages.
 
-## @fumadocs/graphql@0.5.7
+## docs-graphql@0.5.7
 
 ### Keep Markdown indentation in GraphQL example descriptions
 
@@ -49,7 +49,7 @@
 
 - Generated API page and navigation metadata paths use forward slashes on every platform.
 
-## @fumadocs/graphql@0.5.6
+## docs-graphql@0.5.6
 
 ### Smaller API pages
 
@@ -60,20 +60,20 @@
 - The UI packages and integrations ship the Lucide icons they use, so `lucide-react` is no longer a dependency. Add it to your app if you import it.
 - A `<LucideProvider>` in the app no longer changes the icons of Fumadocs.
 
-## @fumadocs/graphql@0.5.5
+## docs-graphql@0.5.5
 
 ### Merge `meta.json` of multiple schemas
 
 - Schemas that share a folder now list all their pages in one `meta.json`, instead of only one schema's pages.
 
-## @fumadocs/graphql@0.5.4
+## docs-graphql@0.5.4
 
 ### Type labels by type
 
 - `SchemaData` of primitives keeps their JSON Schema type in `primitive`.
 - Type labels of the Schema UI have a `data-type` attribute, like `string` or `object`, for styling them by type.
 
-## @fumadocs/graphql@0.5.3
+## docs-graphql@0.5.3
 
 ### API docs fixes
 
@@ -92,14 +92,14 @@
 - Opening a sidebar tab menu in the Spacious layout no longer shifts its trigger content.
 - The "Show Property" row of playground and story fields no longer draws an extra bottom border.
 
-## @fumadocs/graphql@0.5.2
+## docs-graphql@0.5.2
 
 ### Long paths and strings in API pages
 
 - A long field path in the playground truncates its middle crumbs and keeps Unset and Remove in reach, instead of widening the form under the request panel.
 - Long unbroken strings in descriptions wrap inside property cards, security scheme cards, playground panels and field info popovers.
 
-## @fumadocs/graphql@0.5.1
+## docs-graphql@0.5.1
 
 ### Credentials in the playground
 
@@ -113,7 +113,7 @@
 - Boolean fields use a select, like enums.
 - The connection URL is one line as tall as a field row, and the message composer shows only while connected.
 
-## @fumadocs/graphql@0.5.0
+## docs-graphql@0.5.0
 
 ### Framework plugins
 
@@ -125,7 +125,7 @@
 
 - Deprecated `openapiPlugin()`, `asyncapiPlugin()` and `graphqlPlugin()` of `/server`: use `loaderPlugin()` of `createOpenAPI()`, `createAsyncAPI()` and `createGraphQL()` instead.
 
-## @fumadocs/graphql@0.4.2
+## docs-graphql@0.4.2
 
 ### Bring your own highlighter
 
@@ -139,16 +139,16 @@ Shiki stays the default, and isn't loaded when you highlight code with another h
 - OpenAPI Standalone highlights code blocks with Highlights, in its server-rendered pages too.
 - The page factories of OpenAPI, GraphQL and AsyncAPI, type tables, `createPython()`, `createPythonComponents()`, `localHtml()` and the shadcn `createSnippet()` take a `highlighter`.
 - Deprecated `shiki` and `shikiOptions` of the API pages and `shiki` of type tables, pass a `highlighter` instead.
-- Integrations require `fumadocs-core` 16.17.8, the API pages and shadcn also require `fumadocs-ui` 16.17.8.
+- Integrations require `docs-core` 16.17.8, the API pages and shadcn also require `docs-ui` 16.17.8.
 
-## @fumadocs/graphql@0.4.1
+## docs-graphql@0.4.1
 
 ### Load documents once
 
 - `includeDocument: false` of `createOpenAPI()` and `createAsyncAPI()` leaves documents out of page props, pages load each one once per browser session with `loadDocument` of `createOpenAPIPage()` and `createAsyncAPIPage()`.
 - Same for GraphQL schemas: `includeSchema: false` of `createGraphQL()` with `loadSchema` of `createGraphQLPage()`.
 
-## @fumadocs/graphql@0.4.0
+## docs-graphql@0.4.0
 
 ### Redesigned GraphQL pages
 
@@ -187,15 +187,15 @@ Shiki stays the default, and isn't loaded when you highlight code with another h
 
 Fix [#3720](https://github.com/fuma-nama/fumadocs/issues/3720)
 
-## @fumadocs/graphql@0.3.5
+## docs-graphql@0.3.5
 
 ### Refuse schemas not listed in `input`
 
 - `getSchema()` and page preloads throw for schema IDs not listed in `input`, instead of loading them as file paths or URLs.
 
-## @fumadocs/graphql@0.3.4
+## docs-graphql@0.3.4
 
-### Share `@fumari/stf` and `@fumadocs/json-schema` with installed UI
+### Share `docs-stf` and `@fumadocs/json-schema` with installed UI
 
 They are depended on with a caret range instead of an exact version, so UI installed with Fumadocs CLI can share one copy with the package.
 
@@ -203,7 +203,7 @@ They are depended on with a caret range instead of an exact version, so UI insta
 
 Small prose in TOC items, type tables, API descriptions and AI chat scales its code and headings with the text.
 
-## @fumadocs/graphql@0.3.3
+## docs-graphql@0.3.3
 
 ### Fix images in descriptions, show the OAuth redirect URI
 
@@ -213,7 +213,7 @@ Small prose in TOC items, type tables, API descriptions and AI chat scales its c
 
 Fix [#3661](https://github.com/fuma-nama/fumadocs/issues/3661), [#3663](https://github.com/fuma-nama/fumadocs/issues/3663)
 
-## @fumadocs/graphql@0.3.2
+## docs-graphql@0.3.2
 
 ### Schema UI in cards
 
@@ -235,14 +235,14 @@ On API pages:
 - Runtime expressions in routes, like `{$request.body#/url}`, are highlighted as a whole.
 - TypeScript definitions are copied from a button in the top of the body and response cards.
 
-## @fumadocs/graphql@0.3.1
+## docs-graphql@0.3.1
 
 ### Name schema property link buttons for screen readers
 
 Give the icon-only property link button a translated label and announce when its link has been copied.
 Include Simplified and Traditional Chinese translations for both labels.
 
-## @fumadocs/graphql@0.3.0
+## docs-graphql@0.3.0
 
 ### Headless GraphQL pages
 
@@ -252,7 +252,7 @@ GraphQL pages are now built on a headless layer, use it to build your own UI:
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createGraphQLRenderer } from '@fumadocs/graphql';
+import { createGraphQLRenderer } from 'docs-graphql';
 
 export const GraphQLPage = createGraphQLRenderer({
   components: { Operation, TypeDocs, Markdown, CodeBlock, Heading, SchemaUI },
@@ -326,7 +326,7 @@ The UI an API page renders through is now part of the installation, instead of b
 | `Accordion`, `Collapsible`, `Dialog`, `Popover`, `Spinner`, `SelectTabs`, playground inputs | `components/api/ui`                        |
 | anchor IDs of deep-linkable sections                                                        | `components/api/ui/auto-anchor`            |
 
-`Select` and `Input` follow the Shadcn UI API, so a project that already has them keeps its own. `@fumadocs/story` no longer ships a second copy of either.
+`Select` and `Input` follow the Shadcn UI API, so a project that already has them keeps its own. `docs-story` no longer ships a second copy of either.
 
 `labelVariants` moved to the installed `label` component, leaving the input a plain Shadcn-compatible primitive.
 
@@ -402,25 +402,25 @@ It held the UI the integrations share, and that UI is now either bundled into th
 
 The CLI namespace is unchanged, `fumadocs/api-docs/schema` still installs the Schema UI.
 
-## @fumadocs/graphql@0.2.7
+## docs-graphql@0.2.7
 
 ### Mark packages side-effect free
 
 All packages now declare `sideEffects` in `package.json`, so bundlers can tree-shake unused modules. Packages shipping stylesheets list them as side effects to keep CSS imports.
 
-## @fumadocs/graphql@0.2.6
+## docs-graphql@0.2.6
 
 ### Replace `cnfast` with `cn`
 
 Internal refactor only.
 
-## @fumadocs/graphql@0.2.4
+## docs-graphql@0.2.4
 
 ### Require `graphql` v17
 
 The peer range now correctly requires `^17.0.0`.
 
-## @fumadocs/graphql@0.2.0
+## docs-graphql@0.2.0
 
 ### Redesign source API
 
@@ -455,7 +455,7 @@ GraphQL cross-links are generated from the attached loader instead of a `baseUrl
 
 Sanity now uses `cache: 'custom'` when given a `sanityFetch` from `next-sanity/live`, calling `invalidate()` in draft mode is no longer needed.
 
-## @fumadocs/graphql@0.1.2
+## docs-graphql@0.1.2
 
 ### Fix dropped optional arguments in playground
 
@@ -465,15 +465,15 @@ The query's variable declarations now follow the panel: setting an argument decl
 
 Also fixes the playground's form editing the example rendered on the page, which made **Reset** restore edited values instead of the original ones.
 
-## @fumadocs/graphql@0.1.1
+## docs-graphql@0.1.1
 
 ### Bump `graphql`
 
 Use GraphQL.js v18.
 
-## @fumadocs/graphql@0.1.0
+## docs-graphql@0.1.0
 
-### Introduce `@fumadocs/graphql`
+### Introduce `docs-graphql`
 
 Generate API reference docs from your GraphQL schemas, similar to the OpenAPI/AsyncAPI integration.
 

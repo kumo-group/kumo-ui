@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Íslenska',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Spyrja gervigreind',
   'Back to Home(404 not found page)': 'Til baka á forsíðu',
   'Choose a language(language switcher)': 'Velja tungumál',
@@ -261,7 +261,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Þér fáið kóða til að slá inn á staðfestingarsíðunni.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API-lykill',
   'Address Parameters(operation page)': 'Færibreytur vistfangs',
   'Asymmetric encryption(security scheme)': 'Ósamhverf dulritun',
@@ -343,7 +343,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} sendir ykkur þessi skilaboð',
   '{length} bytes(playground)': '{length} bæti',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} til viðbótar',
   'Argument of(type page)': 'Viðfang fyrir',
   'Arguments(graphql schema ui)': 'Viðföng',
@@ -403,7 +403,7 @@ const translations = {
   'Variables(operation page)': 'Breytur',
   'Waiting for events.(graphql playground)': 'Bíð eftir atburðum.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 atriði',
   'Add Item(story arguments form)': 'Bæta við atriði',
   'Back(story controls)': 'Til baka',
@@ -426,7 +426,7 @@ const translations = {
   'Variant(story controls)': 'Afbrigði',
   '{count} items(story arguments form)': '{count} atriði',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 niðurstaða',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Svör byggjast á skjöluninni, AI getur gert mistök.',

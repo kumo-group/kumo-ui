@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'বাংলা',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'AI-কে জিজ্ঞাসা করুন',
   'Back to Home(404 not found page)': 'হোমে ফিরে যান',
   'Choose a language(language switcher)': 'একটি ভাষা বেছে নিন',
@@ -259,7 +259,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'যাচাইকরণ পৃষ্ঠায় প্রবেশ করানোর জন্য আপনি একটি কোড পাবেন।',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API কী',
   'Address Parameters(operation page)': 'ঠিকানার প্যারামিটারসমূহ',
   'Asymmetric encryption(security scheme)': 'অসমমিত এনক্রিপশন',
@@ -339,7 +339,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} আপনাকে এই বার্তাগুলো পাঠায়',
   '{length} bytes(playground)': '{length} বাইট',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': 'আরও +{count}টি',
   'Argument of(type page)': 'যার আর্গুমেন্ট',
   'Arguments(graphql schema ui)': 'আর্গুমেন্টসমূহ',
@@ -397,7 +397,7 @@ const translations = {
   'Variables(operation page)': 'ভেরিয়েবলসমূহ',
   'Waiting for events.(graphql playground)': 'ইভেন্টের জন্য অপেক্ষা করা হচ্ছে।',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1টি আইটেম',
   'Add Item(story arguments form)': 'আইটেম যোগ করুন',
   'Back(story controls)': 'ফিরে যান',
@@ -420,7 +420,7 @@ const translations = {
   'Variant(story controls)': 'ভ্যারিয়েন্ট',
   '{count} items(story arguments form)': '{count}টি আইটেম',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1টি ফলাফল',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'উত্তরগুলো ডকুমেন্টেশন থেকে নেওয়া হয়, AI ভুল করতে পারে।',

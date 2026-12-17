@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Esperanto',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Demandu al AI',
   'Back to Home(404 not found page)': 'Reen al la ĉefpaĝo',
   'Choose a language(language switcher)': 'Elektu lingvon',
@@ -261,7 +261,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Vi ricevos kodon por enigi en la kontrolpaĝo.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API-Ŝlosilo',
   'Address Parameters(operation page)': 'Adresaj Parametroj',
   'Asymmetric encryption(security scheme)': 'Nesimetria ĉifrado',
@@ -342,7 +342,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} sendas ĉi tiujn mesaĝojn al vi',
   '{length} bytes(playground)': '{length} bajtoj',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} pliaj',
   'Argument of(type page)': 'Argumento de',
   'Arguments(graphql schema ui)': 'Argumentoj',
@@ -401,7 +401,7 @@ const translations = {
   'Variables(operation page)': 'Variabloj',
   'Waiting for events.(graphql playground)': 'Atendante eventojn.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 elemento',
   'Add Item(story arguments form)': 'Aldoni elementon',
   'Back(story controls)': 'Reen',
@@ -424,7 +424,7 @@ const translations = {
   'Variant(story controls)': 'Varianto',
   '{count} items(story arguments form)': '{count} eroj',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 rezulto',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Respondoj devenas de la dokumentaro; AI povas erari.',

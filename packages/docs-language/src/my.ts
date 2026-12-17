@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'မြန်မာ',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'AI ကို မေးပါ',
   'Back to Home(404 not found page)': 'ပင်မစာမျက်နှာသို့ ပြန်သွားပါ',
   'Choose a language(language switcher)': 'ဘာသာစကား ရွေးပါ',
@@ -257,7 +257,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'အတည်ပြုခြင်းစာမျက်နှာတွင် ထည့်သွင်းရန် ကုဒ်တစ်ခုကို သင်ရရှိပါမည်။',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API သော့',
   'Address Parameters(operation page)': 'လိပ်စာ ပါရာမီတာများ',
   'Asymmetric encryption(security scheme)': 'အချိုးမညီ ကုဒ်ဝှက်ခြင်း',
@@ -338,7 +338,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} က ဤမက်ဆေ့ချ်များကို သင့်ထံ ပေးပို့ပါသည်',
   '{length} bytes(playground)': '{length} ဘိုက်',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': 'နောက်ထပ် +{count} ခု',
   'Argument of(type page)': 'ထည့်သွင်းတန်ဖိုးအဖြစ် အသုံးပြုသည့်နေရာ',
   'Arguments(graphql schema ui)': 'ထည့်သွင်းတန်ဖိုးများ',
@@ -395,7 +395,7 @@ const translations = {
   'Variables(operation page)': 'ကိန်းရှင်များ',
   'Waiting for events.(graphql playground)': 'ဖြစ်ရပ်များကို စောင့်နေသည်။',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': 'အကြောင်းအရာ 1 ခု',
   'Add Item(story arguments form)': 'အကြောင်းအရာ ထည့်ပါ',
   'Back(story controls)': 'နောက်သို့',
@@ -418,7 +418,7 @@ const translations = {
   'Variant(story controls)': 'ပုံစံကွဲ',
   '{count} items(story arguments form)': 'အရာ {count} ခု',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': 'ရလဒ် 1 ခု',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'အဖြေများသည် မှတ်တမ်းများမှ ရယူထားခြင်းဖြစ်ပြီး AI သည် အမှားအယွင်းများ ပြုလုပ်နိုင်ပါသည်။',

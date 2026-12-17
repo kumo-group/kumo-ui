@@ -71,7 +71,7 @@ export interface SourceInfo {
   async: boolean;
   /** `getText('processed')` works, unless the collection sets `includeProcessedMarkdown: false` */
   processedMarkdown: boolean;
-  /** content compiles with Sätteri: `@fumadocs/astro`, or `compiler: 'satteri'` of Fumadocs MDX */
+  /** content compiles with Sätteri: `docs-astro`, or `compiler: 'satteri'` of Fumadocs MDX */
   satteri: boolean;
   /** base URL of docs pages */
   baseUrl: string;

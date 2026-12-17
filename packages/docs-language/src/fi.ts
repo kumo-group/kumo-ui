@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Suomi',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Kysykää tekoälyltä',
   'Back to Home(404 not found page)': 'Takaisin etusivulle',
   'Choose a language(language switcher)': 'Valitkaa kieli',
@@ -261,7 +261,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Saatte koodin, joka syötetään vahvistussivulla.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API-avain',
   'Address Parameters(operation page)': 'Osoiteparametrit',
   'Asymmetric encryption(security scheme)': 'Epäsymmetrinen salaus',
@@ -343,7 +343,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} lähettää nämä viestit teille',
   '{length} bytes(playground)': '{length} tavua',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} lisää',
   'Argument of(type page)': 'Argumenttina kohteessa',
   'Arguments(graphql schema ui)': 'Argumentit',
@@ -403,7 +403,7 @@ const translations = {
   'Variables(operation page)': 'Muuttujat',
   'Waiting for events.(graphql playground)': 'Odotetaan tapahtumia.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 alkio',
   'Add Item(story arguments form)': 'Lisätkää alkio',
   'Back(story controls)': 'Takaisin',
@@ -426,7 +426,7 @@ const translations = {
   'Variant(story controls)': 'Muunnelma',
   '{count} items(story arguments form)': '{count} kohdetta',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 tulos',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Vastaukset perustuvat dokumentaatioon. AI voi tehdä virheitä.',

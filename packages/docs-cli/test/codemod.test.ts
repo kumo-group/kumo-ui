@@ -214,7 +214,7 @@ export default defineConfig({
     { name: 'react', from: '@astrojs/react' },
     {
       name: 'fumadocs',
-      from: '@fumadocs/astro',
+      from: 'docs-astro',
       call: "fumadocs({ components: './src/components/mdx.tsx' })",
     },
   ])
@@ -229,7 +229,7 @@ export default defineConfig({
     "import { defineConfig } from 'astro/config';
     import react from '@astrojs/react';
     import tailwindcss from '@tailwindcss/vite';
-    import fumadocs from '@fumadocs/astro';
+    import fumadocs from 'docs-astro';
 
     export default defineConfig({
       integrations: [react(), fumadocs({ components: './src/components/mdx.tsx' })],

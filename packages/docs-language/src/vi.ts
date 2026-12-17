@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Tiếng Việt',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Hỏi AI',
   'Back to Home(404 not found page)': 'Về trang chủ',
   'Choose a language(language switcher)': 'Chọn ngôn ngữ',
@@ -261,7 +261,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Bạn sẽ nhận được mã để nhập trên trang xác minh.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'Khóa API',
   'Address Parameters(operation page)': 'Tham số địa chỉ',
   'Asymmetric encryption(security scheme)': 'Mã hóa bất đối xứng',
@@ -342,7 +342,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} gửi các thông điệp này cho bạn',
   '{length} bytes(playground)': '{length} byte',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} mục khác',
   'Argument of(type page)': 'Đối số của',
   'Arguments(graphql schema ui)': 'Đối số',
@@ -400,7 +400,7 @@ const translations = {
   'Variables(operation page)': 'Biến',
   'Waiting for events.(graphql playground)': 'Đang chờ sự kiện.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 mục',
   'Add Item(story arguments form)': 'Thêm mục',
   'Back(story controls)': 'Quay lại',
@@ -423,7 +423,7 @@ const translations = {
   'Variant(story controls)': 'Biến thể',
   '{count} items(story arguments form)': '{count} mục',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 kết quả',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Câu trả lời dựa trên tài liệu, AI có thể mắc lỗi.',

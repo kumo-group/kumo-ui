@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Gaeilge',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Cuir ceist ar IS',
   'Back to Home(404 not found page)': 'Ar ais go dtí an leathanach baile',
   'Choose a language(language switcher)': 'Roghnaigh teanga',
@@ -262,7 +262,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Gheobhaidh sibh cód le cur isteach ar an leathanach fíorúcháin.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'Eochair API',
   'Address Parameters(operation page)': 'Paraiméadair Seolta',
   'Asymmetric encryption(security scheme)': 'Criptiú neamhshiméadrach',
@@ -347,7 +347,7 @@ const translations = {
     'Seolann {app} na teachtaireachtaí seo chugaibh',
   '{length} bytes(playground)': '{length} beart',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} eile',
   'Argument of(type page)': 'Argóint de chuid',
   'Arguments(graphql schema ui)': 'Argóintí',
@@ -407,7 +407,7 @@ const translations = {
   'Variables(operation page)': 'Athróga',
   'Waiting for events.(graphql playground)': 'Ag fanacht le teagmhais.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 mhír',
   'Add Item(story arguments form)': 'Cuir Mír Leis',
   'Back(story controls)': 'Ar Ais',
@@ -430,7 +430,7 @@ const translations = {
   'Variant(story controls)': 'Leagan',
   '{count} items(story arguments form)': '{count} mír',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 toradh',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Tagann na freagraí ón doiciméadacht, agus is féidir le AI botúin a dhéanamh.',

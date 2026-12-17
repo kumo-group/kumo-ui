@@ -95,13 +95,13 @@ const locales = [
 
 /** the comment of each package's keys in presets, and its folder: its build writes the keys */
 const packages: Record<string, string> = {
-  'fumadocs-ui': 'ui',
+  'docs-ui': 'ui',
   'shared API components': 'shared-api',
   'fumadocs-openapi': 'openapi',
-  '@fumadocs/asyncapi': 'asyncapi',
-  '@fumadocs/graphql': 'graphql',
-  '@fumadocs/story': 'story',
-  '@fumadocs/ai-chat': 'ai-chat',
+  'docs-asyncapi': 'asyncapi',
+  'docs-graphql': 'graphql',
+  'docs-story': 'story',
+  'docs-ai-chat': 'ai-chat',
 };
 
 const header = `import type { TranslationPreset } from 'fumadocs-core/i18n';

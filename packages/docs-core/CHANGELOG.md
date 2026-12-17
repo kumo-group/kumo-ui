@@ -1,4 +1,4 @@
-## fumadocs-core@17.0.1
+## docs-core@17.0.1
 
 ### Removed deprecated APIs
 
@@ -22,7 +22,7 @@
 
 ### Dropped `fumadocs-docgen`
 
-- Moved `remarkTypeScriptToJavaScript` to `fumadocs-core/mdx-plugins/remark-ts2js`, which needs `@fumari/oxc-wasm` installed.
+- Moved `remarkTypeScriptToJavaScript` to `fumadocs-core/mdx-plugins/remark-ts2js`, which needs `docs-oxc-wasm` installed.
 - Replaced `remarkDocGen` and `fileGenerator()` with `<include>`.
 - Replaced `remarkInstall` and `remarkShow` with `remarkNpm` and `<show when>`.
 
@@ -37,10 +37,10 @@
 - `createHighlights()` passes its options to Highlights (`theme`, `themes`, `defaultColor`, `cssVariablePrefix`, `tokenizeMaxLineLength`, `langs`), accepts theme names or `@pierre/highlights` theme objects, and renames `shikiTransformers` to `transformers`.
 - `highlight()`, `highlightHast()` and `ServerCodeBlock` accept `HighlightsOptions` directly or a `highlighter` instance, removing Shiki-only options like `engine`.
 - Refactored `DynamicCodeBlock` of `dynamic-codeblock.core` to take a `highlighter` and `components`.
-- `fumadocs-python` highlights with Highlights by default and requires `fumadocs-core` 17.
+- `fumadocs-python` highlights with Highlights by default and requires `docs-core` 17.
 - `@fumadocs/local-html` and `fumadocs-twoslash` no longer need `shiki`.
 
-## fumadocs-core@16.20.6
+## docs-core@16.20.6
 
 ### Match language ranges with script and region subtags
 
@@ -50,7 +50,7 @@
 
 - Link a root section's first child back to the section index.
 
-## fumadocs-core@16.20.4
+## docs-core@16.20.4
 
 ### Search records and processed Markdown
 
@@ -58,7 +58,7 @@
 - `<br />` keeps text apart in search records, like code spans in table cells.
 - `@fumadocs/satteri/stringifier` exports `replaceSource()`, `embedSource()` and `replaceNode()`, to edit the Markdown of Sätteri plugins.
 
-## fumadocs-core@16.20.3
+## docs-core@16.20.3
 
 ### Smaller page trees
 
@@ -70,10 +70,10 @@
 
 - MDX pages compile the tokens of code blocks into HTML, so pages are smaller and build faster: about 45% less build time on a 300-page site.
 - The `span` of MDX components no longer applies to tokens, and `code` gets the HTML of a code block instead of children. Set `rehypeCodeOptions: { tokens: 'jsx' }` to keep them.
-- `rehypeCode()` of `fumadocs-core` accepts the `tokens` option, and Sätteri uses it instead of its own.
+- `rehypeCode()` of `docs-core` accepts the `tokens` option, and Sätteri uses it instead of its own.
 - Deprecated `HighlightCompileOptions` of `@fumadocs/satteri/rehype-code`, use `RehypeCodeFromHighlighterOptions`.
 
-## fumadocs-core@16.20.2
+## docs-core@16.20.2
 
 ### Name the root breadcrumb after its root folder
 
@@ -104,36 +104,36 @@
 
 - `useMeilisearch()`, `useStaticSearch()` and `useFlexsearchStatic()` filter by a tag containing a comma, like `Ops,EMEA`, instead of splitting it into two tags.
 
-## fumadocs-core@16.20.1
+## docs-core@16.20.1
 
 ### Optional page titles
 
 - `title` is optional in `pageSchema`, a page without one is named after its file instead of its first `#` heading.
 
-## fumadocs-core@16.20.0
+## docs-core@16.20.0
 
 ### Faster builds and page loads
 
-- `fumadocs-mdx` compiles a content file once for all environments of a Vite build, like the client and the server of React Router.
+- `docs-mdx` compiles a content file once for all environments of a Vite build, like the client and the server of React Router.
 - `serializePageTree()` serializes each page tree once, instead of on every page load.
 - The built-in search index uses less than a third of its previous memory on the server, and its static export is about 30% smaller.
 
 ### Icons and other values in frontmatter code
 
-- `fumadocs-mdx`: frontmatter in code and meta files in code are part of the compiled page, so they can hold any value, like `icon: <RocketIcon />`.
-- `fumadocs-mdx`: meta files in code can be `meta.tsx` or `meta.jsx`.
-- `fumadocs-core`: refactored `icon` of `pageSchema`, `metaSchema`, `PageData` and `MetaData` to accept a React element as well as an icon name.
+- `docs-mdx`: frontmatter in code and meta files in code are part of the compiled page, so they can hold any value, like `icon: <RocketIcon />`.
+- `docs-mdx`: meta files in code can be `meta.tsx` or `meta.jsx`.
+- `docs-core`: refactored `icon` of `pageSchema`, `metaSchema`, `PageData` and `MetaData` to accept a React element as well as an icon name.
 - `@fumadocs/satteri`: `collectExports()` of plugins can replace the `frontmatter` export.
-- `@fumadocs/astro`: frontmatter in code imports the components that it uses as JSX tags.
+- `docs-astro`: frontmatter in code imports the components that it uses as JSX tags.
 - Templates set page icons in frontmatter code, without `lucideIconsPlugin()`.
 
 ### Removed dynamic mode
 
-- `fumadocs-mdx`: removed the `dynamic` option of collections, the `.source/dynamic.ts` entry and `fumadocs-mdx/runtime/dynamic`. Use [local-md](https://fumadocs.dev/docs/integrations/content/local-md) for content compiled at runtime.
-- `fumadocs-mdx`: removed `fumadocs-mdx/node/loader`.
-- `fumadocs-mdx`: removed the deprecated `frontmatterSchema` and `metaSchema` of `fumadocs-mdx/config`: import `pageSchema` and `metaSchema` from `fumadocs-core/source/schema`.
-- `fumadocs-mdx`: removed the deprecated `components` option of `getText('processed')`: pass components as page props with the `props` option of `getPage()`.
-- `fumadocs-mdx`: `mdxOptions` and `satteriOptions` functions no longer receive the build environment.
+- `docs-mdx`: removed the `dynamic` option of collections, the `.source/dynamic.ts` entry and `fumadocs-mdx/runtime/dynamic`. Use [local-md](https://fumadocs.dev/docs/integrations/content/local-md) for content compiled at runtime.
+- `docs-mdx`: removed `fumadocs-mdx/node/loader`.
+- `docs-mdx`: removed the deprecated `frontmatterSchema` and `metaSchema` of `fumadocs-mdx/config`: import `pageSchema` and `metaSchema` from `fumadocs-core/source/schema`.
+- `docs-mdx`: removed the deprecated `components` option of `getText('processed')`: pass components as page props with the `props` option of `getPage()`.
+- `docs-mdx`: `mdxOptions` and `satteriOptions` functions no longer receive the build environment.
 
 ### Keep server HTML while hydrating on small screens
 
@@ -145,12 +145,12 @@
 
 ### Async collections and processed Markdown by default
 
-- `fumadocs-mdx`: doc collections are async by default. Their content loads when a page renders: read `body` and `toc` from `await page.data.load()`. Set `async: false` to load every page upfront.
-- `fumadocs-mdx`: `page.data.lastModified` is available before the content loads, and `load()` no longer returns it.
-- `fumadocs-mdx`: `includeProcessedMarkdown` is on by default, so `getText('processed')` works without config.
-- `fumadocs-mdx`: removed `includeMDAST` and `getMDAST()`.
-- `@fumadocs/astro`: refactored `includeProcessedMarkdown` to default to `true`.
-- `fumadocs-core`: deprecated `mdxAsPlaceholder` of `remarkLLMs` and `renderPlaceholder()`: use `output: 'function'` with `asMarkdown()`.
+- `docs-mdx`: doc collections are async by default. Their content loads when a page renders: read `body` and `toc` from `await page.data.load()`. Set `async: false` to load every page upfront.
+- `docs-mdx`: `page.data.lastModified` is available before the content loads, and `load()` no longer returns it.
+- `docs-mdx`: `includeProcessedMarkdown` is on by default, so `getText('processed')` works without config.
+- `docs-mdx`: removed `includeMDAST` and `getMDAST()`.
+- `docs-astro`: refactored `includeProcessedMarkdown` to default to `true`.
+- `docs-core`: deprecated `mdxAsPlaceholder` of `remarkLLMs` and `renderPlaceholder()`: use `output: 'function'` with `asMarkdown()`.
 - `@fumadocs/cli`: generated code matches the `async` option of your collection.
 - `@fumadocs/cli`: no longer edits collection configs to enable processed Markdown. AI chat, `llms.txt`, MCP, WebMCP and EPUB refuse to install on a collection with `includeProcessedMarkdown: false`.
 - Templates read page content with `load()`.
@@ -166,16 +166,16 @@
 
 ### Nearest `staticParams` of path params
 
-- `fumadocs-core`: refactored path params: each `[name]` takes its values from the nearest list, so a page's own `staticParams` replace the list of its folder instead of narrowing it.
-- `fumadocs-core`: the `staticParams` of shared meta files (`meta.$.json`) apply to path params.
-- `fumadocs-core`: a shared `meta.$.json` next to a localized meta file like `meta.cn.json` no longer throws in a dynamic folder, and works like in a normal folder.
-- `fumadocs-core`: refactored file priority with i18n: a file of the locale takes priority over a shared file (`$`), and a shared file over a file of the fallback locale, regardless of their order in the source.
-- `fumadocs-core`: added `getFolderParams()`, which lists the params of dynamic folders for content sources that run meta files ahead of the loader.
-- `fumadocs-mdx`: meta files in code run for each folder generated for the pages of their folder.
+- `docs-core`: refactored path params: each `[name]` takes its values from the nearest list, so a page's own `staticParams` replace the list of its folder instead of narrowing it.
+- `docs-core`: the `staticParams` of shared meta files (`meta.$.json`) apply to path params.
+- `docs-core`: a shared `meta.$.json` next to a localized meta file like `meta.cn.json` no longer throws in a dynamic folder, and works like in a normal folder.
+- `docs-core`: refactored file priority with i18n: a file of the locale takes priority over a shared file (`$`), and a shared file over a file of the fallback locale, regardless of their order in the source.
+- `docs-core`: added `getFolderParams()`, which lists the params of dynamic folders for content sources that run meta files ahead of the loader.
+- `docs-mdx`: meta files in code run for each folder generated for the pages of their folder.
 - `@fumadocs/local-content`: meta files in code run for each folder generated for the pages of their folder.
-- `@fumadocs/astro`: meta files in code run for each folder generated for the pages of their folder, and outside dynamic folders like in Fumadocs MDX.
+- `docs-astro`: meta files in code run for each folder generated for the pages of their folder, and outside dynamic folders like in Fumadocs MDX.
 
-## fumadocs-core@16.19.11
+## docs-core@16.19.11
 
 ### Filter Algolia search results by locale
 
@@ -197,7 +197,7 @@
 
 - `` ## 2. `npm install` `` and `## 3. **Configure** it` are steps, like `## 1. Install`.
 
-## fumadocs-core@16.19.10
+## docs-core@16.19.10
 
 ### Relative documentation links
 
@@ -207,7 +207,7 @@
 
 - A page like `c#.mdx` gets the URL `/docs/c%23` instead of one the browser cuts at the `#`.
 
-## fumadocs-core@16.19.9
+## docs-core@16.19.9
 
 ### Steps and code tabs inside `<show>`
 
@@ -233,7 +233,7 @@
 
 - With `pageTree.sort.by: 'name'`, a folder without a `meta.json` title or an index page title is sorted by the name it is shown with, not by its path.
 
-## fumadocs-core@16.19.8
+## docs-core@16.19.8
 
 ### Folders without a meta file
 
@@ -245,7 +245,7 @@
 - Deprecated the `locale` option of the Orama Cloud search clients, it never had an effect. Each locale has its own index, search it with `params.datasources`.
 - The Orama Cloud search dialog from `@fumadocs/cli` no longer passes `locale`.
 
-## fumadocs-core@16.19.7
+## docs-core@16.19.7
 
 ### Agent tools and i18n fixes
 
@@ -255,7 +255,7 @@
 - CLI: the MCP route builds its search index once, not on every search.
 - CLI: the WebMCP `read_page` tool reads search results with a heading hash, and Strict Mode no longer logs unhandled `AbortError`s.
 
-## fumadocs-core@16.19.6
+## docs-core@16.19.6
 
 ### Directive admonitions in processed Markdown
 
@@ -266,7 +266,7 @@
 - The records of a page take the ids `<page id>#<n>`, so they no longer collide with another page's id, like `/blog/v3` and `/blog/v3-2`. Re-sync Algolia and Orama Cloud indexes to pick up the new ids.
 - `sync()` and `syncI18n()` of Orama Cloud return their transactions, so you can commit or roll back an index synced with `autoDeploy: false`.
 
-## fumadocs-core@16.19.5
+## docs-core@16.19.5
 
 ### Clearer error for unknown code languages
 
@@ -277,7 +277,7 @@
 
 - A source with `baseDir` keeps its languages with `parser: 'dir'`.
 
-## fumadocs-core@16.19.4
+## docs-core@16.19.4
 
 ### Fix authored code in outputs rendered at runtime
 
@@ -286,7 +286,7 @@
 - Member tags in expressions, like `{<Tabs.Tab />}`, render in Markdown and search like other components.
 - Sätteri: a component with an object attribute in a heading, like `<Badge style={{ color: 'red' }}>`, compiles, and an object expression in a heading shows in the TOC title.
 
-## fumadocs-core@16.19.3
+## docs-core@16.19.3
 
 ### Unique heading IDs next to custom IDs
 
@@ -300,7 +300,7 @@
 
 - `flexsearchFromSource()` and `flexsearchI18n()` build the index of a locale when it is first searched, instead of every locale on the first request.
 
-## fumadocs-core@16.19.2
+## docs-core@16.19.2
 
 ### Sections of `llms()` from the page tree
 
@@ -310,7 +310,7 @@
 - The CLI serves the `llms.txt` of collapsed sections on every framework.
 - The `AGENTS.md` of new projects links the Customize UI guide and the theme docs.
 
-## fumadocs-core@16.19.1
+## docs-core@16.19.1
 
 ### Files for agents
 
@@ -326,7 +326,7 @@
 
 - CLI prompts don't wait without a terminal: a missing choice fails with the flag and its values, confirmations take their default, and existing files are kept unless `--yes` is passed.
 - The CLI fails with a clear message where it finds no supported framework, instead of setting up Next.js.
-- The CLI detects Radix UI from a plain `fumadocs-ui` dependency.
+- The CLI detects Radix UI from a plain `docs-ui` dependency.
 - `init --i18n` on a static Next.js site keeps the locale in URLs and writes no proxy.
 - The duplicated slugs error names both files.
 - The macro error of Fumadocs MDX explains how to load content outside the bundler.
@@ -335,7 +335,7 @@
 - `create-fumadocs-app` names the file to set the site name and GitHub repository, and names the package after the current folder when created in `.`.
 - The `path` that a collection schema function receives is documented as absolute.
 
-## fumadocs-core@16.19.0
+## docs-core@16.19.0
 
 ### Path params at runtime
 
@@ -348,16 +348,16 @@
 - Search records of Fumadocs MDX keep the elements of every component by default, set `filterElement` of `remarkStructure` to choose them.
 - Deprecated the `components` option of `getText()`, pass MDX components as page props.
 - Added `unstable_runtimeOutputs` in file data for custom content sources: the plugins export the outputs of a page as functions of its props. Without it, a document with `<show>` fails to compile.
-- Added `rehypeHeading`, which gives headings their IDs from code. Fumadocs MDX, `@fumadocs/astro` and local Markdown enable it.
+- Added `rehypeHeading`, which gives headings their IDs from code. Fumadocs MDX, `docs-astro` and local Markdown enable it.
 - Added `slugImportSource` of `remarkHeading`: a module that slugs heading IDs from the rendered text, for a custom `slug`.
 - The client loader of Fumadocs MDX takes the params of a page: `preload(path, params)`, `getComponent(path, params)` and `useContent(path, props, params)`.
 - Table of contents titles resolve MDX components from the page props.
-- Loading a page of an async collection or of `@fumadocs/astro` no longer renders its structured data: `structuredData` of the loaded page is read without rendering, `structuredData()` renders it.
+- Loading a page of an async collection or of `docs-astro` no longer renders its structured data: `structuredData` of the loaded page is read without rendering, `structuredData()` renders it.
 - Added the `search` target of `renderToMarkdown()`, which renders search records: `asMarkdown()` returns the target, so a component can give agents more than search indexes.
 - Added the `markdown` namespace of `replaceSource()`, for edits of processed Markdown only.
 - Search records no longer include the imports of included files.
 - The frontmatter in code of Fumadocs MDX can use imports declared after it, and keeps the other variables declared in its statement.
-- `@fumadocs/astro` supports frontmatter in code and meta files in code, like `meta.ts`.
+- `docs-astro` supports frontmatter in code and meta files in code, like `meta.ts`.
 - Async pages of Fumadocs MDX load their content once, and render without suspending again once loaded.
 
 ### Pierre Highlights Peer Range
@@ -371,7 +371,7 @@
 - Fixed a heading like `## 1. Title` not becoming a step after a list of `###` steps.
 - Sätteri `remarkSteps` supports steps inside a step, and is faster on pages without steps.
 
-## fumadocs-core@16.18.3
+## docs-core@16.18.3
 
 ### Frontmatter and Meta Files in Code
 
@@ -394,13 +394,13 @@
 
 - Inline styles follow `hast-util-to-jsx-runtime` 2.3.7: property names are lowercased, custom properties keep their case, and only `url()` keeps a `;` inside parentheses.
 
-## fumadocs-core@16.18.1
+## docs-core@16.18.1
 
 ### Fix same-page anchors on React Router
 
 - Same-page anchors like TOC items and heading links now create history entries with their own key, so `<ScrollRestoration />` no longer overrides their scroll and restores the right position on back and forward.
 
-## fumadocs-core@16.18.0
+## docs-core@16.18.0
 
 ### Typed loaders fit `LoaderOutput`
 
@@ -430,7 +430,7 @@
 
 - `llms()` accepts `renderUrl` to change the links of pages.
 
-## fumadocs-core@16.17.9
+## docs-core@16.17.9
 
 ### Copy the page tree on deserialization
 
@@ -446,17 +446,17 @@
 
 Fix [#3758](https://github.com/fuma-nama/fumadocs/issues/3758)
 
-## fumadocs-core@16.17.8
+## docs-core@16.17.8
 
-### `remarkInclude` in `fumadocs-core`
+### `remarkInclude` in `docs-core`
 
 `<include>` moved from Fumadocs MDX to `fumadocs-core/mdx-plugins/remark-include`, a unified plugin for any MDX or Markdown pipeline.
 
-- `fumadocs-mdx/config` still exports `remarkInclude`, forwarded from `fumadocs-core`.
+- `fumadocs-mdx/config` still exports `remarkInclude`, forwarded from `docs-core`.
 - `getProcessor` parses included files by their format, like a `.md` file included in an `.mdx` page.
 - Headings in an included section get IDs unique among the page's own headings.
 - Circular includes throw instead of hanging, and included code files no longer end with an empty line.
-- `fumadocs-mdx` requires `fumadocs-core` 16.17.8.
+- `docs-mdx` requires `docs-core` 16.17.8.
 
 ### Processed Markdown links page-relative images at their served URLs
 
@@ -477,9 +477,9 @@ Shiki stays the default, and isn't loaded when you highlight code with another h
 - OpenAPI Standalone highlights code blocks with Highlights, in its server-rendered pages too.
 - The page factories of OpenAPI, GraphQL and AsyncAPI, type tables, `createPython()`, `createPythonComponents()`, `localHtml()` and the shadcn `createSnippet()` take a `highlighter`.
 - Deprecated `shiki` and `shikiOptions` of the API pages and `shiki` of type tables, pass a `highlighter` instead.
-- Integrations require `fumadocs-core` 16.17.8, the API pages and shadcn also require `fumadocs-ui` 16.17.8.
+- Integrations require `docs-core` 16.17.8, the API pages and shadcn also require `docs-ui` 16.17.8.
 
-## fumadocs-core@16.17.7
+## docs-core@16.17.7
 
 ### Imports across Windows drives
 
@@ -488,7 +488,7 @@ Shiki stays the default, and isn't loaded when you highlight code with another h
 
 Fix [#3723](https://github.com/fuma-nama/fumadocs/issues/3723)
 
-## fumadocs-core@16.17.6
+## docs-core@16.17.6
 
 ### i18n `parser: 'none'`
 
@@ -501,7 +501,7 @@ Fix [#3723](https://github.com/fuma-nama/fumadocs/issues/3723)
 
 Fix [#3720](https://github.com/fuma-nama/fumadocs/issues/3720)
 
-## fumadocs-core@16.17.5
+## docs-core@16.17.5
 
 ### Faster API pages and search indexes
 
@@ -510,7 +510,7 @@ Fix [#3720](https://github.com/fuma-nama/fumadocs/issues/3720)
 - TypeScript definitions of bodies are generated when copied.
 - Search indexes take breadcrumbs from one walk of the page tree, instead of a search for each page.
 
-## fumadocs-core@16.17.2
+## docs-core@16.17.2
 
 ### Faster `loader()`
 
@@ -519,15 +519,15 @@ Fix [#3720](https://github.com/fuma-nama/fumadocs/issues/3720)
 - Fallback page trees of i18n sources keep the locale in URLs and IDs.
 - A page listed in `pages` is no longer duplicated when another folder takes it with a higher priority, like `pagesIndex`.
 
-## fumadocs-core@16.17.1
+## docs-core@16.17.1
 
 ### Format generated Markdown tables
 
 - Generated tables have aligned columns: the type tables of `auto-type-table`, the tables of `renderToMarkdown()` and the table rows of search records.
 - `markdownTable()` from `fumadocs-core/mdx-plugins/stringifier` creates a formatted table for your plugins.
-- `fumadocs-typescript` requires `fumadocs-core` 16.17.1.
+- `fumadocs-typescript` requires `docs-core` 16.17.1.
 
-## fumadocs-core@16.17.0
+## docs-core@16.17.0
 
 ### Restore sync `index()` and `indexNode()` in `llms()`
 
@@ -577,7 +577,7 @@ Structured data records each table row as a Markdown table of its header row and
 
 ### Markdown and search records from the authored source
 
-`remarkLLMs()` and `remarkStructure()` of `fumadocs-core` slice their Markdown from the authored source like Sätteri, instead of stringifying the syntax tree. It is much faster, Markdown is no longer escaped or reformatted, and local images keep their addresses. Re-sync your search indexes to pick up the new records.
+`remarkLLMs()` and `remarkStructure()` of `docs-core` slice their Markdown from the authored source like Sätteri, instead of stringifying the syntax tree. It is much faster, Markdown is no longer escaped or reformatted, and local images keep their addresses. Re-sync your search indexes to pick up the new records.
 
 - Plugins record the Markdown of content they replace with `replaceSource()` or `embedSource()` from `fumadocs-core/mdx-plugins/stringifier`, in place of `data._stringify`, and add search records with `data.structuredData`. Nodes they insert otherwise are left out. A `namespace` limits an edit to the stringifiers of that namespace, like `search` for search records.
 - Search records are always Markdown, also in Sätteri. `filterElement` replaces `stringify.filterElement`, it chooses the JSX elements kept as HTML tags (`File`, `TypeTable`, `Callout` and `Card` by default) that search dialogs render as components. Other elements and links are replaced by their content, images are removed, and an element on one line is recorded like a paragraph.
@@ -587,7 +587,7 @@ Structured data records each table row as a Markdown table of its header row and
 - `remarkShow()` and `fileGenerator()` of `fumadocs-docgen` record their Markdown, generators receive the `file` to do the same.
 - Records of `fumadocs-obsidian` resolve wikilinks, and leave comments, block IDs, callout markers and embeds out. Comments are removed before parsing, so they no longer split a paragraph.
 - Pages of `fumadocs-python` compile from their MDX, so they have Markdown and search records.
-- `fumadocs-mdx`, `fumadocs-docgen` and `fumadocs-obsidian` require `fumadocs-core` 16.17.0.
+- `docs-mdx`, `fumadocs-docgen` and `fumadocs-obsidian` require `docs-core` 16.17.0.
 
 Fix [#3662](https://github.com/fuma-nama/fumadocs/issues/3662)
 
@@ -598,7 +598,7 @@ Fix [#3662](https://github.com/fuma-nama/fumadocs/issues/3662)
 - The remark and rehype plugins no longer slow down quadratically on large documents, like `rehypeToc()` taking 17 ms instead of 239 ms on a 5 MB page.
 - `fumadocs-epub` removes every unresolved image, the second of two adjacent ones was kept.
 - Sätteri: headings with expression props, like `<Badge value={1} />` or local images, compile again, without these elements in their `toc` entry.
-- Sätteri: `remarkStructure()` records every node type listed in `types`, like `fumadocs-core`. A blockquote is one search record instead of two. In the Markdown, includes and type tables stay inside their list item or blockquote, heading IDs no longer break setext and closed ATX headings, and nested replacements no longer duplicate the source after them.
+- Sätteri: `remarkStructure()` records every node type listed in `types`, like `docs-core`. A blockquote is one search record instead of two. In the Markdown, includes and type tables stay inside their list item or blockquote, heading IDs no longer break setext and closed ATX headings, and nested replacements no longer duplicate the source after them.
 
 ### Sync Mixedbread stores with `sync()`
 
@@ -616,7 +616,7 @@ With `hideLocale: 'always'`, `createI18nMiddleware()` ignores locale cookies tha
 - Without a `limit` in the request, it returns up to 60 results instead of every matched record.
 - The `limit` in its `search` option applies to requests without one.
 
-## fumadocs-core@16.15.18
+## docs-core@16.15.18
 
 ### Meilisearch integration
 
@@ -637,7 +637,7 @@ Set it up with `npx @fumadocs/cli feature search --provider meilisearch`, or cho
 
 Fix [#3627](https://github.com/fuma-nama/fumadocs/issues/3627)
 
-## fumadocs-core@16.15.16
+## docs-core@16.15.16
 
 ### Get pages by decoded slugs
 
@@ -645,13 +645,13 @@ Fix [#3627](https://github.com/fuma-nama/fumadocs/issues/3627)
 
 Fix [#3613](https://github.com/fuma-nama/fumadocs/issues/3613)
 
-## fumadocs-core@16.15.15
+## docs-core@16.15.15
 
 ### Fix infinite recursion in the MDX stringifier with `mdast-util-to-markdown@2.1.3`
 
 The stringifier wraps every `toMarkdown` handler but dropped their `attention` and `peek` properties, which `mdast-util-to-markdown@2.1.3` relies on to serialize bold and italic text. Pages containing them overflowed the stack during build.
 
-## fumadocs-core@16.15.13
+## docs-core@16.15.13
 
 ### Keep TOC step numbers after an HTML re-parse
 
@@ -666,7 +666,7 @@ A later `rehype-raw` pass re-parses the tree from HTML, so the property came bac
 
 Use `useSyncExternalStore()` from React.
 
-## fumadocs-core@16.15.12
+## docs-core@16.15.12
 
 ### Fix `filterElement` being ignored by `remarkLLMs`
 
@@ -683,7 +683,7 @@ Your function now runs for every node except `mdxjsEsm`, which stays excluded ei
 
 Fumadocs MDX passes this option through `postprocess.includeProcessedMarkdown`.
 
-## fumadocs-core@16.15.10
+## docs-core@16.15.10
 
 ### Fix same-page anchors on Tanstack Start
 
@@ -693,7 +693,7 @@ Tanstack Router's `Link` takes a pathname in `to` and reads the hash from a sepa
 Jump to [Installation](#installation).
 ```
 
-## fumadocs-core@16.15.9
+## docs-core@16.15.9
 
 ### `getPageByUrl()` on the loader
 
@@ -785,19 +785,19 @@ Exported from `fumadocs-core/search/algolia` and `fumadocs-core/search/orama-clo
 
 ### Marked as side-effect free
 
-`fumadocs-core` now declares `"sideEffects": false`. No module in the package imports for side effects or ships CSS, so bundlers that rely on the hint (webpack in particular) can drop unused modules instead of keeping them alive:
+`docs-core` now declares `"sideEffects": false`. No module in the package imports for side effects or ships CSS, so bundlers that rely on the hint (webpack in particular) can drop unused modules instead of keeping them alive:
 
 ```ts
 import { createGetUrl } from 'fumadocs-core/source';
 ```
 
-## fumadocs-core@16.15.7
+## docs-core@16.15.7
 
 ### Async `_fd_prepare` hook for Shiki transformers
 
 `rehype-code` awaits `transformer._fd_prepare(code, options)` on every transformer before highlighting a code block. Transformers can run async work (or coalesce work across the code blocks being highlighted concurrently) and serve it from the synchronous Shiki hooks afterwards.
 
-## fumadocs-core@16.15.5
+## docs-core@16.15.5
 
 ### Root types: version your docs with `root: "<type>"`
 
@@ -840,7 +840,7 @@ import { findProjection } from 'fumadocs-core/page-tree';
 findProjection(v1, v2, page)?.url;
 ```
 
-## fumadocs-core@16.15.3
+## docs-core@16.15.3
 
 ### Fix duplicated search result for pages whose description repeats in the content
 
@@ -853,7 +853,7 @@ Fix [#3509](https://github.com/fuma-nama/fumadocs/issues/3509)
 With `output: "function"`, `_markdown` becomes a component instead of a string: Markdown content is still stringified at compile time, while JSX elements stay as JSX, receiving their original props.
 
 ```ts
-// fumadocs-mdx collection config
+// docs-mdx collection config
 postprocess: {
   includeProcessedMarkdown: { output: 'function' },
 },
@@ -903,7 +903,7 @@ Components that never call `asMarkdown()` are kept as JSX syntax with their seri
 
 `renderRoute()` renders a page element only when its component opts in, for giving arbitrary routes a Markdown version. In the browser the module resolves to a stub where `asMarkdown()` is always `false`.
 
-## fumadocs-core@16.15.1
+## docs-core@16.15.1
 
 ### Forward dynamic loader from `fumadocs-core/source`
 
@@ -919,7 +919,7 @@ const structuredData = await page.data.structuredData();
 
 The renderer returned by `load()` still carries `structuredData`, existing code keeps working.
 
-## fumadocs-core@16.15.0
+## docs-core@16.15.0
 
 ### Redesign source API
 
@@ -974,7 +974,7 @@ The dynamic loader's `files()`, Notion's page `load()`, `createFromSource`'s ind
 
 `limit` bounds the returned hits, so search now stops at that many results instead of highlighting every matched page and slicing afterwards.
 
-## fumadocs-core@16.14.5
+## docs-core@16.14.5
 
 ### Loader: `next` parameter for custom `slugs` function
 
@@ -991,14 +991,14 @@ loader({
 
 **Behavior change:** conflicting cases like `dir/index.mdx` vs `dir.mdx` are now resolved for custom slugs functions as well. Index files are always processed after other pages, and receive an `index` suffix when their slugs (custom or default) collide with an existing page — previously, custom slugs functions that produced such collisions threw a `Duplicated slugs` error.
 
-## fumadocs-core@16.14.4
+## docs-core@16.14.4
 
-### Introduce `@fumari/image-size`, replacing `image-size` in `remarkImage`
+### Introduce `docs-image-size`, replacing `image-size` in `remarkImage`
 
 A fork of [probe-image-size](https://github.com/nodeca/probe-image-size) with no dependencies of its own.
 
 ```ts
-import { probe, imageSize } from '@fumari/image-size';
+import { probe, imageSize } from 'docs-image-size';
 
 await probe('./public/banner.png'); // { width: 1200, height: 630, type: 'png', mime: 'image/png' }
 await probe('https://example.com/banner.png', { timeout: 5000 });
@@ -1006,13 +1006,13 @@ await probe('https://example.com/banner.png', { timeout: 5000 });
 imageSize(bytes); // the same result, or `null`
 ```
 
-`remarkImage` now uses it in both `fumadocs-core` and `@fumadocs/satteri`. Remote images are no longer downloaded in full just to be measured, and redirects are followed. Sizes are always in pixels, so an SVG sized in `em` or `pt` is converted instead of being skipped. Remote requests also time out after 30 seconds by default.
+`remarkImage` now uses it in both `docs-core` and `@fumadocs/satteri`. Remote images are no longer downloaded in full just to be measured, and redirects are followed. Sizes are always in pixels, so an SVG sized in `em` or `pt` is converted instead of being skipped. Remote requests also time out after 30 seconds by default.
 
 One behaviour difference worth knowing: the supported formats are avif/heic/heif, bmp, gif, ico, jpeg, png, psd, svg, tiff and webp. Sizes for jxl, tga, pnm, dds, icns, cur, ktx and jp2 can no longer be resolved and go through `onError` instead.
 
 Sequential scanning stops after 512 KB, but that never loses an image: the one format that stores its dimensions past that point — TIFF with a trailing IFD — is resolved by following the header's pointer with a targeted read, using an HTTP `Range` request for remote files (and skipping through the body when the server ignores ranges).
 
-## fumadocs-core@16.14.1
+## docs-core@16.14.1
 
 ### Fix unusable `tokenizer` search option
 
@@ -1028,7 +1028,7 @@ createFromSource(source, {
 });
 ```
 
-## fumadocs-core@16.14.0
+## docs-core@16.14.0
 
 ### Replace Orama with ZBSearch, zero-config i18n search
 
@@ -1061,10 +1061,10 @@ const client = staticClient({ locale });
 ### Notes for advanced usage
 
 - `language`, `components`, `plugins` and `search` options are now typed against ZBSearch instead of `@orama/orama` — custom tokenizers or plugins written for Orama must be swapped to their ZBSearch equivalents.
-- The exported static search data is now a ZBSearch database (i18n exports became a single unified database), so server and client should be on the same fumadocs-core version.
+- The exported static search data is now a ZBSearch database (i18n exports became a single unified database), so server and client should be on the same docs-core version.
 - `@orama/orama` and `@orama/tokenizers` can be removed from your dependencies unless you use them directly. Orama **Cloud** integrations (`fumadocs-core/search/orama-cloud`) are unaffected.
 
-## fumadocs-core@16.13.0
+## docs-core@16.13.0
 
 ### Respect quality values in `isMarkdownPreferred`
 
@@ -1082,7 +1082,7 @@ are unaffected.
 The negotiation examples and templates now also set `Vary: Accept` on the negotiated Markdown
 response, so shared caches key on the header the representation was selected by.
 
-## fumadocs-core@16.12.1
+## docs-core@16.12.1
 
 ### Obsidian content source v1
 
@@ -1090,23 +1090,23 @@ Render Obsidian vaults directly through static or dynamic Fumadocs sources, with
 
 Resolve URL-encoded relative file links against their decoded source paths.
 
-## fumadocs-core@16.12.0
+## docs-core@16.12.0
 
 ### Introduce Glass Layout
 
 A new layout for docs, a smooth, beautiful variant built around floating, translucent panels.
 
-## fumadocs-core@16.11.4
+## docs-core@16.11.4
 
 ### Migrate from `js-yaml` to `yaml`
 
-## fumadocs-core@16.11.2
+## docs-core@16.11.2
 
 ### Add Astro framework support
 
 Add Astro as a supported framework with React islands, including framework providers, an example app, create-app template support, search integration, OG image generation, and documentation.
 
-## fumadocs-core@16.11.0
+## docs-core@16.11.0
 
 ### Default to Base UI
 
@@ -1116,7 +1116,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 Use `noCopy` to remove copy button from codeblocks.
 
-## fumadocs-core@16.10.6
+## docs-core@16.10.6
 
 ### Migrate to `cnfast`
 
@@ -1126,13 +1126,13 @@ Drop `tailwind-merge`.
 
 The default search URL endpoint will auto include the base path.
 
-## fumadocs-core@16.10.4
+## docs-core@16.10.4
 
 ### React Router v8 support
 
 The peer dependencies now include v8, note that previous versions can also work with v8 seamlessly, this is only updating the peer dependency range.
 
-# fumadocs-core
+# docs-core
 
 ## 16.10.3
 
@@ -2434,7 +2434,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Patch Changes
 
-- 3534a10: Move `fumadocs-core` highlighting utils to `fumadocs-core/highlight` and `fumadocs-core/highlight/client`
+- 3534a10: Move `docs-core` highlighting utils to `fumadocs-core/highlight` and `fumadocs-core/highlight/client`
 - 93952db: Generate a `$id` attribute to page tree nodes
 
 ## 15.0.11
@@ -3181,7 +3181,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Patch Changes
 
-- 7b61b2f: Migrate `fumadocs-ui` to fully ESM, adding support for ESM `tailwind.config` file
+- 7b61b2f: Migrate `docs-ui` to fully ESM, adding support for ESM `tailwind.config` file
 
 ## 11.0.3
 
@@ -3423,11 +3423,11 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 - 2b11c20: **Rename to Fumadocs**
 
-  `next-docs-zeta` -> `fumadocs-core`
+  `next-docs-zeta` -> `docs-core`
 
-  `next-docs-ui` -> `fumadocs-ui`
+  `next-docs-ui` -> `docs-ui`
 
-  `next-docs-mdx` -> `fumadocs-mdx`
+  `next-docs-mdx` -> `docs-mdx`
 
   `@fuma-docs/openapi` -> `fumadocs-openapi`
 

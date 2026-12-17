@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Latviešu',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Jautāt MI',
   'Back to Home(404 not found page)': 'Atgriezties sākumlapā',
   'Choose a language(language switcher)': 'Izvēlieties valodu',
@@ -261,7 +261,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Jūs saņemsiet kodu, kas jāievada verifikācijas lapā.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API atslēga',
   'Address Parameters(operation page)': 'Adreses parametri',
   'Asymmetric encryption(security scheme)': 'Asimetriskā šifrēšana',
@@ -342,7 +342,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} sūta jums šos ziņojumus',
   '{length} bytes(playground)': '{length} baiti',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': 'Vēl +{count}',
   'Argument of(type page)': 'Izmantots kā arguments',
   'Arguments(graphql schema ui)': 'Argumenti',
@@ -402,7 +402,7 @@ const translations = {
   'Variables(operation page)': 'Mainīgie',
   'Waiting for events.(graphql playground)': 'Gaida notikumus.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 elements',
   'Add Item(story arguments form)': 'Pievienot elementu',
   'Back(story controls)': 'Atpakaļ',
@@ -425,7 +425,7 @@ const translations = {
   'Variant(story controls)': 'Variants',
   '{count} items(story arguments form)': '{count} vienumi',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 rezultāts',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Atbildes ir balstītas uz dokumentāciju, AI var kļūdīties.',

@@ -23,7 +23,7 @@
     },
     "uiLibrary": {
       "enum": ["radix-ui", "base-ui"],
-      "description": "detected from the `fumadocs-ui` dependency, Base UI by default"
+      "description": "detected from the `docs-ui` dependency, Base UI by default"
     },
     "framework": {
       "enum": ["next", "astro", "waku", "react-router", "tanstack-start"],

@@ -39,7 +39,7 @@ export const registry: Registry = {
   dependencies: {
     'docs-core': null,
     'docs-ui': null,
-    '@fumadocs/asyncapi': null,
+    'docs-asyncapi': null,
     'docs-json-schema': null,
     'docs-stf': null,
     react: null,

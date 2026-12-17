@@ -29,7 +29,7 @@ function createViteEvaluator(root: string, resolve: UserConfig['resolve']): Eval
       resolve: { tsconfigPaths: true, ...resolve },
       plugins: transform && [
         {
-          name: 'fumadocs-mdx:evaluate',
+          name: 'docs-mdx:evaluate',
           transform: {
             order: 'pre',
             handler: (code, id) => transform(code, id.split('?', 2)[0]) ?? undefined,
@@ -88,13 +88,13 @@ export default function mdx(
   }
   let rsc: PluginApi | undefined;
   const metaPlugin: Plugin = {
-    name: 'fumadocs-mdx:meta',
+    name: 'docs-mdx:meta',
   };
   const mdxPlugin: Plugin = {
-    name: 'fumadocs-mdx:mdx',
+    name: 'docs-mdx:mdx',
   };
   const macroPlugin: Plugin = {
-    name: 'fumadocs-mdx:macro',
+    name: 'docs-mdx:macro',
   };
 
   return [

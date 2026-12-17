@@ -11,7 +11,7 @@
 - `createHighlights()` passes its options to Highlights (`theme`, `themes`, `defaultColor`, `cssVariablePrefix`, `tokenizeMaxLineLength`, `langs`), accepts theme names or `@pierre/highlights` theme objects, and renames `shikiTransformers` to `transformers`.
 - `highlight()`, `highlightHast()` and `ServerCodeBlock` accept `HighlightsOptions` directly or a `highlighter` instance, removing Shiki-only options like `engine`.
 - Refactored `DynamicCodeBlock` of `dynamic-codeblock.core` to take a `highlighter` and `components`.
-- `fumadocs-python` highlights with Highlights by default and requires `fumadocs-core` 17.
+- `fumadocs-python` highlights with Highlights by default and requires `docs-core` 17.
 - `@fumadocs/local-html` and `fumadocs-twoslash` no longer need `shiki`.
 
 ## @fumadocs/local-html@0.2.3
@@ -51,7 +51,7 @@ Shiki stays the default, and isn't loaded when you highlight code with another h
 - OpenAPI Standalone highlights code blocks with Highlights, in its server-rendered pages too.
 - The page factories of OpenAPI, GraphQL and AsyncAPI, type tables, `createPython()`, `createPythonComponents()`, `localHtml()` and the shadcn `createSnippet()` take a `highlighter`.
 - Deprecated `shiki` and `shikiOptions` of the API pages and `shiki` of type tables, pass a `highlighter` instead.
-- Integrations require `fumadocs-core` 16.17.8, the API pages and shadcn also require `fumadocs-ui` 16.17.8.
+- Integrations require `docs-core` 16.17.8, the API pages and shadcn also require `docs-ui` 16.17.8.
 
 ## @fumadocs/local-html@0.1.3
 

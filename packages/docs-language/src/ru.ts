@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Русский',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Спросить ИИ',
   'Back to Home(404 not found page)': 'На главную',
   'Choose a language(language switcher)': 'Выберите язык',
@@ -263,7 +263,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Вы получите код, который нужно ввести на странице подтверждения.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'Ключ API',
   'Address Parameters(operation page)': 'Параметры адреса',
   'Asymmetric encryption(security scheme)': 'Асимметричное шифрование',
@@ -346,7 +346,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} отправляет вам эти сообщения',
   '{length} bytes(playground)': '{length} байт',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': 'Ещё +{count}',
   'Argument of(type page)': 'Является аргументом для',
   'Arguments(graphql schema ui)': 'Аргументы',
@@ -406,7 +406,7 @@ const translations = {
   'Variables(operation page)': 'Переменные',
   'Waiting for events.(graphql playground)': 'Ожидание событий.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 элемент',
   'Add Item(story arguments form)': 'Добавить элемент',
   'Back(story controls)': 'Назад',
@@ -429,7 +429,7 @@ const translations = {
   'Variant(story controls)': 'Вариант',
   '{count} items(story arguments form)': 'Элементов: {count}',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 результат',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Ответы основаны на документации, AI может ошибаться.',

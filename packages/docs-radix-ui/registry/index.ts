@@ -10,7 +10,7 @@ export const registry = createUIRegistry({
   dependencies: {
     'docs-core': null,
     'docs-radix-ui': null,
-    'fumadocs-ui': 'npm:docs-radix-ui',
+    'docs-ui': 'npm:docs-radix-ui',
     react: null,
   },
 });

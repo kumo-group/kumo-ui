@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Igbo',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Jụọ AI',
   'Back to Home(404 not found page)': 'Laghachi na peeji mbụ',
   'Choose a language(language switcher)': 'Họrọ asụsụ',
@@ -256,7 +256,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Unu ga-enweta koodu ị ga-etinye na ibe nkwenye.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'Igodo API',
   'Address Parameters(operation page)': 'Paramita Adreesị',
   'Asymmetric encryption(security scheme)': 'Izo data ezo na igodo abụọ dị iche',
@@ -336,7 +336,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} na-ezigara gị ozi ndị a',
   '{length} bytes(playground)': 'Bait {length}',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} ọzọ',
   'Argument of(type page)': 'Uru ntinye nke',
   'Arguments(graphql schema ui)': 'Uru ntinye',
@@ -395,7 +395,7 @@ const translations = {
   'Variables(operation page)': 'Ngbanwe',
   'Waiting for events.(graphql playground)': 'A na-eche ihe omume.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': 'Ihe 1',
   'Add Item(story arguments form)': 'Tinye Ihe',
   'Back(story controls)': 'Laghachi',
@@ -418,7 +418,7 @@ const translations = {
   'Variant(story controls)': 'Ụdị dị iche',
   '{count} items(story arguments form)': 'Ihe {count}',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': 'Nsonaazụ 1',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Azịza na-esite na akwụkwọ ntụziaka, AI nwere ike imehie ihe.',

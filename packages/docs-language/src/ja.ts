@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: '日本語',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'AI に質問',
   'Back to Home(404 not found page)': 'ホームに戻る',
   'Choose a language(language switcher)': '言語を選択',
@@ -262,7 +262,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     '確認ページで入力するコードが発行されます。',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API キー',
   'Address Parameters(operation page)': 'アドレスパラメーター',
   'Asymmetric encryption(security scheme)': '非対称暗号',
@@ -343,7 +343,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} がこれらのメッセージを送信します',
   '{length} bytes(playground)': '{length} バイト',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '他 {count} 件',
   'Argument of(type page)': '引数として使用',
   'Arguments(graphql schema ui)': '引数',
@@ -404,7 +404,7 @@ const translations = {
   'Variables(operation page)': '変数',
   'Waiting for events.(graphql playground)': 'イベントを待っています。',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 件',
   'Add Item(story arguments form)': '項目を追加',
   'Back(story controls)': '戻る',
@@ -427,7 +427,7 @@ const translations = {
   'Variant(story controls)': 'バリアント',
   '{count} items(story arguments form)': '{count} 件',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 件の結果',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     '回答はドキュメントに基づきますが、AI は間違えることがあります。',

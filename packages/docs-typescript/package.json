@@ -83,7 +83,7 @@
     "@types/react": {
       "optional": true
     },
-    "fumadocs-ui": {
+    "docs-ui": {
       "optional": true
     }
   }

@@ -1,12 +1,12 @@
-## fumadocs-ui@17.0.1
+## docs-ui@17.0.1
 
 ### Fumadocs UI on Base UI
 
-- `fumadocs-ui` is now built on Base UI.
-- `@fumadocs/base-ui` only re-exports `fumadocs-ui`: import from `fumadocs-ui` instead.
+- `docs-ui` is now built on Base UI.
+- `docs-base-ui` only re-exports `docs-ui`: import from `docs-ui` instead.
 - Custom styles and props need their Base UI equivalents, like `data-active` for `data-state="active"`, `render` for `asChild`, and `multiple` for `<Accordions type="multiple">`.
-- The Radix UI version moved to `@fumadocs/radix-ui`: install it as `"fumadocs-ui": "npm:@fumadocs/radix-ui"`.
-- `@fumadocs/radix-ui` stays compatible with new versions of `fumadocs-core`, but gets no new features.
+- The Radix UI version moved to `docs-radix-ui`: install it as `"docs-ui": "npm:docs-radix-ui"`.
+- `docs-radix-ui` stays compatible with new versions of `docs-core`, but gets no new features.
 
 ### Removed deprecated APIs
 
@@ -33,14 +33,14 @@
 - `createHighlights()` passes its options to Highlights (`theme`, `themes`, `defaultColor`, `cssVariablePrefix`, `tokenizeMaxLineLength`, `langs`), accepts theme names or `@pierre/highlights` theme objects, and renames `shikiTransformers` to `transformers`.
 - `highlight()`, `highlightHast()` and `ServerCodeBlock` accept `HighlightsOptions` directly or a `highlighter` instance, removing Shiki-only options like `engine`.
 - Refactored `DynamicCodeBlock` of `dynamic-codeblock.core` to take a `highlighter` and `components`.
-- `fumadocs-python` highlights with Highlights by default and requires `fumadocs-core` 17.
+- `fumadocs-python` highlights with Highlights by default and requires `docs-core` 17.
 - `@fumadocs/local-html` and `fumadocs-twoslash` no longer need `shiki`.
 
 ### Type table chevron
 
 - Rotate the chevron of an open type table item.
 
-## fumadocs-ui@16.20.5
+## docs-ui@16.20.5
 
 ### Return focus when the search dialog closes
 
@@ -50,7 +50,7 @@
 
 - The table of contents and its mobile popover are navigation landmarks named "On this page", so screen reader users reach them by landmark navigation.
 
-## fumadocs-ui@16.20.3
+## docs-ui@16.20.3
 
 ### Smaller installs
 
@@ -59,7 +59,7 @@
 - Fumadocs UI no longer installs `@ramka/react`.
 - `fumadocs-preview` is 1.2 MB smaller.
 
-## fumadocs-ui@16.20.0
+## docs-ui@16.20.0
 
 ### Flux layout without Motion
 
@@ -76,9 +76,9 @@
 ### Fewer dependencies
 
 - Removed unused and type-only dependencies.
-- `fumadocs-twoslash` takes `@types/hast` as an optional peer dependency, like `fumadocs-core`.
+- `fumadocs-twoslash` takes `@types/hast` as an optional peer dependency, like `docs-core`.
 
-## fumadocs-ui@16.19.11
+## docs-ui@16.19.11
 
 ### Image viewer on ramka
 
@@ -86,7 +86,7 @@
 - Zoom in with a double click, pinch or the `+`/`-` keys, and swipe down to close on touch screens.
 - Deprecated the `rmiz` prop of `ImageZoom`, it has no effect.
 
-## fumadocs-ui@16.19.10
+## docs-ui@16.19.10
 
 ### Search highlights in table results on Safari
 
@@ -96,7 +96,7 @@
 
 - On short screens, such as phones in landscape, the search dialog keeps a 1rem gap from the top of the viewport instead of moving above it.
 
-## fumadocs-ui@16.19.9
+## docs-ui@16.19.9
 
 ### Hide the TOC track from assistive technology
 
@@ -106,7 +106,7 @@
 
 - `preset.css` keeps its layout styles in a Vite app that runs Tailwind CSS through `@tailwindcss/postcss`.
 
-## fumadocs-ui@16.19.8
+## docs-ui@16.19.8
 
 ### Open accordions on hash change
 
@@ -124,7 +124,7 @@
 
 - Tabs with `groupId`, `Banner` with `id` and the AI chat draft no longer throw where `localStorage` and `sessionStorage` are blocked.
 
-## fumadocs-ui@16.19.7
+## docs-ui@16.19.7
 
 ### Agent tools and i18n fixes
 
@@ -134,7 +134,7 @@
 - CLI: the MCP route builds its search index once, not on every search.
 - CLI: the WebMCP `read_page` tool reads search results with a heading hash, and Strict Mode no longer logs unhandled `AbortError`s.
 
-## fumadocs-ui@16.19.6
+## docs-ui@16.19.6
 
 ### Focus indicators in forced colors mode
 
@@ -148,19 +148,19 @@
 - The skip-to-content link shows when focused, the glass layout's table of contents opens on keyboard focus, and tabs and table-of-contents and menu triggers show a focus ring.
 - The glass sidebar's folder toggles are named after their folders, and the language select keeps the visible language in its name and marks options with `lang`.
 
-## fumadocs-ui@16.19.4
+## docs-ui@16.19.4
 
 ### Fix the skip link when `DocsPage` has an `id`
 
 - `DocsPage` keeps `id="nd-page"`, so the layout's "Skip to Content" link always reaches the page.
 
-## fumadocs-ui@16.19.3
+## docs-ui@16.19.3
 
 ### Code Blocks are No Longer Region Landmarks
 
 - The scroll area of `CodeBlock` stays focusable but no longer has `role="region"` without a name, so pages with several code blocks no longer repeat unnamed region landmarks.
 
-## fumadocs-ui@16.19.0
+## docs-ui@16.19.0
 
 ### Search Dialog Close Button Name
 
@@ -178,13 +178,13 @@
 
 - The `<header>` of the mobile TOC popover has `role="none"`, so pages no longer expose a second banner landmark next to the navbar.
 
-## fumadocs-ui@16.18.4
+## docs-ui@16.18.4
 
 ### Links to Tabs and Accordions with Non-ASCII IDs
 
 - `Tabs`, `Accordions` and `TypeTable` decode the URL hash before matching it, so links to an `id` with non-ASCII characters (e.g. `#标签-cpp`) open the tab or accordion.
 
-## fumadocs-ui@16.18.3
+## docs-ui@16.18.3
 
 ### GitHub links to bracketed paths
 
@@ -195,13 +195,13 @@
 - The Spacious sidebar switches between root folders of a type (`root: 'version'`) below the section switcher, in one control.
 - A root folder that only contains folders gets a tab, linking to its first page.
 
-## fumadocs-ui@16.18.2
+## docs-ui@16.18.2
 
 ### Floating Ask AI button in docs layouts
 
 - `aiChat.trigger` renders a floating Ask AI button in the Docs and Notebook layouts. Glass and Spacious keep their own button.
 
-## fumadocs-ui@16.18.1
+## docs-ui@16.18.1
 
 ### `components` of `<Content />` on Astro
 
@@ -215,7 +215,7 @@
 
 - Installed components build and type-check on projects with `verbatimModuleSyntax` or `noUncheckedIndexedAccess`.
 
-## fumadocs-ui@16.18.0
+## docs-ui@16.18.0
 
 ### Hidden GitHub navigation icon
 
@@ -235,13 +235,13 @@
 
 - The language switcher closes after choosing a language.
 
-## fumadocs-ui@16.17.10
+## docs-ui@16.17.10
 
 ### Cheaper restyles on DOM changes in layouts
 
 - The `layout:` variant matches direct children of the layout (up to three levels down in Spacious), so inserting or removing nodes no longer re-checks the whole layout for its variables.
 
-## fumadocs-ui@16.17.9
+## docs-ui@16.17.9
 
 ### Keep the theme on Astro navigations
 
@@ -256,7 +256,7 @@
 
 Fix [#3754](https://github.com/fuma-nama/fumadocs/issues/3754)
 
-## fumadocs-ui@16.17.8
+## docs-ui@16.17.8
 
 ### Bring your own highlighter
 
@@ -270,9 +270,9 @@ Shiki stays the default, and isn't loaded when you highlight code with another h
 - OpenAPI Standalone highlights code blocks with Highlights, in its server-rendered pages too.
 - The page factories of OpenAPI, GraphQL and AsyncAPI, type tables, `createPython()`, `createPythonComponents()`, `localHtml()` and the shadcn `createSnippet()` take a `highlighter`.
 - Deprecated `shiki` and `shikiOptions` of the API pages and `shiki` of type tables, pass a `highlighter` instead.
-- Integrations require `fumadocs-core` 16.17.8, the API pages and shadcn also require `fumadocs-ui` 16.17.8.
+- Integrations require `docs-core` 16.17.8, the API pages and shadcn also require `docs-ui` 16.17.8.
 
-## fumadocs-ui@16.17.4
+## docs-ui@16.17.4
 
 ### Keyboard-scrollable MDX tables
 
@@ -284,7 +284,7 @@ Fix [#3706](https://github.com/fuma-nama/fumadocs/issues/3706)
 
 Small prose in TOC items, type tables, API descriptions and AI chat scales its code and headings with the text.
 
-## fumadocs-ui@16.17.3
+## docs-ui@16.17.3
 
 ### Lightbox for zoomable images
 
@@ -308,7 +308,7 @@ import { Lightbox } from 'fumadocs-ui/components/image-zoom';
 
 Fix [#3698](https://github.com/fuma-nama/fumadocs/issues/3698)
 
-## fumadocs-ui@16.17.2
+## docs-ui@16.17.2
 
 ### Layout fixes
 
@@ -316,7 +316,7 @@ Fix [#3698](https://github.com/fuma-nama/fumadocs/issues/3698)
 - Glass Layout: sidebar items are not all active with a page tree without `$id`.
 - Glass Layout: icons of layout tabs are sized correctly with the default `tabs` option.
 
-## fumadocs-ui@16.17.0
+## docs-ui@16.17.0
 
 ### Highlight search results with CSS
 
@@ -364,7 +364,7 @@ Structured data records each table row as a Markdown table of its header row and
 
 On pages from the fallback page tree, layout tabs list the root folders of the main page tree again.
 
-## fumadocs-ui@16.16.2
+## docs-ui@16.16.2
 
 ### Focus inside the AI chat panel when opened
 
@@ -378,7 +378,7 @@ On desktop, press `Ctrl + B` (`⌘ + B` on macOS) to collapse or expand the side
 
 Tabs with a `groupId`, including code block tabs with `tab-group`, applied persisted or shared values even when none of their tabs matched, for example after renaming a tab, or when tabs in the same group have different items. They then showed no content until a tab was clicked. Such values are now ignored.
 
-## fumadocs-ui@16.16.0
+## docs-ui@16.16.0
 
 ### Place AI chat in layouts
 
@@ -392,7 +392,7 @@ The `ai` feature of Fumadocs CLI now renders your docs layout from a client comp
 
 Like other docs layouts, `fumadocs-ui/layouts/glass` exports `DocsLayout`, `DocsLayoutProps`, and `DocsSlots`. The `GlassLayout` names remain as aliases.
 
-## fumadocs-ui@16.15.17
+## docs-ui@16.15.17
 
 ### Apply the Vite base path to the "View as Markdown" link
 
@@ -400,7 +400,7 @@ Like other docs layouts, `fumadocs-ui/layouts/glass` exports `DocsLayout`, `Docs
 
 Fix [#3620](https://github.com/fuma-nama/fumadocs/issues/3620)
 
-## fumadocs-ui@16.15.16
+## docs-ui@16.15.16
 
 ### Don't copy failed Markdown responses
 
@@ -408,7 +408,7 @@ Fix [#3620](https://github.com/fuma-nama/fumadocs/issues/3620)
 
 Fix [#3612](https://github.com/fuma-nama/fumadocs/issues/3612)
 
-## fumadocs-ui@16.15.14
+## docs-ui@16.15.14
 
 ### Wrap page footer descriptions instead of truncating
 
@@ -434,7 +434,7 @@ A TOC style without the track line: headings are indented by depth, and a block 
 <DocsPage tableOfContent={{ style: 'block' }} />
 ```
 
-## fumadocs-ui@16.15.13
+## docs-ui@16.15.13
 
 ### Keep the collapsed sidebar's controls off the page title
 
@@ -456,7 +456,7 @@ A new `pageUrl` prop on `ViewOptionsPopover` sets a canonical URL instead.
 
 Use `useSyncExternalStore()` from React.
 
-## fumadocs-ui@16.15.11
+## docs-ui@16.15.11
 
 ### Shadcn UI compatible primitives
 
@@ -476,7 +476,7 @@ buttonVariants({ variant: 'default', size: 'sm' });
 
 All packages now declare `sideEffects` in `package.json`, so bundlers can tree-shake unused modules. Packages shipping stylesheets list them as side effects to keep CSS imports.
 
-## fumadocs-ui@16.15.10
+## docs-ui@16.15.10
 
 ### Fix language switching with hidden locale prefixes
 
@@ -484,19 +484,19 @@ Root Provider's `i18n` option now accepts `defaultLanguage` and `hideLocale`. Th
 
 `i18nProvider()` and `defineI18nUI()` pass these options from your i18n config automatically.
 
-## fumadocs-ui@16.15.8
+## docs-ui@16.15.8
 
 ### Fix Tabs reverting to the hash target after a tab click
 
 The hash-to-tab logic of `Tabs` ran on every render instead of only on mount and `hashchange`, because the effect depended on a `useEffectEvent` callback, which is not referentially stable.
 
-## fumadocs-ui@16.15.6
+## docs-ui@16.15.6
 
 ### Replace `cnfast` with `cn`
 
 Internal refactor only.
 
-## fumadocs-ui@16.15.5
+## docs-ui@16.15.5
 
 ### Root types: version your docs with `root: "<type>"`
 
@@ -539,7 +539,7 @@ import { findProjection } from 'fumadocs-core/page-tree';
 findProjection(v1, v2, page)?.url;
 ```
 
-## fumadocs-ui@16.15.4
+## docs-ui@16.15.4
 
 ### Fix Next.js `<Link>` not scrolling to top under docs layouts
 
@@ -547,23 +547,23 @@ The page container rendered `<main style="display: contents">`, which Next.js' s
 
 The `<main>` element in Docs, Notebook and Flux page containers is now a real grid item (`display: grid; grid-area: main`) wrapping the unchanged `#nd-page` article, which centers via the grid instead of `mx-auto`. Rendering is identical, but if your custom CSS has element rules on `main` that were previously inert, they now apply.
 
-## fumadocs-ui@16.15.2
+## docs-ui@16.15.2
 
 ### Improve Vitepress theme
 
 More contrast & aligned to Vitepress.
 
-## fumadocs-ui@16.14.5
+## docs-ui@16.14.5
 
 ### Add a `main` landmark to docs, notebook and flux pages
 
 The page container slot now wraps `<article id="nd-page">` in a `<main class="contents">` in the docs, notebook and flux layouts. All props, `id="nd-page"` and the layout classes stay on the `<article>`, so existing selectors and refs keep working.
 
-## fumadocs-ui@16.14.3
+## docs-ui@16.14.3
 
 ### Fix TOC overscroll
 
-## fumadocs-ui@16.14.2
+## docs-ui@16.14.2
 
 ### Fix crash in `DynamicCodeBlock` when `options` is undefined
 
@@ -571,7 +571,7 @@ The page container slot now wraps `<article id="nd-page">` in a `<main class="co
 
 `options` is now read with optional chaining, so an undefined `options` behaves the same as omitting the prop entirely.
 
-## fumadocs-ui@16.14.0
+## docs-ui@16.14.0
 
 ### Replace Orama with ZBSearch, zero-config i18n search
 
@@ -604,10 +604,10 @@ const client = staticClient({ locale });
 ### Notes for advanced usage
 
 - `language`, `components`, `plugins` and `search` options are now typed against ZBSearch instead of `@orama/orama` — custom tokenizers or plugins written for Orama must be swapped to their ZBSearch equivalents.
-- The exported static search data is now a ZBSearch database (i18n exports became a single unified database), so server and client should be on the same fumadocs-core version.
+- The exported static search data is now a ZBSearch database (i18n exports became a single unified database), so server and client should be on the same docs-core version.
 - `@orama/orama` and `@orama/tokenizers` can be removed from your dependencies unless you use them directly. Orama **Cloud** integrations (`fumadocs-core/search/orama-cloud`) are unaffected.
 
-## fumadocs-ui@16.13.0
+## docs-ui@16.13.0
 
 ### Add hotkey for toggling light/dark mode
 
@@ -615,7 +615,7 @@ Press <kbd>D</kbd> to toggle between light and dark mode. It is ignored while ty
 
 Customise it with the `theme.hotKey` option of `<RootProvider />`, or pass `false` to disable.
 
-## fumadocs-ui@16.12.0
+## docs-ui@16.12.0
 
 ### Introduce Glass Layout
 
@@ -625,13 +625,13 @@ A new layout for docs, a smooth, beautiful variant built around floating, transl
 
 Styled `Tabs` previously kept every tab panel mounted in the DOM (hidden with `display: none`). Inactive panels are now unmounted by default, following the underlying primitive.
 
-You can still opt back into keeping panels mounted per tab with `forceMount` (`fumadocs-ui`) or `keepMounted` (`@fumadocs/base-ui`) on `Tab` / `TabsContent`.
+You can still opt back into keeping panels mounted per tab with `forceMount` (`docs-ui`) or `keepMounted` (`docs-base-ui`) on `Tab` / `TabsContent`.
 
 ### Open the tab containing a linked heading
 
 When a tab's content stays mounted (`forceMount` / `keepMounted`), navigating to a URL hash that points to an element inside a tab — such as a Table of Contents link to a heading — now opens the tab it belongs to and scrolls to the target. This runs on both initial load and `hashchange`.
 
-## fumadocs-ui@16.11.5
+## docs-ui@16.11.5
 
 ### Correct codeblock props
 
@@ -645,13 +645,13 @@ Previously, both the button opening the mobile sidebar and the one closing it we
 
 A new `Close Sidebar` translation key is available for customisation.
 
-## fumadocs-ui@16.11.2
+## docs-ui@16.11.2
 
 ### Add Astro framework support
 
 Add Astro as a supported framework with React islands, including framework providers, an example app, create-app template support, search integration, OG image generation, and documentation.
 
-## fumadocs-ui@16.11.0
+## docs-ui@16.11.0
 
 ### Updated the theme switch to use `document.startViewTransition()` for smoother theme transitions with graceful fallback.
 
@@ -665,32 +665,32 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 Use `noCopy` to remove copy button from codeblocks.
 
-## fumadocs-ui@16.10.7
+## docs-ui@16.10.7
 
 ### Fix Page Actions base path handling
 
 The `<PageActions />` component will handle base path for passed `markdownUrl`.
 
-## fumadocs-ui@16.10.6
+## docs-ui@16.10.6
 
 ### Migrate to `cnfast`
 
 Drop `tailwind-merge`.
 
-## fumadocs-ui@16.10.5
+## docs-ui@16.10.5
 
 ### Fix "Open in ChatGPT" page action URL
 
 ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so the page action link is built as `https://chatgpt.com/?prompt=...&hints=search` to open reliably.
 
-# fumadocs-ui
+# docs-ui
 
 ## 16.10.3
 
 ### Patch Changes
 
 - 5499f59: type-safe provider props
-  - fumadocs-core@16.10.3
+  - docs-core@16.10.3
 
 ## 16.10.2
 
@@ -704,7 +704,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [7e9548b]
 - Updated dependencies [0997dd6]
 - Updated dependencies [71d58b8]
-  - fumadocs-core@16.10.2
+  - docs-core@16.10.2
 
 ## 16.10.1
 
@@ -712,7 +712,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 5017289: Use stable `fuma-translate`
 - 7a77722: fix display name of languages
-  - fumadocs-core@16.10.1
+  - docs-core@16.10.1
 
 ## 16.10.0
 
@@ -726,7 +726,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 0cc1fac: Make `uiTranslations()` optional for translations API
 - Updated dependencies [9b9545f]
-  - fumadocs-core@16.10.0
+  - docs-core@16.10.0
 
 ## 16.9.3
 
@@ -734,7 +734,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - Updated dependencies [42f0255]
 - Updated dependencies [a807798]
-  - fumadocs-core@16.9.3
+  - docs-core@16.9.3
 
 ## 16.9.2
 
@@ -743,7 +743,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 84ce691: consistent toc size when empty
 - Updated dependencies [5d579bd]
 - Updated dependencies [5836093]
-  - fumadocs-core@16.9.2
+  - docs-core@16.9.2
 
 ## 16.9.1
 
@@ -751,7 +751,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - Updated dependencies [e77b9b3]
 - Updated dependencies [334c8fd]
-  - fumadocs-core@16.9.1
+  - docs-core@16.9.1
 
 ## 16.9.0
 
@@ -764,21 +764,21 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [818ed21]
 - Updated dependencies [214d5b0]
 - Updated dependencies [3b66725]
-  - fumadocs-core@16.9.0
+  - docs-core@16.9.0
 
 ## 16.8.12
 
 ### Patch Changes
 
 - Updated dependencies [768b676]
-  - fumadocs-core@16.8.12
+  - docs-core@16.8.12
 
 ## 16.8.11
 
 ### Patch Changes
 
 - Updated dependencies [1dc86c7]
-  - fumadocs-core@16.8.11
+  - docs-core@16.8.11
 
 ## 16.8.10
 
@@ -786,14 +786,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - Updated dependencies [062beab]
 - Updated dependencies [505cfe0]
-  - fumadocs-core@16.8.10
+  - docs-core@16.8.10
 
 ## 16.8.9
 
 ### Patch Changes
 
 - Updated dependencies [2ca3eab]
-  - fumadocs-core@16.8.9
+  - docs-core@16.8.9
 
 ## 16.8.8
 
@@ -801,28 +801,28 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - b494c8d: Support copy ID in headings
 - 03626ba: [Search UI] show `ctrl` for Linux machines
-  - fumadocs-core@16.8.8
+  - docs-core@16.8.8
 
 ## 16.8.7
 
 ### Patch Changes
 
 - 34f37f3: hotfix TOC
-  - fumadocs-core@16.8.7
+  - docs-core@16.8.7
 
 ## 16.8.6
 
 ### Patch Changes
 
 - 1aa48d0: fix RTL layout for Clerk style
-  - fumadocs-core@16.8.6
+  - docs-core@16.8.6
 
 ## 16.8.5
 
 ### Patch Changes
 
 - Updated dependencies [79d3209]
-  - fumadocs-core@16.8.5
+  - docs-core@16.8.5
 
 ## 16.8.4
 
@@ -831,7 +831,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - b5ff03b: Support new OG image design for Takumi
 - Updated dependencies [61b15e9]
 - Updated dependencies [1a5433c]
-  - fumadocs-core@16.8.4
+  - docs-core@16.8.4
 
 ## 16.8.3
 
@@ -840,21 +840,21 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 8082ef6: Add `legacy/layout` for versions prior to 16.2
 - 8082ef6: Add `css/preset-legacy.css` for versions prior to 16.2
 - 8082ef6: Add `legacy/sidebar` for versions prior to 16.2
-  - fumadocs-core@16.8.3
+  - docs-core@16.8.3
 
 ## 16.8.2
 
 ### Patch Changes
 
 - 0e8405a: Update default OG image
-  - fumadocs-core@16.8.2
+  - docs-core@16.8.2
 
 ## 16.8.1
 
 ### Patch Changes
 
 - 3ae8809: Improve TOC sizing
-  - fumadocs-core@16.8.1
+  - docs-core@16.8.1
 
 ## 16.8.0
 
@@ -871,7 +871,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 9cf33e9: Support async hooks in Shiki transformers
 - Updated dependencies [9cf33e9]
 - Updated dependencies [9cf33e9]
-  - fumadocs-core@16.7.16
+  - docs-core@16.7.16
 
 ## 16.7.15
 
@@ -883,7 +883,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [9a200c8]
 - Updated dependencies [c731a92]
 - Updated dependencies [a4189ce]
-  - fumadocs-core@16.7.15
+  - docs-core@16.7.15
 
 ## 16.7.14
 
@@ -892,7 +892,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 2d8f596: fix `npm pack` skipping nested `node_modules`
 - Updated dependencies [2d8f596]
   - @fumadocs/tailwind@0.0.5
-  - fumadocs-core@16.7.14
+  - docs-core@16.7.14
 
 ## 16.7.13
 
@@ -901,7 +901,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 690ddb9: bundle more deps
 - Updated dependencies [690ddb9]
   - @fumadocs/tailwind@0.0.4
-  - fumadocs-core@16.7.13
+  - docs-core@16.7.13
 
 ## 16.7.12
 
@@ -909,7 +909,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - a5dcc11: allow to specify `<TOCItems />` props
 - 56f7e5b: Improve TOC thumb box
-  - fumadocs-core@16.7.12
+  - docs-core@16.7.12
 
 ## 16.7.11
 
@@ -917,13 +917,13 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - Updated dependencies [5524927]
 - Updated dependencies [d47c4f1]
-  - fumadocs-core@16.7.11
+  - docs-core@16.7.11
 
 ## 16.7.10
 
 ### Patch Changes
 
-- fumadocs-core@16.7.10
+- docs-core@16.7.10
 
 ## 16.7.9
 
@@ -931,14 +931,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - f580ef6: Fix deserialized page tree item name styles
 - Updated dependencies [f580ef6]
-  - fumadocs-core@16.7.9
+  - docs-core@16.7.9
 
 ## 16.7.8
 
 ### Patch Changes
 
 - f7e69a6: Redesign sidebar footer
-  - fumadocs-core@16.7.8
+  - docs-core@16.7.8
 
 ## 16.7.7
 
@@ -947,14 +947,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 9eb3c84: fix TOC line offset
 - 0f39a9f: Improve TOC rendering for steps
 - Updated dependencies [0a6507b]
-  - fumadocs-core@16.7.7
+  - docs-core@16.7.7
 
 ## 16.7.6
 
 ### Patch Changes
 
 - 6849807: Fix `shiki.css` padding
-  - fumadocs-core@16.7.6
+  - docs-core@16.7.6
 
 ## 16.7.5
 
@@ -963,27 +963,27 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 55479b3: Improve TOC detection logic
 - f9e6367: auto-close TOC popover
 - Updated dependencies [55479b3]
-  - fumadocs-core@16.7.5
+  - docs-core@16.7.5
 
 ## 16.7.4
 
 ### Patch Changes
 
 - 57c83a5: fix toc
-  - fumadocs-core@16.7.4
+  - docs-core@16.7.4
 
 ## 16.7.3
 
 ### Patch Changes
 
-- fumadocs-core@16.7.3
+- docs-core@16.7.3
 
 ## 16.7.2
 
 ### Patch Changes
 
 - 652c725: Simplify internal types
-  - fumadocs-core@16.7.2
+  - docs-core@16.7.2
 
 ## 16.7.1
 
@@ -991,7 +991,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 11b8691: hotfix
 - 75b0b94: Refactor TOC slot
-  - fumadocs-core@16.7.1
+  - docs-core@16.7.1
 
 ## 16.7.0
 
@@ -1006,7 +1006,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 3d17757: Improve `<GithubInfo />` component
 - Updated dependencies [f45d703]
 - Updated dependencies [45aa454]
-  - fumadocs-core@16.7.0
+  - docs-core@16.7.0
 
 ## 16.6.17
 
@@ -1017,21 +1017,21 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [417f07a]
 - Updated dependencies [bb07706]
 - Updated dependencies [f065406]
-  - fumadocs-core@16.6.17
+  - docs-core@16.6.17
 
 ## 16.6.16
 
 ### Patch Changes
 
 - Updated dependencies [054da73]
-  - fumadocs-core@16.6.16
+  - docs-core@16.6.16
 
 ## 16.6.15
 
 ### Patch Changes
 
 - 86d3abb: fix broken tsdown CSS logic
-  - fumadocs-core@16.6.15
+  - docs-core@16.6.15
 
 ## 16.6.14
 
@@ -1040,21 +1040,21 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - a02048c: UI: override MDX types by default
 - 02201df: Simplify i18n setup
 - Updated dependencies [8382363]
-  - fumadocs-core@16.6.14
+  - docs-core@16.6.14
 
 ## 16.6.13
 
 ### Patch Changes
 
 - 2702b28: Bundle page actions into UI
-  - fumadocs-core@16.6.13
+  - docs-core@16.6.13
 
 ## 16.6.12
 
 ### Patch Changes
 
 - Updated dependencies [ddb0f81]
-  - fumadocs-core@16.6.12
+  - docs-core@16.6.12
 
 ## 16.6.11
 
@@ -1063,14 +1063,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [d35f30c]
 - Updated dependencies [ae3e742]
 - Updated dependencies [269dfb3]
-  - fumadocs-core@16.6.11
+  - docs-core@16.6.11
 
 ## 16.6.10
 
 ### Patch Changes
 
 - Updated dependencies [9b5c2dd]
-  - fumadocs-core@16.6.10
+  - docs-core@16.6.10
 
 ## 16.6.9
 
@@ -1087,7 +1087,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 7a61fa5: Support `codeblock.rsc` API for server-side codeblocks
 - Updated dependencies [4d05c4e]
 - Updated dependencies [5f687b6]
-  - fumadocs-core@16.6.9
+  - docs-core@16.6.9
 
 ## 16.6.8
 
@@ -1096,21 +1096,21 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 5453502: use Shiki.js v4
 - Updated dependencies [5453502]
   - @fumadocs/tailwind@0.0.3
-  - fumadocs-core@16.6.8
+  - docs-core@16.6.8
 
 ## 16.6.7
 
 ### Patch Changes
 
 - 8faa2e4: fix codeblock highlight styles
-  - fumadocs-core@16.6.7
+  - docs-core@16.6.7
 
 ## 16.6.6
 
 ### Patch Changes
 
 - 38bd784: improve flux layout
-  - fumadocs-core@16.6.6
+  - docs-core@16.6.6
 
 ## 16.6.5
 
@@ -1118,28 +1118,28 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - Updated dependencies [1a614de]
 - Updated dependencies [6ab6692]
-  - fumadocs-core@16.6.5
+  - docs-core@16.6.5
 
 ## 16.6.4
 
 ### Patch Changes
 
 - 8f8e7f0: fix accessibility issues
-  - fumadocs-core@16.6.4
+  - docs-core@16.6.4
 
 ## 16.6.3
 
 ### Patch Changes
 
 - 1c26656: Extend grid of docs layout to 5 columns
-  - fumadocs-core@16.6.3
+  - docs-core@16.6.3
 
 ## 16.6.2
 
 ### Patch Changes
 
 - cfc5590: Implement `active` on sidebar link items
-  - fumadocs-core@16.6.2
+  - docs-core@16.6.2
 
 ## 16.6.1
 
@@ -1147,7 +1147,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 20cd4d6: Support ID & `@fumadocsHref` tag in type tables
 - Updated dependencies [00c9a0f]
-  - fumadocs-core@16.6.1
+  - docs-core@16.6.1
 
 ## 16.6.0
 
@@ -1161,7 +1161,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - Updated dependencies [9241992]
 - Updated dependencies [64a0057]
-  - fumadocs-core@16.6.0
+  - docs-core@16.6.0
 
 ## 16.5.4
 
@@ -1169,14 +1169,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - Updated dependencies [1ad8a38]
 - Updated dependencies [3e8efb0]
-  - fumadocs-core@16.5.4
+  - docs-core@16.5.4
 
 ## 16.5.3
 
 ### Patch Changes
 
 - Updated dependencies [be957f1]
-  - fumadocs-core@16.5.3
+  - docs-core@16.5.3
 
 ## 16.5.2
 
@@ -1185,7 +1185,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - c22f6ee: bump tsdown
 - Updated dependencies [c22f6ee]
   - @fumadocs/tailwind@0.0.2
-  - fumadocs-core@16.5.2
+  - docs-core@16.5.2
 
 ## 16.5.1
 
@@ -1195,7 +1195,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 53ad20b: Pre-scan class names to optimize Tailwind CSS compilation performance
 - Updated dependencies [db93ebd]
   - @fumadocs/tailwind@0.0.1
-  - fumadocs-core@16.5.1
+  - docs-core@16.5.1
 
 ## 16.5.0
 
@@ -1208,14 +1208,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [85cc22f]
 - Updated dependencies [9ba1250]
   - @fumadocs/ui@16.5.0
-  - fumadocs-core@16.5.0
+  - docs-core@16.5.0
 
 ## 16.4.11
 
 ### Patch Changes
 
 - Updated dependencies [a75a84d]
-  - fumadocs-core@16.4.11
+  - docs-core@16.4.11
   - @fumadocs/ui@16.4.11
 
 ## 16.4.10
@@ -1225,7 +1225,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 430a5f1: support `on` on docs layout
 - Updated dependencies [099fde7]
 - Updated dependencies [6fd7e63]
-  - fumadocs-core@16.4.10
+  - docs-core@16.4.10
   - @fumadocs/ui@16.4.10
 
 ## 16.4.9
@@ -1233,7 +1233,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 ### Patch Changes
 
 - Updated dependencies [48dd0c2]
-  - fumadocs-core@16.4.9
+  - docs-core@16.4.9
   - @fumadocs/ui@16.4.9
 
 ## 16.4.8
@@ -1241,7 +1241,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 ### Patch Changes
 
 - Updated dependencies [0025484]
-  - fumadocs-core@16.4.8
+  - docs-core@16.4.8
   - @fumadocs/ui@16.4.8
 
 ## 16.4.7
@@ -1251,14 +1251,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [0765817]
 - Updated dependencies [5dec9d0]
   - @fumadocs/ui@16.4.7
-  - fumadocs-core@16.4.7
+  - docs-core@16.4.7
 
 ## 16.4.6
 
 ### Patch Changes
 
 - Updated dependencies [ea57dbf]
-  - fumadocs-core@16.4.6
+  - docs-core@16.4.6
   - @fumadocs/ui@16.4.6
 
 ## 16.4.5
@@ -1266,7 +1266,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 ### Patch Changes
 
 - 9f06196: fix `footer.children` props
-  - fumadocs-core@16.4.5
+  - docs-core@16.4.5
   - @fumadocs/ui@16.4.5
 
 ## 16.4.4
@@ -1275,7 +1275,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - c804ac6: expose `useAutoScroll()`
 - Updated dependencies [cdc97e0]
-  - fumadocs-core@16.4.4
+  - docs-core@16.4.4
   - @fumadocs/ui@16.4.4
 
 ## 16.4.3
@@ -1285,7 +1285,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 84ce624: Keep default prefetch behaviours in sidebar
 - Updated dependencies [f5dcb7c]
 - Updated dependencies [7e08b2f]
-  - fumadocs-core@16.4.3
+  - docs-core@16.4.3
   - @fumadocs/ui@16.4.3
 
 ## 16.4.2
@@ -1297,7 +1297,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [98d38ff]
 - Updated dependencies [446631d]
 - Updated dependencies [b16a32f]
-  - fumadocs-core@16.4.2
+  - docs-core@16.4.2
   - @fumadocs/ui@16.4.2
 
 ## 16.4.1
@@ -1306,7 +1306,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - Updated dependencies [0a3adb8]
   - @fumadocs/ui@16.4.1
-  - fumadocs-core@16.4.1
+  - docs-core@16.4.1
 
 ## 16.4.0
 
@@ -1314,7 +1314,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - da98fe2: Support `onSelect` prop in `<SearchDialog />` component
 - Updated dependencies [a3b7919]
-  - fumadocs-core@16.4.0
+  - docs-core@16.4.0
   - @fumadocs/ui@16.4.0
 
 ## 16.3.2
@@ -1323,14 +1323,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 7c78045: Support custom renderer for `title` in layouts
   - @fumadocs/ui@16.3.2
-  - fumadocs-core@16.3.2
+  - docs-core@16.3.2
 
 ## 16.3.1
 
 ### Patch Changes
 
 - f398e36: Improve sidebar dropdown
-  - fumadocs-core@16.3.1
+  - docs-core@16.3.1
   - @fumadocs/ui@16.3.1
 
 ## 16.3.0
@@ -1342,7 +1342,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 ### Patch Changes
 
 - Updated dependencies [a69b060]
-  - fumadocs-core@16.3.0
+  - docs-core@16.3.0
   - @fumadocs/ui@16.3.0
 
 ## 16.2.5
@@ -1351,7 +1351,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 8469c6d: fix shadcn ui preset
 - Updated dependencies [7292424]
-  - fumadocs-core@16.2.5
+  - docs-core@16.2.5
 
 ## 16.2.4
 
@@ -1359,7 +1359,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - Updated dependencies [da87713]
 - Updated dependencies [d17499b]
-  - fumadocs-core@16.2.4
+  - docs-core@16.2.4
 
 ## 16.2.3
 
@@ -1369,7 +1369,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [ef8eb6c]
 - Updated dependencies [e0c4c3a]
 - Updated dependencies [4e2bca7]
-  - fumadocs-core@16.2.3
+  - docs-core@16.2.3
 
 ## 16.2.2
 
@@ -1378,7 +1378,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 19db270: Align menu behaviour on notebook layout with home layout
 - Updated dependencies [464442b]
 - Updated dependencies [6c668e1]
-  - fumadocs-core@16.2.2
+  - docs-core@16.2.2
 
 ## 16.2.1
 
@@ -1386,7 +1386,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 556cb6b: Fix missing default colors
 - c6120ff: Add sidebar animation back
-  - fumadocs-core@16.2.1
+  - docs-core@16.2.1
 
 ## 16.2.0
 
@@ -1427,7 +1427,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 36eb90a: Fix sidebar items not automatically scrolled
 - 12d3f78: Tabs: always prefer session storage
-  - fumadocs-core@16.2.0
+  - docs-core@16.2.0
 
 ## 16.1.0
 
@@ -1436,7 +1436,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [2e01720]
 - Updated dependencies [15bd183]
 - Updated dependencies [42ad84c]
-  - fumadocs-core@16.1.0
+  - docs-core@16.1.0
 
 ## 16.0.15
 
@@ -1446,28 +1446,28 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - ade44d0: feat: enhance framework providers to accept custom Link components
 - Updated dependencies [fe380da]
 - Updated dependencies [ade44d0]
-  - fumadocs-core@16.0.15
+  - docs-core@16.0.15
 
 ## 16.0.14
 
 ### Patch Changes
 
 - Updated dependencies [c3b8474]
-  - fumadocs-core@16.0.14
+  - docs-core@16.0.14
 
 ## 16.0.13
 
 ### Patch Changes
 
 - 88dae4d: Reduce `px` usage
-  - fumadocs-core@16.0.13
+  - docs-core@16.0.13
 
 ## 16.0.12
 
 ### Patch Changes
 
 - Updated dependencies [c5c00e9]
-  - fumadocs-core@16.0.12
+  - docs-core@16.0.12
 
 ## 16.0.11
 
@@ -1476,7 +1476,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 00058c8: Drop framework-side `createContext`
 - Updated dependencies [ff68f69]
 - Updated dependencies [00058c8]
-  - fumadocs-core@16.0.11
+  - docs-core@16.0.11
 
 ## 16.0.10
 
@@ -1487,14 +1487,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   They're now MDX components included by default.
 
 - Updated dependencies [733b01e]
-  - fumadocs-core@16.0.10
+  - docs-core@16.0.10
 
 ## 16.0.9
 
 ### Patch Changes
 
 - 2eef888: Remove unnecessary `aria-label` from the link icon in headings
-  - fumadocs-core@16.0.9
+  - docs-core@16.0.9
 
 ## 16.0.8
 
@@ -1505,7 +1505,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [bc97236]
 - Updated dependencies [ca09b6a]
 - Updated dependencies [117ad86]
-  - fumadocs-core@16.0.8
+  - docs-core@16.0.8
 
 ## 16.0.7
 
@@ -1513,41 +1513,41 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - Updated dependencies [f97cd1e]
 - Updated dependencies [f7e15e2]
-  - fumadocs-core@16.0.7
+  - docs-core@16.0.7
 
 ## 16.0.6
 
 ### Patch Changes
 
 - Updated dependencies [b95b0cf]
-  - fumadocs-core@16.0.6
+  - docs-core@16.0.6
 
 ## 16.0.5
 
 ### Patch Changes
 
 - Updated dependencies [8221785]
-  - fumadocs-core@16.0.5
+  - docs-core@16.0.5
 
 ## 16.0.4
 
 ### Patch Changes
 
 - Updated dependencies [99971c7]
-  - fumadocs-core@16.0.4
+  - docs-core@16.0.4
 
 ## 16.0.3
 
 ### Patch Changes
 
-- fumadocs-core@16.0.3
+- docs-core@16.0.3
 
 ## 16.0.2
 
 ### Patch Changes
 
 - Updated dependencies [d511232]
-  - fumadocs-core@16.0.2
+  - docs-core@16.0.2
 
 ## 16.0.1
 
@@ -1555,7 +1555,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 45f0c1f: hotfix `<DynamicCodeBlock />` Vite + React 19.2 compat issues
 - Updated dependencies [45f0c1f]
-  - fumadocs-core@16.0.1
+  - docs-core@16.0.1
 
 ## 16.0.0
 
@@ -1612,7 +1612,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [cbc93e9]
 - Updated dependencies [42f09c3]
 - Updated dependencies [55afd8a]
-  - fumadocs-core@16.0.0
+  - docs-core@16.0.0
 
 ## 15.8.4
 
@@ -1620,7 +1620,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - Updated dependencies [ce2be59]
 - Updated dependencies [31b9494]
-  - fumadocs-core@15.8.4
+  - docs-core@15.8.4
 
 ## 15.8.3
 
@@ -1629,7 +1629,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - a3a14e7: Bump deps
 - 7b0d839: Hotfix `fumadocs-ui/provider`
 - Updated dependencies [a3a14e7]
-  - fumadocs-core@15.8.3
+  - docs-core@15.8.3
 
 ## 15.8.2
 
@@ -1643,7 +1643,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [ad9a004]
 - Updated dependencies [90cf1fe]
 - Updated dependencies [747bdbc]
-  - fumadocs-core@15.8.2
+  - docs-core@15.8.2
 
 ## 15.8.1
 
@@ -1651,7 +1651,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - Updated dependencies [71bce86]
 - Updated dependencies [f04547f]
-  - fumadocs-core@15.8.1
+  - docs-core@15.8.1
 
 ## 15.8.0
 
@@ -1664,14 +1664,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [6548a59]
 - Updated dependencies [51268ec]
 - Updated dependencies [51268ec]
-  - fumadocs-core@15.8.0
+  - docs-core@15.8.0
 
 ## 15.7.13
 
 ### Patch Changes
 
 - Updated dependencies [982aed6]
-  - fumadocs-core@15.7.13
+  - docs-core@15.7.13
 
 ## 15.7.12
 
@@ -1680,7 +1680,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 846b28a: Support multiple codeblocks in same tab
 - Updated dependencies [846b28a]
 - Updated dependencies [2b30315]
-  - fumadocs-core@15.7.12
+  - docs-core@15.7.12
 
 ## 15.7.11
 
@@ -1688,14 +1688,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 9304db9: Improve type table spacing
 - dd7338b: Fix inline code styles
-  - fumadocs-core@15.7.11
+  - docs-core@15.7.11
 
 ## 15.7.10
 
 ### Patch Changes
 
 - Updated dependencies [c948f59]
-  - fumadocs-core@15.7.10
+  - docs-core@15.7.10
 
 ## 15.7.9
 
@@ -1705,7 +1705,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 4082acc: Redesign Type Table
 - Updated dependencies [d135efd]
 - Updated dependencies [4082acc]
-  - fumadocs-core@15.7.9
+  - docs-core@15.7.9
 
 ## 15.7.8
 
@@ -1716,7 +1716,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - bec3b36: Use `on-root:` to apply CSS variables from child layout components
 - Updated dependencies [f65778d]
 - Updated dependencies [e4c12a3]
-  - fumadocs-core@15.7.8
+  - docs-core@15.7.8
 
 ## 15.7.7
 
@@ -1724,14 +1724,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - Updated dependencies [0b53056]
 - Updated dependencies [3490285]
-  - fumadocs-core@15.7.7
+  - docs-core@15.7.7
 
 ## 15.7.6
 
 ### Patch Changes
 
 - dc6d8a0: unify sidebar tabs matching
-  - fumadocs-core@15.7.6
+  - docs-core@15.7.6
 
 ## 15.7.5
 
@@ -1739,7 +1739,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - cedc494: Hotfix URL normalization logic
 - Updated dependencies [cedc494]
-  - fumadocs-core@15.7.5
+  - docs-core@15.7.5
 
 ## 15.7.4
 
@@ -1747,7 +1747,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 302cdc2: Use `position: fixed` for TOC
 - 02d3453: Make codeblocks flat & improve paddings
-  - fumadocs-core@15.7.4
+  - docs-core@15.7.4
 
 ## 15.7.3
 
@@ -1756,7 +1756,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - f6de900: Add `overscroll` to sidebar viewports
 - Updated dependencies [6d97379]
 - Updated dependencies [e776ee5]
-  - fumadocs-core@15.7.3
+  - docs-core@15.7.3
 
 ## 15.7.2
 
@@ -1765,7 +1765,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [88b5a4e]
 - Updated dependencies [039b24b]
 - Updated dependencies [08eee2b]
-  - fumadocs-core@15.7.2
+  - docs-core@15.7.2
 
 ## 15.7.1
 
@@ -1774,7 +1774,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - b4e6147: Fix sidebar & animation bugs
 - Updated dependencies [195b090]
 - Updated dependencies [e1c84a2]
-  - fumadocs-core@15.7.1
+  - docs-core@15.7.1
 
 ## 15.7.0
 
@@ -1865,14 +1865,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [50eb07f]
 - Updated dependencies [67df155]
 - Updated dependencies [b109d06]
-  - fumadocs-core@15.7.0
+  - docs-core@15.7.0
 
 ## 15.6.12
 
 ### Patch Changes
 
 - fe31a72: Fix custom components auto RWD handling for home layout
-  - fumadocs-core@15.6.12
+  - docs-core@15.6.12
 
 ## 15.6.11
 
@@ -1880,7 +1880,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 6de6ff3: Restrict exports of `layouts` to avoid projects importing internal/unstable APIs
 - f0b1fee: Improve layout component customization experience by handling RWD automatically
-  - fumadocs-core@15.6.11
+  - docs-core@15.6.11
 
 ## 15.6.10
 
@@ -1892,7 +1892,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - Updated dependencies [569bc26]
 - Updated dependencies [817c237]
-  - fumadocs-core@15.6.10
+  - docs-core@15.6.10
 
 ## 15.6.9
 
@@ -1900,13 +1900,13 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - f2b22ca: simplify layout offset logic
 - Updated dependencies [0ab2cdd]
-  - fumadocs-core@15.6.9
+  - docs-core@15.6.9
 
 ## 15.6.8
 
 ### Patch Changes
 
-- fumadocs-core@15.6.8
+- docs-core@15.6.8
 
 ## 15.6.7
 
@@ -1915,7 +1915,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - e9fef34: Move sidebar toolbar to top on mobile view
 - d4a9037: improve codeblock diff styles
 - Updated dependencies [6fa1442]
-  - fumadocs-core@15.6.7
+  - docs-core@15.6.7
 
 ## 15.6.6
 
@@ -1925,28 +1925,28 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 5913cc4: Ignore IME composition to avoid accidental selection
 - 79248f6: Improve type table link icon
 - Updated dependencies [1b0e9d5]
-  - fumadocs-core@15.6.6
+  - docs-core@15.6.6
 
 ## 15.6.5
 
 ### Patch Changes
 
 - Updated dependencies [658fa96]
-  - fumadocs-core@15.6.5
+  - docs-core@15.6.5
 
 ## 15.6.4
 
 ### Patch Changes
 
 - dca17d7: Improve search dialog consistency
-  - fumadocs-core@15.6.4
+  - docs-core@15.6.4
 
 ## 15.6.3
 
 ### Patch Changes
 
 - a2d7940: Fix layout: remove reserved sidebar space when sidebar is disabled in DocsLayout
-  - fumadocs-core@15.6.3
+  - docs-core@15.6.3
 
 ## 15.6.2
 
@@ -1955,14 +1955,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 1e50889: Fix mobile sidebar trigger visibility when sidebar is disabled
 - 353c139: Callout add fallback icons
 - 5844c6f: no longer sort type table properties by default
-  - fumadocs-core@15.6.2
+  - docs-core@15.6.2
 
 ## 15.6.1
 
 ### Patch Changes
 
 - Updated dependencies [1a902ff]
-  - fumadocs-core@15.6.1
+  - docs-core@15.6.1
 
 ## 15.6.0
 
@@ -1991,7 +1991,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [d0f8a15]
 - Updated dependencies [84918b8]
 - Updated dependencies [f8d1709]
-  - fumadocs-core@15.6.0
+  - docs-core@15.6.0
 
 ## 15.5.5
 
@@ -2000,7 +2000,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - e9b1c9c: Support `rainbowColors` API in `<Banner />` component
 - d5c9b11: Fix Notebook Layout tab mode `navbar` cannot handle nested tabs
 - Updated dependencies [0d3f76b]
-  - fumadocs-core@15.5.5
+  - docs-core@15.5.5
 
 ## 15.5.4
 
@@ -2009,14 +2009,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 4a1d3cf: Reduce sidebar intensity
 - 58b7596: Fix copying line breaks with Twoslash codeblocks
 - Updated dependencies [35c3c0b]
-  - fumadocs-core@15.5.4
+  - docs-core@15.5.4
 
 ## 15.5.3
 
 ### Patch Changes
 
 - Updated dependencies [7d1ac21]
-  - fumadocs-core@15.5.3
+  - docs-core@15.5.3
 
 ## 15.5.2
 
@@ -2027,7 +2027,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 82fc4c8: Avoid direct update to passed props.
 - Updated dependencies [7a45921]
 - Updated dependencies [1b7bc4b]
-  - fumadocs-core@15.5.2
+  - docs-core@15.5.2
 
 ## 15.5.1
 
@@ -2038,7 +2038,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [b4916d2]
 - Updated dependencies [8738b9c]
 - Updated dependencies [a66886b]
-  - fumadocs-core@15.5.1
+  - docs-core@15.5.1
 
 ## 15.5.0
 
@@ -2065,21 +2065,21 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 50f8f7f: Update Home Layout navbar design
 - 697d5b4: Support specifying a custom `value` for `Accordion`
-  - fumadocs-core@15.5.0
+  - docs-core@15.5.0
 
 ## 15.4.2
 
 ### Patch Changes
 
 - Updated dependencies [0ab6c7f]
-  - fumadocs-core@15.4.2
+  - docs-core@15.4.2
 
 ## 15.4.1
 
 ### Patch Changes
 
 - e72b7b4: hotfix: production source map being ignored
-  - fumadocs-core@15.4.1
+  - docs-core@15.4.1
 
 ## 15.4.0
 
@@ -2134,7 +2134,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [1b999eb]
 - Updated dependencies [961b67e]
 - Updated dependencies [7d78bc5]
-  - fumadocs-core@15.4.0
+  - docs-core@15.4.0
 
 ## 15.3.4
 
@@ -2142,7 +2142,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - e0c2a92: Improve UI consistency
 - 71fc1a5: Mount all children of tabs by default
-  - fumadocs-core@15.3.4
+  - docs-core@15.3.4
 
 ## 15.3.3
 
@@ -2152,7 +2152,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 39bf088: Support usage with `Tabs` in primitive way
 - e955a98: Hotfix problems with `HideIfEmpty`
 - Updated dependencies [4ae7b4a]
-  - fumadocs-core@15.3.3
+  - docs-core@15.3.3
 
 ## 15.3.2
 
@@ -2164,7 +2164,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - ac0ab12: Improve performance by reducing usage of `@radix-ui/react-scroll-area`
 - c25d678: Support Shiki focus notation transformer by default
 - Updated dependencies [c25d678]
-  - fumadocs-core@15.3.2
+  - docs-core@15.3.2
 
 ## 15.3.1
 
@@ -2172,7 +2172,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 3372792: Support line numbers in codeblock
 - Updated dependencies [3372792]
-  - fumadocs-core@15.3.1
+  - docs-core@15.3.1
 
 ## 15.3.0
 
@@ -2188,7 +2188,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - abce713: Adjust design (Accordion, Tabs, border color of themes)
 - Updated dependencies [c05dc03]
-  - fumadocs-core@15.3.0
+  - docs-core@15.3.0
 
 ## 15.2.15
 
@@ -2197,14 +2197,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 50db874: Remove placeholder space for codeblocks
 - Updated dependencies [50db874]
 - Updated dependencies [79e75c3]
-  - fumadocs-core@15.2.15
+  - docs-core@15.2.15
 
 ## 15.2.14
 
 ### Patch Changes
 
 - Updated dependencies [6ea1718]
-  - fumadocs-core@15.2.14
+  - docs-core@15.2.14
 
 ## 15.2.13
 
@@ -2212,7 +2212,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - b433d93: Recommend using custom button/link instead for edit on GitHub button
 - 1e07ed8: Support disabling codeblock styles with `.not-fumadocs-codeblock`
-  - fumadocs-core@15.2.13
+  - docs-core@15.2.13
 
 ## 15.2.12
 
@@ -2221,7 +2221,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - b68bb51: Fix sidebar legacy behaviours
 - 127e681: Fix Notebook layout ignores `themeSwitch` and `sidebar.collapsible` on nav mode
 - Updated dependencies [acff667]
-  - fumadocs-core@15.2.12
+  - docs-core@15.2.12
 
 ## 15.2.11
 
@@ -2231,7 +2231,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 4e62b41: Bundle `lucide-react` as part of library
 - 07cd690: Support separators without name
 - Updated dependencies [07cd690]
-  - fumadocs-core@15.2.11
+  - docs-core@15.2.11
 
 ## 15.2.10
 
@@ -2239,7 +2239,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 3a5595a: Support deprecated properties in Type Table
 - 8c9fc1f: Fix callout margin
-  - fumadocs-core@15.2.10
+  - docs-core@15.2.10
 
 ## 15.2.9
 
@@ -2248,7 +2248,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - e72af4b: Improve layout
 - ea0f468: Fix relative file href with hash
 - 7f3c30e: Add `shadcn.css` preset
-  - fumadocs-core@15.2.9
+  - docs-core@15.2.9
 
 ## 15.2.8
 
@@ -2256,7 +2256,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 4fad539: fix TOC relative position
 - a673ef4: Make `@source` in `global.css` optional
-  - fumadocs-core@15.2.8
+  - docs-core@15.2.8
 
 ## 15.2.7
 
@@ -2267,7 +2267,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 4d50bcf: fix banner overlapping with collapsible control
 - Updated dependencies [ec85a6c]
 - Updated dependencies [e1a61bf]
-  - fumadocs-core@15.2.7
+  - docs-core@15.2.7
 
 ## 15.2.6
 
@@ -2277,14 +2277,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [d49f9ae]
 - Updated dependencies [b07e98c]
 - Updated dependencies [3a4bd88]
-  - fumadocs-core@15.2.6
+  - docs-core@15.2.6
 
 ## 15.2.5
 
 ### Patch Changes
 
 - Updated dependencies [c66ed79]
-  - fumadocs-core@15.2.5
+  - docs-core@15.2.5
 
 ## 15.2.4
 
@@ -2292,7 +2292,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 1057957: Fix type problems on dynamic codeblock
 - Updated dependencies [1057957]
-  - fumadocs-core@15.2.4
+  - docs-core@15.2.4
 
 ## 15.2.3
 
@@ -2300,7 +2300,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 5e4e9ec: Deprecate I18nProvider in favour of `<RootProvider />` `i18n` prop
 - 293178f: revert framework migration on i18n provider
-  - fumadocs-core@15.2.3
+  - docs-core@15.2.3
 
 ## 15.2.2
 
@@ -2308,14 +2308,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 0829544: Remove unused registry files from dist
 - Updated dependencies [0829544]
-  - fumadocs-core@15.2.2
+  - docs-core@15.2.2
 
 ## 15.2.1
 
 ### Patch Changes
 
 - 22aeafb: Improve Tree context performance
-  - fumadocs-core@15.2.1
+  - docs-core@15.2.1
 
 ## 15.2.0
 
@@ -2324,14 +2324,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - c5af09f: UI: Use `text.previousPage` for previous page navigation
 - Updated dependencies [2fd325c]
 - Updated dependencies [a7cf4fa]
-  - fumadocs-core@15.2.0
+  - docs-core@15.2.0
 
 ## 15.1.3
 
 ### Patch Changes
 
 - Updated dependencies [b734f92]
-  - fumadocs-core@15.1.3
+  - docs-core@15.1.3
 
 ## 15.1.2
 
@@ -2339,7 +2339,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 44d5acf: Improve sidebar UI
 - Updated dependencies [3f580c4]
-  - fumadocs-core@15.1.2
+  - docs-core@15.1.2
 
 ## 15.1.1
 
@@ -2349,7 +2349,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [f3cde4f]
 - Updated dependencies [7c8a690]
 - Updated dependencies [b812457]
-  - fumadocs-core@15.1.1
+  - docs-core@15.1.1
 
 ## 15.1.0
 
@@ -2358,14 +2358,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [f491f6f]
 - Updated dependencies [f491f6f]
 - Updated dependencies [f491f6f]
-  - fumadocs-core@15.1.0
+  - docs-core@15.1.0
 
 ## 15.0.18
 
 ### Patch Changes
 
 - e7e2a2a: Support `createRelativeLink` component factory for using relative file paths in `href`
-  - fumadocs-core@15.0.18
+  - docs-core@15.0.18
 
 ## 15.0.17
 
@@ -2373,13 +2373,13 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - b790699: Support `themeSwitch` option in layouts to customize theme switch
 - Updated dependencies [72f79cf]
-  - fumadocs-core@15.0.17
+  - docs-core@15.0.17
 
 ## 15.0.16
 
 ### Patch Changes
 
-- fumadocs-core@15.0.16
+- docs-core@15.0.16
 
 ## 15.0.15
 
@@ -2388,7 +2388,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 0e5e14d: Use container media queries on Cards
 - Updated dependencies [9f6d39a]
 - Updated dependencies [2035cb1]
-  - fumadocs-core@15.0.15
+  - docs-core@15.0.15
 
 ## 15.0.14
 
@@ -2398,7 +2398,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [37dc0a6]
 - Updated dependencies [796cc5e]
 - Updated dependencies [2cc0be5]
-  - fumadocs-core@15.0.14
+  - docs-core@15.0.14
 
 ## 15.0.13
 
@@ -2407,17 +2407,17 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 7608f4e: Support showing optional properties on TypeTable
 - 89ff3ae: Support GithubInfo component
 - 16c8944: Fix Tailwind CSS utilities
-  - fumadocs-core@15.0.13
+  - docs-core@15.0.13
 
 ## 15.0.12
 
 ### Patch Changes
 
-- 3534a10: Move `fumadocs-core` highlighting utils to `fumadocs-core/highlight` and `fumadocs-core/highlight/client`
+- 3534a10: Move `docs-core` highlighting utils to `fumadocs-core/highlight` and `fumadocs-core/highlight/client`
 - ecacb53: Improve performance
 - Updated dependencies [3534a10]
 - Updated dependencies [93952db]
-  - fumadocs-core@15.0.12
+  - docs-core@15.0.12
 
 ## 15.0.11
 
@@ -2425,7 +2425,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 886da49: Fix sidebar layout shifts with `defaultOpen` option
 - 04e6c6e: Fix Notebook layout paddings
-  - fumadocs-core@15.0.11
+  - docs-core@15.0.11
 
 ## 15.0.10
 
@@ -2433,21 +2433,21 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - e8a3ab7: Add collapse button back to sidebar on Notebook layout
 - Updated dependencies [d95c21f]
-  - fumadocs-core@15.0.10
+  - docs-core@15.0.10
 
 ## 15.0.9
 
 ### Patch Changes
 
 - fa5b908: Fix React 18 compatibility
-  - fumadocs-core@15.0.9
+  - docs-core@15.0.9
 
 ## 15.0.8
 
 ### Patch Changes
 
 - 8f5993b: Support custom nav mode and tabs mode on Notebook layout
-  - fumadocs-core@15.0.8
+  - docs-core@15.0.8
 
 ## 15.0.7
 
@@ -2456,7 +2456,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 5deaf40: Support icons in separators of `meta.json`
 - f782c2c: Improve sidebar design
 - Updated dependencies [5deaf40]
-  - fumadocs-core@15.0.7
+  - docs-core@15.0.7
 
 ## 15.0.6
 
@@ -2464,14 +2464,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - Updated dependencies [08236e1]
 - Updated dependencies [a06af26]
-  - fumadocs-core@15.0.6
+  - docs-core@15.0.6
 
 ## 15.0.5
 
 ### Patch Changes
 
 - 14b2f95: Improve accessibility
-  - fumadocs-core@15.0.5
+  - docs-core@15.0.5
 
 ## 15.0.4
 
@@ -2479,28 +2479,28 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - c892bd9: Improve `DocsCategory` cards
 - c892bd9: Always show copy button on codeblocks on touch devices
-  - fumadocs-core@15.0.4
+  - docs-core@15.0.4
 
 ## 15.0.3
 
 ### Patch Changes
 
 - 47171db: UI: fix ocean theme
-  - fumadocs-core@15.0.3
+  - docs-core@15.0.3
 
 ## 15.0.2
 
 ### Patch Changes
 
 - a8e9e1f: Bump deps
-  - fumadocs-core@15.0.2
+  - docs-core@15.0.2
 
 ## 15.0.1
 
 ### Patch Changes
 
 - 421166a: Fix border styles
-  - fumadocs-core@15.0.1
+  - docs-core@15.0.1
 
 ## 15.0.0
 
@@ -2540,7 +2540,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [5b8cca8]
 - Updated dependencies [a763058]
 - Updated dependencies [581f4a5]
-  - fumadocs-core@15.0.0
+  - docs-core@15.0.0
 
 ## 14.7.7
 
@@ -2549,14 +2549,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 4f2538a: Support `children` prop in custom `Folder` component
 - 191012a: `DocsCategory` search based on file path when item isn't present in the tree
 - fb6b168: No longer rely on search context on search dialog
-  - fumadocs-core@14.7.7
+  - docs-core@14.7.7
 
 ## 14.7.6
 
 ### Patch Changes
 
 - Updated dependencies [b9601fb]
-  - fumadocs-core@14.7.6
+  - docs-core@14.7.6
 
 ## 14.7.5
 
@@ -2566,7 +2566,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 900eb6c: Prevent shrink on sidebar icons by default
 - a959374: Support `fd-*` prefixes to Tailwind CSS utils
 - Updated dependencies [777188b]
-  - fumadocs-core@14.7.5
+  - docs-core@14.7.5
 
 ## 14.7.4
 
@@ -2576,7 +2576,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 036f8e1: Disable hover to open navbar menu by default, can be enabled via `nav.enableHoverToOpen`
 - Updated dependencies [bb73a72]
 - Updated dependencies [69bd4fe]
-  - fumadocs-core@14.7.4
+  - docs-core@14.7.4
 
 ## 14.7.3
 
@@ -2585,14 +2585,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 041f230: Support trailing slash
 - ca1cf19: Support custom `<Banner />` height
 - Updated dependencies [041f230]
-  - fumadocs-core@14.7.3
+  - docs-core@14.7.3
 
 ## 14.7.2
 
 ### Patch Changes
 
 - Updated dependencies [14b280c]
-  - fumadocs-core@14.7.2
+  - docs-core@14.7.2
 
 ## 14.7.1
 
@@ -2600,7 +2600,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 18b00c1: Fix `hideSearch` option
 - Updated dependencies [72dc093]
-  - fumadocs-core@14.7.1
+  - docs-core@14.7.1
 
 ## 14.7.0
 
@@ -2608,7 +2608,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - a557bb4: revert `contain`
 - Updated dependencies [97ed36c]
-  - fumadocs-core@14.7.0
+  - docs-core@14.7.0
 
 ## 14.6.8
 
@@ -2616,21 +2616,21 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - e95be52: Fix i18n toggle
 - f3298ea: Add css prefix by default
-  - fumadocs-core@14.6.8
+  - docs-core@14.6.8
 
 ## 14.6.7
 
 ### Patch Changes
 
 - Updated dependencies [5474343]
-  - fumadocs-core@14.6.7
+  - docs-core@14.6.7
 
 ## 14.6.6
 
 ### Patch Changes
 
 - 9c930ea: fix runtime error
-  - fumadocs-core@14.6.6
+  - docs-core@14.6.6
 
 ## 14.6.5
 
@@ -2638,7 +2638,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 969da26: Improve i18n api
 - Updated dependencies [969da26]
-  - fumadocs-core@14.6.5
+  - docs-core@14.6.5
 
 ## 14.6.4
 
@@ -2647,14 +2647,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 67124b1: Improve theme toggle on Notebook layout
 - 1810868: Enable `content-visibility` CSS features
 - Updated dependencies [b71064a]
-  - fumadocs-core@14.6.4
+  - docs-core@14.6.4
 
 ## 14.6.3
 
 ### Patch Changes
 
 - abc3677: Allow `className` to be used with `SidebarItem`
-  - fumadocs-core@14.6.3
+  - docs-core@14.6.3
 
 ## 14.6.2
 
@@ -2664,14 +2664,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - ece734f: Support custom children of trigger on `InlineTOC` component
 - 1a2597a: Expose `--fd-tocnav-height` CSS variable
 - Updated dependencies [2357d40]
-  - fumadocs-core@14.6.2
+  - docs-core@14.6.2
 
 ## 14.6.1
 
 ### Patch Changes
 
 - 9532855: Hide toc popover when no items
-  - fumadocs-core@14.6.1
+  - docs-core@14.6.1
 
 ## 14.6.0
 
@@ -2688,7 +2688,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [bebb16b]
 - Updated dependencies [4766292]
 - Updated dependencies [050b326]
-  - fumadocs-core@14.6.0
+  - docs-core@14.6.0
 
 ## 14.5.6
 
@@ -2696,7 +2696,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - b7745f4: Fix references problem of sidebar tabs
 - Updated dependencies [9a18c14]
-  - fumadocs-core@14.5.6
+  - docs-core@14.5.6
 
 ## 14.5.5
 
@@ -2704,14 +2704,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 06f66d8: improve notebook layout for transparent sidebar
 - 2d0501f: Fi sidebar icon trigger
-  - fumadocs-core@14.5.5
+  - docs-core@14.5.5
 
 ## 14.5.4
 
 ### Patch Changes
 
 - 8e2cb31: fix trivial bugs
-  - fumadocs-core@14.5.4
+  - docs-core@14.5.4
 
 ## 14.5.3
 
@@ -2722,21 +2722,21 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 4c82a3d: Hide toc when it has no items and custom banner & footer
 - f8e5157: Fix custom `theme` with Typography plugin
 - ad00dd3: Support folder groups on sidebar tabs
-  - fumadocs-core@14.5.3
+  - docs-core@14.5.3
 
 ## 14.5.2
 
 ### Patch Changes
 
 - 072e349: fix initial sidebar level to 0
-  - fumadocs-core@14.5.2
+  - docs-core@14.5.2
 
 ## 14.5.1
 
 ### Patch Changes
 
 - 6fd480f: Fix old browser compatibility
-  - fumadocs-core@14.5.1
+  - docs-core@14.5.1
 
 ## 14.5.0
 
@@ -2749,14 +2749,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 ### Patch Changes
 
-- fumadocs-core@14.5.0
+- docs-core@14.5.0
 
 ## 14.4.2
 
 ### Patch Changes
 
 - 0f1603a: Fix bugs
-  - fumadocs-core@14.4.2
+  - docs-core@14.4.2
 
 ## 14.4.1
 
@@ -2764,7 +2764,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 07474cb: fix codeblock paddings
 - 48a2c15: Control page styles from layouts
-  - fumadocs-core@14.4.1
+  - docs-core@14.4.1
 
 ## 14.4.0
 
@@ -2778,14 +2778,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 5145123: Fix sidebar footer issues
 - 64defe0: Support `fumadocs-ui/layouts/notebook` layout
-  - fumadocs-core@14.4.0
+  - docs-core@14.4.0
 
 ## 14.3.1
 
 ### Patch Changes
 
 - e7443d7: Fix development errors
-  - fumadocs-core@14.3.1
+  - docs-core@14.3.1
 
 ## 14.3.0
 
@@ -2796,7 +2796,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 ### Patch Changes
 
 - 80655b3: Improve padding of sidebar tabs and expose it to sidebar
-  - fumadocs-core@14.3.0
+  - docs-core@14.3.0
 
 ## 14.2.1
 
@@ -2804,7 +2804,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 2949da3: Show 'ctrl' for windows in search toggle
 - Updated dependencies [ca94bfd]
-  - fumadocs-core@14.2.1
+  - docs-core@14.2.1
 
 ## 14.2.0
 
@@ -2816,14 +2816,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 ### Patch Changes
 
 - Updated dependencies [e248a0f]
-  - fumadocs-core@14.2.0
+  - docs-core@14.2.0
 
 ## 14.1.1
 
 ### Patch Changes
 
 - Updated dependencies [1573d63]
-  - fumadocs-core@14.1.1
+  - docs-core@14.1.1
 
 ## 14.1.0
 
@@ -2834,21 +2834,21 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [4a643ff]
 - Updated dependencies [b262d99]
 - Updated dependencies [90725c1]
-  - fumadocs-core@14.1.0
+  - docs-core@14.1.0
 
 ## 14.0.2
 
 ### Patch Changes
 
 - bfc2bf2: Fix navbar issues
-  - fumadocs-core@14.0.2
+  - docs-core@14.0.2
 
 ## 14.0.1
 
 ### Patch Changes
 
 - 1a7d78a: Pass props to replaced layout components via Radix UI `<Slot />`
-  - fumadocs-core@14.0.1
+  - docs-core@14.0.1
 
 ## 14.0.0
 
@@ -2958,7 +2958,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [15781f0]
 - Updated dependencies [be820c4]
 - Updated dependencies [d9e908e]
-  - fumadocs-core@14.0.0
+  - docs-core@14.0.0
 
 ## 13.4.10
 
@@ -2966,7 +2966,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 4cb74d5: Expose more props to Image Zoom
 - Updated dependencies [6231ad3]
-  - fumadocs-core@13.4.10
+  - docs-core@13.4.10
 
 ## 13.4.9
 
@@ -2974,7 +2974,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - bcf51a6: Improve banner rainbow variant
 - Updated dependencies [083f04a]
-  - fumadocs-core@13.4.9
+  - docs-core@13.4.9
 
 ## 13.4.8
 
@@ -2983,7 +2983,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 5581733: Add center to root toggle
 - 1a327cc: Fix props types of Root Toggle
 - Updated dependencies [78e59e7]
-  - fumadocs-core@13.4.8
+  - docs-core@13.4.8
 
 ## 13.4.7
 
@@ -2992,7 +2992,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 6e1923e: Fix ocean present background repeat
 - 6e1923e: Introduce `rainbow` variant on Banner component
 - Updated dependencies [6e1923e]
-  - fumadocs-core@13.4.7
+  - docs-core@13.4.7
 
 ## 13.4.6
 
@@ -3003,27 +3003,27 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 6bcd263: Fix Banner component z-index
 - Updated dependencies [afb697e]
 - Updated dependencies [daa66d2]
-  - fumadocs-core@13.4.6
+  - docs-core@13.4.6
 
 ## 13.4.5
 
 ### Patch Changes
 
 - d46a3f1: Improve search dialog
-  - fumadocs-core@13.4.5
+  - docs-core@13.4.5
 
 ## 13.4.4
 
 ### Patch Changes
 
 - Updated dependencies [729928e]
-  - fumadocs-core@13.4.4
+  - docs-core@13.4.4
 
 ## 13.4.3
 
 ### Patch Changes
 
-- fumadocs-core@13.4.3
+- docs-core@13.4.3
 
 ## 13.4.2
 
@@ -3035,14 +3035,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [7dabbc1]
 - Updated dependencies [0c251e5]
 - Updated dependencies [3b56170]
-  - fumadocs-core@13.4.2
+  - docs-core@13.4.2
 
 ## 13.4.1
 
 ### Patch Changes
 
 - Updated dependencies [95dbba1]
-  - fumadocs-core@13.4.1
+  - docs-core@13.4.1
 
 ## 13.4.0
 
@@ -3052,14 +3052,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 ### Patch Changes
 
-- fumadocs-core@13.4.0
+- docs-core@13.4.0
 
 ## 13.3.3
 
 ### Patch Changes
 
 - Updated dependencies [f8cc167]
-  - fumadocs-core@13.3.3
+  - docs-core@13.3.3
 
 ## 13.3.2
 
@@ -3067,14 +3067,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 17746a6: Support built-in edit on github button
 - Updated dependencies [0e0ef8c]
-  - fumadocs-core@13.3.2
+  - docs-core@13.3.2
 
 ## 13.3.1
 
 ### Patch Changes
 
 - 7258c4b: Fix thumb not rendered on initial render
-  - fumadocs-core@13.3.1
+  - docs-core@13.3.1
 
 ## 13.3.0
 
@@ -3094,7 +3094,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [fd46eb6]
 - Updated dependencies [9aae448]
 - Updated dependencies [c542561]
-  - fumadocs-core@13.3.0
+  - docs-core@13.3.0
 
 ## 13.2.2
 
@@ -3102,14 +3102,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - Updated dependencies [36b771b]
 - Updated dependencies [61b91fa]
-  - fumadocs-core@13.2.2
+  - docs-core@13.2.2
 
 ## 13.2.1
 
 ### Patch Changes
 
 - Updated dependencies [17fa173]
-  - fumadocs-core@13.2.1
+  - docs-core@13.2.1
 
 ## 13.2.0
 
@@ -3123,7 +3123,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 96c9dda: Change Heading scroll margins
 - 96c9dda: Hide TOC Popover on full mode
 - Updated dependencies [96c9dda]
-  - fumadocs-core@13.2.0
+  - docs-core@13.2.0
 
 ## 13.1.0
 
@@ -3138,7 +3138,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - c8910c4: Fix empty space on search dialog
 - 6c42960: Improve TOC design
 - Updated dependencies [f280191]
-  - fumadocs-core@13.1.0
+  - docs-core@13.1.0
 
 ## 13.0.7
 
@@ -3146,48 +3146,48 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - e7c52f2: Fix code styles in headings
 - Updated dependencies [37bbfff]
-  - fumadocs-core@13.0.7
+  - docs-core@13.0.7
 
 ## 13.0.6
 
 ### Patch Changes
 
 - 1622e36: Fix bug breaking Tailwind CSS IntelliSense VSCode Extension
-  - fumadocs-core@13.0.6
+  - docs-core@13.0.6
 
 ## 13.0.5
 
 ### Patch Changes
 
 - Updated dependencies [2cf65f6]
-  - fumadocs-core@13.0.5
+  - docs-core@13.0.5
 
 ## 13.0.4
 
 ### Patch Changes
 
 - Updated dependencies [5355391]
-  - fumadocs-core@13.0.4
+  - docs-core@13.0.4
 
 ## 13.0.3
 
 ### Patch Changes
 
 - Updated dependencies [978342f]
-  - fumadocs-core@13.0.3
+  - docs-core@13.0.3
 
 ## 13.0.2
 
 ### Patch Changes
 
 - Updated dependencies [4819820]
-  - fumadocs-core@13.0.2
+  - docs-core@13.0.2
 
 ## 13.0.1
 
 ### Patch Changes
 
-- fumadocs-core@13.0.1
+- docs-core@13.0.1
 
 ## 13.0.0
 
@@ -3382,21 +3382,21 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [09c3103]
 - Updated dependencies [c714eaa]
 - Updated dependencies [b02eebf]
-  - fumadocs-core@13.0.0
+  - docs-core@13.0.0
 
 ## 12.5.6
 
 ### Patch Changes
 
 - a332bee: Support `undefined` state of `defaultOpen` in folder nodes
-  - fumadocs-core@12.5.6
+  - docs-core@12.5.6
 
 ## 12.5.5
 
 ### Patch Changes
 
 - 3519e6c: Fix TOC overflow problems
-  - fumadocs-core@12.5.5
+  - docs-core@12.5.5
 
 ## 12.5.4
 
@@ -3405,14 +3405,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - fccdfdb: Improve TOC Popover design
 - Updated dependencies [fccdfdb]
 - Updated dependencies [2ffd5ea]
-  - fumadocs-core@12.5.4
+  - docs-core@12.5.4
 
 ## 12.5.3
 
 ### Patch Changes
 
 - 5d963f4: Support to disable prefetching links on sidebar
-  - fumadocs-core@12.5.3
+  - docs-core@12.5.3
 
 ## 12.5.2
 
@@ -3420,7 +3420,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - a5c34f0: Support specifying the url of root node when breadcrumbs have `includeRoot` enabled
 - Updated dependencies [a5c34f0]
-  - fumadocs-core@12.5.2
+  - docs-core@12.5.2
 
 ## 12.5.1
 
@@ -3428,7 +3428,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - c5d20d0: Fix wrong padding
 - 3d8f6cf: Add data attributes to certain components to improve CSS targeting
-  - fumadocs-core@12.5.1
+  - docs-core@12.5.1
 
 ## 12.5.0
 
@@ -3442,7 +3442,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - d1c7405: Optimize performance
 - Updated dependencies [b9fa99d]
 - Updated dependencies [525925b]
-  - fumadocs-core@12.5.0
+  - docs-core@12.5.0
 
 ## 12.4.2
 
@@ -3450,13 +3450,13 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 503e8e9: Improve Object Collapsible
 - Updated dependencies [503e8e9]
-  - fumadocs-core@12.4.2
+  - docs-core@12.4.2
 
 ## 12.4.1
 
 ### Patch Changes
 
-- fumadocs-core@12.4.1
+- docs-core@12.4.1
 
 ## 12.4.0
 
@@ -3470,20 +3470,20 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 ### Patch Changes
 
 - 33ffa99: Improve design details
-  - fumadocs-core@12.4.0
+  - docs-core@12.4.0
 
 ## 12.3.6
 
 ### Patch Changes
 
 - 4cc5782: Adding secondary custom links
-  - fumadocs-core@12.3.6
+  - docs-core@12.3.6
 
 ## 12.3.5
 
 ### Patch Changes
 
-- fumadocs-core@12.3.5
+- docs-core@12.3.5
 
 ## 12.3.4
 
@@ -3491,7 +3491,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - fbfd050: Improve the default theme
 - eefa75d: Reduce the navbar height
-  - fumadocs-core@12.3.4
+  - docs-core@12.3.4
 
 ## 12.3.3
 
@@ -3499,21 +3499,21 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 90d51cb: Fix problem with I18n middleware & language toggle
 - Updated dependencies [90d51cb]
-  - fumadocs-core@12.3.3
+  - docs-core@12.3.3
 
 ## 12.3.2
 
 ### Patch Changes
 
 - Updated dependencies [ca7d0f4]
-  - fumadocs-core@12.3.2
+  - docs-core@12.3.2
 
 ## 12.3.1
 
 ### Patch Changes
 
 - Updated dependencies [cf852f6]
-  - fumadocs-core@12.3.1
+  - docs-core@12.3.1
 
 ## 12.3.0
 
@@ -3521,21 +3521,21 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - Updated dependencies [ce3c8ad]
 - Updated dependencies [ce3c8ad]
-  - fumadocs-core@12.3.0
+  - docs-core@12.3.0
 
 ## 12.2.5
 
 ### Patch Changes
 
 - 7c23f7e: No longer set a default size for SVG elements in title
-  - fumadocs-core@12.2.5
+  - docs-core@12.2.5
 
 ## 12.2.4
 
 ### Patch Changes
 
 - ffb9026: Fix `cmdk` upstream dependency problems
-  - fumadocs-core@12.2.4
+  - docs-core@12.2.4
 
 ## 12.2.3
 
@@ -3544,14 +3544,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - b4824fa: Updated `<APIInfo />` component, so method name appears vertically centered.
 - e120e0f: Improve `<Banner/>` component
 - 3970b55: Support custom type link items
-  - fumadocs-core@12.2.3
+  - docs-core@12.2.3
 
 ## 12.2.2
 
 ### Patch Changes
 
 - 72c7991: Improve sidebar
-  - fumadocs-core@12.2.2
+  - docs-core@12.2.2
 
 ## 12.2.1
 
@@ -3559,7 +3559,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - c428a60: Revert the height of docs navbar to 64px
 - 018dbd9: Support `Banner` component
-  - fumadocs-core@12.2.1
+  - docs-core@12.2.1
 
 ## 12.2.0
 
@@ -3574,7 +3574,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - bcc9f91: Added a new colors for API info badge, so POST, PATCH requests are different from PUT.
 - 2f2d9cf: Improve OpenAPI styles
 - Updated dependencies [b70ff06]
-  - fumadocs-core@12.2.0
+  - docs-core@12.2.0
 
 ## 12.1.3
 
@@ -3585,7 +3585,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - d06c92a: Support `transparentMode` on secondary (docs) navbar
 - 3bdc786: Support Fumadocs OpenAPI 3.1.0
 - d06c92a: Fix hot keys order
-  - fumadocs-core@12.1.3
+  - docs-core@12.1.3
 
 ## 12.1.2
 
@@ -3593,7 +3593,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 284a571: Support Fumadocs OpenAPI v3
 - Updated dependencies [b4856d1]
-  - fumadocs-core@12.1.2
+  - docs-core@12.1.2
 
 ## 12.1.1
 
@@ -3601,7 +3601,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 1c3a127: Redesign Tabs component
 - Updated dependencies [a39dbcb]
-  - fumadocs-core@12.1.1
+  - docs-core@12.1.1
 
 ## 12.1.0
 
@@ -3631,14 +3631,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 5f86faa: Improve multi-line code blocks
 - Updated dependencies [0a377a9]
 - Updated dependencies [0a377a9]
-  - fumadocs-core@12.1.0
+  - docs-core@12.1.0
 
 ## 12.0.7
 
 ### Patch Changes
 
 - 51441d3: Fix `RollButton` component problems on Safari
-  - fumadocs-core@12.0.7
+  - docs-core@12.0.7
 
 ## 12.0.6
 
@@ -3647,14 +3647,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 056bad5: Improve default values
 - Updated dependencies [7a29b79]
 - Updated dependencies [b0c1242]
-  - fumadocs-core@12.0.6
+  - docs-core@12.0.6
 
 ## 12.0.5
 
 ### Patch Changes
 
 - 4455d58: Fix `bannerProps` being ignored
-  - fumadocs-core@12.0.5
+  - docs-core@12.0.5
 
 ## 12.0.4
 
@@ -3665,7 +3665,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 51ca944: Support including separators in breadcrumbs
 - Updated dependencies [72dbaf1]
 - Updated dependencies [51ca944]
-  - fumadocs-core@12.0.4
+  - docs-core@12.0.4
 
 ## 12.0.3
 
@@ -3673,14 +3673,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 18928af: Improve mobile experience on Safari
 - Updated dependencies [053609d]
-  - fumadocs-core@12.0.3
+  - docs-core@12.0.3
 
 ## 12.0.2
 
 ### Patch Changes
 
 - Show TOC on mobile devices
-  - fumadocs-core@12.0.2
+  - docs-core@12.0.2
 
 ## 12.0.1
 
@@ -3688,7 +3688,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 21fe244: Redesign roll button
 - 547a61a: Use Menu for link items
-  - fumadocs-core@12.0.1
+  - docs-core@12.0.1
 
 ## 12.0.0
 
@@ -3733,7 +3733,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [d88dfa6]
 - Updated dependencies [ba20694]
 - Updated dependencies [57eb762]
-  - fumadocs-core@12.0.0
+  - docs-core@12.0.0
 
 ## 11.3.2
 
@@ -3741,14 +3741,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 1b8e12b: Use `display: grid` for codeblocks
 - Updated dependencies [1b8e12b]
-  - fumadocs-core@11.3.2
+  - docs-core@11.3.2
 
 ## 11.3.1
 
 ### Patch Changes
 
 - 10ab3e9: Fix sidebar opened by default
-  - fumadocs-core@11.3.1
+  - docs-core@11.3.1
 
 ## 11.3.0
 
@@ -3761,7 +3761,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 2a1211e: Support customising search dialog hotkeys
 - 9de31e6: Support `withArticle` for MDX Pages
 - Updated dependencies [917d87f]
-  - fumadocs-core@11.3.0
+  - docs-core@11.3.0
 
 ## 11.2.2
 
@@ -3769,14 +3769,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - dd0feb2: Support customising sidebar background with opacity
 - 72096c3: Support customising theme options from root provider
-  - fumadocs-core@11.2.2
+  - docs-core@11.2.2
 
 ## 11.2.1
 
 ### Patch Changes
 
 - 8074920: Fix sidebar background width on dynamic sidebar
-  - fumadocs-core@11.2.1
+  - docs-core@11.2.1
 
 ## 11.2.0
 
@@ -3786,7 +3786,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 ### Patch Changes
 
-- fumadocs-core@11.2.0
+- docs-core@11.2.0
 
 ## 11.1.3
 
@@ -3797,7 +3797,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [88008b1]
 - Updated dependencies [944541a]
 - Updated dependencies [07a9312]
-  - fumadocs-core@11.1.3
+  - docs-core@11.1.3
 
 ## 11.1.2
 
@@ -3805,7 +3805,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 58adab1: Improve theme & styles
 - ae88793: Improve page footer design
-  - fumadocs-core@11.1.2
+  - docs-core@11.1.2
 
 ## 11.1.1
 
@@ -3817,7 +3817,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [8ef2b68]
 - Updated dependencies [26f464d]
 - Updated dependencies [26f464d]
-  - fumadocs-core@11.1.1
+  - docs-core@11.1.1
 
 ## 11.1.0
 
@@ -3827,21 +3827,21 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 ### Patch Changes
 
-- fumadocs-core@11.1.0
+- docs-core@11.1.0
 
 ## 11.0.8
 
 ### Patch Changes
 
 - Updated dependencies [98258b5]
-  - fumadocs-core@11.0.8
+  - docs-core@11.0.8
 
 ## 11.0.7
 
 ### Patch Changes
 
 - Updated dependencies [f7c2c5c]
-  - fumadocs-core@11.0.7
+  - docs-core@11.0.7
 
 ## 11.0.6
 
@@ -3850,36 +3850,36 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 8e0ef4b: Support disable search functionality including shortcuts
 - Updated dependencies [5653d5d]
 - Updated dependencies [5653d5d]
-  - fumadocs-core@11.0.6
+  - docs-core@11.0.6
 
 ## 11.0.5
 
 ### Patch Changes
 
 - c8ea344: Support disabling search bar
-  - fumadocs-core@11.0.5
+  - docs-core@11.0.5
 
 ## 11.0.4
 
 ### Patch Changes
 
-- 7b61b2f: Migrate `fumadocs-ui` to fully ESM, adding support for ESM `tailwind.config` file
+- 7b61b2f: Migrate `docs-ui` to fully ESM, adding support for ESM `tailwind.config` file
 - Updated dependencies [7b61b2f]
-  - fumadocs-core@11.0.4
+  - docs-core@11.0.4
 
 ## 11.0.3
 
 ### Patch Changes
 
 - c11e6ce: New color preset: `catppuccin`
-  - fumadocs-core@11.0.3
+  - docs-core@11.0.3
 
 ## 11.0.2
 
 ### Patch Changes
 
 - 6470d6d: Fix collapse button on smaller viewports
-  - fumadocs-core@11.0.2
+  - docs-core@11.0.2
 
 ## 11.0.1
 
@@ -3888,7 +3888,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 1136e02: Support modifying css with color presets
 - 1136e02: New color preset `neutral`
 - f6b4797: Improve Sidebar footer
-  - fumadocs-core@11.0.1
+  - docs-core@11.0.1
 
 ## 11.0.0
 
@@ -3932,7 +3932,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [92cb12f]
 - Updated dependencies [f75287d]
 - Updated dependencies [2d8df75]
-  - fumadocs-core@11.0.0
+  - docs-core@11.0.0
 
 ## 10.1.3
 
@@ -3941,7 +3941,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 6ace206: Support opening Twoslash popup on mobile
 - d0288d1: New theme dusk
 - Updated dependencies [bbad52f]
-  - fumadocs-core@10.1.3
+  - docs-core@10.1.3
 
 ## 10.1.2
 
@@ -3949,7 +3949,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 0facc07: Replace navbar links with secondary links
 - fd38022: Improve sidebar collapse
-  - fumadocs-core@10.1.2
+  - docs-core@10.1.2
 
 ## 10.1.1
 
@@ -3959,7 +3959,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [779c599]
 - Updated dependencies [0c01300]
 - Updated dependencies [779c599]
-  - fumadocs-core@10.1.1
+  - docs-core@10.1.1
 
 ## 10.1.0
 
@@ -3969,20 +3969,20 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 ### Patch Changes
 
-- fumadocs-core@10.1.0
+- docs-core@10.1.0
 
 ## 10.0.5
 
 ### Patch Changes
 
 - Updated dependencies [e47c62f]
-  - fumadocs-core@10.0.5
+  - docs-core@10.0.5
 
 ## 10.0.4
 
 ### Patch Changes
 
-- fumadocs-core@10.0.4
+- docs-core@10.0.4
 
 ## 10.0.3
 
@@ -3990,7 +3990,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - b27091f: Support passing search dialog `options` from root provider
 - Updated dependencies [6f321e5]
-  - fumadocs-core@10.0.3
+  - docs-core@10.0.3
 
 ## 10.0.2
 
@@ -3998,7 +3998,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 10e099a: Add scrollbar to TOC
 - Updated dependencies [10e099a]
-  - fumadocs-core@10.0.2
+  - docs-core@10.0.2
 
 ## 10.0.1
 
@@ -4008,7 +4008,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [c9b7763]
 - Updated dependencies [0e78dc8]
 - Updated dependencies [d8483a8]
-  - fumadocs-core@10.0.1
+  - docs-core@10.0.1
 
 ## 10.0.0
 
@@ -4030,7 +4030,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - de7ed150: Hide external items from navigation footer
 - Updated dependencies [b5d16938]
 - Updated dependencies [321d1e1f]
-  - fumadocs-core@10.0.0
+  - docs-core@10.0.0
 
 ## 9.1.0
 
@@ -4044,7 +4044,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [909b0e35]
 - Updated dependencies [691f12aa]
 - Updated dependencies [1c388ca5]
-  - fumadocs-core@9.1.0
+  - docs-core@9.1.0
 
 ## 9.0.0
 
@@ -4078,7 +4078,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 ### Patch Changes
 
-- fumadocs-core@9.0.0
+- docs-core@9.0.0
 
 ## 8.3.0
 
@@ -4093,7 +4093,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - 5e314eee: Deprecate `input` color and `medium` font size from Tailwind CSS preset
 - 52d578d0: Set `darkMode` to `class` by default
 - 84667d2f: Improve Accordions
-  - fumadocs-core@8.3.0
+  - docs-core@8.3.0
 
 ## 8.2.0
 
@@ -4105,14 +4105,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 09bdf63: Separate stylesheet with Image Zoom component
 - Updated dependencies [5c24659]
-  - fumadocs-core@8.2.0
+  - docs-core@8.2.0
 
 ## 8.1.1
 
 ### Patch Changes
 
 - 153ceaf: Fix typo
-  - fumadocs-core@8.1.1
+  - docs-core@8.1.1
 
 ## 8.1.0
 
@@ -4127,7 +4127,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [6c5a39a]
 - Updated dependencies [eb028b4]
 - Updated dependencies [054ec60]
-  - fumadocs-core@8.1.0
+  - docs-core@8.1.0
 
 ## 8.0.0
 
@@ -4211,11 +4211,11 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 - 2b11c20: **Rename to Fumadocs**
 
-  `next-docs-zeta` -> `fumadocs-core`
+  `next-docs-zeta` -> `docs-core`
 
-  `next-docs-ui` -> `fumadocs-ui`
+  `next-docs-ui` -> `docs-ui`
 
-  `next-docs-mdx` -> `fumadocs-mdx`
+  `next-docs-mdx` -> `docs-mdx`
 
   `@fuma-docs/openapi` -> `fumadocs-openapi`
 
@@ -4243,7 +4243,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 - Updated dependencies [cdff313]
 - Updated dependencies [1a346a1]
 - Updated dependencies [2b11c20]
-  - fumadocs-core@8.0.0
+  - docs-core@8.0.0
 
 ## 7.1.2
 

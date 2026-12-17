@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Filipino',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Magtanong sa AI',
   'Back to Home(404 not found page)': 'Bumalik sa Pangunahing Pahina',
   'Choose a language(language switcher)': 'Pumili ng wika',
@@ -263,7 +263,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Makakatanggap kayo ng code na ilalagay sa pahina ng pag-verify.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API Key',
   'Address Parameters(operation page)': 'Mga Parameter ng Address',
   'Asymmetric encryption(security scheme)': 'Asimetrikong pag-encrypt',
@@ -348,7 +348,7 @@ const translations = {
     'Ipinapadala sa inyo ng {app} ang mga mensaheng ito',
   '{length} bytes(playground)': '{length} byte',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} pa',
   'Argument of(type page)': 'Argumento ng',
   'Arguments(graphql schema ui)': 'Mga argumento',
@@ -410,7 +410,7 @@ const translations = {
   'Variables(operation page)': 'Mga Variable',
   'Waiting for events.(graphql playground)': 'Naghihintay ng mga kaganapan.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 aytem',
   'Add Item(story arguments form)': 'Magdagdag ng Aytem',
   'Back(story controls)': 'Bumalik',
@@ -433,7 +433,7 @@ const translations = {
   'Variant(story controls)': 'Baryante',
   '{count} items(story arguments form)': '{count} item',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 resulta',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Mula sa dokumentasyon ang mga sagot. Maaaring magkamali ang AI.',

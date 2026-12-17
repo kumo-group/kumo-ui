@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: '繁體中文',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': '詢問 AI',
   'Back to Home(404 not found page)': '返回首頁',
   'Choose a language(language switcher)': '選擇語言',
@@ -252,7 +252,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     '你將取得一個代碼，需在驗證頁面輸入。',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API 金鑰',
   'Address Parameters(operation page)': '位址參數',
   'Asymmetric encryption(security scheme)': '非對稱加密',
@@ -332,7 +332,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} 向你傳送這些訊息',
   '{length} bytes(playground)': '{length} 位元組',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '還有 {count} 項',
   'Argument of(type page)': '用作參數',
   'Arguments(graphql schema ui)': '參數',
@@ -389,7 +389,7 @@ const translations = {
   'Variables(operation page)': '變數',
   'Waiting for events.(graphql playground)': '正在等待事件。',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 項',
   'Add Item(story arguments form)': '新增項目',
   'Back(story controls)': '返回',
@@ -411,7 +411,7 @@ const translations = {
   'Variant(story controls)': '變體',
   '{count} items(story arguments form)': '{count} 項',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 個結果',
   'Answers come from the docs, AI can make mistakes.(AI chat)': '回答來自文件，AI 可能會出錯。',
   'Ask AI(AI chat)': '詢問 AI',

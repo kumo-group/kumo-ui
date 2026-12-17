@@ -26,25 +26,25 @@ test('config: detect the framework and UI library', async () => {
 
   await fs.writeFile(
     path.join(cwd, 'package.json'),
-    '{"dependencies":{"next":"*","fumadocs-ui":"^17.0.0"}}',
+    '{"dependencies":{"next":"*","docs-ui":"^17.0.0"}}',
   );
   expect(await getDefaultConfig(cwd)).toMatchObject({ framework: 'next', uiLibrary: 'base-ui' });
 
   await fs.writeFile(
     path.join(cwd, 'package.json'),
-    '{"dependencies":{"next":"*","fumadocs-ui":"npm:@fumadocs/radix-ui@^17.0.0"}}',
+    '{"dependencies":{"next":"*","docs-ui":"npm:docs-radix-ui@^17.0.0"}}',
   );
   expect(await getDefaultConfig(cwd)).toMatchObject({ uiLibrary: 'radix-ui' });
 
   await fs.writeFile(
     path.join(cwd, 'package.json'),
-    '{"dependencies":{"next":"*","fumadocs-ui":"^16.20.6"}}',
+    '{"dependencies":{"next":"*","docs-ui":"^16.20.6"}}',
   );
   expect(await getDefaultConfig(cwd)).toMatchObject({ uiLibrary: 'radix-ui' });
 
   await fs.writeFile(
     path.join(cwd, 'package.json'),
-    '{"dependencies":{"next":"*","fumadocs-ui":"npm:@fumadocs/base-ui@^16.20.6"}}',
+    '{"dependencies":{"next":"*","docs-ui":"npm:docs-base-ui@^16.20.6"}}',
   );
   expect(await getDefaultConfig(cwd)).toMatchObject({ uiLibrary: 'base-ui' });
 });

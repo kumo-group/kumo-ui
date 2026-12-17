@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Монгол',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Хиймэл оюунаас асуух',
   'Back to Home(404 not found page)': 'Нүүр хуудас руу буцах',
   'Choose a language(language switcher)': 'Хэл сонгох',
@@ -261,7 +261,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Та баталгаажуулах хуудсанд оруулах код хүлээн авна.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API түлхүүр',
   'Address Parameters(operation page)': 'Хаягийн параметрүүд',
   'Asymmetric encryption(security scheme)': 'Тэгш бус хэмт шифрлэлт',
@@ -342,7 +342,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} эдгээр мессежийг танд илгээнэ',
   '{length} bytes(playground)': '{length} байт',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': 'Өөр +{count}',
   'Argument of(type page)': 'Аргумент болгон ашигладаг нь',
   'Arguments(graphql schema ui)': 'Аргументууд',
@@ -403,7 +403,7 @@ const translations = {
   'Variables(operation page)': 'Хувьсагчид',
   'Waiting for events.(graphql playground)': 'Үйл явдал хүлээж байна.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 зүйл',
   'Add Item(story arguments form)': 'Зүйл нэмэх',
   'Back(story controls)': 'Буцах',
@@ -426,7 +426,7 @@ const translations = {
   'Variant(story controls)': 'Хувилбар',
   '{count} items(story arguments form)': '{count} элемент',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 илэрц',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Хариултыг баримт бичгээс авдаг бөгөөд AI алдаа гаргаж болзошгүй.',

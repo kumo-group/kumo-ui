@@ -12,7 +12,7 @@ import {
 import { createElement as h } from 'react';
 import { renderToString } from 'react-dom/server';
 import { type JsonSchema, sample, stringify } from '@fumadocs/json-schema';
-import { StfProvider, useStf } from '@fumari/stf';
+import { StfProvider, useStf } from 'docs-stf';
 import { FieldRows } from 'shared-api/components/playground/fields';
 import { SchemaProvider } from 'shared-api/components/playground/schema';
 import { buildSchemaFromSDL } from '@/utils/build-schema';

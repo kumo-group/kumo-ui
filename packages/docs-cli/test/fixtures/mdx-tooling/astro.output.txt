@@ -2,7 +2,7 @@
   ".gitignore": ".cache
 ",
   "astro.config.mjs": "import { defineConfig } from 'astro/config';
-import fumadocs from '@fumadocs/astro';
+import fumadocs from 'docs-astro';
 import { createGenerator, createFileSystemGeneratorCache } from 'fumadocs-typescript';
 import { remarkAutoTypeTable } from '@fumadocs/satteri/remark-auto-type-table';
 import { transformerTwoslash } from 'fumadocs-twoslash';

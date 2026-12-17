@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Cymraeg',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Gofynnwch i AI',
   'Back to Home(404 not found page)': "Yn ôl i'r hafan",
   'Choose a language(language switcher)': 'Dewiswch iaith',
@@ -260,7 +260,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     "Byddwch yn cael cod i'w nodi ar y dudalen ddilysu.",
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'Allwedd API',
   'Address Parameters(operation page)': 'Paramedrau Cyfeiriad',
   'Asymmetric encryption(security scheme)': 'Amgryptio anghymesur',
@@ -343,7 +343,7 @@ const translations = {
     'Mae {app} yn anfon y negeseuon hyn atoch',
   '{length} bytes(playground)': '{length} beit',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} yn rhagor',
   'Argument of(type page)': 'Arg o',
   'Arguments(graphql schema ui)': 'Argau',
@@ -403,7 +403,7 @@ const translations = {
   'Variables(operation page)': 'Newidynnau',
   'Waiting for events.(graphql playground)': 'Yn aros am ddigwyddiadau.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 eitem',
   'Add Item(story arguments form)': 'Ychwanegwch Eitem',
   'Back(story controls)': 'Yn ôl',
@@ -426,7 +426,7 @@ const translations = {
   'Variant(story controls)': 'Amrywiad',
   '{count} items(story arguments form)': '{count} eitem',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 canlyniad',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     "Daw'r atebion o'r ddogfennaeth; gall AI wneud camgymeriadau.",

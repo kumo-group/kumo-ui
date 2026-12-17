@@ -51,7 +51,7 @@ export function createMDX(options: CreateMDXOptions = {}) {
         all: [
           // `foreign` is code in node_modules, which the macro never runs on
           { not: 'foreign' },
-          { content: /['"]fumadocs-mdx\/macro['"]/ },
+          { content: /['"]docs-mdx\/macro['"]/ },
           browser ? 'browser' : { not: 'browser' },
         ],
       },

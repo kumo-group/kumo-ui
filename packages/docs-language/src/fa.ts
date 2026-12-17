@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'فارسی',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'از هوش مصنوعی بپرسید',
   'Back to Home(404 not found page)': 'بازگشت به صفحهٔ اصلی',
   'Choose a language(language switcher)': 'یک زبان انتخاب کنید',
@@ -259,7 +259,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'کدی دریافت می‌کنید که باید در صفحهٔ تأیید وارد کنید.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'کلید API',
   'Address Parameters(operation page)': 'پارامترهای نشانی',
   'Asymmetric encryption(security scheme)': 'رمزنگاری نامتقارن',
@@ -341,7 +341,7 @@ const translations = {
     '{app} این پیام‌ها را برای شما ارسال می‌کند',
   '{length} bytes(playground)': '{length} بایت',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} مورد دیگر',
   'Argument of(type page)': 'آرگومانِ',
   'Arguments(graphql schema ui)': 'آرگومان‌ها',
@@ -398,7 +398,7 @@ const translations = {
   'Variables(operation page)': 'متغیرها',
   'Waiting for events.(graphql playground)': 'در انتظار رویدادها.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 مورد',
   'Add Item(story arguments form)': 'افزودن مورد',
   'Back(story controls)': 'بازگشت',
@@ -421,7 +421,7 @@ const translations = {
   'Variant(story controls)': 'گونه',
   '{count} items(story arguments form)': '{count} مورد',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 نتیجه',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'پاسخ‌ها از مستندات گرفته می‌شوند؛ AI ممکن است اشتباه کند.',

@@ -50,15 +50,15 @@ export const docs: Feature<{ i18n: boolean }> = {
       providerProps.push('theme={{ enabled: false }}');
 
     ctx.addDependencies({
-      'fumadocs-core': null,
-      'fumadocs-ui': config.uiLibrary === 'radix-ui' ? 'npm:@fumadocs/radix-ui' : null,
+      'docs-core': null,
+      'docs-ui': config.uiLibrary === 'radix-ui' ? 'npm:docs-radix-ui' : null,
     });
     // the language pack of `cn`
     if (i18n) ctx.addDependencies({ 'docs-language': null });
     if (framework === 'astro') {
       // the integrations of Fumadocs and React, Tailwind CSS
       ctx.addDependencies({
-        '@fumadocs/astro': null,
+        'docs-astro': null,
         '@astrojs/react': null,
         react: null,
         'react-dom': null,
@@ -74,7 +74,7 @@ export const docs: Feature<{ i18n: boolean }> = {
         true,
       );
     } else {
-      ctx.addDependencies({ 'fumadocs-mdx': null });
+      ctx.addDependencies({ 'docs-mdx': null });
       ctx.addDependencies({ '@types/mdx': null }, true);
     }
 
@@ -164,7 +164,7 @@ function bundlerEdits({ framework, baseDir }: Project): ((file: SourceFile) => b
           file,
           {
             name: 'fumadocs',
-            from: '@fumadocs/astro',
+            from: 'docs-astro',
             call: `fumadocs({ components: './${path.posix.join(baseDir, 'components/mdx.tsx')}' })`,
             default: true,
           },

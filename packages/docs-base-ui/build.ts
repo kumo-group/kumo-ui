@@ -1,7 +1,7 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-// Projects install this package as `fumadocs-ui`, importing that name would resolve to itself.
+// Projects install this package as `docs-ui`, importing that name would resolve to itself.
 const name = 'docs-ui';
 const ui = path.resolve(import.meta.dirname, '../docs-ui');
 const out = path.resolve(import.meta.dirname, 'dist');

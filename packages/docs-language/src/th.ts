@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'ไทย',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'ถาม AI',
   'Back to Home(404 not found page)': 'กลับสู่หน้าแรก',
   'Choose a language(language switcher)': 'เลือกภาษา',
@@ -257,7 +257,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'คุณจะได้รับรหัสเพื่อนำไปกรอกในหน้ายืนยัน',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'คีย์ API',
   'Address Parameters(operation page)': 'พารามิเตอร์ที่อยู่',
   'Asymmetric encryption(security scheme)': 'การเข้ารหัสแบบอสมมาตร',
@@ -337,7 +337,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} ส่งข้อความเหล่านี้ถึงคุณ',
   '{length} bytes(playground)': '{length} ไบต์',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': 'อีก +{count} รายการ',
   'Argument of(type page)': 'อาร์กิวเมนต์ของ',
   'Arguments(graphql schema ui)': 'อาร์กิวเมนต์',
@@ -394,7 +394,7 @@ const translations = {
   'Variables(operation page)': 'ตัวแปร',
   'Waiting for events.(graphql playground)': 'กำลังรอเหตุการณ์',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 รายการ',
   'Add Item(story arguments form)': 'เพิ่มรายการ',
   'Back(story controls)': 'ย้อนกลับ',
@@ -417,7 +417,7 @@ const translations = {
   'Variant(story controls)': 'รูปแบบ',
   '{count} items(story arguments form)': '{count} รายการ',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 ผลลัพธ์',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'คำตอบอ้างอิงจากเอกสาร แต่ AI อาจผิดพลาดได้',

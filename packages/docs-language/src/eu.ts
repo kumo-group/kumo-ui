@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Euskara',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Galdetu AAri',
   'Back to Home(404 not found page)': 'Itzuli hasierara',
   'Choose a language(language switcher)': 'Aukeratu hizkuntza',
@@ -260,7 +260,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Egiaztapen-orrian sartzeko kode bat jasoko duzu.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API gakoa',
   'Address Parameters(operation page)': 'Helbidearen parametroak',
   'Asymmetric encryption(security scheme)': 'Zifratze asimetrikoa',
@@ -344,7 +344,7 @@ const translations = {
     '{app} aplikazioak mezu hauek bidaltzen dizkizu',
   '{length} bytes(playground)': '{length} byte',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} gehiago',
   'Argument of(type page)': 'Honen argumentua',
   'Arguments(graphql schema ui)': 'Argumentuak',
@@ -404,7 +404,7 @@ const translations = {
   'Variables(operation page)': 'Aldagaiak',
   'Waiting for events.(graphql playground)': 'Gertaeren zain.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 elementu',
   'Add Item(story arguments form)': 'Gehitu elementua',
   'Back(story controls)': 'Atzera',
@@ -427,7 +427,7 @@ const translations = {
   'Variant(story controls)': 'Aldaera',
   '{count} items(story arguments form)': '{count} elementu',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 emaitza',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Erantzunak dokumentaziotik datoz; AIak akatsak egin ditzake.',

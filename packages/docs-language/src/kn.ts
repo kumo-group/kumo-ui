@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'ಕನ್ನಡ',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'AI ಅನ್ನು ಕೇಳಿ',
   'Back to Home(404 not found page)': 'ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ',
   'Choose a language(language switcher)': 'ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
@@ -258,7 +258,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'ಪರಿಶೀಲನಾ ಪುಟದಲ್ಲಿ ನಮೂದಿಸಲು ನಿಮಗೆ ಕೋಡ್ ದೊರೆಯುತ್ತದೆ.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API ಕೀ',
   'Address Parameters(operation page)': 'ವಿಳಾಸ ನಿಯತಾಂಕಗಳು',
   'Asymmetric encryption(security scheme)': 'ಅಸಮ್ಮಿತ ಗೂಢಲಿಪೀಕರಣ',
@@ -339,7 +339,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} ಈ ಸಂದೇಶಗಳನ್ನು ನಿಮಗೆ ಕಳುಹಿಸುತ್ತದೆ',
   '{length} bytes(playground)': '{length} ಬೈಟ್‌ಗಳು',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': 'ಇನ್ನೂ +{count}',
   'Argument of(type page)': 'ಆರ್ಗ್ಯುಮೆಂಟ್ ಆಗಿ ಬಳಸುವ ಸ್ಥಳ',
   'Arguments(graphql schema ui)': 'ಆರ್ಗ್ಯುಮೆಂಟ್‌ಗಳು',
@@ -396,7 +396,7 @@ const translations = {
   'Variables(operation page)': 'ಚರಗಳು',
   'Waiting for events.(graphql playground)': 'ಘಟನೆಗಳಿಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 ಅಂಶ',
   'Add Item(story arguments form)': 'ಅಂಶವನ್ನು ಸೇರಿಸಿ',
   'Back(story controls)': 'ಹಿಂದಕ್ಕೆ',
@@ -419,7 +419,7 @@ const translations = {
   'Variant(story controls)': 'ರೂಪಾಂತರ',
   '{count} items(story arguments form)': '{count} ಅಂಶಗಳು',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 ಫಲಿತಾಂಶ',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'ಉತ್ತರಗಳು ದಸ್ತಾವೇಜುಗಳಿಂದ ಬರುತ್ತವೆ, AI ತಪ್ಪುಗಳನ್ನು ಮಾಡಬಹುದು.',

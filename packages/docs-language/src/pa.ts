@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'ਪੰਜਾਬੀ',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'AI ਨੂੰ ਪੁੱਛੋ',
   'Back to Home(404 not found page)': "ਮੁੱਖ ਪੰਨੇ 'ਤੇ ਵਾਪਸ ਜਾਓ",
   'Choose a language(language switcher)': 'ਭਾਸ਼ਾ ਚੁਣੋ',
@@ -259,7 +259,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'ਤੁਹਾਨੂੰ ਪੁਸ਼ਟੀਕਰਨ ਪੰਨੇ ’ਤੇ ਦਰਜ ਕਰਨ ਲਈ ਇੱਕ ਕੋਡ ਮਿਲੇਗਾ।',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API ਕੁੰਜੀ',
   'Address Parameters(operation page)': 'ਪਤੇ ਦੇ ਪੈਰਾਮੀਟਰ',
   'Asymmetric encryption(security scheme)': 'ਅਸਮਮਿਤ ਇਨਕ੍ਰਿਪਸ਼ਨ',
@@ -339,7 +339,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} ਤੁਹਾਨੂੰ ਇਹ ਸੁਨੇਹੇ ਭੇਜਦਾ ਹੈ',
   '{length} bytes(playground)': '{length} ਬਾਈਟ',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} ਹੋਰ',
   'Argument of(type page)': 'ਇਸ ਦਾ ਆਰਗੂਮੈਂਟ',
   'Arguments(graphql schema ui)': 'ਆਰਗੂਮੈਂਟ',
@@ -397,7 +397,7 @@ const translations = {
   'Variables(operation page)': 'ਵੇਰੀਏਬਲ',
   'Waiting for events.(graphql playground)': 'ਇਵੈਂਟਾਂ ਦੀ ਉਡੀਕ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ।',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 ਆਈਟਮ',
   'Add Item(story arguments form)': 'ਆਈਟਮ ਜੋੜੋ',
   'Back(story controls)': 'ਪਿੱਛੇ',
@@ -420,7 +420,7 @@ const translations = {
   'Variant(story controls)': 'ਰੂਪ',
   '{count} items(story arguments form)': '{count} ਆਈਟਮਾਂ',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 ਨਤੀਜਾ',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'ਜਵਾਬ ਦਸਤਾਵੇਜ਼ਾਂ ਤੋਂ ਆਉਂਦੇ ਹਨ, AI ਗ਼ਲਤੀਆਂ ਕਰ ਸਕਦਾ ਹੈ।',

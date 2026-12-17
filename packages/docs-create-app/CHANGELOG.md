@@ -2,8 +2,8 @@
 
 ### Fumadocs 17 support
 
-- Install `fumadocs-ui` on Base UI.
-- Detect the Radix UI version from its `npm:@fumadocs/radix-ui` alias.
+- Install `docs-ui` on Base UI.
+- Detect the Radix UI version from its `npm:docs-radix-ui` alias.
 
 ## create-fumadocs-app@16.3.19
 
@@ -34,20 +34,20 @@
 
 ### Icons and other values in frontmatter code
 
-- `fumadocs-mdx`: frontmatter in code and meta files in code are part of the compiled page, so they can hold any value, like `icon: <RocketIcon />`.
-- `fumadocs-mdx`: meta files in code can be `meta.tsx` or `meta.jsx`.
-- `fumadocs-core`: refactored `icon` of `pageSchema`, `metaSchema`, `PageData` and `MetaData` to accept a React element as well as an icon name.
+- `docs-mdx`: frontmatter in code and meta files in code are part of the compiled page, so they can hold any value, like `icon: <RocketIcon />`.
+- `docs-mdx`: meta files in code can be `meta.tsx` or `meta.jsx`.
+- `docs-core`: refactored `icon` of `pageSchema`, `metaSchema`, `PageData` and `MetaData` to accept a React element as well as an icon name.
 - `@fumadocs/satteri`: `collectExports()` of plugins can replace the `frontmatter` export.
-- `@fumadocs/astro`: frontmatter in code imports the components that it uses as JSX tags.
+- `docs-astro`: frontmatter in code imports the components that it uses as JSX tags.
 - Templates set page icons in frontmatter code, without `lucideIconsPlugin()`.
 
 ### Removed dynamic mode
 
-- `fumadocs-mdx`: removed the `dynamic` option of collections, the `.source/dynamic.ts` entry and `fumadocs-mdx/runtime/dynamic`. Use [local-md](https://fumadocs.dev/docs/integrations/content/local-md) for content compiled at runtime.
-- `fumadocs-mdx`: removed `fumadocs-mdx/node/loader`.
-- `fumadocs-mdx`: removed the deprecated `frontmatterSchema` and `metaSchema` of `fumadocs-mdx/config`: import `pageSchema` and `metaSchema` from `fumadocs-core/source/schema`.
-- `fumadocs-mdx`: removed the deprecated `components` option of `getText('processed')`: pass components as page props with the `props` option of `getPage()`.
-- `fumadocs-mdx`: `mdxOptions` and `satteriOptions` functions no longer receive the build environment.
+- `docs-mdx`: removed the `dynamic` option of collections, the `.source/dynamic.ts` entry and `fumadocs-mdx/runtime/dynamic`. Use [local-md](https://fumadocs.dev/docs/integrations/content/local-md) for content compiled at runtime.
+- `docs-mdx`: removed `fumadocs-mdx/node/loader`.
+- `docs-mdx`: removed the deprecated `frontmatterSchema` and `metaSchema` of `fumadocs-mdx/config`: import `pageSchema` and `metaSchema` from `fumadocs-core/source/schema`.
+- `docs-mdx`: removed the deprecated `components` option of `getText('processed')`: pass components as page props with the `props` option of `getPage()`.
+- `docs-mdx`: `mdxOptions` and `satteriOptions` functions no longer receive the build environment.
 
 ### Lighter React Router and TanStack Start templates
 
@@ -56,12 +56,12 @@
 
 ### Async collections and processed Markdown by default
 
-- `fumadocs-mdx`: doc collections are async by default. Their content loads when a page renders: read `body` and `toc` from `await page.data.load()`. Set `async: false` to load every page upfront.
-- `fumadocs-mdx`: `page.data.lastModified` is available before the content loads, and `load()` no longer returns it.
-- `fumadocs-mdx`: `includeProcessedMarkdown` is on by default, so `getText('processed')` works without config.
-- `fumadocs-mdx`: removed `includeMDAST` and `getMDAST()`.
-- `@fumadocs/astro`: refactored `includeProcessedMarkdown` to default to `true`.
-- `fumadocs-core`: deprecated `mdxAsPlaceholder` of `remarkLLMs` and `renderPlaceholder()`: use `output: 'function'` with `asMarkdown()`.
+- `docs-mdx`: doc collections are async by default. Their content loads when a page renders: read `body` and `toc` from `await page.data.load()`. Set `async: false` to load every page upfront.
+- `docs-mdx`: `page.data.lastModified` is available before the content loads, and `load()` no longer returns it.
+- `docs-mdx`: `includeProcessedMarkdown` is on by default, so `getText('processed')` works without config.
+- `docs-mdx`: removed `includeMDAST` and `getMDAST()`.
+- `docs-astro`: refactored `includeProcessedMarkdown` to default to `true`.
+- `docs-core`: deprecated `mdxAsPlaceholder` of `remarkLLMs` and `renderPlaceholder()`: use `output: 'function'` with `asMarkdown()`.
 - `@fumadocs/cli`: generated code matches the `async` option of your collection.
 - `@fumadocs/cli`: no longer edits collection configs to enable processed Markdown. AI chat, `llms.txt`, MCP, WebMCP and EPUB refuse to install on a collection with `includeProcessedMarkdown: false`.
 - Templates read page content with `load()`.
@@ -93,7 +93,7 @@
 
 - CLI prompts don't wait without a terminal: a missing choice fails with the flag and its values, confirmations take their default, and existing files are kept unless `--yes` is passed.
 - The CLI fails with a clear message where it finds no supported framework, instead of setting up Next.js.
-- The CLI detects Radix UI from a plain `fumadocs-ui` dependency.
+- The CLI detects Radix UI from a plain `docs-ui` dependency.
 - `init --i18n` on a static Next.js site keeps the locale in URLs and writes no proxy.
 - The duplicated slugs error names both files.
 - The macro error of Fumadocs MDX explains how to load content outside the bundler.
@@ -123,16 +123,16 @@
 - Search records of Fumadocs MDX keep the elements of every component by default, set `filterElement` of `remarkStructure` to choose them.
 - Deprecated the `components` option of `getText()`, pass MDX components as page props.
 - Added `unstable_runtimeOutputs` in file data for custom content sources: the plugins export the outputs of a page as functions of its props. Without it, a document with `<show>` fails to compile.
-- Added `rehypeHeading`, which gives headings their IDs from code. Fumadocs MDX, `@fumadocs/astro` and local Markdown enable it.
+- Added `rehypeHeading`, which gives headings their IDs from code. Fumadocs MDX, `docs-astro` and local Markdown enable it.
 - Added `slugImportSource` of `remarkHeading`: a module that slugs heading IDs from the rendered text, for a custom `slug`.
 - The client loader of Fumadocs MDX takes the params of a page: `preload(path, params)`, `getComponent(path, params)` and `useContent(path, props, params)`.
 - Table of contents titles resolve MDX components from the page props.
-- Loading a page of an async collection or of `@fumadocs/astro` no longer renders its structured data: `structuredData` of the loaded page is read without rendering, `structuredData()` renders it.
+- Loading a page of an async collection or of `docs-astro` no longer renders its structured data: `structuredData` of the loaded page is read without rendering, `structuredData()` renders it.
 - Added the `search` target of `renderToMarkdown()`, which renders search records: `asMarkdown()` returns the target, so a component can give agents more than search indexes.
 - Added the `markdown` namespace of `replaceSource()`, for edits of processed Markdown only.
 - Search records no longer include the imports of included files.
 - The frontmatter in code of Fumadocs MDX can use imports declared after it, and keeps the other variables declared in its statement.
-- `@fumadocs/astro` supports frontmatter in code and meta files in code, like `meta.ts`.
+- `docs-astro` supports frontmatter in code and meta files in code, like `meta.ts`.
 - Async pages of Fumadocs MDX load their content once, and render without suspending again once loaded.
 
 ### Clean template source imports
@@ -173,19 +173,19 @@
 
 ### Managed setup of Astro
 
-- Set up Astro with the managed setup of `@fumadocs/astro`, without routes, layouts or providers in your app.
+- Set up Astro with the managed setup of `docs-astro`, without routes, layouts or providers in your app.
 - On Astro, `og`, `llms`, `search`, `feedback` and `customise` extend `src/fumadocs.config.ts` and the `layout` and `page` modules.
 
 ## create-fumadocs-app@16.2.27
 
 ### Official Astro support
 
-- New `@fumadocs/astro` integration, running the Markdown features of Fumadocs on the Sätteri processor of Astro. It adds the React and MDX integrations unless they are configured.
+- New `docs-astro` integration, running the Markdown features of Fumadocs on the Sätteri processor of Astro. It adds the React and MDX integrations unless they are configured.
 - MDX content renders as one React island with the `components` of its collection, Fumadocs UI components work in full. Without them, it renders as Astro MDX.
 - The `wrapper` component receives the props of `<Content />`, for providers like i18n.
 - Islands with `transition:persist` keep their state on navigation, the content of the new page moves into them.
 - The `collections` option defines the content directories of Fumadocs, each can override the options of the integration. `pageLoader()` and `metaLoader()` load them by name into Astro content collections with the schemas of Fumadocs, and `toFumadocsSource()` creates the source of Fumadocs. Its pages load their content with `page.data.load()`, like other content sources.
-- The Astro template uses `@fumadocs/astro`.
+- The Astro template uses `docs-astro`.
 
 ### Hide server-only search on static templates
 
@@ -267,7 +267,7 @@ The CLI now moves `proxy.ts` (and the other root convention files Next.js reads 
 The CLI is upgraded to Fuma CLI 0.3, the registry is now a manifest with the raw files instead of one JSON per component.
 
 - Installing fetches every needed file in parallel, and no longer parses the installed files to link their imports.
-- Layouts are imported from `fumadocs-ui` unless you have installed them, without a Fumadocs-specific plugin.
+- Layouts are imported from `docs-ui` unless you have installed them, without a Fumadocs-specific plugin.
 
 Older versions of the CLI cannot read the new registry, upgrade to install components.
 
@@ -361,7 +361,7 @@ const client = staticClient({ locale });
 ### Notes for advanced usage
 
 - `language`, `components`, `plugins` and `search` options are now typed against ZBSearch instead of `@orama/orama` — custom tokenizers or plugins written for Orama must be swapped to their ZBSearch equivalents.
-- The exported static search data is now a ZBSearch database (i18n exports became a single unified database), so server and client should be on the same fumadocs-core version.
+- The exported static search data is now a ZBSearch database (i18n exports became a single unified database), so server and client should be on the same docs-core version.
 - `@orama/orama` and `@orama/tokenizers` can be removed from your dependencies unless you use them directly. Orama **Cloud** integrations (`fumadocs-core/search/orama-cloud`) are unaffected.
 
 ## create-fumadocs-app@16.1.8
@@ -1375,11 +1375,11 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 2b11c20: **Rename to Fumadocs**
 
-  `next-docs-zeta` -> `fumadocs-core`
+  `next-docs-zeta` -> `docs-core`
 
-  `next-docs-ui` -> `fumadocs-ui`
+  `next-docs-ui` -> `docs-ui`
 
-  `next-docs-mdx` -> `fumadocs-mdx`
+  `next-docs-mdx` -> `docs-mdx`
 
   `@fuma-docs/openapi` -> `fumadocs-openapi`
 

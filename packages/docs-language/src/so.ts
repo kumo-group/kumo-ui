@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Soomaali',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Weydii AI',
   'Back to Home(404 not found page)': 'Ku noqo bogga hore',
   'Choose a language(language switcher)': 'Dooro luqad',
@@ -263,7 +263,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Waxaad heli doontaa kood aad geliso bogga xaqiijinta.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'Furaha API',
   'Address Parameters(operation page)': 'Halbeegyada Cinwaanka',
   'Asymmetric encryption(security scheme)': 'Sirgelin aan isu dheellitirnayn',
@@ -345,7 +345,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} ayaa farriimahan kuu soo dira',
   '{length} bytes(playground)': '{length} bayt',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} dheeraad ah',
   'Argument of(type page)': 'Gelinta loogu talagalay',
   'Arguments(graphql schema ui)': 'Gelinnada',
@@ -406,7 +406,7 @@ const translations = {
   'Variables(operation page)': 'Doorsoomayaal',
   'Waiting for events.(graphql playground)': 'Waxaa la sugayaa dhacdooyin.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 shay',
   'Add Item(story arguments form)': 'Ku dar Shay',
   'Back(story controls)': 'Dib',
@@ -429,7 +429,7 @@ const translations = {
   'Variant(story controls)': 'Kala duwanaansho',
   '{count} items(story arguments form)': '{count} shay',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 natiijo',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Jawaabuhu waxay ka yimaadaan dukumentiyada, AI-na wuu khaldami karaa.',

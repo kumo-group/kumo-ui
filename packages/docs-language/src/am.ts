@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'አማርኛ',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'AIን ይጠይቁ',
   'Back to Home(404 not found page)': 'ወደ መነሻ ይመለሱ',
   'Choose a language(language switcher)': 'ቋንቋ ይምረጡ',
@@ -255,7 +255,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'በማረጋገጫ ገጹ ላይ የሚያስገቡትን ኮድ ያገኛሉ።',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'የAPI ቁልፍ',
   'Address Parameters(operation page)': 'የአድራሻ መለኪያዎች',
   'Asymmetric encryption(security scheme)': 'ያልተመጣጠነ ምስጠራ',
@@ -335,7 +335,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} እነዚህን መልዕክቶች ለእርስዎ ይልካል',
   '{length} bytes(playground)': '{length} ባይቶች',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} ተጨማሪ',
   'Argument of(type page)': 'ግቤቱ የሆነለት',
   'Arguments(graphql schema ui)': 'ግቤቶች',
@@ -392,7 +392,7 @@ const translations = {
   'Variables(operation page)': 'ተለዋዋጮች',
   'Waiting for events.(graphql playground)': 'ክስተቶችን በመጠባበቅ ላይ።',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 ንጥል',
   'Add Item(story arguments form)': 'ንጥል ያክሉ',
   'Back(story controls)': 'ተመለስ',
@@ -415,7 +415,7 @@ const translations = {
   'Variant(story controls)': 'ልዩ ስሪት',
   '{count} items(story arguments form)': '{count} ንጥሎች',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 ውጤት',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'መልሶች ከሰነዶቹ የተወሰዱ ናቸው፤ AI ስህተት ሊሠራ ይችላል።',

@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Hausa',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Ku tambayi AI',
   'Back to Home(404 not found page)': 'Ku koma shafin farko',
   'Choose a language(language switcher)': 'Ku zaɓi harshe',
@@ -263,7 +263,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Za ku sami lambar da za ku shigar a shafin tabbatarwa.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'Maɓallin API',
   'Address Parameters(operation page)': 'Sigogin adireshi',
   'Asymmetric encryption(security scheme)': 'Ɓoye bayanai da maɓallai mabambanta',
@@ -345,7 +345,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} yana aika muku waɗannan saƙonni',
   '{length} bytes(playground)': 'Baiti {length}',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': 'Ƙarin +{count}',
   'Argument of(type page)': 'Ƙimar shigarwa ta',
   'Arguments(graphql schema ui)': 'Ƙimomin shigarwa',
@@ -405,7 +405,7 @@ const translations = {
   'Variables(operation page)': 'Masu sauyawa',
   'Waiting for events.(graphql playground)': 'Ana jiran abubuwan da za su faru.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': 'Abu 1',
   'Add Item(story arguments form)': 'Ƙara Abu',
   'Back(story controls)': 'Baya',
@@ -428,7 +428,7 @@ const translations = {
   'Variant(story controls)': 'Siga',
   '{count} items(story arguments form)': 'Abubuwa {count}',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': 'Sakamako 1',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Amsoshi suna fitowa daga takardun bayani, AI na iya yin kuskure.',

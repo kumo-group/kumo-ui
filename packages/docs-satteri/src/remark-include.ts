@@ -50,7 +50,7 @@ const INCLUDE_TYPES = new Set([
 const PARSE_FEATURES = { gfm: true, directive: true, headingAttributes: true };
 
 /**
- * Sätteri port of fumadocs-mdx's `remark-include`: embed other documents with
+ * Sätteri port of docs-mdx's `remark-include`: embed other documents with
  * `<include>./file.mdx</include>` (or the `:::include` / `::include`
  * directives), sections with `<include>./file.mdx#section</include>`, and
  * non-markdown files as code blocks — with VS Code-style `#region` extraction.

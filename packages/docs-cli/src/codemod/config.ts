@@ -41,9 +41,9 @@ export function getConfigObject(file: SourceFile): ObjectExpression | undefined 
   }
 }
 
-/** the options object of `fumadocs()` from `@fumadocs/astro` in the Astro config */
+/** the options object of `fumadocs()` from `docs-astro` in the Astro config */
 export function getAstroIntegrationOptions(file: SourceFile): ObjectExpression | undefined {
-  const name = getDefaultImport(file, '@fumadocs/astro');
+  const name = getDefaultImport(file, 'docs-astro');
   if (!name) return;
   const options = find(
     file.program,

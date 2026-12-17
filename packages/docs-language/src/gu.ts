@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'ગુજરાતી',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'AIને પૂછો',
   'Back to Home(404 not found page)': 'મુખ્ય પૃષ્ઠ પર પાછા જાઓ',
   'Choose a language(language switcher)': 'ભાષા પસંદ કરો',
@@ -259,7 +259,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'તમને ચકાસણી પૃષ્ઠ પર દાખલ કરવા માટે એક કોડ મળશે.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API કી',
   'Address Parameters(operation page)': 'સરનામાંનાં પરિમાણો',
   'Asymmetric encryption(security scheme)': 'અસમમિત એન્ક્રિપ્શન',
@@ -339,7 +339,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} તમને આ સંદેશાઓ મોકલે છે',
   '{length} bytes(playground)': '{length} બાઇટ',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} વધુ',
   'Argument of(type page)': 'આનું આર્ગ્યુમેન્ટ',
   'Arguments(graphql schema ui)': 'આર્ગ્યુમેન્ટ્સ',
@@ -397,7 +397,7 @@ const translations = {
   'Variables(operation page)': 'ચલો',
   'Waiting for events.(graphql playground)': 'ઘટનાઓની રાહ જોવાઈ રહી છે.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 આઇટમ',
   'Add Item(story arguments form)': 'આઇટમ ઉમેરો',
   'Back(story controls)': 'પાછા',
@@ -420,7 +420,7 @@ const translations = {
   'Variant(story controls)': 'પ્રકારાંતર',
   '{count} items(story arguments form)': '{count} આઇટમ',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 પરિણામ',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'જવાબો દસ્તાવેજોમાંથી મળે છે, AI ભૂલો કરી શકે છે.',

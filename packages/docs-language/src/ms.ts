@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Melayu',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Tanya AI',
   'Back to Home(404 not found page)': 'Kembali ke Laman Utama',
   'Choose a language(language switcher)': 'Pilih bahasa',
@@ -260,7 +260,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Anda akan menerima kod untuk dimasukkan pada halaman pengesahan.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'Kunci API',
   'Address Parameters(operation page)': 'Parameter Alamat',
   'Asymmetric encryption(security scheme)': 'Penyulitan asimetri',
@@ -341,7 +341,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} menghantar mesej ini kepada anda',
   '{length} bytes(playground)': '{length} bait',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} lagi',
   'Argument of(type page)': 'Argumen bagi',
   'Arguments(graphql schema ui)': 'Argumen',
@@ -401,7 +401,7 @@ const translations = {
   'Variables(operation page)': 'Pemboleh Ubah',
   'Waiting for events.(graphql playground)': 'Menunggu peristiwa.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 item',
   'Add Item(story arguments form)': 'Tambah Item',
   'Back(story controls)': 'Kembali',
@@ -424,7 +424,7 @@ const translations = {
   'Variant(story controls)': 'Varian',
   '{count} items(story arguments form)': '{count} item',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 hasil',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Jawapan diperoleh daripada dokumentasi, AI boleh membuat kesilapan.',

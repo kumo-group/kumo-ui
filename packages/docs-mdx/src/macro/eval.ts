@@ -92,7 +92,7 @@ export class MacroCollector {
   }
 
   private async collect(abs: string, compiler: CompilerOptions): Promise<MacroModule> {
-    const registerKey = `fumadocs-mdx:macro:${randomUUID()}`;
+    const registerKey = `docs-mdx:macro:${randomUUID()}`;
     const key = Symbol.for(registerKey);
     const registrations = new Map<string, MacroRegistration>();
 

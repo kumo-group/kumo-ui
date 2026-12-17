@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'తెలుగు',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'AIని అడగండి',
   'Back to Home(404 not found page)': 'హోమ్‌కు తిరిగి వెళ్లండి',
   'Choose a language(language switcher)': 'భాషను ఎంచుకోండి',
@@ -257,7 +257,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'ధృవీకరణ పేజీలో నమోదు చేయడానికి మీకు ఒక కోడ్ అందుతుంది.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API కీ',
   'Address Parameters(operation page)': 'చిరునామా పారామీటర్లు',
   'Asymmetric encryption(security scheme)': 'అసమమిత గుప్తీకరణ',
@@ -337,7 +337,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} ఈ సందేశాలను మీకు పంపుతుంది',
   '{length} bytes(playground)': '{length} బైట్లు',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': 'మరో +{count}',
   'Argument of(type page)': 'ఆర్గ్యుమెంట్‌గా ఉపయోగించే చోటు',
   'Arguments(graphql schema ui)': 'ఆర్గ్యుమెంట్లు',
@@ -394,7 +394,7 @@ const translations = {
   'Variables(operation page)': 'చరరాశులు',
   'Waiting for events.(graphql playground)': 'ఈవెంట్‌ల కోసం వేచి ఉంది.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 అంశం',
   'Add Item(story arguments form)': 'అంశాన్ని జోడించండి',
   'Back(story controls)': 'వెనుకకు',
@@ -417,7 +417,7 @@ const translations = {
   'Variant(story controls)': 'వైవిధ్యం',
   '{count} items(story arguments form)': '{count} అంశాలు',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 ఫలితం',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'సమాధానాలు డాక్యుమెంటేషన్ నుంచి వస్తాయి, AI పొరపాట్లు చేయవచ్చు.',

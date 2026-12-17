@@ -324,7 +324,7 @@ function getSlot({
   switch (name) {
     case 'sidebar':
       if (layoutId === 'glass') {
-        // the slot file holds the whole sidebar system, and only `fumadocs-ui` exposes a `drawerHandle` for its swipeable drawer
+        // the slot file holds the whole sidebar system, and only `docs-ui` exposes a `drawerHandle` for its swipeable drawer
         const drawerHandle = uiLibrary === 'base-ui';
         return [
           `Sidebar, SidebarDrawer, SidebarProvider, useSidebar${drawerHandle ? ', drawerHandle' : ''}`,

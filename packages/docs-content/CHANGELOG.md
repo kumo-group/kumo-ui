@@ -37,7 +37,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 2d8f596: fix `npm pack` skipping nested `node_modules`
 - Updated dependencies [2d8f596]
-  - fumadocs-core@16.7.14
+  - docs-core@16.7.14
 
 ## 0.0.2
 
@@ -45,7 +45,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 690ddb9: bundle more deps
 - Updated dependencies [690ddb9]
-  - fumadocs-core@16.7.13
+  - docs-core@16.7.13
 
 ## 0.0.1
 
@@ -56,4 +56,4 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [417f07a]
 - Updated dependencies [bb07706]
 - Updated dependencies [f065406]
-  - fumadocs-core@16.6.17
+  - docs-core@16.6.17

@@ -83,7 +83,7 @@ test('remark-llms splices included content', async () => {
 
 test('included content goes through the plugins', async () => {
   const options = await applySatteriPreset({ rehypeCodeOptions: false })('bundler');
-  // includes first, as in fumadocs-mdx
+  // includes first, as in docs-mdx
   options.mdastPlugins = [remarkInclude(), ...(options.mdastPlugins ?? []), remarkLlms()];
 
   const result = await compileMdx({

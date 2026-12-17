@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'O‘zbek',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'AI’dan so‘rang',
   'Back to Home(404 not found page)': 'Bosh sahifaga qaytish',
   'Choose a language(language switcher)': 'Tilni tanlang',
@@ -263,7 +263,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Tasdiqlash sahifasiga kiritish uchun kod olasiz.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API kaliti',
   'Address Parameters(operation page)': 'Manzil parametrlari',
   'Asymmetric encryption(security scheme)': 'Asimmetrik shifrlash',
@@ -346,7 +346,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} sizga bu xabarlarni yuboradi',
   '{length} bytes(playground)': '{length} bayt',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': 'Yana +{count} ta',
   'Argument of(type page)': 'Argument sifatida ishlatiladi',
   'Arguments(graphql schema ui)': 'Argumentlar',
@@ -406,7 +406,7 @@ const translations = {
   'Variables(operation page)': 'O‘zgaruvchilar',
   'Waiting for events.(graphql playground)': 'Hodisalar kutilmoqda.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 ta element',
   'Add Item(story arguments form)': 'Element qo‘shish',
   'Back(story controls)': 'Orqaga',
@@ -429,7 +429,7 @@ const translations = {
   'Variant(story controls)': 'Variant',
   '{count} items(story arguments form)': '{count} ta element',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 ta natija',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Javoblar hujjatlardan olinadi, AI xato qilishi mumkin.',

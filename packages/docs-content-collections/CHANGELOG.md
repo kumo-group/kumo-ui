@@ -3,7 +3,7 @@
 ### Support `staticParams` and Fumadocs 17
 
 - Support `staticParams` in `frontmatterSchema` and `metaSchema`.
-- Support Fumadocs 17, and require `fumadocs-core` 16.18.3 or later.
+- Support Fumadocs 17, and require `docs-core` 16.18.3 or later.
 
 ## @fumadocs/content-collections@1.3.3
 
@@ -11,7 +11,7 @@
 
 - MDX pages compile the tokens of code blocks into HTML, so pages are smaller and build faster: about 45% less build time on a 300-page site.
 - The `span` of MDX components no longer applies to tokens, and `code` gets the HTML of a code block instead of children. Set `rehypeCodeOptions: { tokens: 'jsx' }` to keep them.
-- `rehypeCode()` of `fumadocs-core` accepts the `tokens` option, and Sätteri uses it instead of its own.
+- `rehypeCode()` of `docs-core` accepts the `tokens` option, and Sätteri uses it instead of its own.
 - Deprecated `HighlightCompileOptions` of `@fumadocs/satteri/rehype-code`, use `RehypeCodeFromHighlighterOptions`.
 
 ## @fumadocs/content-collections@1.3.2
@@ -47,7 +47,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 2d8f596: fix `npm pack` skipping nested `node_modules`
 - Updated dependencies [2d8f596]
-  - fumadocs-core@16.7.14
+  - docs-core@16.7.14
 
 ## 1.2.8
 
@@ -55,7 +55,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 690ddb9: bundle more deps
 - Updated dependencies [690ddb9]
-  - fumadocs-core@16.7.13
+  - docs-core@16.7.13
 
 ## 1.2.7
 
@@ -63,7 +63,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 5453502: use Shiki.js v4
 - Updated dependencies [5453502]
-  - fumadocs-core@16.6.8
+  - docs-core@16.6.8
 
 ## 1.2.6
 
@@ -71,7 +71,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - c22f6ee: bump tsdown
 - Updated dependencies [c22f6ee]
-  - fumadocs-core@16.5.2
+  - docs-core@16.5.2
 
 ## 1.2.5
 
@@ -82,7 +82,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [98d38ff]
 - Updated dependencies [446631d]
 - Updated dependencies [b16a32f]
-  - fumadocs-core@16.4.2
+  - docs-core@16.4.2
 
 ## 1.2.4
 
@@ -97,7 +97,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [cbc93e9]
 - Updated dependencies [42f09c3]
 - Updated dependencies [55afd8a]
-  - fumadocs-core@16.0.0
+  - docs-core@16.0.0
 
 ## 1.2.3
 
@@ -105,7 +105,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - a3a14e7: Bump deps
 - Updated dependencies [a3a14e7]
-  - fumadocs-core@15.8.3
+  - docs-core@15.8.3
 
 ## 1.2.2
 
@@ -114,7 +114,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - 68c92f9: Fix type issues on v1.2
 - Updated dependencies [0b53056]
 - Updated dependencies [3490285]
-  - fumadocs-core@15.7.7
+  - docs-core@15.7.7
 
 ## 1.2.1
 
@@ -123,7 +123,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - 1b7bc4b: Add `@types/react` to optional peer dependency to avoid version conflict in monorepos
 - Updated dependencies [7a45921]
 - Updated dependencies [1b7bc4b]
-  - fumadocs-core@15.5.2
+  - docs-core@15.5.2
 
 ## 1.2.0
 
@@ -134,7 +134,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 ### Patch Changes
 
 - df244e8: Prepare for Content Collections v1
-  - fumadocs-core@15.3.4
+  - docs-core@15.3.4
 
 ## 1.1.8
 
@@ -143,7 +143,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - a06af26: Support pages without `title`
 - Updated dependencies [08236e1]
 - Updated dependencies [a06af26]
-  - fumadocs-core@15.0.6
+  - docs-core@15.0.6
 
 ## 1.1.7
 
@@ -153,14 +153,14 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [5b8cca8]
 - Updated dependencies [a763058]
 - Updated dependencies [581f4a5]
-  - fumadocs-core@15.0.0
+  - docs-core@15.0.0
 
 ## 1.1.6
 
 ### Patch Changes
 
 - 3550efc: Fix remark image default config
-  - fumadocs-core@14.6.3
+  - docs-core@14.6.3
 
 ## 1.1.5
 
@@ -186,7 +186,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [15781f0]
 - Updated dependencies [be820c4]
 - Updated dependencies [d9e908e]
-  - fumadocs-core@14.0.0
+  - docs-core@14.0.0
 
 ## 1.1.4
 
@@ -196,7 +196,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [7dabbc1]
 - Updated dependencies [0c251e5]
 - Updated dependencies [3b56170]
-  - fumadocs-core@13.4.2
+  - docs-core@13.4.2
 
 ## 1.1.3
 
@@ -211,7 +211,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - 758013f: Use Fumadocs Remark Image instead of `rehype-img-size`
 - Updated dependencies [36b771b]
 - Updated dependencies [61b91fa]
-  - fumadocs-core@13.2.2
+  - docs-core@13.2.2
 
 ## 1.1.1
 
@@ -219,7 +219,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - c7aa090: Improve Fumadocs OpenAPI support
 - Updated dependencies [17fa173]
-  - fumadocs-core@13.2.1
+  - docs-core@13.2.1
 
 ## 1.1.0
 
@@ -231,7 +231,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - Updated dependencies [fccdfdb]
 - Updated dependencies [2ffd5ea]
-  - fumadocs-core@12.5.4
+  - docs-core@12.5.4
 
 ## 1.0.3
 
@@ -245,14 +245,14 @@ Internal packages & templates now use Base UI rather than Radix UI.
 ### Patch Changes
 
 - dd1e4f3: Change type definitions of built-in schemas
-  - fumadocs-core@12.4.1
+  - docs-core@12.4.1
 
 ## 1.0.1
 
 ### Patch Changes
 
 - 8efc775: Fix Content Collections compatibility
-  - fumadocs-core@12.4.0
+  - docs-core@12.4.0
 
 ## 1.0.0
 

@@ -1,17 +1,17 @@
-## @fumadocs/story@1.5.7
+## docs-story@1.5.7
 
 ### Fumadocs 17 support
 
 - Support Fumadocs 17 in `peerDependencies`.
 
-## @fumadocs/story@1.5.6
+## docs-story@1.5.6
 
 ### Bundled icons
 
 - The UI packages and integrations ship the Lucide icons they use, so `lucide-react` is no longer a dependency. Add it to your app if you import it.
 - A `<LucideProvider>` in the app no longer changes the icons of Fumadocs.
 
-## @fumadocs/story@1.5.5
+## docs-story@1.5.5
 
 ### Focus indicators in forced colors mode
 
@@ -22,20 +22,20 @@
 - Opening a sidebar tab menu in the Spacious layout no longer shifts its trigger content.
 - The "Show Property" row of playground and story fields no longer draws an extra bottom border.
 
-## @fumadocs/story@1.5.4
+## docs-story@1.5.4
 
 ### Stop TypeScript processes when idle
 
 - Twoslash, type tables and story transforms stop their TypeScript process once they have no pending work, instead of keeping it until the build ends.
 
-## @fumadocs/story@1.5.3
+## docs-story@1.5.3
 
 ### Story panel refinements
 
 - Inset the preview panel, without separators between the header, preview and controls.
 - Hide the fullscreen button when the browser doesn't support fullscreen.
 
-## @fumadocs/story@1.5.2
+## docs-story@1.5.2
 
 ### Faster story controls in dev servers
 
@@ -53,7 +53,7 @@ Twoslash, type tables and story controls run on the stable API of TypeScript 7.1
 - Type tables are 2.4x faster on large API references, each from a program of its file and the files it imports.
 - The `transform` option of type tables gets the checker of TypeScript 7.1, `typeToString()` takes `TypeFormatFlags`.
 
-## @fumadocs/story@1.5.0
+## docs-story@1.5.0
 
 ### Redesigned story controls
 
@@ -71,7 +71,7 @@ Twoslash, type tables and story controls run on the stable API of TypeScript 7.1
 - Story components can be any component type, like lazy ones that only the frame page loads.
 - `useStoryFrame()` connects your own panel to the frame.
 
-## @fumadocs/story@1.4.0
+## docs-story@1.4.0
 
 ### Shared components of API pages
 
@@ -97,7 +97,7 @@ The UI an API page renders through is now part of the installation, instead of b
 | `Accordion`, `Collapsible`, `Dialog`, `Popover`, `Spinner`, `SelectTabs`, playground inputs | `components/api/ui`                        |
 | anchor IDs of deep-linkable sections                                                        | `components/api/ui/auto-anchor`            |
 
-`Select` and `Input` follow the Shadcn UI API, so a project that already has them keeps its own. `@fumadocs/story` no longer ships a second copy of either.
+`Select` and `Input` follow the Shadcn UI API, so a project that already has them keeps its own. `docs-story` no longer ships a second copy of either.
 
 `labelVariants` moved to the installed `label` component, leaving the input a plain Shadcn-compatible primitive.
 
@@ -124,7 +124,7 @@ Install the built-in one and edit it:
 npx @fumadocs/cli add fumadocs/story/controls
 ```
 
-Or build your own on `@fumadocs/story`: `<StoryProvider />` holds the selected variant and the form engine, `useStory()` exposes the presets and `useStoryArgs()` the arguments of the rendered component.
+Or build your own on `docs-story`: `<StoryProvider />` holds the selected variant and the form engine, `useStory()` exposes the presets and `useStoryArgs()` the arguments of the rendered component.
 
 The entry ships a stubbed build under the `browser` condition, so client components can import them without pulling the story factory's Node dependencies. `@fumadocs/story/type-tree` does the same: `collapse()` is stubbed under the `browser` condition, so the installed controls import the sampler, stringifier and validator from it.
 
@@ -136,13 +136,13 @@ The control of a union prop validated the field against the index of each branch
 
 `validate()` from `@fumadocs/story/type-tree` also rejected `null` for `null` nodes, it compared against the string `'null'`.
 
-## @fumadocs/story@1.3.1
+## docs-story@1.3.1
 
 ### Mark packages side-effect free
 
 All packages now declare `sideEffects` in `package.json`, so bundlers can tree-shake unused modules. Packages shipping stylesheets list them as side effects to keep CSS imports.
 
-## @fumadocs/story@1.3.0
+## docs-story@1.3.0
 
 ### Replace `cnfast` with `cn`
 
@@ -150,7 +150,7 @@ Internal refactor only.
 
 ### Generate controls with the native TypeScript compiler
 
-`@fumadocs/story` no longer depends on ts-morph. Story controls are generated with the TypeScript 7 native compiler (`tsgo`), bundled as a dependency, independent of the TypeScript version of your project.
+`docs-story` no longer depends on ts-morph. Story controls are generated with the TypeScript 7 native compiler (`tsgo`), bundled as a dependency, independent of the TypeScript version of your project.
 
 Transforming a story file is about 5x faster (first file 300 ms → 30 ms, edits 20 ms → 5 ms) and uses a fraction of the memory, which mostly matters in dev where every edit regenerates controls.
 
@@ -159,19 +159,19 @@ Transforming a story file is about 5x faster (first file 300 ms → 30 ms, edits
 - Custom handlers of `@fumadocs/story/type-tree` receive TypeScript 7 API objects (`Type`, `Node`, and a `Project` exposing `project.checker`) instead of ts-morph wrappers.
 - Properties of mapped types (e.g. `Pick<Props, ...>`) and members of string literal unions may appear in a different order in the generated controls, following the native compiler.
 
-## @fumadocs/story@1.2.0
+## docs-story@1.2.0
 
 ### Default to Base UI
 
 Internal packages & templates now use Base UI rather than Radix UI.
 
-## @fumadocs/story@1.1.2
+## docs-story@1.1.2
 
 ### Migrate to `cnfast`
 
 Drop `tailwind-merge`.
 
-# @fumadocs/story
+# docs-story
 
 ## 1.1.1
 
@@ -180,8 +180,8 @@ Drop `tailwind-merge`.
 - 5017289: Use stable `fuma-translate`
 - Updated dependencies [5017289]
 - Updated dependencies [7a77722]
-  - fumadocs-ui@16.10.1
-  - fumadocs-core@16.10.1
+  - docs-ui@16.10.1
+  - docs-core@16.10.1
 
 ## 1.1.0
 
@@ -196,8 +196,8 @@ Drop `tailwind-merge`.
 - Updated dependencies [9b9545f]
 - Updated dependencies [0cc1fac]
 - Updated dependencies [779efff]
-  - fumadocs-core@16.10.0
-  - fumadocs-ui@16.10.0
+  - docs-core@16.10.0
+  - docs-ui@16.10.0
 
 ## 1.0.2
 
@@ -213,8 +213,8 @@ Drop `tailwind-merge`.
 - Updated dependencies [5d579bd]
 - Updated dependencies [84ce691]
 - Updated dependencies [5836093]
-  - fumadocs-core@16.9.2
-  - fumadocs-ui@16.9.2
+  - docs-core@16.9.2
+  - docs-ui@16.9.2
 
 ## 1.0.0
 
@@ -233,8 +233,8 @@ Drop `tailwind-merge`.
 - Updated dependencies [818ed21]
 - Updated dependencies [214d5b0]
 - Updated dependencies [3b66725]
-  - fumadocs-core@16.9.0
-  - fumadocs-ui@16.9.0
+  - docs-core@16.9.0
+  - docs-ui@16.9.0
 
 ## 0.0.14
 
@@ -248,15 +248,15 @@ Drop `tailwind-merge`.
 
 - 690ddb9: bundle more deps
 - Updated dependencies [690ddb9]
-  - fumadocs-ui@16.7.13
-  - @fumari/stf@1.0.5
+  - docs-ui@16.7.13
+  - docs-stf@1.0.5
 
 ## 0.0.12
 
 ### Patch Changes
 
 - Updated dependencies [f15e322]
-  - @fumari/stf@1.0.4
+  - docs-stf@1.0.4
 
 ## 0.0.11
 
@@ -264,8 +264,8 @@ Drop `tailwind-merge`.
 
 - 5453502: use Shiki.js v4
 - Updated dependencies [5453502]
-  - fumadocs-ui@16.6.8
-  - @fumari/stf@1.0.3
+  - docs-ui@16.6.8
+  - docs-stf@1.0.3
 
 ## 0.0.10
 
@@ -273,8 +273,8 @@ Drop `tailwind-merge`.
 
 - Updated dependencies [38bd784]
 - Updated dependencies [bd8c33a]
-  - fumadocs-ui@16.6.6
-  - @fumari/stf@1.0.2
+  - docs-ui@16.6.6
+  - docs-stf@1.0.2
 
 ## 0.0.9
 
@@ -282,7 +282,7 @@ Drop `tailwind-merge`.
 
 - 21e60c3: support cleaning namespace information
 - Updated dependencies [21e60c3]
-  - @fumari/stf@1.0.1
+  - docs-stf@1.0.1
 
 ## 0.0.8
 
@@ -290,15 +290,15 @@ Drop `tailwind-merge`.
 
 - Updated dependencies [fe37b9f]
 - Updated dependencies [fe37b9f]
-  - @fumari/stf@1.0.0
+  - docs-stf@1.0.0
 
 ## 0.0.7
 
 ### Patch Changes
 
 - Updated dependencies [7872e27]
-  - @fumari/stf@0.0.3
-  - fumadocs-ui@16.5.4
+  - docs-stf@0.0.3
+  - docs-ui@16.5.4
 
 ## 0.0.6
 
@@ -306,8 +306,8 @@ Drop `tailwind-merge`.
 
 - c22f6ee: bump tsdown
 - Updated dependencies [c22f6ee]
-  - fumadocs-ui@16.5.2
-  - @fumari/stf@0.0.2
+  - docs-ui@16.5.2
+  - docs-stf@0.0.2
 
 ## 0.0.5
 
@@ -339,4 +339,4 @@ Drop `tailwind-merge`.
 
 - 6ac37c4: beta release
 - Updated dependencies [6ac37c4]
-  - @fumari/stf@0.0.1
+  - docs-stf@0.0.1

@@ -1,4 +1,4 @@
-## @fumadocs/asyncapi@0.7.0
+## docs-asyncapi@0.7.0
 
 ### Removed deprecated APIs
 
@@ -17,17 +17,17 @@
 - `createHighlights()` passes its options to Highlights (`theme`, `themes`, `defaultColor`, `cssVariablePrefix`, `tokenizeMaxLineLength`, `langs`), accepts theme names or `@pierre/highlights` theme objects, and renames `shikiTransformers` to `transformers`.
 - `highlight()`, `highlightHast()` and `ServerCodeBlock` accept `HighlightsOptions` directly or a `highlighter` instance, removing Shiki-only options like `engine`.
 - Refactored `DynamicCodeBlock` of `dynamic-codeblock.core` to take a `highlighter` and `components`.
-- `fumadocs-python` highlights with Highlights by default and requires `fumadocs-core` 17.
+- `fumadocs-python` highlights with Highlights by default and requires `docs-core` 17.
 - `@fumadocs/local-html` and `fumadocs-twoslash` no longer need `shiki`.
 
-## @fumadocs/asyncapi@0.6.10
+## docs-asyncapi@0.6.10
 
 ### Description under the title on API pages
 
 - The description of an operation follows its title, before the endpoint bar. It applies to pages that group several operations too.
 - Fixed the missing space between an operation title and the endpoint bar on grouped OpenAPI pages.
 
-## @fumadocs/asyncapi@0.6.9
+## docs-asyncapi@0.6.9
 
 ### Correct AMQP virtual hosts in code samples
 
@@ -61,13 +61,13 @@
 
 - Generated API page and navigation metadata paths use forward slashes on every platform.
 
-## @fumadocs/asyncapi@0.6.8
+## docs-asyncapi@0.6.8
 
 ### Python MQTT examples for IPv6 hosts
 
 - Fix generated Python MQTT examples breaking IPv6 broker addresses.
 
-## @fumadocs/asyncapi@0.6.7
+## docs-asyncapi@0.6.7
 
 ### Smaller API pages
 
@@ -78,26 +78,26 @@
 - The UI packages and integrations ship the Lucide icons they use, so `lucide-react` is no longer a dependency. Add it to your app if you import it.
 - A `<LucideProvider>` in the app no longer changes the icons of Fumadocs.
 
-## @fumadocs/asyncapi@0.6.6
+## docs-asyncapi@0.6.6
 
 ### Merge `meta.json` of multiple schemas
 
 - Schemas that share a folder now list all their pages in one `meta.json`, instead of only one schema's pages.
 
-## @fumadocs/asyncapi@0.6.5
+## docs-asyncapi@0.6.5
 
 ### Type labels by type
 
 - `SchemaData` of primitives keeps their JSON Schema type in `primitive`.
 - Type labels of the Schema UI have a `data-type` attribute, like `string` or `object`, for styling them by type.
 
-## @fumadocs/asyncapi@0.6.4
+## docs-asyncapi@0.6.4
 
 ### Playgrounds with blocked storage
 
 - The playground and its server selector work where `localStorage` and `sessionStorage` are blocked, like with site data blocked, instead of throwing.
 
-## @fumadocs/asyncapi@0.6.3
+## docs-asyncapi@0.6.3
 
 ### API docs fixes
 
@@ -116,14 +116,14 @@
 - Opening a sidebar tab menu in the Spacious layout no longer shifts its trigger content.
 - The "Show Property" row of playground and story fields no longer draws an extra bottom border.
 
-## @fumadocs/asyncapi@0.6.2
+## docs-asyncapi@0.6.2
 
 ### Long paths and strings in API pages
 
 - A long field path in the playground truncates its middle crumbs and keeps Unset and Remove in reach, instead of widening the form under the request panel.
 - Long unbroken strings in descriptions wrap inside property cards, security scheme cards, playground panels and field info popovers.
 
-## @fumadocs/asyncapi@0.6.1
+## docs-asyncapi@0.6.1
 
 ### Credentials in the playground
 
@@ -137,7 +137,7 @@
 - Boolean fields use a select, like enums.
 - The connection URL is one line as tall as a field row, and the message composer shows only while connected.
 
-## @fumadocs/asyncapi@0.6.0
+## docs-asyncapi@0.6.0
 
 ### Framework plugins
 
@@ -149,13 +149,13 @@
 
 - Deprecated `openapiPlugin()`, `asyncapiPlugin()` and `graphqlPlugin()` of `/server`: use `loaderPlugin()` of `createOpenAPI()`, `createAsyncAPI()` and `createGraphQL()` instead.
 
-## @fumadocs/asyncapi@0.5.5
+## docs-asyncapi@0.5.5
 
 ### Unions of `const` members and `string` suggest their values
 
 - In the playground, a `oneOf`/`anyOf` of `const` strings and `string` is one input that suggests the `const` members, labelled by their `title` and filtered as you type, while it still takes any string, instead of a switch between members.
 
-## @fumadocs/asyncapi@0.5.4
+## docs-asyncapi@0.5.4
 
 ### Unions of `const` members render as a labelled select
 
@@ -166,7 +166,7 @@
 - `index.url.contentDir` of `generateFiles()` resolves the generated pages from the `output` directory, card links no longer start with `../`.
 - Card links use forward slashes on Windows.
 
-## @fumadocs/asyncapi@0.5.3
+## docs-asyncapi@0.5.3
 
 ### Bring your own highlighter
 
@@ -180,16 +180,16 @@ Shiki stays the default, and isn't loaded when you highlight code with another h
 - OpenAPI Standalone highlights code blocks with Highlights, in its server-rendered pages too.
 - The page factories of OpenAPI, GraphQL and AsyncAPI, type tables, `createPython()`, `createPythonComponents()`, `localHtml()` and the shadcn `createSnippet()` take a `highlighter`.
 - Deprecated `shiki` and `shikiOptions` of the API pages and `shiki` of type tables, pass a `highlighter` instead.
-- Integrations require `fumadocs-core` 16.17.8, the API pages and shadcn also require `fumadocs-ui` 16.17.8.
+- Integrations require `docs-core` 16.17.8, the API pages and shadcn also require `docs-ui` 16.17.8.
 
-## @fumadocs/asyncapi@0.5.2
+## docs-asyncapi@0.5.2
 
 ### Load documents once
 
 - `includeDocument: false` of `createOpenAPI()` and `createAsyncAPI()` leaves documents out of page props, pages load each one once per browser session with `loadDocument` of `createOpenAPIPage()` and `createAsyncAPIPage()`.
 - Same for GraphQL schemas: `includeSchema: false` of `createGraphQL()` with `loadSchema` of `createGraphQLPage()`.
 
-## @fumadocs/asyncapi@0.5.1
+## docs-asyncapi@0.5.1
 
 ### TypeScript definitions on copy
 
@@ -208,7 +208,7 @@ Shiki stays the default, and isn't loaded when you highlight code with another h
 
 Fix [#3720](https://github.com/fuma-nama/fumadocs/issues/3720)
 
-## @fumadocs/asyncapi@0.5.0
+## docs-asyncapi@0.5.0
 
 ### Redesigned AsyncAPI pages
 
@@ -257,25 +257,25 @@ Fix [#3720](https://github.com/fuma-nama/fumadocs/issues/3720)
 - Added `getText()` to the data of AsyncAPI pages, their operations in Markdown for LLMs.
 - Added `received` to `OperationMessage`, whether readers receive the message.
 
-## @fumadocs/asyncapi@0.4.6
+## docs-asyncapi@0.4.6
 
 ### Refuse schemas not listed in `input`
 
 - `getSchema()` and page preloads throw for schema IDs not listed in `input`, instead of loading them as file paths or URLs.
 
-## @fumadocs/asyncapi@0.4.5
+## docs-asyncapi@0.4.5
 
-### Share `@fumari/stf` and `@fumadocs/json-schema` with installed UI
+### Share `docs-stf` and `@fumadocs/json-schema` with installed UI
 
 They are depended on with a caret range instead of an exact version, so UI installed with Fumadocs CLI can share one copy with the package.
 
-## @fumadocs/asyncapi@0.4.4
+## docs-asyncapi@0.4.4
 
 ### Fix `imports` option of `generateFiles()`
 
 Imports were written one character per line. They are now written as whole `import` lines, same as the fix for `fumadocs-openapi` in #3678.
 
-## @fumadocs/asyncapi@0.4.3
+## docs-asyncapi@0.4.3
 
 ### Fix images in descriptions, show the OAuth redirect URI
 
@@ -285,7 +285,7 @@ Imports were written one character per line. They are now written as whole `impo
 
 Fix [#3661](https://github.com/fuma-nama/fumadocs/issues/3661), [#3663](https://github.com/fuma-nama/fumadocs/issues/3663)
 
-## @fumadocs/asyncapi@0.4.2
+## docs-asyncapi@0.4.2
 
 ### Schema UI in cards
 
@@ -307,14 +307,14 @@ On API pages:
 - Runtime expressions in routes, like `{$request.body#/url}`, are highlighted as a whole.
 - TypeScript definitions are copied from a button in the top of the body and response cards.
 
-## @fumadocs/asyncapi@0.4.1
+## docs-asyncapi@0.4.1
 
 ### Name schema property link buttons for screen readers
 
 Give the icon-only property link button a translated label and announce when its link has been copied.
 Include Simplified and Traditional Chinese translations for both labels.
 
-## @fumadocs/asyncapi@0.4.0
+## docs-asyncapi@0.4.0
 
 ### Headless AsyncAPI pages
 
@@ -328,7 +328,7 @@ API pages are now built on a headless layer, use it to build your own UI:
 
 ```tsx title="components/api-page.tsx"
 'use client';
-import { createAsyncAPIRenderer } from '@fumadocs/asyncapi';
+import { createAsyncAPIRenderer } from 'docs-asyncapi';
 
 export const AsyncAPIPage = createAsyncAPIRenderer({
   components: { Operation, Markdown, CodeBlock, Heading, SchemaUI },
@@ -393,7 +393,7 @@ The UI an API page renders through is now part of the installation, instead of b
 | `Accordion`, `Collapsible`, `Dialog`, `Popover`, `Spinner`, `SelectTabs`, playground inputs | `components/api/ui`                        |
 | anchor IDs of deep-linkable sections                                                        | `components/api/ui/auto-anchor`            |
 
-`Select` and `Input` follow the Shadcn UI API, so a project that already has them keeps its own. `@fumadocs/story` no longer ships a second copy of either.
+`Select` and `Input` follow the Shadcn UI API, so a project that already has them keeps its own. `docs-story` no longer ships a second copy of either.
 
 `labelVariants` moved to the installed `label` component, leaving the input a plain Shadcn-compatible primitive.
 
@@ -469,19 +469,19 @@ It held the UI the integrations share, and that UI is now either bundled into th
 
 The CLI namespace is unchanged, `fumadocs/api-docs/schema` still installs the Schema UI.
 
-## @fumadocs/asyncapi@0.3.6
+## docs-asyncapi@0.3.6
 
 ### Mark packages side-effect free
 
 All packages now declare `sideEffects` in `package.json`, so bundlers can tree-shake unused modules. Packages shipping stylesheets list them as side effects to keep CSS imports.
 
-## @fumadocs/asyncapi@0.3.5
+## docs-asyncapi@0.3.5
 
 ### Replace `cnfast` with `cn`
 
 Internal refactor only.
 
-## @fumadocs/asyncapi@0.3.0
+## docs-asyncapi@0.3.0
 
 ### Redesign source API
 
@@ -520,7 +520,7 @@ Sanity now uses `cache: 'custom'` when given a `sanityFetch` from `next-sanity/l
 
 Matches `fumadocs-openapi`: the magic proxy is created once per document instead of once per generated page.
 
-## @fumadocs/asyncapi@0.2.0
+## docs-asyncapi@0.2.0
 
 ### Use `@scalar/json-magic` for dereferencing
 
@@ -528,25 +528,25 @@ This will affect all raw access to OpenAPI/AsyncAPI documents, ensure to use `de
 
 ### Migrate from `js-yaml` to `yaml`
 
-## @fumadocs/asyncapi@0.1.1
+## docs-asyncapi@0.1.1
 
 ### Fix minor UI inconsistencies
 
 More aligned with original styles.
 
-## @fumadocs/asyncapi@0.1.0
+## docs-asyncapi@0.1.0
 
 ### Default to Base UI
 
 Internal packages & templates now use Base UI rather than Radix UI.
 
-## @fumadocs/asyncapi@0.0.4
+## docs-asyncapi@0.0.4
 
 ### Migrate to `cnfast`
 
 Drop `tailwind-merge`.
 
-# @fumadocs/asyncapi
+# docs-asyncapi
 
 ## 0.0.2
 
@@ -556,8 +556,8 @@ Drop `tailwind-merge`.
 - Updated dependencies [5017289]
 - Updated dependencies [7a77722]
   - @fumadocs/api-docs@0.0.2
-  - fumadocs-ui@16.10.1
-  - fumadocs-core@16.10.1
+  - docs-ui@16.10.1
+  - docs-core@16.10.1
 
 ## 0.0.1
 
@@ -567,5 +567,5 @@ Drop `tailwind-merge`.
 - Updated dependencies [9b9545f]
 - Updated dependencies [0cc1fac]
 - Updated dependencies [779efff]
-  - fumadocs-core@16.10.0
-  - fumadocs-ui@16.10.0
+  - docs-core@16.10.0
+  - docs-ui@16.10.0

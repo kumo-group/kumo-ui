@@ -29,7 +29,7 @@ export function createRolldownEvaluator(outDir: string): Evaluator {
       output: { file, format: 'esm', codeSplitting: false },
       plugins: [
         {
-          name: 'fumadocs-mdx:evaluate',
+          name: 'docs-mdx:evaluate',
           async resolveId(source, importer, options) {
             if (source.startsWith('.') || path.isAbsolute(source)) return;
             const resolved = await this.resolve(source, importer, options);

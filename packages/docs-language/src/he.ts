@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'עברית',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'שאלו את הבינה המלאכותית',
   'Back to Home(404 not found page)': 'חזרה לדף הבית',
   'Choose a language(language switcher)': 'בחירת שפה',
@@ -256,7 +256,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'תקבלו קוד להזנה בדף האימות.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'מפתח API',
   'Address Parameters(operation page)': 'פרמטרים של הכתובת',
   'Asymmetric encryption(security scheme)': 'הצפנה אסימטרית',
@@ -337,7 +337,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} שולח אליכם הודעות אלה',
   '{length} bytes(playground)': '{length} בתים',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} נוספים',
   'Argument of(type page)': 'ארגומנט של',
   'Arguments(graphql schema ui)': 'ארגומנטים',
@@ -394,7 +394,7 @@ const translations = {
   'Variables(operation page)': 'משתנים',
   'Waiting for events.(graphql playground)': 'בהמתנה לאירועים.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': 'פריט 1',
   'Add Item(story arguments form)': 'הוספת פריט',
   'Back(story controls)': 'חזרה',
@@ -417,7 +417,7 @@ const translations = {
   'Variant(story controls)': 'וריאנט',
   '{count} items(story arguments form)': '{count} פריטים',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': 'תוצאה 1',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'התשובות מבוססות על התיעוד, AI עלול לטעות.',

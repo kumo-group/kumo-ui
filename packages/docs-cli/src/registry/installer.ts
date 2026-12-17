@@ -164,15 +164,15 @@ export class FumadocsComponentInstaller extends ComponentInstaller {
 }
 
 /**
- * Projects install Radix UI as `fumadocs-ui`, which other registries import. Its registry is compiled under the real package name, a second dependency on it would duplicate the package.
+ * Projects install Radix UI as `docs-ui`, which other registries import. Its registry is compiled under the real package name, a second dependency on it would duplicate the package.
  */
 function radixUIPackage(): InstallerPlugin {
   return {
     name: 'radix-ui-package',
     resolveId({ info: { dependencies } }) {
-      if (dependencies && '@fumadocs/radix-ui' in dependencies) {
-        delete dependencies['@fumadocs/radix-ui'];
-        dependencies['fumadocs-ui'] = 'npm:@fumadocs/radix-ui';
+      if (dependencies && 'docs-radix-ui' in dependencies) {
+        delete dependencies['docs-radix-ui'];
+        dependencies['docs-ui'] = 'npm:docs-radix-ui';
       }
     },
     transform: (code) => code.replaceAll(`'@fumadocs/radix-ui/`, `'fumadocs-ui/`),

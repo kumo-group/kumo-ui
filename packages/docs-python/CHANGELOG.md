@@ -11,7 +11,7 @@
 - `createHighlights()` passes its options to Highlights (`theme`, `themes`, `defaultColor`, `cssVariablePrefix`, `tokenizeMaxLineLength`, `langs`), accepts theme names or `@pierre/highlights` theme objects, and renames `shikiTransformers` to `transformers`.
 - `highlight()`, `highlightHast()` and `ServerCodeBlock` accept `HighlightsOptions` directly or a `highlighter` instance, removing Shiki-only options like `engine`.
 - Refactored `DynamicCodeBlock` of `dynamic-codeblock.core` to take a `highlighter` and `components`.
-- `fumadocs-python` highlights with Highlights by default and requires `fumadocs-core` 17.
+- `fumadocs-python` highlights with Highlights by default and requires `docs-core` 17.
 - `@fumadocs/local-html` and `fumadocs-twoslash` no longer need `shiki`.
 
 ## fumadocs-python@1.0.7
@@ -50,7 +50,7 @@
 ### Fewer dependencies
 
 - Removed unused and type-only dependencies.
-- `fumadocs-twoslash` takes `@types/hast` as an optional peer dependency, like `fumadocs-core`.
+- `fumadocs-twoslash` takes `@types/hast` as an optional peer dependency, like `docs-core`.
 
 ### Descriptions of variadic parameters
 
@@ -70,13 +70,13 @@ Shiki stays the default, and isn't loaded when you highlight code with another h
 - OpenAPI Standalone highlights code blocks with Highlights, in its server-rendered pages too.
 - The page factories of OpenAPI, GraphQL and AsyncAPI, type tables, `createPython()`, `createPythonComponents()`, `localHtml()` and the shadcn `createSnippet()` take a `highlighter`.
 - Deprecated `shiki` and `shikiOptions` of the API pages and `shiki` of type tables, pass a `highlighter` instead.
-- Integrations require `fumadocs-core` 16.17.8, the API pages and shadcn also require `fumadocs-ui` 16.17.8.
+- Integrations require `docs-core` 16.17.8, the API pages and shadcn also require `docs-ui` 16.17.8.
 
 ## fumadocs-python@1.0.4
 
 ### Markdown and search records from the authored source
 
-`remarkLLMs()` and `remarkStructure()` of `fumadocs-core` slice their Markdown from the authored source like Sätteri, instead of stringifying the syntax tree. It is much faster, Markdown is no longer escaped or reformatted, and local images keep their addresses. Re-sync your search indexes to pick up the new records.
+`remarkLLMs()` and `remarkStructure()` of `docs-core` slice their Markdown from the authored source like Sätteri, instead of stringifying the syntax tree. It is much faster, Markdown is no longer escaped or reformatted, and local images keep their addresses. Re-sync your search indexes to pick up the new records.
 
 - Plugins record the Markdown of content they replace with `replaceSource()` or `embedSource()` from `fumadocs-core/mdx-plugins/stringifier`, in place of `data._stringify`, and add search records with `data.structuredData`. Nodes they insert otherwise are left out. A `namespace` limits an edit to the stringifiers of that namespace, like `search` for search records.
 - Search records are always Markdown, also in Sätteri. `filterElement` replaces `stringify.filterElement`, it chooses the JSX elements kept as HTML tags (`File`, `TypeTable`, `Callout` and `Card` by default) that search dialogs render as components. Other elements and links are replaced by their content, images are removed, and an element on one line is recorded like a paragraph.
@@ -86,7 +86,7 @@ Shiki stays the default, and isn't loaded when you highlight code with another h
 - `remarkShow()` and `fileGenerator()` of `fumadocs-docgen` record their Markdown, generators receive the `file` to do the same.
 - Records of `fumadocs-obsidian` resolve wikilinks, and leave comments, block IDs, callout markers and embeds out. Comments are removed before parsing, so they no longer split a paragraph.
 - Pages of `fumadocs-python` compile from their MDX, so they have Markdown and search records.
-- `fumadocs-mdx`, `fumadocs-docgen` and `fumadocs-obsidian` require `fumadocs-core` 16.17.0.
+- `docs-mdx`, `fumadocs-docgen` and `fumadocs-obsidian` require `docs-core` 16.17.0.
 
 Fix [#3662](https://github.com/fuma-nama/fumadocs/issues/3662)
 
@@ -162,8 +162,8 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 2d8f596: fix `npm pack` skipping nested `node_modules`
 - Updated dependencies [2d8f596]
-  - fumadocs-ui@16.7.14
-  - fumadocs-core@16.7.14
+  - docs-ui@16.7.14
+  - docs-core@16.7.14
 
 ## 0.0.10
 
@@ -171,8 +171,8 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 690ddb9: bundle more deps
 - Updated dependencies [690ddb9]
-  - fumadocs-ui@16.7.13
-  - fumadocs-core@16.7.13
+  - docs-ui@16.7.13
+  - docs-core@16.7.13
 
 ## 0.0.9
 
@@ -180,8 +180,8 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 5453502: use Shiki.js v4
 - Updated dependencies [5453502]
-  - fumadocs-ui@16.6.8
-  - fumadocs-core@16.6.8
+  - docs-ui@16.6.8
+  - docs-core@16.6.8
 
 ## 0.0.8
 
@@ -189,8 +189,8 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - c22f6ee: bump tsdown
 - Updated dependencies [c22f6ee]
-  - fumadocs-ui@16.5.2
-  - fumadocs-core@16.5.2
+  - docs-ui@16.5.2
+  - docs-core@16.5.2
 
 ## 0.0.7
 
@@ -201,8 +201,8 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [98d38ff]
 - Updated dependencies [446631d]
 - Updated dependencies [b16a32f]
-  - fumadocs-core@16.4.2
-  - fumadocs-ui@16.4.2
+  - docs-core@16.4.2
+  - docs-ui@16.4.2
 
 ## 0.0.6
 
@@ -221,8 +221,8 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [42f09c3]
 - Updated dependencies [55afd8a]
 - Updated dependencies [5966e23]
-  - fumadocs-ui@16.0.0
-  - fumadocs-core@16.0.0
+  - docs-ui@16.0.0
+  - docs-core@16.0.0
 
 ## 0.0.5
 
@@ -231,8 +231,8 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - a3a14e7: Bump deps
 - Updated dependencies [a3a14e7]
 - Updated dependencies [7b0d839]
-  - fumadocs-core@15.8.3
-  - fumadocs-ui@15.8.3
+  - docs-core@15.8.3
+  - docs-ui@15.8.3
 
 ## 0.0.4
 
@@ -240,8 +240,8 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 73681e1: Force dependency versions
 - Updated dependencies [dc6d8a0]
-  - fumadocs-ui@15.7.6
-  - fumadocs-core@15.7.6
+  - docs-ui@15.7.6
+  - docs-core@15.7.6
 
 ## 0.0.3
 
@@ -252,8 +252,8 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [7a45921]
 - Updated dependencies [1b7bc4b]
 - Updated dependencies [82fc4c8]
-  - fumadocs-ui@15.5.2
-  - fumadocs-core@15.5.2
+  - docs-ui@15.5.2
+  - docs-core@15.5.2
 
 ## 0.0.2
 
@@ -261,8 +261,8 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - b0fa6ac: Fix: Add missing dependency for `griffe_typingdoc`
 - Updated dependencies [3372792]
-  - fumadocs-core@15.3.1
-  - fumadocs-ui@15.3.1
+  - docs-core@15.3.1
+  - docs-ui@15.3.1
 
 ## 0.0.1
 
@@ -272,5 +272,5 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [d4d1ba7]
 - Updated dependencies [4e62b41]
 - Updated dependencies [07cd690]
-  - fumadocs-ui@15.2.11
-  - fumadocs-core@15.2.11
+  - docs-ui@15.2.11
+  - docs-core@15.2.11

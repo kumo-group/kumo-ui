@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Kiswahili',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Uliza AI',
   'Back to Home(404 not found page)': 'Rudi mwanzo',
   'Choose a language(language switcher)': 'Chagua lugha',
@@ -263,7 +263,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Utapata msimbo wa kuingiza kwenye ukurasa wa uthibitishaji.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'Ufunguo wa API',
   'Address Parameters(operation page)': 'Vigezo vya Anwani',
   'Asymmetric encryption(security scheme)': 'Usimbaji fiche wa funguo tofauti',
@@ -344,7 +344,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} hukutumia ujumbe huu',
   '{length} bytes(playground)': 'Baiti {length}',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} zaidi',
   'Argument of(type page)': 'Hoja ya',
   'Arguments(graphql schema ui)': 'Hoja',
@@ -403,7 +403,7 @@ const translations = {
   'Variables(operation page)': 'Vigeu',
   'Waiting for events.(graphql playground)': 'Inasubiri matukio.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': 'Kipengee 1',
   'Add Item(story arguments form)': 'Ongeza Kipengee',
   'Back(story controls)': 'Rudi',
@@ -426,7 +426,7 @@ const translations = {
   'Variant(story controls)': 'Toleo',
   '{count} items(story arguments form)': 'Vipengee {count}',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': 'Tokeo 1',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Majibu yanatokana na nyaraka, AI inaweza kufanya makosa.',

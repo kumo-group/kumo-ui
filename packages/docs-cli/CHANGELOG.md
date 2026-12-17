@@ -2,8 +2,8 @@
 
 ### Fumadocs 17 support
 
-- Install `fumadocs-ui` on Base UI.
-- Detect the Radix UI version from its `npm:@fumadocs/radix-ui` alias.
+- Install `docs-ui` on Base UI.
+- Detect the Radix UI version from its `npm:docs-radix-ui` alias.
 
 ## @fumadocs/cli@1.10.3
 
@@ -50,12 +50,12 @@
 
 ### Async collections and processed Markdown by default
 
-- `fumadocs-mdx`: doc collections are async by default. Their content loads when a page renders: read `body` and `toc` from `await page.data.load()`. Set `async: false` to load every page upfront.
-- `fumadocs-mdx`: `page.data.lastModified` is available before the content loads, and `load()` no longer returns it.
-- `fumadocs-mdx`: `includeProcessedMarkdown` is on by default, so `getText('processed')` works without config.
-- `fumadocs-mdx`: removed `includeMDAST` and `getMDAST()`.
-- `@fumadocs/astro`: refactored `includeProcessedMarkdown` to default to `true`.
-- `fumadocs-core`: deprecated `mdxAsPlaceholder` of `remarkLLMs` and `renderPlaceholder()`: use `output: 'function'` with `asMarkdown()`.
+- `docs-mdx`: doc collections are async by default. Their content loads when a page renders: read `body` and `toc` from `await page.data.load()`. Set `async: false` to load every page upfront.
+- `docs-mdx`: `page.data.lastModified` is available before the content loads, and `load()` no longer returns it.
+- `docs-mdx`: `includeProcessedMarkdown` is on by default, so `getText('processed')` works without config.
+- `docs-mdx`: removed `includeMDAST` and `getMDAST()`.
+- `docs-astro`: refactored `includeProcessedMarkdown` to default to `true`.
+- `docs-core`: deprecated `mdxAsPlaceholder` of `remarkLLMs` and `renderPlaceholder()`: use `output: 'function'` with `asMarkdown()`.
 - `@fumadocs/cli`: generated code matches the `async` option of your collection.
 - `@fumadocs/cli`: no longer edits collection configs to enable processed Markdown. AI chat, `llms.txt`, MCP, WebMCP and EPUB refuse to install on a collection with `includeProcessedMarkdown: false`.
 - Templates read page content with `load()`.
@@ -98,7 +98,7 @@
 
 - CLI prompts don't wait without a terminal: a missing choice fails with the flag and its values, confirmations take their default, and existing files are kept unless `--yes` is passed.
 - The CLI fails with a clear message where it finds no supported framework, instead of setting up Next.js.
-- The CLI detects Radix UI from a plain `fumadocs-ui` dependency.
+- The CLI detects Radix UI from a plain `docs-ui` dependency.
 - `init --i18n` on a static Next.js site keeps the locale in URLs and writes no proxy.
 - The duplicated slugs error names both files.
 - The macro error of Fumadocs MDX explains how to load content outside the bundler.
@@ -160,13 +160,13 @@
 
 ### Base UI installs
 
-- Installed components import Base UI as `fumadocs-ui`, without adding a second `@fumadocs/base-ui` dependency.
+- Installed components import Base UI as `docs-ui`, without adding a second `docs-base-ui` dependency.
 
 ## @fumadocs/cli@1.7.7
 
 ### Managed setup of Astro
 
-- Set up Astro with the managed setup of `@fumadocs/astro`, without routes, layouts or providers in your app.
+- Set up Astro with the managed setup of `docs-astro`, without routes, layouts or providers in your app.
 - On Astro, `og`, `llms`, `search`, `feedback` and `customise` extend `src/fumadocs.config.ts` and the `layout` and `page` modules.
 
 ## @fumadocs/cli@1.7.6
@@ -230,7 +230,7 @@ const search = useFetchSearch({ locale });
 
 ## @fumadocs/cli@1.7.3
 
-### New package: `@fumadocs/ai-chat`
+### New package: `docs-ai-chat`
 
 The Ask AI chat for AI SDK: pass the result of `useChat()` to `AIChatProvider`, then render `AIChatPanel` in the `aiChat` option of docs layouts. Questions rest at the top while answers stream below, and Markdown is rendered block by block, so unclosed syntax never shows.
 
@@ -290,7 +290,7 @@ Fix [#3627](https://github.com/fuma-nama/fumadocs/issues/3627)
 The CLI is upgraded to Fuma CLI 0.3, the registry is now a manifest with the raw files instead of one JSON per component.
 
 - Installing fetches every needed file in parallel, and no longer parses the installed files to link their imports.
-- Layouts are imported from `fumadocs-ui` unless you have installed them, without a Fumadocs-specific plugin.
+- Layouts are imported from `docs-ui` unless you have installed them, without a Fumadocs-specific plugin.
 
 Older versions of the CLI cannot read the new registry, upgrade to install components.
 

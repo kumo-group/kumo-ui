@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Svenska',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Fråga AI',
   'Back to Home(404 not found page)': 'Tillbaka till startsidan',
   'Choose a language(language switcher)': 'Välj språk',
@@ -260,7 +260,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Ni får en kod att ange på verifieringssidan.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API-nyckel',
   'Address Parameters(operation page)': 'Adressparametrar',
   'Asymmetric encryption(security scheme)': 'Asymmetrisk kryptering',
@@ -342,7 +342,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} skickar dessa meddelanden till er',
   '{length} bytes(playground)': '{length} byte',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} till',
   'Argument of(type page)': 'Argument till',
   'Arguments(graphql schema ui)': 'Argument',
@@ -401,7 +401,7 @@ const translations = {
   'Variables(operation page)': 'Variabler',
   'Waiting for events.(graphql playground)': 'Väntar på händelser.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 objekt',
   'Add Item(story arguments form)': 'Lägg till objekt',
   'Back(story controls)': 'Tillbaka',
@@ -424,7 +424,7 @@ const translations = {
   'Variant(story controls)': 'Variant',
   '{count} items(story arguments form)': '{count} objekt',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 resultat',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Svaren kommer från dokumentationen. AI kan göra misstag.',

@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Èdè Yorùbá',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Ẹ béèrè lọ́wọ́ AI',
   'Back to Home(404 not found page)': 'Ẹ padà sí ojú ìwé àkọ́kọ́',
   'Choose a language(language switcher)': 'Ẹ yan èdè kan',
@@ -258,7 +258,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Ẹ ó gba kóòdù láti tẹ̀ sí ojú ìwé ìmúdájú.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'Kọ́kọ́rọ́ API',
   'Address Parameters(operation page)': 'Àwọn Ààtò Àdírẹ́sì',
   'Asymmetric encryption(security scheme)': 'Ìfipamọ́ pẹ̀lú kọ́kọ́rọ́ méjì ọ̀tọ̀',
@@ -341,7 +341,7 @@ const translations = {
     '{app} ń fi àwọn ìfiránṣẹ́ wọ̀nyí ránṣẹ́ sí yín',
   '{length} bytes(playground)': '{length} báìtì',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} sí i',
   'Argument of(type page)': 'Ààlà ìgbéwọlé fún',
   'Arguments(graphql schema ui)': 'Àwọn ààlà ìgbéwọlé',
@@ -401,7 +401,7 @@ const translations = {
   'Variables(operation page)': 'Àwọn oníyípadà',
   'Waiting for events.(graphql playground)': 'Ń dúró de àwọn ìṣẹ̀lẹ̀.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': 'Ohun 1',
   'Add Item(story arguments form)': 'Ẹ Fi Ohun Kún',
   'Back(story controls)': 'Ẹ padà',
@@ -424,7 +424,7 @@ const translations = {
   'Variant(story controls)': 'Ẹ̀yà',
   '{count} items(story arguments form)': 'Ohun {count}',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': 'Àbájáde 1',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Àwọn ìdáhùn wá láti inú àwọn ìwé ìtọ́sọ́nà, AI lè ṣàṣìṣe.',

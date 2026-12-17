@@ -10,7 +10,7 @@
 
 - MDX pages compile the tokens of code blocks into HTML, so pages are smaller and build faster: about 45% less build time on a 300-page site.
 - The `span` of MDX components no longer applies to tokens, and `code` gets the HTML of a code block instead of children. Set `rehypeCodeOptions: { tokens: 'jsx' }` to keep them.
-- `rehypeCode()` of `fumadocs-core` accepts the `tokens` option, and Sätteri uses it instead of its own.
+- `rehypeCode()` of `docs-core` accepts the `tokens` option, and Sätteri uses it instead of its own.
 - Deprecated `HighlightCompileOptions` of `@fumadocs/satteri/rehype-code`, use `RehypeCodeFromHighlighterOptions`.
 
 ## @fumadocs/mdx-remote@1.5.4
@@ -57,7 +57,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 3e85c69: reduce deps
 - Updated dependencies [79d3209]
-  - fumadocs-core@16.8.5
+  - docs-core@16.8.5
 
 ## 1.4.9
 
@@ -71,7 +71,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 2d8f596: fix `npm pack` skipping nested `node_modules`
 - Updated dependencies [2d8f596]
-  - fumadocs-core@16.7.14
+  - docs-core@16.7.14
 
 ## 1.4.7
 
@@ -79,7 +79,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 690ddb9: bundle more deps
 - Updated dependencies [690ddb9]
-  - fumadocs-core@16.7.13
+  - docs-core@16.7.13
 
 ## 1.4.6
 
@@ -87,7 +87,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 5453502: use Shiki.js v4
 - Updated dependencies [5453502]
-  - fumadocs-core@16.6.8
+  - docs-core@16.6.8
 
 ## 1.4.5
 
@@ -95,7 +95,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - c22f6ee: bump tsdown
 - Updated dependencies [c22f6ee]
-  - fumadocs-core@16.5.2
+  - docs-core@16.5.2
 
 ## 1.4.4
 
@@ -106,7 +106,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [98d38ff]
 - Updated dependencies [446631d]
 - Updated dependencies [b16a32f]
-  - fumadocs-core@16.4.2
+  - docs-core@16.4.2
 
 ## 1.4.3
 
@@ -121,7 +121,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [cbc93e9]
 - Updated dependencies [42f09c3]
 - Updated dependencies [55afd8a]
-  - fumadocs-core@16.0.0
+  - docs-core@16.0.0
 
 ## 1.4.2
 
@@ -135,7 +135,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - a3a14e7: Bump deps
 - Updated dependencies [a3a14e7]
-  - fumadocs-core@15.8.3
+  - docs-core@15.8.3
 
 ## 1.4.0
 
@@ -146,7 +146,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 ### Patch Changes
 
 - Updated dependencies [658fa96]
-  - fumadocs-core@15.6.5
+  - docs-core@15.6.5
 
 ## 1.3.4
 
@@ -156,7 +156,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [d0f8a15]
 - Updated dependencies [84918b8]
 - Updated dependencies [f8d1709]
-  - fumadocs-core@15.6.0
+  - docs-core@15.6.0
 
 ## 1.3.3
 
@@ -165,14 +165,14 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - 1b7bc4b: Add `@types/react` to optional peer dependency to avoid version conflict in monorepos
 - Updated dependencies [7a45921]
 - Updated dependencies [1b7bc4b]
-  - fumadocs-core@15.5.2
+  - docs-core@15.5.2
 
 ## 1.3.2
 
 ### Patch Changes
 
 - a6c909b: Removed unused devDependencies and migrated from `fast-glob` to `tinyglobby`
-  - fumadocs-core@15.3.4
+  - docs-core@15.3.4
 
 ## 1.3.1
 
@@ -180,7 +180,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - 4ae7b4a: Support MDX in codeblock tab value
 - Updated dependencies [4ae7b4a]
-  - fumadocs-core@15.3.3
+  - docs-core@15.3.3
 
 ## 1.3.0
 
@@ -194,7 +194,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - Updated dependencies [2fd325c]
 - Updated dependencies [a7cf4fa]
-  - fumadocs-core@15.2.0
+  - docs-core@15.2.0
 
 ## 1.2.1
 
@@ -205,7 +205,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [f3cde4f]
 - Updated dependencies [7c8a690]
 - Updated dependencies [b812457]
-  - fumadocs-core@15.1.1
+  - docs-core@15.1.1
 
 ## 1.2.0
 
@@ -215,7 +215,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 ### Patch Changes
 
-- fumadocs-core@15.0.3
+- docs-core@15.0.3
 
 ## 1.1.3
 
@@ -225,14 +225,14 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [5b8cca8]
 - Updated dependencies [a763058]
 - Updated dependencies [581f4a5]
-  - fumadocs-core@15.0.0
+  - docs-core@15.0.0
 
 ## 1.1.2
 
 ### Patch Changes
 
 - 3bde5cc: Support JSX nodes in TOC
-  - fumadocs-core@14.7.7
+  - docs-core@14.7.7
 
 ## 1.1.1
 
@@ -241,7 +241,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - b9601fb: Update Shiki
 - 1142b8c: Support `createCompiler` API
 - Updated dependencies [b9601fb]
-  - fumadocs-core@14.7.6
+  - docs-core@14.7.6
 
 ## 1.1.0
 
@@ -253,7 +253,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - f2e880f: Support more options for `compile()`
 - Updated dependencies [777188b]
-  - fumadocs-core@14.7.5
+  - docs-core@14.7.5
 
 ## 1.0.0
 
@@ -274,7 +274,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [bebb16b]
 - Updated dependencies [4766292]
 - Updated dependencies [050b326]
-  - fumadocs-core@14.6.0
+  - docs-core@14.6.0
 
 ## 0.2.3
 
@@ -300,7 +300,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [15781f0]
 - Updated dependencies [be820c4]
 - Updated dependencies [d9e908e]
-  - fumadocs-core@14.0.0
+  - docs-core@14.0.0
 
 ## 0.2.2
 
@@ -310,7 +310,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - Updated dependencies [7dabbc1]
 - Updated dependencies [0c251e5]
 - Updated dependencies [3b56170]
-  - fumadocs-core@13.4.2
+  - docs-core@13.4.2
 
 ## 0.2.1
 
@@ -319,7 +319,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 - 758013f: Use Fumadocs Remark Image instead of `rehype-img-size`
 - Updated dependencies [36b771b]
 - Updated dependencies [61b91fa]
-  - fumadocs-core@13.2.2
+  - docs-core@13.2.2
 
 ## 0.2.0
 
@@ -329,7 +329,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 ### Patch Changes
 
-- fumadocs-core@12.4.1
+- docs-core@12.4.1
 
 ## 0.1.0
 
@@ -340,7 +340,7 @@ Internal packages & templates now use Base UI rather than Radix UI.
 ### Patch Changes
 
 - Updated dependencies [ca7d0f4]
-  - fumadocs-core@12.3.2
+  - docs-core@12.3.2
 
 ## 0.0.2
 
@@ -348,11 +348,11 @@ Internal packages & templates now use Base UI rather than Radix UI.
 
 - a39dbcb: Support Github Integration
 - Updated dependencies [a39dbcb]
-  - fumadocs-core@12.1.1
+  - docs-core@12.1.1
 
 ## 0.0.1
 
 ### Patch Changes
 
 - e7f4edf: Support remote MDX files with `@fumadocs/remote-mdx`
-  - fumadocs-core@12.0.7
+  - docs-core@12.0.7

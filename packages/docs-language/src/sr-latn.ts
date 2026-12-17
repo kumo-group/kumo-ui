@@ -16,7 +16,7 @@ type Translations = UITranslations &
 const translations = {
   displayName: 'Srpski (latinica)',
 
-  // fumadocs-ui
+  // docs-ui
   'Ask AI(AI chat button)': 'Pitajte veštačku inteligenciju',
   'Back to Home(404 not found page)': 'Nazad na početnu stranicu',
   'Choose a language(language switcher)': 'Izaberite jezik',
@@ -261,7 +261,7 @@ const translations = {
   'You will get a code to enter on the verification page.(OAuth dialog)':
     'Dobićete kôd koji treba da unesete na stranici za verifikaciju.',
 
-  // @fumadocs/asyncapi
+  // docs-asyncapi
   'API Key(security scheme)': 'API ključ',
   'Address Parameters(operation page)': 'Parametri adrese',
   'Asymmetric encryption(security scheme)': 'Asimetrično šifrovanje',
@@ -343,7 +343,7 @@ const translations = {
   '{app} sends these messages to you(message direction)': '{app} vam šalje ove poruke',
   '{length} bytes(playground)': '{length} bajtova',
 
-  // @fumadocs/graphql
+  // docs-graphql
   '+{count} more(graphql playground)': '+{count} dodatnih',
   'Argument of(type page)': 'Argument za',
   'Arguments(graphql schema ui)': 'Argumenti',
@@ -402,7 +402,7 @@ const translations = {
   'Variables(operation page)': 'Promenljive',
   'Waiting for events.(graphql playground)': 'Čekanje na događaje.',
 
-  // @fumadocs/story
+  // docs-story
   '1 item(story arguments form)': '1 stavka',
   'Add Item(story arguments form)': 'Dodajte stavku',
   'Back(story controls)': 'Nazad',
@@ -425,7 +425,7 @@ const translations = {
   'Variant(story controls)': 'Varijanta',
   '{count} items(story arguments form)': '{count} stavki',
 
-  // @fumadocs/ai-chat
+  // docs-ai-chat
   '1 result(AI chat)': '1 rezultat',
   'Answers come from the docs, AI can make mistakes.(AI chat)':
     'Odgovori se zasnivaju na dokumentaciji, AI može da pogreši.',

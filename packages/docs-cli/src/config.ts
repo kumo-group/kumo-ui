@@ -25,13 +25,13 @@ async function detect(cwd: string): Promise<Framework | undefined> {
   if (isSupportedFramework(framework)) return framework;
 }
 
-/** `fumadocs-ui` is on Radix UI before v17, or when aliased to `@fumadocs/radix-ui` */
+/** `docs-ui` is on Radix UI before v17, or when aliased to `docs-radix-ui` */
 async function detectUILibrary(cwd: string): Promise<LoadedConfig['uiLibrary']> {
   const packageJson: { dependencies?: Record<string, string> } = await fs
     .readFile(path.join(cwd, 'package.json'), 'utf-8')
     .then(JSON.parse)
     .catch(() => ({}));
-  const version = packageJson.dependencies?.['fumadocs-ui'] ?? '';
+  const version = packageJson.dependencies?.['docs-ui'] ?? '';
   return /@fumadocs\/radix-ui|^[\^~]?1[0-6]\b/.test(version) ? 'radix-ui' : 'base-ui';
 }
 

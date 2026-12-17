@@ -188,7 +188,7 @@ test('llms: required by mcp, detected by `docsLlms`', async () => {
 test('llms: files at their paths on Astro', async () => {
   const app = await project({
     'package.json': JSON.stringify({ dependencies: { astro: '7.4.2' } }),
-    'astro.config.mjs': `import fumadocs from '@fumadocs/astro';
+    'astro.config.mjs': `import fumadocs from 'docs-astro';
 
 export default defineConfig({ integrations: [fumadocs()] });
 `,
@@ -238,7 +238,7 @@ test('llms: React Router serves files under `/llms.mdx`, and at their paths from
 test('mcp & epub: Astro routes render on request with static output and an adapter', async () => {
   const app = await project({
     'package.json': JSON.stringify({ dependencies: { astro: '7.4.2' } }),
-    'astro.config.mjs': `import fumadocs from '@fumadocs/astro';
+    'astro.config.mjs': `import fumadocs from 'docs-astro';
 
 export default defineConfig({ output: 'static', adapter: node(), integrations: [fumadocs()] });
 `,
@@ -332,7 +332,7 @@ export default createMDX()(config);
   astro: {
     'package.json': JSON.stringify({ dependencies: { astro: '7.4.2' } }),
     'astro.config.mjs': `import { defineConfig } from 'astro/config';
-import fumadocs from '@fumadocs/astro';
+import fumadocs from 'docs-astro';
 
 export default defineConfig({
   integrations: [
