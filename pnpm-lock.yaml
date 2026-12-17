@@ -99,8 +99,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@kumo-group/theme':
-        specifier: workspace:^
-        version: link:../theme
+        specifier: ^0.1.0
+        version: 0.1.0
       '@radix-ui/react-alert-dialog':
         specifier: ^1.1.15
         version: 1.2.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -802,6 +802,9 @@ packages:
 
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
+
+  '@kumo-group/theme@0.1.0':
+    resolution: {integrity: sha512-BzLbXaNxkhF8o0MQ7HNTHvEQVAZl6eP498EhmGHH58VxglIpNH7SdjW6g81XLgD+dA+BRUH1DsU9Ra7uFxgnpg==}
 
   '@modelcontextprotocol/core@2.5.0':
     resolution: {integrity: sha512-rnEcZtyZm/TLb0jmeeHpq4vRGFqUWjwx/6Jrlp3Bd41xAIDD6V27h8E+551bI6NjRIBybN74dUA5rWdKlKeD4A==}
@@ -3782,6 +3785,8 @@ snapshots:
       keyv: 5.6.0
 
   '@keyv/serialize@1.1.1': {}
+
+  '@kumo-group/theme@0.1.0': {}
 
   '@modelcontextprotocol/core@2.5.0':
     dependencies:
