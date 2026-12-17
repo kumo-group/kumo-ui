@@ -7,35 +7,44 @@ export { cn } from "cn"
  * @param totalPages - Total number of pages
  * @returns Array of page numbers and ellipsis strings
  */
-export function getPageNumbers(currentPage: number, totalPages: number) {
-  const maxVisiblePages = 5
-  const rangeWithDots: (number | string)[] = []
+export function getPageNumbers(
+  currentPage: number,
+  totalPages: number
+): (number | string)[] {
+  const pageCount = Number.isFinite(totalPages)
+    ? Math.max(0, Math.floor(totalPages))
+    : 0
 
-  if (totalPages <= maxVisiblePages) {
-    for (let i = 1; i <= totalPages; i++) {
-      rangeWithDots.push(i)
-    }
-  } else {
-    rangeWithDots.push(1)
-
-    if (currentPage <= 3) {
-      for (let i = 2; i <= 4; i++) {
-        rangeWithDots.push(i)
-      }
-      rangeWithDots.push("...", totalPages)
-    } else if (currentPage >= totalPages - 2) {
-      rangeWithDots.push("...")
-      for (let i = totalPages - 3; i <= totalPages; i++) {
-        rangeWithDots.push(i)
-      }
-    } else {
-      rangeWithDots.push("...")
-      for (let i = currentPage - 1; i <= currentPage + 1; i++) {
-        rangeWithDots.push(i)
-      }
-      rangeWithDots.push("...", totalPages)
-    }
+  if (pageCount === 0) {
+    return []
   }
 
-  return rangeWithDots
+  const page = Number.isFinite(currentPage)
+    ? Math.min(pageCount, Math.max(1, Math.floor(currentPage)))
+    : 1
+
+  const maxVisiblePages = 5
+  const pages: (number | string)[] = []
+
+  if (pageCount <= maxVisiblePages) {
+    for (let i = 1; i <= pageCount; i++) {
+      pages.push(i)
+    }
+    return pages
+  }
+
+  pages.push(1)
+
+  if (page <= 3) {
+    pages.push(2, 3, 4, "...", pageCount)
+  } else if (page >= pageCount - 2) {
+    pages.push("...")
+    for (let i = pageCount - 3; i <= pageCount; i++) {
+      pages.push(i)
+    }
+  } else {
+    pages.push("...", page - 1, page, page + 1, "...", pageCount)
+  }
+
+  return pages
 }

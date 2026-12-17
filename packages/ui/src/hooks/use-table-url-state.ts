@@ -112,10 +112,25 @@ export function useTableUrlState(
   const pagination: PaginationState = useMemo(() => {
     const rawPage = (search as SearchRecord)[pageKey]
     const rawPageSize = (search as SearchRecord)[pageSizeKey]
-    const pageNum = typeof rawPage === 'number' ? rawPage : defaultPage
+
+    const pageNum =
+      typeof rawPage === 'number' &&
+      Number.isSafeInteger(rawPage) &&
+      rawPage >= 1
+        ? rawPage
+        : defaultPage
+
     const pageSizeNum =
-      typeof rawPageSize === 'number' ? rawPageSize : defaultPageSize
-    return { pageIndex: Math.max(0, pageNum - 1), pageSize: pageSizeNum }
+      typeof rawPageSize === 'number' &&
+      Number.isSafeInteger(rawPageSize) &&
+      rawPageSize >= 1
+        ? rawPageSize
+        : defaultPageSize
+
+    return {
+      pageIndex: pageNum - 1,
+      pageSize: pageSizeNum,
+    }
   }, [search, pageKey, pageSizeKey, defaultPage, defaultPageSize])
 
   const onPaginationChange: OnChangeFn<PaginationState> = (updater) => {
@@ -192,8 +207,18 @@ export function useTableUrlState(
     opts: { resetTo?: 'first' | 'last' } = { resetTo: 'first' }
   ) => {
     const currentPage = (search as SearchRecord)[pageKey]
-    const pageNum = typeof currentPage === 'number' ? currentPage : defaultPage
-    if (pageCount > 0 && pageNum > pageCount) {
+    const pageNum =
+      typeof currentPage === 'number' &&
+      Number.isSafeInteger(currentPage) &&
+      currentPage >= 1
+        ? currentPage
+        : defaultPage
+
+    if (
+      Number.isSafeInteger(pageCount) &&
+      pageCount > 0 &&
+      pageNum > pageCount
+    ) {
       navigate({
         replace: true,
         search: (prev) => ({

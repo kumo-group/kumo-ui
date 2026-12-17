@@ -10,6 +10,8 @@ for (const file of [
   "dist/components/button.d.ts",
   "dist/components/data-table/index.js",
   "dist/components/data-table/index.d.ts",
+  "dist/components/sidebar.js",
+  "dist/components/sidebar.d.ts",
 ]) {
   try {
     await access(file);
