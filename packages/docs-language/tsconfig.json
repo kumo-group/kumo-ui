@@ -1,0 +1,19 @@
+{
+  "extends": "docs-tsconfig/base.json",
+  "compilerOptions": {
+    "module": "esnext",
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    "outDir": "dist",
+    "types": [
+      "node"
+    ]
+  },
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

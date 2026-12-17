@@ -1,0 +1,287 @@
+import { createProxy } from '@/server/proxy';
+import { createOAuthHandler } from '@/server/oauth';
+import { loadDocument } from '@/utils/document/load';
+import type { Document, Awaitable } from '@/types';
+import type {
+  DynamicSource,
+  LoaderPlugin,
+  PageData,
+  MetaData,
+  StaticSource,
+  VirtualFile,
+  Page,
+} from 'docs-core/source';
+import { fromSchema, getPageProps, type OutputEntry } from '@/utils/pages/builder';
+import { type InternalOpenAPIMeta, toStaticData } from '@/utils/pages/to-static-data';
+import { type SourceOptions, toMetaFiles, toVirtualFiles } from 'docs-shared-api/source';
+import type { OpenAPIPageProps_Preloaded, OpenAPIPageProps_Spec } from '@/ui';
+import type { StructuredData } from 'docs-core/mdx-plugins/remark-structure';
+import type { TOCItemType } from 'docs-core/toc';
+import { createAutoPreset, type SchemaToPagesOptions } from '@/utils/pages/preset-auto';
+import { MethodLabel } from '@/ui/components/method-label';
+
+/**
+ * schema ID -> file path, URL, downloaded schema object, or a function returning them
+ */
+type SchemaRecord = Record<string, string | Document | (() => Awaitable<string | Document>)>;
+interface LoadedDocument {
+  bundled: Document;
+}
+
+export interface OpenAPIOptions {
+  /**
+   * Schema files, can be:
+   * - URL
+   * - file path
+   * - a schema record object
+   */
+  input?: string[] | SchemaRecord;
+
+  disableCache?: boolean;
+
+  /**
+   * The url of proxy to avoid CORS issues
+   */
+  proxyUrl?: string;
+
+  /** set `false` to leave documents out of page props, pages load each once per browser session with `loadDocument` */
+  includeDocument?: boolean;
+}
+
+// avoid "cannot be named without reference" error in TypeScript.
+// Even if we exported it elsewhere, if TypeScript didn't scan the file, it fails.
+export type { OpenAPIPageProps_Spec, OpenAPIPageProps_Preloaded };
+
+export interface OpenAPIServer {
+  createProxy: typeof createProxy;
+  createOAuthHandler: typeof createOAuthHandler;
+  getSchemas: () => Promise<Record<string, LoadedDocument>>;
+  getSchema: (document: string) => Promise<LoadedDocument>;
+  readonly options: OpenAPIOptions;
+
+  /**
+   * Generate virtual pages for Fumadocs Source API
+   */
+  staticSource: (
+    options?: OpenAPISourceOptions,
+  ) => Promise<StaticSource<{ metaData: MetaData; pageData: OpenAPIPageData }>>;
+
+  /**
+   * Generate virtual pages for Fumadocs Source API (note: please disable cache to allow built-in revalidation)
+   */
+  dynamicSource: (
+    options?: OpenAPISourceOptions,
+  ) => DynamicSource<{ metaData: MetaData; pageData: OpenAPIPageData }>;
+
+  preloadOpenAPIPage: <Type extends string | undefined, Data extends PageData>(
+    page: Page<Type, Data>,
+  ) => Promise<Pick<OpenAPIPageProps_Preloaded, 'preloaded'>>;
+
+  /**
+   * Fumadocs Source API integration, pass this to `plugins` array in `loader()`.
+   */
+  loaderPlugin: () => LoaderPlugin;
+}
+
+export interface OpenAPIPageData extends PageData {
+  full: boolean;
+  // `OpenAPIPageProps_Spec & {}` would be flattened into types that consumers cannot name
+  getOpenAPIPageProps: () => Omit<OpenAPIPageProps_Spec, 'document'> & { document: string };
+  getSchema: () => { id: string; bundled: Document };
+  structuredData: StructuredData;
+  toc: TOCItemType[];
+  _openapi: InternalOpenAPIMeta;
+}
+
+export type OpenAPISourceOptions = SchemaToPagesOptions & SourceOptions;
+
+export function createOpenAPI(options: OpenAPIOptions = {}): OpenAPIServer {
+  const { disableCache = false, includeDocument = true } = options;
+  type OpenAPIVirtualFile = VirtualFile<{
+    pageData: OpenAPIPageData;
+    metaData: MetaData;
+  }>;
+  type DocOutput = { entries: OutputEntry[]; files: OpenAPIVirtualFile[] };
+  const docCache = new Map<string, Promise<LoadedDocument>>();
+
+  let resolvedInput: SchemaRecord = {};
+  if (Array.isArray(options.input)) {
+    for (const item of options.input) resolvedInput[item] = item;
+  } else if (options.input) {
+    resolvedInput = options.input;
+  }
+
+  async function getSchema(schemaId: string): Promise<LoadedDocument> {
+    if (!Object.hasOwn(resolvedInput, schemaId)) {
+      throw new Error(
+        `[Fumadocs OpenAPI] the document "${schemaId}" is not listed in "input", only documents from "input" can be loaded.`,
+      );
+    }
+
+    if (!disableCache) {
+      const cached = docCache.get(schemaId);
+      if (cached) return cached;
+    }
+
+    const raw = resolvedInput[schemaId];
+    const output = Promise.resolve(typeof raw === 'function' ? raw() : raw).then(loadDocument);
+    if (!disableCache) docCache.set(schemaId, output);
+    return output;
+  }
+
+  async function getSchemas(): Promise<Record<string, LoadedDocument>> {
+    const entries = await Promise.all(
+      Object.keys(resolvedInput).map(async (k) => [k, await getSchema(k)]),
+    );
+    return Object.fromEntries(entries);
+  }
+
+  async function getVirtualFiles(
+    server: OpenAPIServer,
+    options: OpenAPISourceOptions,
+    docFilesCache?: WeakMap<LoadedDocument, DocOutput>,
+  ): Promise<OpenAPIVirtualFile[]> {
+    const entries: OutputEntry[][] = [];
+    const files: OpenAPIVirtualFile[] = [];
+
+    for (const [id, schema] of Object.entries(await server.getSchemas())) {
+      let output = docFilesCache?.get(schema);
+      if (!output) {
+        const docEntries = fromSchema(id, schema.bundled, createAutoPreset(options));
+        const docFiles = toVirtualFiles(docEntries, options, (entry) => {
+          const props = getPageProps(entry);
+
+          return {
+            ...entry.info,
+            full: true,
+            getOpenAPIPageProps() {
+              return {
+                payload: {
+                  ...(includeDocument && { bundled: schema.bundled }),
+                  proxyUrl: server.options.proxyUrl,
+                },
+                ...props,
+              };
+            },
+            getSchema() {
+              return {
+                id,
+                bundled: schema.bundled,
+              };
+            },
+            ...toStaticData(props, schema.bundled),
+            _openapi: {
+              method:
+                entry.type === 'operation' || entry.type === 'webhook'
+                  ? entry.item.method
+                  : undefined,
+              webhook: entry.type === 'webhook',
+              deprecated: entry.info.deprecated,
+            },
+          };
+        });
+        output = { entries: docEntries, files: docFiles };
+        docFilesCache?.set(schema, output);
+      }
+
+      entries.push(output.entries);
+      files.push(...output.files);
+    }
+
+    files.push(...toMetaFiles(entries, options));
+    return files;
+  }
+
+  return {
+    options,
+    createProxy,
+    createOAuthHandler,
+    async preloadOpenAPIPage(page) {
+      const out: OpenAPIPageProps_Preloaded['preloaded'] = {
+        docs: {},
+        proxyUrl: options.proxyUrl,
+      };
+      const openapiMeta = (page.data as { _openapi?: InternalOpenAPIMeta })._openapi;
+      if (includeDocument && openapiMeta?.preload) {
+        out.docs = Object.fromEntries(
+          await Promise.all(
+            openapiMeta.preload.map(async (k) => [k, (await getSchema(k)).bundled]),
+          ),
+        );
+      }
+
+      return { preloaded: out };
+    },
+    getSchema,
+    getSchemas,
+    async staticSource(options = {}) {
+      return {
+        files: await getVirtualFiles(this, options),
+      };
+    },
+    dynamicSource(options = {}) {
+      const docFilesCache = new WeakMap<LoadedDocument, DocOutput>();
+      return {
+        cache: 'custom',
+        files: () => getVirtualFiles(this, options, docFilesCache),
+        invalidate() {
+          docCache.clear();
+        },
+      };
+    },
+    loaderPlugin,
+  };
+}
+
+function loaderPlugin(): LoaderPlugin {
+  return {
+    name: 'fumadocs:openapi',
+    enforce: 'pre',
+    transformPageTree: {
+      file(node, filePath) {
+        if (!filePath) return node;
+        const file = this.storage.read(filePath);
+        if (!file || file.format !== 'page') return node;
+
+        const openApiData = (file.data as { _openapi?: InternalOpenAPIMeta })._openapi;
+        if (!openApiData || typeof openApiData !== 'object') return node;
+
+        if (openApiData.deprecated) {
+          node.name = <span className="fd-page-tree-item-name line-through">{node.name}</span>;
+        }
+
+        if (openApiData.webhook) {
+          node.name = (
+            <>
+              {node.name}{' '}
+              <span className="ms-auto border border-current px-1 rounded-lg text-xs text-nowrap font-mono">
+                Webhook
+              </span>
+            </>
+          );
+        } else if (openApiData.method) {
+          node.name = (
+            <>
+              {node.name}{' '}
+              <MethodLabel className="ms-auto text-xs text-nowrap">
+                {openApiData.method}
+              </MethodLabel>
+            </>
+          );
+        }
+
+        return node;
+      },
+    },
+  };
+}
+
+/**
+ * Generate virtual pages for Fumadocs Source API
+ */
+export async function openapiSource(server: OpenAPIServer, options: OpenAPISourceOptions = {}) {
+  return server.staticSource(options);
+}
+
+export type { CreateProxyOptions, Proxy } from './proxy';
+export type { OAuthHandlerOptions } from './oauth';

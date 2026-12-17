@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+@import 'docs-ui/css/neutral.css';
+@import 'docs-ui/css/lib/base.css';
+@import 'docs-ui/css/lib/shiki.css';
+@import 'docs-ui/css/generated/shared.css';
+@import 'docs-ui/css/generated/spacious.css';
+@import 'docs-openapi/css/preset.css';
+@plugin 'docs-tailwind/typography';

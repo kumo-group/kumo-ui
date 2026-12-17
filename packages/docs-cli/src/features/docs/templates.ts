@@ -45,7 +45,7 @@ const layoutShared = (i18n: I18nInfo | null) =>
   i18n
     ? `import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { uiTranslations } from 'fumadocs-ui/i18n';
-import { zhTW } from '@fumadocs/language/zh-tw';
+import { zhTW } from 'docs-language/zh-tw';
 import { i18n } from '@/lib/i18n';
 
 export const translations = i18n.translations().extend(uiTranslations()).preset('cn', zhTW());

@@ -1,0 +1,19 @@
+{
+  "extends": "docs-tsconfig/react-library.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    "types": [
+      "react/experimental"
+    ]
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "eslint.config.mjs",
+    "tailwind.config.js"
+  ]
+}

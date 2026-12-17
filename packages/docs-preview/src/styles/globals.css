@@ -1,0 +1,4 @@
+@import 'tailwindcss';
+@import 'docs-ui/css/neutral.css';
+@import 'docs-ui/css/preset.css';
+@import 'docs-ai-chat/css/preset.css';

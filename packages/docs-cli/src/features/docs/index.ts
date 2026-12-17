@@ -54,7 +54,7 @@ export const docs: Feature<{ i18n: boolean }> = {
       'fumadocs-ui': config.uiLibrary === 'radix-ui' ? 'npm:@fumadocs/radix-ui' : null,
     });
     // the language pack of `cn`
-    if (i18n) ctx.addDependencies({ '@fumadocs/language': null });
+    if (i18n) ctx.addDependencies({ 'docs-language': null });
     if (framework === 'astro') {
       // the integrations of Fumadocs and React, Tailwind CSS
       ctx.addDependencies({

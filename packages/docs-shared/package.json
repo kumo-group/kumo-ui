@@ -1,0 +1,21 @@
+{
+  "name": "docs-shared",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "fuma-cli": "^0.3.4"
+  },
+  "devDependencies": {
+    "@oxc-project/types": "^0.161.0",
+    "@standard-schema/spec": "^1.1.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "fuma-translate": "^1.0.2",
+    "tsdown": "0.23.8",
+    "typescript": "^7.0.2",
+    "docs-cli": "workspace:*",
+    "docs-local-content": "workspace:*",
+    "docs-core": "workspace:*",
+    "docs-tsconfig": "workspace:*"
+  }
+}

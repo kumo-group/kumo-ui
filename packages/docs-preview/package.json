@@ -1,0 +1,88 @@
+{
+  "name": "docs-preview",
+  "version": "0.2.9",
+  "description": "Opinionated Fumadocs for fast content preview",
+  "keywords": [
+    "Docs",
+    "Fumadocs"
+  ],
+  "homepage": "https://fumadocs.dev",
+  "license": "MIT",
+  "author": "Fuma Nama",
+  "repository": "github:fuma-nama/fumadocs",
+  "bin": {
+    "docs-preview": "./dist/lib/cli/index.mjs"
+  },
+  "files": [
+    "dist",
+    "!dist/waku/server/assets/*.{css,ttf,woff,woff2}"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./config": "./dist/lib/config/index.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "tsdown --watch",
+    "build": "waku build && tsdown",
+    "dev:app": "waku dev",
+    "build:app": "waku build",
+    "start:app": "waku start",
+    "types:check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "cac": "^7.1.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@ai-sdk/react": "^4.0.195",
+    "docs-ai-chat": "workspace:*",
+    "docs-vite": "workspace:*",
+    "@hono/node-server": "^2.1.11",
+    "@openrouter/ai-sdk-provider": "^3.1.0",
+    "@pierre/highlights": "^0.7.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/hast": "^3.0.5",
+    "@types/mdast": "^4.0.4",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^26.6.11",
+    "@types/picomatch": "^4.0.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/unist": "^3.0.3",
+    "@types/ws": "^8.18.2",
+    "ai": "^7.1.0",
+    "beautiful-mermaid": "^1.1.3",
+    "chokidar": "^6.0.0",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "flexsearch": "^0.8.212",
+    "docs-core": "workspace:*",
+    "docs-ui": "workspace:*",
+    "hono": "^4.13.23",
+    "ignore": "^7.0.17",
+    "katex": "0.19.1",
+    "lucide-react": "^1.87.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-server-dom-webpack": "^19.3.1",
+    "rehype-katex": "^7.0.1",
+    "remark": "^15.0.1",
+    "remark-math": "^6.0.0",
+    "remark-rehype": "^11.1.2",
+    "tailwindcss": "^4.3.5",
+    "takumi-js": "^2.22.1",
+    "tinyglobby": "^0.2.17",
+    "tsdown": "0.23.8",
+    "typescript": "^7.0.2",
+    "unified": "^11.0.5",
+    "vfile": "^6.0.3",
+    "vite": "^8.4.1",
+    "vitefu": "^1.1.4",
+    "waku": "1.0.0-rc.5",
+    "ws": "^8.23.1"
+  }
+}

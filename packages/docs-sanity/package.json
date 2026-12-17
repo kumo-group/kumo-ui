@@ -1,0 +1,77 @@
+{
+  "name": "docs-sanity",
+  "version": "0.3.3",
+  "description": "The official Sanity integration for Fumadocs",
+  "keywords": [
+    "Docs",
+    "Fumadocs"
+  ],
+  "homepage": "https://fumadocs.dev",
+  "license": "MIT",
+  "author": "Fuma Nama",
+  "repository": "github:fuma-nama/fumadocs",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./client": "./dist/client.mjs",
+    "./press": "./dist/press.mjs",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "clean": "rimraf dist",
+    "dev": "tsdown --watch --clean false",
+    "lint": "oxlint .",
+    "types:check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@portabletext/react": "^8.0.2"
+  },
+  "devDependencies": {
+    "@sanity/client": "^8.17.0",
+    "@sanity/types": "^6.27.0",
+    "@types/node": "26.6.11",
+    "@types/react": "^19.3.3",
+    "fuma-cli": "^0.3.4",
+    "next-sanity": "^13.5.2",
+    "react": "^19.3.1",
+    "sanity": "^6.27.0",
+    "tsdown": "0.23.8",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "docs-core": "workspace:*",
+    "docs-ui": "workspace:*",
+    "docs-tsconfig": "workspace:*"
+  },
+  "peerDependencies": {
+    "@sanity/client": "^7.22.0 || ^8.0.0",
+    "@sanity/types": "*",
+    "@types/react": "*",
+    "next-sanity": "^12.4.0 || ^13.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "docs-core": "^16.17.11 || ^17.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@sanity/types": {
+      "optional": true
+    },
+    "@sanity/client": {
+      "optional": true
+    },
+    "next-sanity": {
+      "optional": true
+    },
+    "@types/react": {
+      "optional": true
+    }
+  }
+}

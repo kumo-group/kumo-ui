@@ -1,0 +1,25 @@
+'use client';
+import type { FC } from 'react';
+import { Schema } from 'docs-shared-api/components/schema';
+import { createRenderer, type PageLayoutProps } from '@/utils/create-page';
+import { Operation } from '@/ui/operation';
+import type { CreateOpenAPIPageOptions, OpenAPIPageProps } from '.';
+
+/**
+ * Create `<OpenAPIPage />` (a client component) with nothing built in, it highlights through the `highlighter` you pass.
+ */
+export function createOpenAPIPageBase(options: CreateOpenAPIPageOptions): FC<OpenAPIPageProps> {
+  return createRenderer({
+    ...options,
+    components: { SchemaUI: Schema, Operation, Layout, ...options.components },
+  });
+}
+
+function Layout({ operations, webhooks }: PageLayoutProps) {
+  return (
+    <div className="flex flex-col gap-24 text-sm @container">
+      {operations?.map((item) => item.children)}
+      {webhooks?.map((item) => item.children)}
+    </div>
+  );
+}

@@ -1,0 +1,47 @@
+import { fileURLToPath } from 'node:url';
+import * as path from 'node:path';
+import type { Registry } from 'fuma-cli/compiler';
+
+const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
+
+export const registry: Registry = {
+  name: 'asyncapi',
+  dir,
+  components: {
+    page: {
+      title: 'AsyncAPI Page',
+      description: 'The full UI of AsyncAPI pages',
+      entry: 'registry/page.tsx',
+    },
+    operation: {
+      title: 'Operation UI',
+      description: 'The UI of operations in AsyncAPI pages',
+      entry: 'ui/operation/index.tsx',
+    },
+    playground: {
+      title: 'Playground',
+      description: 'The playground of channels in AsyncAPI pages',
+      entry: 'ui/playground/index.tsx',
+    },
+  },
+  files: {
+    'registry/page.tsx': { type: 'components', target: '<dir>/asyncapi/page.tsx' },
+    'ui/{components,operation,bindings,playground}/**': {
+      type: 'components',
+      target: '<dir>/asyncapi/*',
+    },
+    // only available as the `AsyncAPI` namespace of package
+    '{types.ts,types/asyncapi-3.ts}': { type: 'lib', target: '<dir>/asyncapi/*' },
+    'utils/server-url.ts': { type: 'lib', target: '<dir>/asyncapi/server-url.ts' },
+    'codegen/*': { type: 'lib', target: '<dir>/asyncapi/codegen/*' },
+    'utils/cn.ts': { alias: '../../ui/src/utils/cn' },
+  },
+  dependencies: {
+    'docs-core': null,
+    'docs-ui': null,
+    '@fumadocs/asyncapi': null,
+    'docs-json-schema': null,
+    'docs-stf': null,
+    react: null,
+  },
+};

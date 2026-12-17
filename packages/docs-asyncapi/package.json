@@ -1,0 +1,98 @@
+{
+  "name": "docs-asyncapi",
+  "version": "0.7.0",
+  "description": "Generate docs for your AsyncAPI spec",
+  "keywords": [
+    "Docs",
+    "Fumadocs"
+  ],
+  "homepage": "https://fumadocs.dev",
+  "license": "MIT",
+  "author": "Fuma Nama",
+  "repository": "github:fuma-nama/fumadocs",
+  "files": [
+    "css",
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./css/**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.browser.js",
+      "import": "./dist/index.js"
+    },
+    "./i18n": "./dist/i18n.js",
+    "./operation": "./dist/operation.js",
+    "./playground": "./dist/playground.js",
+    "./press": "./dist/press.js",
+    "./server": "./dist/server/index.js",
+    "./ui": "./dist/ui/index.js",
+    "./package.json": "./package.json",
+    "./css/*": "./css/*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "clean": "rimraf dist",
+    "dev": "tsdown --watch --clean false",
+    "lint": "oxlint .",
+    "types:check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@fuma-translate/react": "^1.0.2",
+    "@fumari/json-schema-ts": "^1.0.2",
+    "@scalar/helpers": "^0.21.1",
+    "@scalar/json-magic": "^0.24.1",
+    "chokidar": "^6.0.0",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "eventsource-parser": "^4.1.3",
+    "github-slugger": "^2.0.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "unified": "^11.0.5",
+    "yaml": "^2.9.1",
+    "docs-json-schema": "workspace:^",
+    "docs-stf": "workspace:^"
+  },
+  "devDependencies": {
+    "@tailwindcss/oxide": "^4.3.5",
+    "@types/node": "26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "fuma-cli": "^0.3.4",
+    "json-schema-typed": "^9.0.0",
+    "lucide-react": "^1.87.0",
+    "tailwindcss": "^4.3.5",
+    "tsdown": "0.23.8",
+    "docs-core": "workspace:*",
+    "docs-ui": "workspace:*",
+    "docs-shared-api": "workspace:*",
+    "docs-tsconfig": "workspace:*"
+  },
+  "peerDependencies": {
+    "@types/react": "*",
+    "json-schema-typed": "*",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "docs-core": "^17.0.0",
+    "docs-ui": "^17.0.0"
+  },
+  "peerDependenciesMeta": {
+    "json-schema-typed": {
+      "optional": true
+    },
+    "@types/react": {
+      "optional": true
+    }
+  },
+  "inlinedDependencies": {
+    "lucide-react": "1.87.0"
+  }
+}
