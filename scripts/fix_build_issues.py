@@ -2,7 +2,7 @@
 #!/usr/bin/env python3
 
 import json
-import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -16,169 +16,92 @@ def log(message=""):
         f.write(message + "\n")
 
 
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json(path, data):
+    path.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
 def main():
     LOG.write_text("", encoding="utf-8")
-
-    log("Fix migrated package references")
+    log("Fix remaining migrated package references")
     log(f"Repository: {ROOT}")
 
-    packages = ROOT / "packages"
-    shared = packages / "shared"
-    docs_shared = packages / "docs-shared"
+    # 1. docs-core: replace the old OXC package import.
+    ts2js = ROOT / "packages/docs-core/src/mdx-plugins/remark-ts2js.ts"
+    old_import = "@fumari/oxc-wasm"
+    new_import = "docs-oxc-wasm"
 
-    if not docs_shared.is_dir():
-        raise RuntimeError("packages/docs-shared 不存在")
+    content = ts2js.read_text(encoding="utf-8")
 
-    if shared.exists():
-        raise RuntimeError(
-            "packages/shared 仍然存在，请先确认目录迁移状态"
-        )
+    if old_import in content:
+        content = content.replace(old_import, new_import)
+        ts2js.write_text(content, encoding="utf-8")
+        log(f"[docs-core] {old_import} -> {new_import}")
+    elif new_import in content:
+        log("[docs-core] OXC import already migrated")
+    else:
+        raise RuntimeError("remark-ts2js.ts 中找不到 OXC import")
 
-    # 1. Fix all relative imports that resolve to packages/shared.
-    pattern = re.compile(
-        r"""(?P<quote>['"])(?P<path>\.{1,2}/[^'"]+)(?P=quote)"""
-    )
+    # 2. docs-ui: declare tinyexec used by tsdown.config.ts.
+    ui_config = ROOT / "packages/docs-ui/tsdown.config.ts"
+    ui_manifest = ROOT / "packages/docs-ui/package.json"
 
-    changed_files = 0
-    changed_refs = 0
+    config_text = ui_config.read_text(encoding="utf-8")
+    if "from 'tinyexec'" not in config_text and 'from "tinyexec"' not in config_text:
+        raise RuntimeError("docs-ui/tsdown.config.ts 中找不到 tinyexec import")
 
-    text_extensions = {
-        ".ts", ".tsx", ".js", ".jsx",
-        ".mjs", ".cjs", ".json",
-    }
+    data = read_json(ui_manifest)
+    dev = data.setdefault("devDependencies", {})
 
-    for file in sorted(packages.rglob("*")):
-        if not file.is_file() or file.suffix not in text_extensions:
-            continue
+    if "tinyexec" not in dev:
+        dev["tinyexec"] = "^1.4.0"
+        write_json(ui_manifest, data)
+        log("[docs-ui] Added tinyexec ^1.4.0")
+    else:
+        log(f"[docs-ui] tinyexec already declared: {dev['tinyexec']}")
 
-        try:
-            original = file.read_text(encoding="utf-8")
-        except (UnicodeDecodeError, OSError):
-            continue
+    # 3. Verify package names.
+    content = ts2js.read_text(encoding="utf-8")
+    if old_import in content or new_import not in content:
+        raise RuntimeError("docs-core OXC import verification failed")
 
-        def replace(match):
-            nonlocal changed_refs
-
-            import_path = match.group("path")
-            resolved = (file.parent / import_path).resolve()
-
-            try:
-                relative = resolved.relative_to(shared.resolve())
-            except ValueError:
-                return match.group(0)
-
-            new_target = docs_shared / relative
-            new_import = Path(
-                __import__("os").path.relpath(
-                    new_target,
-                    file.parent,
-                )
-            ).as_posix()
-
-            if not new_import.startswith("."):
-                new_import = "./" + new_import
-
-            changed_refs += 1
-            log(
-                f"[shared] {file.relative_to(ROOT)}: "
-                f"{import_path} -> {new_import}"
-            )
-
-            return (
-                match.group("quote")
-                + new_import
-                + match.group("quote")
-            )
-
-        updated = pattern.sub(replace, original)
-
-        if updated != original:
-            file.write_text(updated, encoding="utf-8")
-            changed_files += 1
-
-    log(
-        f"[shared] Updated {changed_refs} references "
-        f"in {changed_files} files"
-    )
-
-    # 2. Fix docs-core runtime import.
-    remark_image = (
-        packages / "docs-core/src/mdx-plugins/remark-image.ts"
-    )
-
-    content = remark_image.read_text(encoding="utf-8")
-    old = "@fumari/image-size"
-    new = "docs-image-size"
-
-    if old in content:
-        content = content.replace(old, new)
-        remark_image.write_text(content, encoding="utf-8")
-        log(f"[docs-core] {old} -> {new}")
-
-    # 3. Fix docs-core peerDependenciesMeta key.
-    manifest = packages / "docs-core/package.json"
-    data = json.loads(manifest.read_text(encoding="utf-8"))
-
-    metadata = data.get("peerDependenciesMeta", {})
-
-    if "@fumari/oxc-wasm" in metadata:
-        if "docs-oxc-wasm" in metadata:
-            raise RuntimeError(
-                "docs-oxc-wasm metadata 已存在，不能自动合并"
-            )
-
-        metadata["docs-oxc-wasm"] = metadata.pop(
-            "@fumari/oxc-wasm"
-        )
-
-        manifest.write_text(
-            json.dumps(data, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
-        log("[docs-core] Updated peerDependenciesMeta key")
-
-    # 4. Verify no package-level shared imports remain.
-    remaining = []
-
-    for file in sorted(packages.rglob("*")):
-        if not file.is_file() or file.suffix not in text_extensions:
-            continue
-
-        try:
-            content = file.read_text(encoding="utf-8")
-        except (UnicodeDecodeError, OSError):
-            continue
-
-        for match in pattern.finditer(content):
-            resolved = (file.parent / match.group("path")).resolve()
-            try:
-                resolved.relative_to(shared.resolve())
-                remaining.append(
-                    f"{file.relative_to(ROOT)}: {match.group('path')}"
-                )
-            except ValueError:
-                pass
-
-    content = remark_image.read_text(encoding="utf-8")
-    if "@fumari/image-size" in content:
-        remaining.append("docs-core: old image-size import")
-
-    data = json.loads(manifest.read_text(encoding="utf-8"))
-    if "@fumari/oxc-wasm" in data.get("peerDependenciesMeta", {}):
-        remaining.append("docs-core: old oxc-wasm metadata")
-
-    if remaining:
-        raise RuntimeError(
-            "仍有旧引用：\n" + "\n".join(remaining)
-        )
+    data = read_json(ui_manifest)
+    if "tinyexec" not in data.get("devDependencies", {}):
+        raise RuntimeError("docs-ui tinyexec dependency verification failed")
 
     log("[verify] PASS")
 
-    # 5. Show diff.
-    import subprocess
-
+    # 4. Update lockfile.
     result = subprocess.run(
-        ["git", "diff", "--", "packages"],
+        ["pnpm", "install", "--lockfile-only"],
+        cwd=ROOT,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+    )
+
+    output = result.stdout or ""
+    print(output, end="", flush=True)
+    with LOG.open("a", encoding="utf-8") as f:
+        f.write(output)
+
+    if result.returncode:
+        raise RuntimeError("pnpm install --lockfile-only failed")
+
+    # 5. Show exact changes.
+    result = subprocess.run(
+        [
+            "git", "diff", "--",
+            "packages/docs-core/src/mdx-plugins/remark-ts2js.ts",
+            "packages/docs-ui/package.json",
+            "pnpm-lock.yaml",
+        ],
         cwd=ROOT,
         text=True,
         stdout=subprocess.PIPE,
@@ -190,9 +113,9 @@ def main():
         f.write(result.stdout)
 
     if result.returncode:
-        raise RuntimeError("git diff 执行失败")
+        raise RuntimeError("git diff failed")
 
-    log("修复完成。")
+    log("修复完成，请重新运行 pnpm run build。")
 
 
 if __name__ == "__main__":

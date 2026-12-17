@@ -169,7 +169,8 @@
     "tsdown": "0.23.8",
     "docs-cli": "workspace:*",
     "docs-core": "workspace:*",
-    "docs-tsconfig": "workspace:*"
+    "docs-tsconfig": "workspace:*",
+    "tinyexec": "^1.4.0"
   },
   "peerDependencies": {
     "@types/mdx": "*",

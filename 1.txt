@@ -1,575 +1,63 @@
-Fix migrated package references
+Fix remaining migrated package references
 Repository: /Users/cyclone/github/kumo-group/kumo-ui
-[shared] packages/docs-astro/src/index.ts: ../../shared/frontmatter-code -> ../../docs-shared/frontmatter-code
-[shared] packages/docs-astro/src/island-plugin.ts: ../../shared/show -> ../../docs-shared/show
-[shared] packages/docs-astro/src/loaders.ts: ../../shared/frontmatter-code -> ../../docs-shared/frontmatter-code
-[shared] packages/docs-astro/src/mdx-runtime.ts: ../../shared/structured-data -> ../../docs-shared/structured-data
-[shared] packages/docs-astro/src/source.ts: ../../shared/structured-data -> ../../docs-shared/structured-data
-[shared] packages/docs-core/test/mdx-plugins.test.ts: ../../shared/structured-data -> ../../docs-shared/structured-data
-[shared] packages/docs-local-md/src/index.ts: ../../shared/local-md -> ../../docs-shared/local-md
-[shared] packages/docs-local-md/src/index.ts: ../../shared/local-md -> ../../docs-shared/local-md
-[shared] packages/docs-local-md/src/md/compiler.ts: ../../../shared/heading-id -> ../../../docs-shared/heading-id
-[shared] packages/docs-mdx/src/loaders/mdx/build-satteri.ts: ../../../../shared/code-output -> ../../../../docs-shared/code-output
-[shared] packages/docs-mdx/src/loaders/mdx/build-satteri.ts: ../../../../shared/show -> ../../../../docs-shared/show
-[shared] packages/docs-mdx/src/loaders/mdx/build.ts: ../../../../shared/structured-data -> ../../../../docs-shared/structured-data
-[shared] packages/docs-mdx/src/loaders/mdx/code.ts: ../../../../shared/frontmatter-code -> ../../../../docs-shared/frontmatter-code
-[shared] packages/docs-mdx/src/loaders/mdx/remark-postprocess.ts: ../../../../shared/code-output -> ../../../../docs-shared/code-output
-[shared] packages/docs-mdx/src/loaders/mdx/remark-postprocess.ts: ../../../../shared/show -> ../../../../docs-shared/show
-[shared] packages/docs-mdx/src/runtime/macro.ts: ../../../shared/structured-data -> ../../../docs-shared/structured-data
-[shared] packages/docs-mdx/src/runtime/macro.ts: ../../../shared/frontmatter-code -> ../../../docs-shared/frontmatter-code
-[shared] packages/docs-mdx/src/utils/page.ts: ../../../shared/structured-data -> ../../../docs-shared/structured-data
-[shared] packages/docs-python/tsdown.config.ts: ../shared/vendor-plugin.ts -> ../docs-shared/vendor-plugin.ts
-[shared] packages/docs-radix-ui/registry/index.ts: ../../shared/registry.ts -> ../../docs-shared/registry.ts
-[shared] packages/docs-radix-ui/tsdown.config.ts: ../shared/compile-package-translations.ts -> ../docs-shared/compile-package-translations.ts
-[shared] packages/docs-radix-ui/tsdown.config.ts: ../shared/vendor-plugin.ts -> ../docs-shared/vendor-plugin.ts
-[shared] packages/docs-satteri/src/index.ts: ../../shared/heading-id -> ../../docs-shared/heading-id
-[shared] packages/docs-satteri/src/index.ts: ../../shared/heading-id -> ../../docs-shared/heading-id
-[shared] packages/docs-satteri/src/local-md/index.ts: ../../../shared/local-md -> ../../../docs-shared/local-md
-[shared] packages/docs-satteri/src/local-md/index.ts: ../../../shared/local-md -> ../../../docs-shared/local-md
-[shared] packages/docs-satteri/src/rehype-toc.ts: ../../shared/toc -> ../../docs-shared/toc
-[shared] packages/docs-satteri/src/rehype-toc.ts: ../../shared/code-output -> ../../docs-shared/code-output
-[shared] packages/docs-satteri/src/rehype-toc.ts: ../../shared/heading-id -> ../../docs-shared/heading-id
-[shared] packages/docs-satteri/src/rehype-toc.ts: ../../shared/show -> ../../docs-shared/show
-[shared] packages/docs-satteri/src/rehype-toc.ts: ../../shared/steps -> ../../docs-shared/steps
-[shared] packages/docs-satteri/src/remark-code-tab.ts: ../../shared/code-tab -> ../../docs-shared/code-tab
-[shared] packages/docs-satteri/src/remark-code-tab.ts: ../../shared/show -> ../../docs-shared/show
-[shared] packages/docs-satteri/src/remark-heading.ts: ../../shared/heading-id -> ../../docs-shared/heading-id
-[shared] packages/docs-satteri/src/remark-heading.ts: ../../shared/show -> ../../docs-shared/show
-[shared] packages/docs-satteri/src/remark-include.ts: ../../shared/heading-id -> ../../docs-shared/heading-id
-[shared] packages/docs-satteri/src/remark-llms.ts: ../../shared/heading-id -> ../../docs-shared/heading-id
-[shared] packages/docs-satteri/src/remark-llms.ts: ../../shared/show -> ../../docs-shared/show
-[shared] packages/docs-satteri/src/remark-show.ts: ../../shared/show -> ../../docs-shared/show
-[shared] packages/docs-satteri/src/remark-steps.ts: ../../shared/steps -> ../../docs-shared/steps
-[shared] packages/docs-satteri/src/remark-steps.ts: ../../shared/show -> ../../docs-shared/show
-[shared] packages/docs-satteri/src/remark-structure.ts: ../../shared/show -> ../../docs-shared/show
-[shared] packages/docs-satteri/src/remark-structure.ts: ../../shared/structured-records -> ../../docs-shared/structured-records
-[shared] packages/docs-satteri/src/stringifier.ts: ../../shared/heading-id -> ../../docs-shared/heading-id
-[shared] packages/docs-satteri/src/utils.ts: ../../shared/heading-id -> ../../docs-shared/heading-id
-[shared] packages/docs-satteri/src/utils.ts: ../../shared/code-output -> ../../docs-shared/code-output
-[shared] packages/docs-satteri/test/remark-show.test.ts: ../../shared/structured-data -> ../../docs-shared/structured-data
-[shared] packages/docs-story/tsdown.config.ts: ../shared/compile-package-translations.ts -> ../docs-shared/compile-package-translations.ts
-[shared] packages/docs-story/tsdown.config.ts: ../shared/vendor-plugin.ts -> ../docs-shared/vendor-plugin.ts
-[shared] packages/docs-ui/registry/index.ts: ../../shared/registry.ts -> ../../docs-shared/registry.ts
-[shared] packages/docs-ui/tsdown.config.ts: ../shared/compile-package-translations.ts -> ../docs-shared/compile-package-translations.ts
-[shared] packages/docs-ui/tsdown.config.ts: ../shared/vendor-plugin.ts -> ../docs-shared/vendor-plugin.ts
-[shared] Updated 52 references in 33 files
-[docs-core] @fumari/image-size -> docs-image-size
-[docs-core] Updated peerDependenciesMeta key
+[docs-core] @fumari/oxc-wasm -> docs-oxc-wasm
+[docs-ui] Added tinyexec ^1.4.0
 [verify] PASS
-diff --git a/packages/docs-astro/src/index.ts b/packages/docs-astro/src/index.ts
-index 6d83321..3eb6902 100644
---- a/packages/docs-astro/src/index.ts
-+++ b/packages/docs-astro/src/index.ts
-@@ -18,7 +18,7 @@ import {
- } from 'satteri';
- import { parse } from 'docs-oxc-wasm';
- import type { ImportDeclaration } from '@oxc-project/types';
--import { frontmatterModule, hasFrontmatterCode } from '../../shared/frontmatter-code';
-+import { frontmatterModule, hasFrontmatterCode } from '../../docs-shared/frontmatter-code';
- import { applySatteriPreset, type DefaultSatteriOptions } from 'docs-satteri/preset';
- import { remarkInclude } from 'docs-satteri/remark-include';
- import { remarkLlms, type LLMsOptions } from 'docs-satteri/remark-llms';
-diff --git a/packages/docs-astro/src/island-plugin.ts b/packages/docs-astro/src/island-plugin.ts
-index f99923d..ef87535 100644
---- a/packages/docs-astro/src/island-plugin.ts
-+++ b/packages/docs-astro/src/island-plugin.ts
-@@ -8,7 +8,7 @@ import type {
- import type { Program } from 'estree-jsx';
- import { parse } from 'docs-oxc-wasm';
- import type { JSXElement, JSXFragment, Node } from '@oxc-project/types';
--import { showCondition } from '../../shared/show';
-+import { showCondition } from '../../docs-shared/show';
+Scope: all 47 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5m ago)
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 145, reused 1, downloaded 0, added 0
+Progress: resolved 188, reused 1, downloaded 0, added 0
+Progress: resolved 208, reused 1, downloaded 0, added 0
+Progress: resolved 302, reused 1, downloaded 0, added 0
+Progress: resolved 630, reused 1, downloaded 0, added 0
+Progress: resolved 883, reused 1, downloaded 0, added 0
+Progress: resolved 1391, reused 1, downloaded 0, added 0
+Progress: resolved 1811, reused 1, downloaded 0, added 0
+Progress: resolved 2159, reused 1, downloaded 0, added 0
+[WARN] 3 deprecated subdependencies found: dts-resolver@3.0.0, lodash.isequal@4.5.0, uuid@9.0.1
+Progress: resolved 2159, reused 1, downloaded 0, added 0, done
+[WARN] Issues with peer dependencies found. Run "pnpm peers check" to list them.
+
+Done in 14.3s using pnpm v11.25.0
+diff --git a/packages/docs-core/src/mdx-plugins/remark-ts2js.ts b/packages/docs-core/src/mdx-plugins/remark-ts2js.ts
+index 40ff544..5d58210 100644
+--- a/packages/docs-core/src/mdx-plugins/remark-ts2js.ts
++++ b/packages/docs-core/src/mdx-plugins/remark-ts2js.ts
+@@ -1,6 +1,6 @@
+ import type { Transformer } from 'unified';
+ import type { Nodes, Root } from 'mdast';
+-import { stripTypes } from '@fumari/oxc-wasm';
++import { stripTypes } from 'docs-oxc-wasm';
+ import { generateCodeBlockTabs, parseCodeBlockAttributes } from '@/mdx-plugins/codeblock-utils';
+ import { walk } from './utils';
  
- const islandName = '_FumadocsIsland';
- 
-diff --git a/packages/docs-astro/src/loaders.ts b/packages/docs-astro/src/loaders.ts
-index 780c4fd..e877a38 100644
---- a/packages/docs-astro/src/loaders.ts
-+++ b/packages/docs-astro/src/loaders.ts
-@@ -14,7 +14,7 @@ import {
- } from 'docs-core/source';
- import { metaSchema, pageSchema } from 'docs-core/source/schema';
- import { features, loaders, root } from 'virtual:fumadocs/config';
--import { hasFrontmatterCode, metaModule } from '../../shared/frontmatter-code';
-+import { hasFrontmatterCode, metaModule } from '../../docs-shared/frontmatter-code';
- import { frontmatterQuery, metaQuery } from './shared';
- import type { ExtractedReference } from './source';
- 
-diff --git a/packages/docs-astro/src/mdx-runtime.ts b/packages/docs-astro/src/mdx-runtime.ts
-index 2f8f4d6..cedbf58 100644
---- a/packages/docs-astro/src/mdx-runtime.ts
-+++ b/packages/docs-astro/src/mdx-runtime.ts
-@@ -5,7 +5,7 @@ import type { ElementType, ReactNode } from 'react';
- import { Fragment, jsx, jsxs } from 'react/jsx-runtime';
- import type { TOCItemType } from 'docs-core/toc';
- import type { IslandNode } from './island';
--import type { StructuredRecords } from '../../shared/structured-data';
-+import type { StructuredRecords } from '../../docs-shared/structured-data';
- 
- /*
-  * The runtime of compiled MDX files. It never imports the source of pages: MDX modules importing it
-diff --git a/packages/docs-astro/src/source.ts b/packages/docs-astro/src/source.ts
-index 245a503..1515008 100644
---- a/packages/docs-astro/src/source.ts
-+++ b/packages/docs-astro/src/source.ts
-@@ -8,7 +8,7 @@ import type { MetaData, PageData, StaticSource, VirtualFile } from 'docs-core/so
- import type { StructuredData } from 'docs-core/mdx-plugins/remark-structure';
- import type { TOCItemType } from 'docs-core/toc';
- import { pageOutputs, recordsOf, renderMarkdown, type PageOutputs } from './mdx-runtime';
--import { readStructuredData, renderStructuredData } from '../../shared/structured-data';
-+import { readStructuredData, renderStructuredData } from '../../docs-shared/structured-data';
- import { dataKey } from './shared';
- 
- /** an entry of Astro content collections */
-diff --git a/packages/docs-core/package.json b/packages/docs-core/package.json
-index 599046b..7798f08 100644
---- a/packages/docs-core/package.json
-+++ b/packages/docs-core/package.json
-@@ -201,9 +201,6 @@
-     "docs-oxc-wasm": "0.x.x"
+diff --git a/packages/docs-ui/package.json b/packages/docs-ui/package.json
+index 14e9416..0aa00bf 100644
+--- a/packages/docs-ui/package.json
++++ b/packages/docs-ui/package.json
+@@ -169,7 +169,8 @@
+     "tsdown": "0.23.8",
+     "docs-cli": "workspace:*",
+     "docs-core": "workspace:*",
+-    "docs-tsconfig": "workspace:*"
++    "docs-tsconfig": "workspace:*",
++    "tinyexec": "^1.4.0"
    },
-   "peerDependenciesMeta": {
--    "@fumari/oxc-wasm": {
--      "optional": true
--    },
-     "flexsearch": {
-       "optional": true
-     },
-@@ -266,6 +263,9 @@
-     },
-     "shiki": {
-       "optional": true
-+    },
-+    "docs-oxc-wasm": {
-+      "optional": true
-     }
-   },
-   "inlinedDependencies": {
-diff --git a/packages/docs-core/src/mdx-plugins/remark-image.ts b/packages/docs-core/src/mdx-plugins/remark-image.ts
-index e77cea7..97bc2b3 100644
---- a/packages/docs-core/src/mdx-plugins/remark-image.ts
-+++ b/packages/docs-core/src/mdx-plugins/remark-image.ts
-@@ -314,7 +314,7 @@ async function getImageSize(
-   src: Source,
-   onExternal: ExternalImageOptions,
- ): Promise<ImageSize | undefined> {
--  const { probe } = await import('@fumari/image-size');
-+  const { probe } = await import('docs-image-size');
- 
-   if (src.type === 'file') return probe(src.file);
-   if (onExternal === false) return;
-diff --git a/packages/docs-core/test/mdx-plugins.test.ts b/packages/docs-core/test/mdx-plugins.test.ts
-index bb07825..f6c6e53 100644
---- a/packages/docs-core/test/mdx-plugins.test.ts
-+++ b/packages/docs-core/test/mdx-plugins.test.ts
-@@ -44,7 +44,7 @@ import {
-   readStructuredData,
-   renderStructuredData,
-   type StructuredRecords,
--} from '../../shared/structured-data';
-+} from '../../docs-shared/structured-data';
- 
- const cwd = path.dirname(fileURLToPath(import.meta.url));
- 
-diff --git a/packages/docs-local-md/src/index.ts b/packages/docs-local-md/src/index.ts
-index 59d03a2..ab6a3d3 100644
---- a/packages/docs-local-md/src/index.ts
-+++ b/packages/docs-local-md/src/index.ts
-@@ -1,7 +1,7 @@
- import { pathToFileURL } from 'node:url';
- import type { StandardSchemaV1 } from '@standard-schema/spec';
- import type { SourceOptions, WatchableSource } from 'docs-local-content';
--import { createMarkdownSource, type MarkdownPage } from '../../shared/local-md';
-+import { createMarkdownSource, type MarkdownPage } from '../../docs-shared/local-md';
- import type { DynamicSource, MetaData, StaticSource } from 'docs-core/source';
- import type * as defaultSchemas from 'docs-core/source/schema';
- import { createMarkdownCompiler, type MarkdownCompilerOptions } from './md/compiler';
-@@ -12,7 +12,7 @@ import {
-   type MarkdownRendererASTOptions,
- } from './md/renderer';
- 
--export { defaultInclude } from '../../shared/local-md';
-+export { defaultInclude } from '../../docs-shared/local-md';
- 
- export interface LocalMarkdownConfig<
-   FrontmatterSchema extends StandardSchemaV1,
-diff --git a/packages/docs-local-md/src/md/compiler.ts b/packages/docs-local-md/src/md/compiler.ts
-index 041ea1d..2f8f930 100644
---- a/packages/docs-local-md/src/md/compiler.ts
-+++ b/packages/docs-local-md/src/md/compiler.ts
-@@ -21,7 +21,7 @@ import * as Mdx from '@mdx-js/mdx';
- import { remark } from 'remark';
- import type { PluggableList } from 'unified';
- import remarkRehype, { type Options as RemarkRehypeOptions } from 'remark-rehype';
--import { headingRuntime } from '../../../shared/heading-id';
-+import { headingRuntime } from '../../../docs-shared/heading-id';
- 
- export interface MarkdownCompilerOptions {
-   mdOptions?: MarkdownProcessorOptions;
-diff --git a/packages/docs-mdx/src/loaders/mdx/build-satteri.ts b/packages/docs-mdx/src/loaders/mdx/build-satteri.ts
-index e87e314..67e5eb2 100644
---- a/packages/docs-mdx/src/loaders/mdx/build-satteri.ts
-+++ b/packages/docs-mdx/src/loaders/mdx/build-satteri.ts
-@@ -7,8 +7,8 @@ import type { PostprocessOptions } from '@/loaders/mdx/remark-postprocess';
- import type { MdxCompileOptions, Data, MdastPluginInput, MdastPluginDefinition } from 'satteri';
- import type { SatteriPresetOptions } from 'docs-satteri/preset';
- import { frontmatterValue } from '@/loaders/mdx/code';
--import { listCode } from '../../../../shared/code-output';
--import { showConditions } from '../../../../shared/show';
-+import { listCode } from '../../../../docs-shared/code-output';
-+import { showConditions } from '../../../../docs-shared/show';
- import type { ExtraPluginHooks } from 'docs-satteri/compile';
- import type { Root } from 'mdast';
- 
-diff --git a/packages/docs-mdx/src/loaders/mdx/build.ts b/packages/docs-mdx/src/loaders/mdx/build.ts
-index 925ae9d..3564645 100644
---- a/packages/docs-mdx/src/loaders/mdx/build.ts
-+++ b/packages/docs-mdx/src/loaders/mdx/build.ts
-@@ -5,7 +5,7 @@ import type { FC } from 'react';
- import type { MDXProps } from 'mdx/types';
- import type { CompilerOptions, Core } from '@/core';
- import type { DocCollectionItem } from '@/macro/eval';
--import type { StructuredRecords } from '../../../../shared/structured-data';
-+import type { StructuredRecords } from '../../../../docs-shared/structured-data';
- import type { Root } from 'mdast';
- 
- export interface BuildMDXOptions {
-diff --git a/packages/docs-mdx/src/loaders/mdx/code.ts b/packages/docs-mdx/src/loaders/mdx/code.ts
-index 185a176..81be8b5 100644
---- a/packages/docs-mdx/src/loaders/mdx/code.ts
-+++ b/packages/docs-mdx/src/loaders/mdx/code.ts
-@@ -7,7 +7,7 @@ import { valueToEstree } from 'estree-util-value-to-estree';
- import type { Core } from '@/core';
- import type { DocCollectionItem } from '@/macro/eval';
- import { parseMDX, type BuildMDXOptions, type ParseMDXOptions } from '@/loaders/mdx/build';
--import { frontmatterModule, hasFrontmatterCode } from '../../../../shared/frontmatter-code';
-+import { frontmatterModule, hasFrontmatterCode } from '../../../../docs-shared/frontmatter-code';
- 
- /** compile TypeScript and JSX into JavaScript, for code in the output */
- export function compileCode(code: string, lang: 'ts' | 'tsx'): string {
-diff --git a/packages/docs-mdx/src/loaders/mdx/remark-postprocess.ts b/packages/docs-mdx/src/loaders/mdx/remark-postprocess.ts
-index 0169cc6..649ec98 100644
---- a/packages/docs-mdx/src/loaders/mdx/remark-postprocess.ts
-+++ b/packages/docs-mdx/src/loaders/mdx/remark-postprocess.ts
-@@ -5,8 +5,8 @@ import type { LLMsOptions } from 'docs-core/mdx-plugins';
- import { parse } from 'docs-oxc-wasm';
- import type { MdxjsEsm } from 'mdast-util-mdx';
- import { frontmatterValue } from './code';
--import { listCode } from '../../../../shared/code-output';
--import { walkBranches } from '../../../../shared/show';
-+import { listCode } from '../../../../docs-shared/code-output';
-+import { walkBranches } from '../../../../docs-shared/show';
- import { remarkLLMs } from 'docs-core/mdx-plugins/remark-llms';
- 
- export interface ExtractedReference {
-diff --git a/packages/docs-mdx/src/runtime/macro.ts b/packages/docs-mdx/src/runtime/macro.ts
-index dbca18b..18d9369 100644
---- a/packages/docs-mdx/src/runtime/macro.ts
-+++ b/packages/docs-mdx/src/runtime/macro.ts
-@@ -18,8 +18,8 @@ import type { CompiledMDXProperties } from '@/loaders/mdx/build';
- import type { CollectionSchema } from '@/macro';
- import { browserMethods, merge, normalizePath, toDocData, track } from '@/utils/page';
- import * as browser from './macro.browser';
--import { renderStructuredData } from '../../../shared/structured-data';
--import { metaModule, type MetaExports } from '../../../shared/frontmatter-code';
-+import { renderStructuredData } from '../../../docs-shared/structured-data';
-+import { metaModule, type MetaExports } from '../../../docs-shared/frontmatter-code';
- 
- export interface DocData {
-   /**
-diff --git a/packages/docs-mdx/src/utils/page.ts b/packages/docs-mdx/src/utils/page.ts
-index f22b2d6..ae30506 100644
---- a/packages/docs-mdx/src/utils/page.ts
-+++ b/packages/docs-mdx/src/utils/page.ts
-@@ -5,7 +5,7 @@ import type { TOCItemType } from 'docs-core/toc';
- import type { CompiledMDXProperties } from '@/loaders/mdx/build';
- import type { ExtractedReference } from '@/loaders/mdx/remark-postprocess';
- import type { DocData } from '@/runtime/macro';
--import { readStructuredData } from '../../../shared/structured-data';
-+import { readStructuredData } from '../../../docs-shared/structured-data';
- 
- type Props = Record<string, unknown>;
- 
-diff --git a/packages/docs-python/tsdown.config.ts b/packages/docs-python/tsdown.config.ts
-index 39bbdc0..60b0616 100644
---- a/packages/docs-python/tsdown.config.ts
-+++ b/packages/docs-python/tsdown.config.ts
-@@ -1,5 +1,5 @@
- import { defineConfig } from 'tsdown';
--import { vendorPlugin } from '../shared/vendor-plugin.ts';
-+import { vendorPlugin } from '../docs-shared/vendor-plugin.ts';
- 
- export default defineConfig({
-   plugins: [vendorPlugin()],
-diff --git a/packages/docs-radix-ui/registry/index.ts b/packages/docs-radix-ui/registry/index.ts
-index 57fb60e..90f0d5f 100644
---- a/packages/docs-radix-ui/registry/index.ts
-+++ b/packages/docs-radix-ui/registry/index.ts
-@@ -1,6 +1,6 @@
- import { fileURLToPath } from 'node:url';
- import * as path from 'node:path';
--import { createUIRegistry } from '../../shared/registry.ts';
-+import { createUIRegistry } from '../../docs-shared/registry.ts';
- 
- const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
- 
-diff --git a/packages/docs-radix-ui/tsdown.config.ts b/packages/docs-radix-ui/tsdown.config.ts
-index 4ae6395..9d9f9aa 100644
---- a/packages/docs-radix-ui/tsdown.config.ts
-+++ b/packages/docs-radix-ui/tsdown.config.ts
-@@ -3,8 +3,8 @@ import { Scanner } from '@tailwindcss/oxide';
- import { mkdir, writeFile } from 'node:fs/promises';
- import path from 'node:path';
- import { x } from 'tinyexec';
--import { packageTranslationsPlugin } from '../shared/compile-package-translations.ts';
--import { vendorPlugin } from '../shared/vendor-plugin.ts';
-+import { packageTranslationsPlugin } from '../docs-shared/compile-package-translations.ts';
-+import { vendorPlugin } from '../docs-shared/vendor-plugin.ts';
- 
- export default defineConfig({
-   format: 'esm',
-diff --git a/packages/docs-satteri/src/index.ts b/packages/docs-satteri/src/index.ts
-index 712af25..8ac2352 100644
---- a/packages/docs-satteri/src/index.ts
-+++ b/packages/docs-satteri/src/index.ts
-@@ -2,9 +2,9 @@ import type { StructuredData } from 'docs-core/mdx-plugins/remark-structure';
- import type { TOCItemType } from 'docs-core/toc';
- import type { RehypeTocItemType } from './rehype-toc';
- import type { Features, MdastNode } from 'satteri';
--import type { HeadingHook } from '../../shared/heading-id';
-+import type { HeadingHook } from '../../docs-shared/heading-id';
- 
--export type { HeadingHook, HeadingHookContext } from '../../shared/heading-id';
-+export type { HeadingHook, HeadingHookContext } from '../../docs-shared/heading-id';
- 
- /** host compiler hooks (e.g. a bundler loader), used for watch-mode dependency tracking */
- export interface CompilerHooks {
-diff --git a/packages/docs-satteri/src/local-md/index.ts b/packages/docs-satteri/src/local-md/index.ts
-index 980c67d..d8beba7 100644
---- a/packages/docs-satteri/src/local-md/index.ts
-+++ b/packages/docs-satteri/src/local-md/index.ts
-@@ -1,13 +1,13 @@
- import { pathToFileURL } from 'node:url';
- import type { StandardSchemaV1 } from '@standard-schema/spec';
- import type { SourceOptions, WatchableSource } from 'docs-local-content';
--import { createMarkdownSource, type MarkdownPage } from '../../../shared/local-md';
-+import { createMarkdownSource, type MarkdownPage } from '../../../docs-shared/local-md';
- import type { DynamicSource, MetaData, StaticSource } from 'docs-core/source';
- import type * as defaultSchemas from 'docs-core/source/schema';
- import { createMarkdownCompiler, type MarkdownCompilerOptions } from './compiler';
- import { fromJS, type MarkdownRenderer } from './renderer';
- 
--export { defaultInclude } from '../../../shared/local-md';
-+export { defaultInclude } from '../../../docs-shared/local-md';
- 
- export interface SatteriLocalMarkdownConfig<
-   FrontmatterSchema extends StandardSchemaV1,
-diff --git a/packages/docs-satteri/src/rehype-toc.ts b/packages/docs-satteri/src/rehype-toc.ts
-index 518fc26..5304bae 100644
---- a/packages/docs-satteri/src/rehype-toc.ts
-+++ b/packages/docs-satteri/src/rehype-toc.ts
-@@ -1,11 +1,11 @@
- import type { HastPluginInput, HastVisitorContext, PluginFactoryContext } from 'satteri';
- import type { Element } from 'hast';
- import { esmScope, jsxToSource } from '@/utils';
--import { tocHook } from '../../shared/toc';
--import { componentsCode, listCode, type ListEntry } from '../../shared/code-output';
--import { textParts } from '../../shared/heading-id';
--import { isStaticOutput, showConditions } from '../../shared/show';
--import { stepNumberCode } from '../../shared/steps';
-+import { tocHook } from '../../docs-shared/toc';
-+import { componentsCode, listCode, type ListEntry } from '../../docs-shared/code-output';
-+import { textParts } from '../../docs-shared/heading-id';
-+import { isStaticOutput, showConditions } from '../../docs-shared/show';
-+import { stepNumberCode } from '../../docs-shared/steps';
- import type { ExtraPluginHooks } from './compile';
- 
- export interface RehypeTocOptions {
-diff --git a/packages/docs-satteri/src/remark-code-tab.ts b/packages/docs-satteri/src/remark-code-tab.ts
-index d06f8a5..60ea2b5 100644
---- a/packages/docs-satteri/src/remark-code-tab.ts
-+++ b/packages/docs-satteri/src/remark-code-tab.ts
-@@ -1,8 +1,8 @@
- import { defineMdastPlugin, mdxToMdast, type MdastNode, type MdastVisitorContext } from 'satteri';
- import type { Parents, Root } from 'mdast';
- import { parseCodeBlockAttributes } from 'docs-core/mdx-plugins/codeblock-utils';
--import { groupCodeTabs, type CodeTabType } from '../../shared/code-tab';
--import { listParent } from '../../shared/show';
-+import { groupCodeTabs, type CodeTabType } from '../../docs-shared/code-tab';
-+import { listParent } from '../../docs-shared/show';
- 
- export interface RemarkCodeTabOptions {
-   Tabs?: CodeTabType;
-diff --git a/packages/docs-satteri/src/remark-heading.ts b/packages/docs-satteri/src/remark-heading.ts
-index 411693d..12990f2 100644
---- a/packages/docs-satteri/src/remark-heading.ts
-+++ b/packages/docs-satteri/src/remark-heading.ts
-@@ -7,8 +7,8 @@ import {
-   type MdxJsxFlowElementHast,
- } from 'satteri';
- import type { Heading } from 'mdast';
--import { headingIdCode, headingIdRegex } from '../../shared/heading-id';
--import { showConditions } from '../../shared/show';
-+import { headingIdCode, headingIdRegex } from '../../docs-shared/heading-id';
-+import { showConditions } from '../../docs-shared/show';
- import { esmScope, parse, readHeading } from './utils';
- 
- export interface RemarkHeadingOptions {
-diff --git a/packages/docs-satteri/src/remark-include.ts b/packages/docs-satteri/src/remark-include.ts
-index e110ef4..10dd5a4 100644
---- a/packages/docs-satteri/src/remark-include.ts
-+++ b/packages/docs-satteri/src/remark-include.ts
-@@ -8,7 +8,7 @@ import { frontmatter } from 'docs-core/content/md/frontmatter';
- import { extractCodeRegion } from 'docs-core/mdx-plugins/remark-include';
- import { embedSource, replaceNode } from '@/stringifier';
- import { flattenNode } from '@/utils';
--import { headingIdRegex } from '../../shared/heading-id';
-+import { headingIdRegex } from '../../docs-shared/heading-id';
- import type { Code, Heading, RootContent } from 'mdast';
- 
- export interface RemarkIncludeOptions {
-diff --git a/packages/docs-satteri/src/remark-llms.ts b/packages/docs-satteri/src/remark-llms.ts
-index 873b751..794ff28 100644
---- a/packages/docs-satteri/src/remark-llms.ts
-+++ b/packages/docs-satteri/src/remark-llms.ts
-@@ -1,9 +1,9 @@
- import type { MdastPluginEntry } from 'satteri';
- import { defineMdastPlugin } from 'satteri';
- import type { PositionedNode } from './stringifier';
--import { stringifyHeadingId } from '../../shared/heading-id';
-+import { stringifyHeadingId } from '../../docs-shared/heading-id';
- import { createCodeOutput, esmScope } from './utils';
--import { isStaticOutput } from '../../shared/show';
-+import { isStaticOutput } from '../../docs-shared/show';
- 
- export interface LLMsOptions {
-   /**
-diff --git a/packages/docs-satteri/src/remark-show.ts b/packages/docs-satteri/src/remark-show.ts
-index 2f47b33..434c817 100644
---- a/packages/docs-satteri/src/remark-show.ts
-+++ b/packages/docs-satteri/src/remark-show.ts
-@@ -6,7 +6,7 @@ import type {
-   MdxJsxTextElement,
-   PluginFactoryContext,
- } from 'satteri';
--import { showCondition, showDeclaration, showElement } from '../../shared/show';
-+import { showCondition, showDeclaration, showElement } from '../../docs-shared/show';
- 
- type Element = MdxJsxFlowElement | MdxJsxTextElement;
- 
-diff --git a/packages/docs-satteri/src/remark-steps.ts b/packages/docs-satteri/src/remark-steps.ts
-index 4932fd5..481db7d 100644
---- a/packages/docs-satteri/src/remark-steps.ts
-+++ b/packages/docs-satteri/src/remark-steps.ts
-@@ -1,7 +1,7 @@
- import { defineMdastPlugin } from 'satteri';
- import type { MdastNode, PluginFactoryContext } from 'satteri';
--import { groupSteps, stepHook } from '../../shared/steps';
--import { listParent } from '../../shared/show';
-+import { groupSteps, stepHook } from '../../docs-shared/steps';
-+import { listParent } from '../../docs-shared/show';
- import { readHeading } from './utils';
- 
- export interface RemarkStepsOptions {
-diff --git a/packages/docs-satteri/src/remark-structure.ts b/packages/docs-satteri/src/remark-structure.ts
-index fbfc435..6ce9fcd 100644
---- a/packages/docs-satteri/src/remark-structure.ts
-+++ b/packages/docs-satteri/src/remark-structure.ts
-@@ -3,8 +3,8 @@ import type { Nodes } from 'mdast';
- import { tableRowToStructuredData } from 'docs-core/search';
- import type { ExtraPluginHooks } from './compile';
- import { createCodeOutput, esmScope } from './utils';
--import { isStaticOutput, showConditions } from '../../shared/show';
--import { createStructuredRecords } from '../../shared/structured-records';
-+import { isStaticOutput, showConditions } from '../../docs-shared/show';
-+import { createStructuredRecords } from '../../docs-shared/structured-records';
- 
- declare module 'satteri' {
-   interface DataMap {
-diff --git a/packages/docs-satteri/src/stringifier.ts b/packages/docs-satteri/src/stringifier.ts
-index 936a960..091c492 100644
---- a/packages/docs-satteri/src/stringifier.ts
-+++ b/packages/docs-satteri/src/stringifier.ts
-@@ -1,5 +1,5 @@
- import type { MarkdownTarget } from 'docs-core/server';
--import type { HeadingIds } from '../../shared/heading-id';
-+import type { HeadingIds } from '../../docs-shared/heading-id';
- import type { MdastNode, MdastTarget, MdastVisitorContext } from 'satteri';
- 
- /**
-diff --git a/packages/docs-satteri/src/utils.ts b/packages/docs-satteri/src/utils.ts
-index 8794f4f..9cfd56d 100644
---- a/packages/docs-satteri/src/utils.ts
-+++ b/packages/docs-satteri/src/utils.ts
-@@ -4,7 +4,7 @@ import { defaultHandlers, type Handle, toEstree } from 'hast-util-to-estree';
- import { defineHastPlugin, type MdastNode, type MdastVisitorContext } from 'satteri';
- import type { Program } from 'estree-jsx';
- import { parse as parseCode } from 'docs-oxc-wasm';
--import { applyHeadingHooks, type HeadingHookContext } from '../../shared/heading-id';
-+import { applyHeadingHooks, type HeadingHookContext } from '../../docs-shared/heading-id';
- import { replaceSource } from './stringifier';
- import type {
-   rehypeCodeFromHighlighter,
-@@ -15,7 +15,7 @@ import {
-   jsxComponents,
-   moduleScope,
-   type CodeOutputOptions,
--} from '../../shared/code-output';
-+} from '../../docs-shared/code-output';
- import { createStringifier, type PositionedNode } from './stringifier';
- 
- /**
-diff --git a/packages/docs-satteri/test/remark-show.test.ts b/packages/docs-satteri/test/remark-show.test.ts
-index d707345..d9a94c4 100644
---- a/packages/docs-satteri/test/remark-show.test.ts
-+++ b/packages/docs-satteri/test/remark-show.test.ts
-@@ -12,7 +12,7 @@ import {
-   readStructuredData,
-   renderStructuredData,
-   type StructuredRecords,
--} from '../../shared/structured-data';
-+} from '../../docs-shared/structured-data';
- import { compileMdx } from '@/compile';
- import { applySatteriPreset } from '@/preset';
- import { remarkInclude } from '@/remark-include';
-diff --git a/packages/docs-story/tsdown.config.ts b/packages/docs-story/tsdown.config.ts
-index bdc30a5..fc973f7 100644
---- a/packages/docs-story/tsdown.config.ts
-+++ b/packages/docs-story/tsdown.config.ts
-@@ -1,6 +1,6 @@
- import { defineConfig } from 'tsdown';
--import { packageTranslationsPlugin } from '../shared/compile-package-translations.ts';
--import { vendorPlugin } from '../shared/vendor-plugin.ts';
-+import { packageTranslationsPlugin } from '../docs-shared/compile-package-translations.ts';
-+import { vendorPlugin } from '../docs-shared/vendor-plugin.ts';
- 
- export default defineConfig({
-   format: 'esm',
-diff --git a/packages/docs-ui/registry/index.ts b/packages/docs-ui/registry/index.ts
-index 22f0112..91ffb73 100644
---- a/packages/docs-ui/registry/index.ts
-+++ b/packages/docs-ui/registry/index.ts
-@@ -1,6 +1,6 @@
- import { fileURLToPath } from 'node:url';
- import * as path from 'node:path';
--import { createUIRegistry } from '../../shared/registry.ts';
-+import { createUIRegistry } from '../../docs-shared/registry.ts';
- 
- const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
- 
-diff --git a/packages/docs-ui/tsdown.config.ts b/packages/docs-ui/tsdown.config.ts
-index ad6de72..648f1d5 100644
---- a/packages/docs-ui/tsdown.config.ts
-+++ b/packages/docs-ui/tsdown.config.ts
-@@ -3,8 +3,8 @@ import { Scanner } from '@tailwindcss/oxide';
- import { mkdir, writeFile } from 'node:fs/promises';
- import path from 'node:path';
- import { x } from 'tinyexec';
--import { packageTranslationsPlugin } from '../shared/compile-package-translations.ts';
--import { vendorPlugin } from '../shared/vendor-plugin.ts';
-+import { packageTranslationsPlugin } from '../docs-shared/compile-package-translations.ts';
-+import { vendorPlugin } from '../docs-shared/vendor-plugin.ts';
- 
- export default defineConfig({
-   format: 'esm',
-修复完成。
+   "peerDependencies": {
+     "@types/mdx": "*",
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index d37611d..525f432 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -2640,6 +2640,9 @@ importers:
+       tailwindcss:
+         specifier: ^4.3.5
+         version: 4.3.5
++      tinyexec:
++        specifier: ^1.4.0
++        version: 1.5.1
+       tsdown:
+         specifier: 0.23.8
+         version: 0.23.8(@tsdown/css@0.23.10)(oxc-resolver@11.25.0)(typescript@6.0.3)
+修复完成，请重新运行 pnpm run build。

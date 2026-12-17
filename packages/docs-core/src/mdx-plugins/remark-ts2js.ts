@@ -1,6 +1,6 @@
 import type { Transformer } from 'unified';
 import type { Nodes, Root } from 'mdast';
-import { stripTypes } from '@fumari/oxc-wasm';
+import { stripTypes } from 'docs-oxc-wasm';
 import { generateCodeBlockTabs, parseCodeBlockAttributes } from '@/mdx-plugins/codeblock-utils';
 import { walk } from './utils';
 

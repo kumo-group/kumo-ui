@@ -5,135 +5,8 @@
    • Remote caching disabled
 
 @kumo-group/ui:build: cache miss, executing 8d43322881e5081b
-@kumo-group/theme:build: cache hit, replaying logs 43a42f7d5549f877
-docs-json-schema:build: cache hit, replaying logs b83762a5fd96c5b7
-docs-tailwind:build: cache hit, replaying logs 579d0377bcca5041
-docs-changelog:build: cache hit, replaying logs 2caa5a33a60bfc12
-docs-oxc-wasm:build: cache hit, replaying logs 1a48e1268080f450
-docs-image-size:build: cache hit, replaying logs 6fdd9d68ed814dc4
-docs-vite:build: cache hit, replaying logs c4bdbb0990bc0dcf
-docs-image-size:build: [2m$ tsdown[22m
-docs-image-size:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
-docs-image-size:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-image-size/tsdown.config.ts[24m 
-docs-image-size:build: [34mℹ[39m entry: [34m./src/index.ts[39m
-docs-image-size:build: [34mℹ[39m target: [34mes2023[39m
-docs-image-size:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
-docs-image-size:build: [34mℹ[39m Build start
-docs-image-size:build: [34mℹ[39m [2mdist/[22m[1mindex.js[22m    [2m22.90 kB[22m [2m│ gzip: 7.52 kB[22m
-docs-image-size:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.ts[22m[39m  [2m 2.48 kB[22m [2m│ gzip: 1.12 kB[22m
-docs-image-size:build: [34mℹ[39m 2 files, total: 25.38 kB
-docs-image-size:build: [32m✔[39m Build complete in [32m1778ms[39m
-@kumo-group/theme:build: [2m$ node ./scripts/build.mjs[22m
-@kumo-group/theme:build: @kumo-group/theme: CSS files copied to dist/
-docs-oxc-wasm:build: [2m$ tsdown[22m
-docs-oxc-wasm:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
-docs-oxc-wasm:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-oxc-wasm/tsdown.config.ts[24m 
-docs-oxc-wasm:build: [34mℹ[39m entry: [34m./src/index.ts[39m
-docs-oxc-wasm:build: [34mℹ[39m target: [34mes2023[39m
-docs-oxc-wasm:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
-docs-oxc-wasm:build: [34mℹ[39m Build start
-docs-oxc-wasm:build: [34mℹ[39m [2mdist/[22m[1mindex.js[22m    [2m1.21 MB[22m
-docs-oxc-wasm:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.ts[22m[39m  [2m1.56 kB[22m [2m│ gzip: 0.70 kB[22m
-docs-oxc-wasm:build: [34mℹ[39m 2 files, total: 1.21 MB
-docs-oxc-wasm:build: [32m✔[39m Build complete in [32m1727ms[39m
-docs-changelog:build: [2m$ tsdown[22m
-docs-changelog:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
-docs-changelog:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-changelog/tsdown.config.ts[24m 
-docs-changelog:build: [34mℹ[39m entry: [34m./src/index.ts, ./src/github.ts[39m
-docs-changelog:build: [34mℹ[39m target: [34mes2023[39m
-docs-changelog:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
-docs-changelog:build: [34mℹ[39m Build start
-docs-changelog:build: [34mℹ[39m [2mdist/[22m[1mgithub.js[22m    [2m1.35 kB[22m [2m│ gzip: 0.70 kB[22m
-docs-changelog:build: [34mℹ[39m [2mdist/[22m[1mindex.js[22m     [2m0.01 kB[22m [2m│ gzip: 0.03 kB[22m
-docs-changelog:build: [34mℹ[39m [2mdist/[22m[32m[1mgithub.d.ts[22m[39m  [2m0.95 kB[22m [2m│ gzip: 0.46 kB[22m
-docs-changelog:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.ts[22m[39m   [2m0.35 kB[22m [2m│ gzip: 0.23 kB[22m
-docs-changelog:build: [34mℹ[39m 4 files, total: 2.65 kB
-docs-changelog:build: [32m✔[39m Build complete in [32m2516ms[39m
-docs-vite:build: [2m$ tsdown[22m
-docs-vite:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
-docs-vite:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-vite/tsdown.config.ts[24m 
-docs-vite:build: [34mℹ[39m entry: [34msrc/index.ts[39m
-docs-vite:build: [34mℹ[39m target: [34mes2023[39m
-docs-vite:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
-docs-vite:build: [34mℹ[39m Build start
-docs-vite:build: 
-docs-vite:build: [43m WARN [49m The `tsgo` generator on TypeScript 7.0 is deprecated and will be removed in the next minor. Upgrade to TypeScript 7.1 or later.
-docs-vite:build: 
-docs-vite:build: [34mℹ[39m Emit types with [4mtypescript@7.0.2[24m
-docs-vite:build: [34mℹ[39m [2mdist/[22m[1mindex.js[22m    [2m7.22 kB[22m [2m│ gzip: 2.56 kB[22m
-docs-vite:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.ts[22m[39m  [2m0.73 kB[22m [2m│ gzip: 0.43 kB[22m
-docs-vite:build: [34mℹ[39m 2 files, total: 7.95 kB
-docs-vite:build: [33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 4.9s of the 5.1s build (97%).
-docs-vite:build: 
-docs-vite:build:   total  %build  calls   avg   max  callback
-docs-vite:build:    4.9s     96%      1  4.9s  4.9s  plugin rolldown-plugin-dts:generate · buildStart
-docs-vite:build:       -       -     14     -     -  plugin tsdown:deps · resolveId
-docs-vite:build: 
-docs-vite:build: A "-" means calls of that hook overlapped, so their times include other work.
-docs-vite:build: To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
-docs-vite:build: 
-docs-vite:build: Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
-docs-vite:build: 
-docs-vite:build: [32m✔[39m Build complete in [32m5137ms[39m
-docs-json-schema:build: [2m$ tsdown[22m
-docs-json-schema:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
-docs-json-schema:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-json-schema/tsdown.config.ts[24m 
-docs-json-schema:build: [34mℹ[39m entry: [34m./src/index.ts, ./src/bundle.ts, ./src/react.ts, ./src/react/client.tsx[39m
-docs-json-schema:build: [34mℹ[39m target: [34mes2023[39m
-docs-json-schema:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
-docs-json-schema:build: [34mℹ[39m Build start
-docs-json-schema:build: [34mℹ[39m [2mdist/[22m[1mreact.js[22m             [2m 7.14 kB[22m [2m│ gzip: 2.12 kB[22m
-docs-json-schema:build: [34mℹ[39m [2mdist/[22m[1mreact/client.js[22m      [2m 3.36 kB[22m [2m│ gzip: 1.40 kB[22m
-docs-json-schema:build: [34mℹ[39m [2mdist/[22m[1mbundle.js[22m            [2m 1.55 kB[22m [2m│ gzip: 0.76 kB[22m
-docs-json-schema:build: [34mℹ[39m [2mdist/[22m[1mindex.js[22m             [2m 0.13 kB[22m [2m│ gzip: 0.13 kB[22m
-docs-json-schema:build: [34mℹ[39m [2mdist/[22msrc-B8NdGeMF.js      [2m27.18 kB[22m [2m│ gzip: 7.78 kB[22m
-docs-json-schema:build: [34mℹ[39m [2mdist/[22m[32m[1mreact.d.ts[22m[39m           [2m 2.11 kB[22m [2m│ gzip: 0.80 kB[22m
-docs-json-schema:build: [34mℹ[39m [2mdist/[22m[32m[1mreact/client.d.ts[22m[39m    [2m 1.68 kB[22m [2m│ gzip: 0.69 kB[22m
-docs-json-schema:build: [34mℹ[39m [2mdist/[22m[32m[1mbundle.d.ts[22m[39m          [2m 0.58 kB[22m [2m│ gzip: 0.36 kB[22m
-docs-json-schema:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.ts[22m[39m           [2m 0.42 kB[22m [2m│ gzip: 0.22 kB[22m
-docs-json-schema:build: [34mℹ[39m [2mdist/[22m[32mindex-ZZ1x1KFy.d.ts[39m  [2m 2.50 kB[22m [2m│ gzip: 1.06 kB[22m
-docs-json-schema:build: [34mℹ[39m 10 files, total: 46.66 kB
-docs-json-schema:build: src/react/client.tsx (1:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "use client" in "src/react/client.tsx" may not be preserved when bundling.
-docs-json-schema:build:    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/react/client.tsx:1:1 [38;5;246m][0m
-docs-json-schema:build:    [38;5;246m│[0m
-docs-json-schema:build:  [38;5;246m1 │[0m 'use client';
-docs-json-schema:build:  [38;5;240m  │[0m ──────┬──────  
-docs-json-schema:build:  [38;5;240m  │[0m       ╰──────── module level directive may not be preserved
-docs-json-schema:build:  [38;5;240m  │[0m 
-docs-json-schema:build:  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
-docs-json-schema:build: [38;5;246m───╯[0m
-docs-json-schema:build: 
-docs-json-schema:build: [33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 4.0s of the 4.1s build (96%).
-docs-json-schema:build: 
-docs-json-schema:build:   total  %build  calls    avg   max  callback
-docs-json-schema:build:    1.4s     35%     10  145ms  1.4s  plugin rolldown-plugin-dts:generate · load
-docs-json-schema:build:       -       -     46      -     -  plugin rolldown-plugin-dts:resolver · resolveId
-docs-json-schema:build:       -       -     10      -     -  plugin rolldown-plugin-dts:fake-js · transform
-docs-json-schema:build: 
-docs-json-schema:build: A "-" means calls of that hook overlapped, so their times include other work.
-docs-json-schema:build: To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
-docs-json-schema:build: 
-docs-json-schema:build: Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
-docs-json-schema:build: 
-docs-json-schema:build: [32m✔[39m Build complete in [32m4246ms[39m
 docs-stf:build: cache hit, replaying logs a90680dcb1481cdc
-docs-tailwind:build: [2m$ tsdown[22m
-docs-tailwind:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
-docs-tailwind:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-tailwind/tsdown.config.ts[24m 
-docs-tailwind:build: [34mℹ[39m entry: [34m./src/index.ts, ./src/typography/index.ts[39m
-docs-tailwind:build: [34mℹ[39m target: [34mes2023[39m
-docs-tailwind:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
-docs-tailwind:build: [34mℹ[39m Build start
-docs-tailwind:build: [34mℹ[39m The following entries in [34mdeps.onlyBundle[39m are not used in the bundle:
-docs-tailwind:build: - [33mcssesc[39m
-docs-tailwind:build: Consider removing them to keep your configuration clean.
-docs-tailwind:build: [34mℹ[39m [2mdist/[22m[1mtypography/index.mjs[22m    [2m154.11 kB[22m [2m│ gzip: 31.03 kB[22m
-docs-tailwind:build: [34mℹ[39m [2mdist/[22m[1mindex.mjs[22m               [2m  0.01 kB[22m [2m│ gzip:  0.03 kB[22m
-docs-tailwind:build: [34mℹ[39m [2mdist/[22m[32m[1mtypography/index.d.mts[22m[39m  [2m  0.28 kB[22m [2m│ gzip:  0.21 kB[22m
-docs-tailwind:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.mts[22m[39m             [2m  0.01 kB[22m [2m│ gzip:  0.03 kB[22m
-docs-tailwind:build: [34mℹ[39m 4 files, total: 154.41 kB
-docs-tailwind:build: [32m✔[39m Build complete in [32m3882ms[39m
-docs-core:build: cache miss, executing 1f9a6d86b0afb292
+docs-cli:build: cache hit, replaying logs c5f86f7091fc098b
 registry-test:build: cache hit, replaying logs dc7bfa93bc76c01d
 docs-stf:build: [2m$ tsdown[22m
 docs-stf:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
@@ -159,16 +32,6 @@ docs-stf:build:  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information,
 docs-stf:build: [38;5;246m───╯[0m
 docs-stf:build: 
 docs-stf:build: [32m✔[39m Build complete in [32m3257ms[39m
-registry-test:build: [2m$ tsc -b && vite build[22m
-registry-test:build: [36mvite v8.4.4 [32mbuilding client environment for production...[36m[39m
-registry-test:build: [2Kregistry-test:build: transforming (143) [2m../../node_modules/.pnpm/use-callback-ref@1.3.3_@types+react@19.3.3_react@19.3.1/node_modules/use-callback-r[2Kregistry-test:build: transforming (144) [2m../../node_modules/.pnpm/react-remove-scroll-bar@2.3.9_@types+react@19.3.3_react@19.3.1/node_modules/react-r[2Kregistry-test:build: transforming (859) [2m../../node_modules/.pnpm/lucide-react@1.92.0_@types+react@19.3.3_react@19.3.1/node_modules/lucide-react/dist[2Kregistry-test:build: [32m✓[0m 2368 modules transformed.
-registry-test:build: [2Kregistry-test:build: rendering chunks (1)...[2Kregistry-test:build: computing gzip size...
-registry-test:build: [2Kregistry-test:build: [2mdist/[0m[32mindex.html                 [0m[1;2m  0.46 kB[0m[2m │ gzip:   0.29 kB[0m
-registry-test:build: [2mdist/[0m[2massets/[0m[35mindex-D8iQp3r7.css  [0m[1;2m179.63 kB[0m[2m │ gzip:  90.93 kB[0m
-registry-test:build: [2mdist/[0m[2massets/[0m[36mindex-B4nz5_t_.js   [0m[1;2m499.89 kB[0m[2m │ gzip: 151.96 kB[0m
-registry-test:build: 
-registry-test:build: [2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[32m✓ built in 469ms[39m
-docs-cli:build: cache hit, replaying logs c5f86f7091fc098b
 docs-cli:build: $ tsdown
 docs-cli:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
 docs-cli:build: ℹ config file: /Users/cyclone/github/kumo-group/kumo-ui/packages/docs-cli/tsdown.config.ts 
@@ -257,6 +120,143 @@ docs-cli:build: ℹ dist/connector-BpeV6cCJ.d.ts                     2.03 kB │
 docs-cli:build: ℹ dist/config-zFIGoin-.d.ts                        1.65 kB │ gzip:  0.72 kB
 docs-cli:build: ℹ 78 files, total: 941.55 kB
 docs-cli:build: ✔ Build complete in 2313ms
+docs-tailwind:build: cache hit, replaying logs 579d0377bcca5041
+registry-test:build: [2m$ tsc -b && vite build[22m
+registry-test:build: [36mvite v8.4.4 [32mbuilding client environment for production...[36m[39m
+registry-test:build: [2Kregistry-test:build: transforming (143) [2m../../node_modules/.pnpm/use-callback-ref@1.3.3_@types+react@19.3.3_react@19.3.1/node_modules/use-callback-r[2Kregistry-test:build: transforming (144) [2m../../node_modules/.pnpm/react-remove-scroll-bar@2.3.9_@types+react@19.3.3_react@19.3.1/node_modules/react-r[2Kregistry-test:build: transforming (859) [2m../../node_modules/.pnpm/lucide-react@1.92.0_@types+react@19.3.3_react@19.3.1/node_modules/lucide-react/dist[2Kregistry-test:build: [32m✓[0m 2368 modules transformed.
+registry-test:build: [2Kregistry-test:build: rendering chunks (1)...[2Kregistry-test:build: computing gzip size...
+registry-test:build: [2Kregistry-test:build: [2mdist/[0m[32mindex.html                 [0m[1;2m  0.46 kB[0m[2m │ gzip:   0.29 kB[0m
+registry-test:build: [2mdist/[0m[2massets/[0m[35mindex-D8iQp3r7.css  [0m[1;2m179.63 kB[0m[2m │ gzip:  90.93 kB[0m
+registry-test:build: [2mdist/[0m[2massets/[0m[36mindex-B4nz5_t_.js   [0m[1;2m499.89 kB[0m[2m │ gzip: 151.96 kB[0m
+registry-test:build: 
+registry-test:build: [2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[2K[1G[32m✓ built in 469ms[39m
+docs-tailwind:build: [2m$ tsdown[22m
+docs-tailwind:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
+docs-tailwind:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-tailwind/tsdown.config.ts[24m 
+docs-tailwind:build: [34mℹ[39m entry: [34m./src/index.ts, ./src/typography/index.ts[39m
+docs-tailwind:build: [34mℹ[39m target: [34mes2023[39m
+docs-tailwind:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
+docs-tailwind:build: [34mℹ[39m Build start
+docs-tailwind:build: [34mℹ[39m The following entries in [34mdeps.onlyBundle[39m are not used in the bundle:
+docs-tailwind:build: - [33mcssesc[39m
+docs-tailwind:build: Consider removing them to keep your configuration clean.
+docs-tailwind:build: [34mℹ[39m [2mdist/[22m[1mtypography/index.mjs[22m    [2m154.11 kB[22m [2m│ gzip: 31.03 kB[22m
+docs-tailwind:build: [34mℹ[39m [2mdist/[22m[1mindex.mjs[22m               [2m  0.01 kB[22m [2m│ gzip:  0.03 kB[22m
+docs-tailwind:build: [34mℹ[39m [2mdist/[22m[32m[1mtypography/index.d.mts[22m[39m  [2m  0.28 kB[22m [2m│ gzip:  0.21 kB[22m
+docs-tailwind:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.mts[22m[39m             [2m  0.01 kB[22m [2m│ gzip:  0.03 kB[22m
+docs-tailwind:build: [34mℹ[39m 4 files, total: 154.41 kB
+docs-tailwind:build: [32m✔[39m Build complete in [32m3882ms[39m
+docs-oxc-wasm:build: cache hit, replaying logs 1a48e1268080f450
+docs-image-size:build: cache hit, replaying logs 6fdd9d68ed814dc4
+docs-image-size:build: [2m$ tsdown[22m
+docs-image-size:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
+docs-image-size:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-image-size/tsdown.config.ts[24m 
+docs-image-size:build: [34mℹ[39m entry: [34m./src/index.ts[39m
+docs-image-size:build: [34mℹ[39m target: [34mes2023[39m
+docs-image-size:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
+docs-image-size:build: [34mℹ[39m Build start
+docs-image-size:build: [34mℹ[39m [2mdist/[22m[1mindex.js[22m    [2m22.90 kB[22m [2m│ gzip: 7.52 kB[22m
+docs-image-size:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.ts[22m[39m  [2m 2.48 kB[22m [2m│ gzip: 1.12 kB[22m
+docs-image-size:build: [34mℹ[39m 2 files, total: 25.38 kB
+docs-image-size:build: [32m✔[39m Build complete in [32m1778ms[39m
+docs-vite:build: cache hit, replaying logs c4bdbb0990bc0dcf
+@kumo-group/theme:build: cache hit, replaying logs 43a42f7d5549f877
+docs-vite:build: [2m$ tsdown[22m
+docs-vite:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
+docs-vite:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-vite/tsdown.config.ts[24m 
+docs-vite:build: [34mℹ[39m entry: [34msrc/index.ts[39m
+docs-vite:build: [34mℹ[39m target: [34mes2023[39m
+docs-vite:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
+docs-vite:build: [34mℹ[39m Build start
+docs-vite:build: 
+docs-vite:build: [43m WARN [49m The `tsgo` generator on TypeScript 7.0 is deprecated and will be removed in the next minor. Upgrade to TypeScript 7.1 or later.
+docs-vite:build: 
+docs-vite:build: [34mℹ[39m Emit types with [4mtypescript@7.0.2[24m
+docs-vite:build: [34mℹ[39m [2mdist/[22m[1mindex.js[22m    [2m7.22 kB[22m [2m│ gzip: 2.56 kB[22m
+docs-vite:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.ts[22m[39m  [2m0.73 kB[22m [2m│ gzip: 0.43 kB[22m
+docs-vite:build: [34mℹ[39m 2 files, total: 7.95 kB
+docs-vite:build: [33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 4.9s of the 5.1s build (97%).
+docs-vite:build: 
+docs-vite:build:   total  %build  calls   avg   max  callback
+docs-vite:build:    4.9s     96%      1  4.9s  4.9s  plugin rolldown-plugin-dts:generate · buildStart
+docs-vite:build:       -       -     14     -     -  plugin tsdown:deps · resolveId
+docs-vite:build: 
+docs-vite:build: A "-" means calls of that hook overlapped, so their times include other work.
+docs-vite:build: To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+docs-vite:build: 
+docs-vite:build: Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+docs-vite:build: 
+docs-vite:build: [32m✔[39m Build complete in [32m5137ms[39m
+@kumo-group/theme:build: [2m$ node ./scripts/build.mjs[22m
+@kumo-group/theme:build: @kumo-group/theme: CSS files copied to dist/
+docs-oxc-wasm:build: [2m$ tsdown[22m
+docs-oxc-wasm:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
+docs-oxc-wasm:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-oxc-wasm/tsdown.config.ts[24m 
+docs-oxc-wasm:build: [34mℹ[39m entry: [34m./src/index.ts[39m
+docs-oxc-wasm:build: [34mℹ[39m target: [34mes2023[39m
+docs-oxc-wasm:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
+docs-oxc-wasm:build: [34mℹ[39m Build start
+docs-oxc-wasm:build: [34mℹ[39m [2mdist/[22m[1mindex.js[22m    [2m1.21 MB[22m
+docs-oxc-wasm:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.ts[22m[39m  [2m1.56 kB[22m [2m│ gzip: 0.70 kB[22m
+docs-oxc-wasm:build: [34mℹ[39m 2 files, total: 1.21 MB
+docs-oxc-wasm:build: [32m✔[39m Build complete in [32m1727ms[39m
+docs-json-schema:build: cache hit, replaying logs b83762a5fd96c5b7
+docs-json-schema:build: [2m$ tsdown[22m
+docs-json-schema:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
+docs-json-schema:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-json-schema/tsdown.config.ts[24m 
+docs-json-schema:build: [34mℹ[39m entry: [34m./src/index.ts, ./src/bundle.ts, ./src/react.ts, ./src/react/client.tsx[39m
+docs-json-schema:build: [34mℹ[39m target: [34mes2023[39m
+docs-json-schema:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
+docs-json-schema:build: [34mℹ[39m Build start
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[1mreact.js[22m             [2m 7.14 kB[22m [2m│ gzip: 2.12 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[1mreact/client.js[22m      [2m 3.36 kB[22m [2m│ gzip: 1.40 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[1mbundle.js[22m            [2m 1.55 kB[22m [2m│ gzip: 0.76 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[1mindex.js[22m             [2m 0.13 kB[22m [2m│ gzip: 0.13 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22msrc-B8NdGeMF.js      [2m27.18 kB[22m [2m│ gzip: 7.78 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[32m[1mreact.d.ts[22m[39m           [2m 2.11 kB[22m [2m│ gzip: 0.80 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[32m[1mreact/client.d.ts[22m[39m    [2m 1.68 kB[22m [2m│ gzip: 0.69 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[32m[1mbundle.d.ts[22m[39m          [2m 0.58 kB[22m [2m│ gzip: 0.36 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.ts[22m[39m           [2m 0.42 kB[22m [2m│ gzip: 0.22 kB[22m
+docs-json-schema:build: [34mℹ[39m [2mdist/[22m[32mindex-ZZ1x1KFy.d.ts[39m  [2m 2.50 kB[22m [2m│ gzip: 1.06 kB[22m
+docs-json-schema:build: [34mℹ[39m 10 files, total: 46.66 kB
+docs-json-schema:build: src/react/client.tsx (1:0) [33m[MODULE_LEVEL_DIRECTIVE] [0mThe semantics of the module level directive "use client" in "src/react/client.tsx" may not be preserved when bundling.
+docs-json-schema:build:    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/react/client.tsx:1:1 [38;5;246m][0m
+docs-json-schema:build:    [38;5;246m│[0m
+docs-json-schema:build:  [38;5;246m1 │[0m 'use client';
+docs-json-schema:build:  [38;5;240m  │[0m ──────┬──────  
+docs-json-schema:build:  [38;5;240m  │[0m       ╰──────── module level directive may not be preserved
+docs-json-schema:build:  [38;5;240m  │[0m 
+docs-json-schema:build:  [38;5;240m  │[0m [38;5;115mHelp[0m: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+docs-json-schema:build: [38;5;246m───╯[0m
+docs-json-schema:build: 
+docs-json-schema:build: [33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 4.0s of the 4.1s build (96%).
+docs-json-schema:build: 
+docs-json-schema:build:   total  %build  calls    avg   max  callback
+docs-json-schema:build:    1.4s     35%     10  145ms  1.4s  plugin rolldown-plugin-dts:generate · load
+docs-json-schema:build:       -       -     46      -     -  plugin rolldown-plugin-dts:resolver · resolveId
+docs-json-schema:build:       -       -     10      -     -  plugin rolldown-plugin-dts:fake-js · transform
+docs-json-schema:build: 
+docs-json-schema:build: A "-" means calls of that hook overlapped, so their times include other work.
+docs-json-schema:build: To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+docs-json-schema:build: 
+docs-json-schema:build: Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+docs-json-schema:build: 
+docs-json-schema:build: [32m✔[39m Build complete in [32m4246ms[39m
+docs-core:build: cache miss, executing 52e3cc03b7615181
+docs-changelog:build: cache hit, replaying logs 2caa5a33a60bfc12
+docs-changelog:build: [2m$ tsdown[22m
+docs-changelog:build: [34mℹ[39m [34mtsdown v0.23.8[39m powered by [33mrolldown v1.3.4[39m
+docs-changelog:build: [34mℹ[39m config file: [4m/Users/cyclone/github/kumo-group/kumo-ui/packages/docs-changelog/tsdown.config.ts[24m 
+docs-changelog:build: [34mℹ[39m entry: [34m./src/index.ts, ./src/github.ts[39m
+docs-changelog:build: [34mℹ[39m target: [34mes2023[39m
+docs-changelog:build: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
+docs-changelog:build: [34mℹ[39m Build start
+docs-changelog:build: [34mℹ[39m [2mdist/[22m[1mgithub.js[22m    [2m1.35 kB[22m [2m│ gzip: 0.70 kB[22m
+docs-changelog:build: [34mℹ[39m [2mdist/[22m[1mindex.js[22m     [2m0.01 kB[22m [2m│ gzip: 0.03 kB[22m
+docs-changelog:build: [34mℹ[39m [2mdist/[22m[32m[1mgithub.d.ts[22m[39m  [2m0.95 kB[22m [2m│ gzip: 0.46 kB[22m
+docs-changelog:build: [34mℹ[39m [2mdist/[22m[32m[1mindex.d.ts[22m[39m   [2m0.35 kB[22m [2m│ gzip: 0.23 kB[22m
+docs-changelog:build: [34mℹ[39m 4 files, total: 2.65 kB
+docs-changelog:build: [32m✔[39m Build complete in [32m2516ms[39m
 docs-create-app:build: cache hit, replaying logs 9dd4501f6eef8216
 docs-create-app:build: $ pnpm run sync && tsdown
 docs-create-app:build: $ node ./scripts/sync.ts
@@ -287,8 +287,8 @@ docs-create-app:build: ℹ dist/bin.d.ts                    0.01 kB │ gzip: 0.
 docs-create-app:build: ℹ dist/index-DHK1sZ4O.d.ts         1.96 kB │ gzip: 0.77 kB
 docs-create-app:build: ℹ 12 files, total: 45.02 kB
 docs-create-app:build: ✔ Build complete in 531ms
-docs-core:build: $ tsdown
 @kumo-group/ui:build: $ vite build && vite build --config vite.styles.config.ts && tsc -p tsconfig.build.json && node ./scripts/finish-build.mjs
+docs-core:build: $ tsdown
 docs-core:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
 docs-core:build: ℹ config file: /Users/cyclone/github/kumo-group/kumo-ui/packages/docs-core/tsdown.config.ts 
 docs-core:build: ℹ entry: src/breadcrumb.tsx, src/content/github.ts, src/content/md.ts, src/content/md/frontmatter.ts, src/content/mdx/preset-bundler.ts, src/content/mdx/preset-runtime.ts, src/content/toc.ts, src/dynamic-link.tsx, src/framework/astro.tsx, src/framework/index.tsx, src/framework/next.tsx, src/framework/plugin.ts, src/framework/react-router.tsx, src/framework/tanstack.tsx, src/framework/waku.tsx, src/highlight/highlights.ts, src/highlight/index.ts, src/highlight/shiki.ts, src/i18n/index.ts, src/i18n/middleware.ts, src/link.tsx, src/mcp.ts, src/mdx-plugins/codeblock-utils.ts, src/mdx-plugins/index.ts, src/mdx-plugins/rehype-code.core.ts, src/mdx-plugins/rehype-code.ts, src/mdx-plugins/rehype-toc.ts, src/mdx-plugins/remark-block-id.ts, src/mdx-plugins/remark-code-tab.ts, src/mdx-plugins/remark-directive-admonition.ts, src/mdx-plugins/remark-gfm.ts, src/mdx-plugins/remark-heading.runtime.ts, src/mdx-plugins/remark-heading.ts, src/mdx-plugins/remark-image.ts, src/mdx-plugins/remark-include.ts, src/mdx-plugins/remark-llms.ts, src/mdx-plugins/remark-mdx-files.ts, src/mdx-plugins/remark-mdx-mermaid.ts, src/mdx-plugins/remark-npm.ts, src/mdx-plugins/remark-show.ts, src/mdx-plugins/remark-steps.ts, src/mdx-plugins/remark-structure.ts, src/mdx-plugins/remark-ts2js.ts, src/mdx-plugins/stringifier.ts, src/mdx-plugins/transformer-icon.ts, src/negotiation/index.ts, src/page-tree/index.ts, src/search/algolia.ts, src/search/client.ts, src/search/client/algolia.ts, src/search/client/fetch.ts, src/search/client/flexsearch-static.ts, src/search/client/meilisearch.ts, src/search/client/orama-cloud-legacy.ts, src/search/client/orama-cloud.ts, src/search/client/orama-static.ts, src/search/flexsearch.ts, src/search/index.ts, src/search/meilisearch.ts, src/search/mixedbread.ts, src/search/orama-cloud-legacy.ts, src/search/orama-cloud.ts, src/search/server.ts, src/server.browser.ts, src/server.ts, src/source/client/index.tsx, src/source/dynamic.ts, src/source/index.ts, src/source/llms.ts, src/source/plugins/lucide-icons.ts, src/source/plugins/status-badges.tsx, src/source/schema.ts, src/toc.tsx, src/utils/hast-to-jsx.ts, src/utils/use-media-query.ts, src/utils/use-on-change.ts
@@ -296,11 +296,11 @@ docs-core:build: ℹ target: es2023
 docs-core:build: ℹ tsconfig: tsconfig.json
 docs-core:build: ℹ Build start
 docs-core:build: ℹ Cleaning 225 files
-@kumo-group/ui:build: vite v8.4.1 building client environment for production...
 docs-core:build: 
 docs-core:build:  WARN  The `tsgo` generator on TypeScript 7.0 is deprecated and will be removed in the next minor. Upgrade to TypeScript 7.1 or later.
 docs-core:build: 
 docs-core:build: ℹ Emit types with typescript@7.0.2
+@kumo-group/ui:build: vite v8.4.1 building client environment for production...
 @kumo-group/ui:build: transforming...
 @kumo-group/ui:build: ✓ 47 modules transformed.
 @kumo-group/ui:build: rendering chunks...
@@ -352,7 +352,7 @@ docs-core:build: ℹ Emit types with typescript@7.0.2
 @kumo-group/ui:build: dist/components/dropdown-menu.js               6.24 kB │ gzip: 1.42 kB
 @kumo-group/ui:build: dist/components/sidebar.js                    16.65 kB │ gzip: 4.10 kB
 @kumo-group/ui:build: 
-@kumo-group/ui:build: ✓ built in 61ms
+@kumo-group/ui:build: ✓ built in 60ms
 @kumo-group/ui:build: vite v8.4.1 building client environment for production...
 @kumo-group/ui:build: transforming...
 @kumo-group/ui:build: ✓ 3 modules transformed.
@@ -361,7 +361,7 @@ docs-core:build: ℹ Emit types with typescript@7.0.2
 @kumo-group/ui:build: dist/globals.css  179.72 kB │ gzip: 90.97 kB
 @kumo-group/ui:build: dist/styles.js      0.00 kB │ gzip:  0.02 kB
 @kumo-group/ui:build: 
-@kumo-group/ui:build: ✓ built in 240ms
+@kumo-group/ui:build: ✓ built in 203ms
 docs-core:build: ℹ The following entries in deps.onlyBundle are not used in the bundle:
 docs-core:build: - npm-to-yarn
 docs-core:build: Consider removing them to keep your configuration clean.
@@ -387,7 +387,7 @@ docs-core:build: ℹ dist/search/orama-cloud.js                          2.33 kB
 docs-core:build: ℹ dist/search/client/orama-cloud.js                   2.23 kB │ gzip:  0.91 kB
 docs-core:build: ℹ dist/search/client/orama-cloud-legacy.js            2.19 kB │ gzip:  0.90 kB
 docs-core:build: ℹ dist/mdx-plugins/remark-directive-admonition.js     1.97 kB │ gzip:  0.81 kB
-docs-core:build: ℹ dist/mdx-plugins/remark-ts2js.js                    1.93 kB │ gzip:  0.78 kB
+docs-core:build: ℹ dist/mdx-plugins/remark-ts2js.js                    1.92 kB │ gzip:  0.78 kB
 docs-core:build: ℹ dist/mdx-plugins/remark-npm.js                      1.91 kB │ gzip:  0.82 kB
 docs-core:build: ℹ dist/search/client/orama-static.js                  1.85 kB │ gzip:  0.87 kB
 docs-core:build: ℹ dist/search/meilisearch.js                          1.84 kB │ gzip:  0.83 kB
@@ -596,28 +596,18 @@ docs-core:build:    │
 docs-core:build:    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
 docs-core:build: ───╯
 docs-core:build: 
-docs-core:build: src/framework/astro.tsx (1:0) [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "src/framework/astro.tsx" may not be preserved when bundling.
-docs-core:build:    ╭─[ src/framework/astro.tsx:1:1 ]
-docs-core:build:    │
-docs-core:build:  1 │ 'use client';
-docs-core:build:    │ ──────┬──────  
-docs-core:build:    │       ╰──────── module level directive may not be preserved
-docs-core:build:    │ 
-docs-core:build:    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
-docs-core:build: ───╯
-docs-core:build: 
-docs-core:build: src/dynamic-link.tsx (1:0) [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "src/dynamic-link.tsx" may not be preserved when bundling.
-docs-core:build:    ╭─[ src/dynamic-link.tsx:1:1 ]
-docs-core:build:    │
-docs-core:build:  1 │ 'use client';
-docs-core:build:    │ ──────┬──────  
-docs-core:build:    │       ╰──────── module level directive may not be preserved
-docs-core:build:    │ 
-docs-core:build:    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
-docs-core:build: ───╯
-docs-core:build: 
 docs-core:build: src/framework/next.tsx (1:0) [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "src/framework/next.tsx" may not be preserved when bundling.
 docs-core:build:    ╭─[ src/framework/next.tsx:1:1 ]
+docs-core:build:    │
+docs-core:build:  1 │ 'use client';
+docs-core:build:    │ ──────┬──────  
+docs-core:build:    │       ╰──────── module level directive may not be preserved
+docs-core:build:    │ 
+docs-core:build:    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+docs-core:build: ───╯
+docs-core:build: 
+docs-core:build: src/framework/astro.tsx (1:0) [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "src/framework/astro.tsx" may not be preserved when bundling.
+docs-core:build:    ╭─[ src/framework/astro.tsx:1:1 ]
 docs-core:build:    │
 docs-core:build:  1 │ 'use client';
 docs-core:build:    │ ──────┬──────  
@@ -636,6 +626,16 @@ docs-core:build:    │
 docs-core:build:    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
 docs-core:build: ───╯
 docs-core:build: 
+docs-core:build: src/dynamic-link.tsx (1:0) [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "src/dynamic-link.tsx" may not be preserved when bundling.
+docs-core:build:    ╭─[ src/dynamic-link.tsx:1:1 ]
+docs-core:build:    │
+docs-core:build:  1 │ 'use client';
+docs-core:build:    │ ──────┬──────  
+docs-core:build:    │       ╰──────── module level directive may not be preserved
+docs-core:build:    │ 
+docs-core:build:    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+docs-core:build: ───╯
+docs-core:build: 
 docs-core:build: src/toc.tsx (1:0) [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "src/toc.tsx" may not be preserved when bundling.
 docs-core:build:    ╭─[ src/toc.tsx:1:1 ]
 docs-core:build:    │
@@ -646,61 +646,62 @@ docs-core:build:    │
 docs-core:build:    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
 docs-core:build: ───╯
 docs-core:build: 
-docs-core:build: src/mdx-plugins/remark-ts2js.ts (3:27) [UNRESOLVED_IMPORT] Could not resolve '@fumari/oxc-wasm' in src/mdx-plugins/remark-ts2js.ts
-docs-core:build:    ╭─[ src/mdx-plugins/remark-ts2js.ts:3:28 ]
-docs-core:build:    │
-docs-core:build:  3 │ import { stripTypes } from '@fumari/oxc-wasm';
-docs-core:build:    │                            ─────────┬────────  
-docs-core:build:    │                                     ╰────────── Module not found, treating it as an external dependency
-docs-core:build: ───╯
-docs-core:build: 
-docs-core:build: ✔ Build complete in 1048ms
-docs-content-collections:build: cache miss, executing 27b9f2ca5537875f
-docs-local-content:build: cache miss, executing a2a0b3fce6cac37f
-docs-content:build: cache miss, executing 4d402583084899e7
-docs-ui:build: cache miss, executing d798683d970fad5b
-docs-mdx-remote:build: cache miss, executing 43564ddfcc566cad
-docs-radix-ui:build: cache miss, executing e88ab5b6b162b700
-docs-epub:build: cache miss, executing ec5fb183f37875e6
+docs-core:build: ✔ Build complete in 1208ms
+docs-local-content:build: cache miss, executing b6bd21ed1b0d7601
+docs-content-collections:build: cache miss, executing c684ff1ac5fae73a
+docs-radix-ui:build: cache miss, executing 9bbd0020701f6d03
+docs-epub:build: cache miss, executing 10b35756413dae59
+docs-ui:build: cache miss, executing 9ecec9954c002e17
+docs-mdx-remote:build: cache miss, executing f7045bb762fcef6a
+docs-content:build: cache miss, executing 11888b5fd3e582b9
 docs-local-content:build: $ tsdown
 docs-radix-ui:build: $ tsdown
-docs-mdx-remote:build: $ tsdown
-docs-content:build: $ tsdown
-docs-ui:build: $ tsdown
 docs-epub:build: $ tsdown
-docs-local-content:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
-docs-radix-ui:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
 docs-content-collections:build: $ tsdown
+docs-mdx-remote:build: $ tsdown
+docs-ui:build: $ tsdown
+docs-content:build: $ tsdown
+docs-local-content:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
 docs-epub:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
+docs-content-collections:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
 docs-mdx-remote:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
-docs-content:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
-docs-ui:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
-docs-local-content:build: ℹ config file: /Users/cyclone/github/kumo-group/kumo-ui/packages/docs-local-content/tsdown.config.ts 
-docs-local-content:build: ℹ entry: src/dev/vite/index.ts, src/dev/ws/index.ts, src/dev/ws/react.ts, src/dev/ws/server.ts, src/index.ts
-docs-local-content:build: ℹ target: es2023
-docs-local-content:build: ℹ tsconfig: tsconfig.json
-docs-local-content:build: ℹ Build start
+docs-radix-ui:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
 docs-epub:build: ℹ config file: /Users/cyclone/github/kumo-group/kumo-ui/packages/docs-epub/tsdown.config.ts 
 docs-epub:build: ℹ entry: ./src/index.ts
 docs-epub:build: ℹ target: es2023
 docs-epub:build: ℹ tsconfig: tsconfig.json
 docs-epub:build: ℹ Build start
-docs-radix-ui:build: ℹ config file: /Users/cyclone/github/kumo-group/kumo-ui/packages/docs-radix-ui/tsdown.config.ts 
+docs-local-content:build: ℹ config file: /Users/cyclone/github/kumo-group/kumo-ui/packages/docs-local-content/tsdown.config.ts 
+docs-epub:build: 
+docs-epub:build:  WARN  The `tsgo` generator on TypeScript 7.0 is deprecated and will be removed in the next minor. Upgrade to TypeScript 7.1 or later.
+docs-epub:build: 
+docs-epub:build: ℹ Emit types with typescript@7.0.2
+docs-ui:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
+docs-local-content:build: ℹ entry: src/dev/vite/index.ts, src/dev/ws/index.ts, src/dev/ws/react.ts, src/dev/ws/server.ts, src/index.ts
+docs-local-content:build: ℹ target: es2023
+docs-local-content:build: ℹ tsconfig: tsconfig.json
+docs-local-content:build: ℹ Build start
+docs-content:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
 docs-mdx-remote:build: ℹ config file: /Users/cyclone/github/kumo-group/kumo-ui/packages/docs-mdx-remote/tsdown.config.ts 
-docs-content:build: ℹ config file: /Users/cyclone/github/kumo-group/kumo-ui/packages/docs-content/tsdown.config.ts 
 docs-mdx-remote:build: ℹ entry: ./src/index.ts, ./src/client/index.ts
 docs-mdx-remote:build: ℹ target: es2023
 docs-mdx-remote:build: ℹ tsconfig: tsconfig.json
 docs-mdx-remote:build: ℹ Build start
+docs-content-collections:build: ℹ config file: /Users/cyclone/github/kumo-group/kumo-ui/packages/docs-content-collections/tsdown.config.ts 
+docs-content-collections:build: ℹ entry: src/configuration.ts, src/index.ts
+docs-content-collections:build: ℹ target: node22
+docs-content-collections:build: ℹ tsconfig: tsconfig.json
+docs-content-collections:build: ℹ Build start
+docs-radix-ui:build: ℹ config file: /Users/cyclone/github/kumo-group/kumo-ui/packages/docs-radix-ui/tsdown.config.ts 
 docs-radix-ui:build: ℹ entry: src/components/accordion.tsx, src/components/banner.tsx, src/components/callout.tsx, src/components/card.tsx, src/components/codeblock.rsc.tsx, src/components/codeblock.tsx, src/components/dialog/search-algolia.tsx, src/components/dialog/search-default.tsx, src/components/dialog/search-orama.tsx, src/components/dialog/search.tsx, src/components/dynamic-codeblock.core.tsx, src/components/dynamic-codeblock.tsx, src/components/files.tsx, src/components/github-info.tsx, src/components/heading.tsx, src/components/image-zoom.tsx, src/components/inline-toc.tsx, src/components/sidebar/base.tsx, src/components/sidebar/link-item.tsx, src/components/sidebar/page-tree.tsx, src/components/sidebar/tabs/dropdown.tsx, src/components/sidebar/tabs/index.tsx, src/components/steps.tsx, src/components/tabs.tsx, src/components/toc/block.tsx, src/components/toc/clerk.tsx, src/components/toc/default.tsx, src/components/toc/index.tsx, src/components/type-table.tsx, src/components/ui/accordion.tsx, src/components/ui/button.tsx, src/components/ui/collapsible.tsx, src/components/ui/navigation-menu.tsx, src/components/ui/popover.tsx, src/components/ui/tabs.tsx, src/contexts/i18n.tsx, src/contexts/search.tsx, src/contexts/tree.tsx, src/i18n.tsx, src/layouts/docs/index.tsx, src/layouts/docs/page/index.tsx, src/layouts/docs/page/slots/breadcrumb.tsx, src/layouts/docs/page/slots/container.tsx, src/layouts/docs/page/slots/footer.tsx, src/layouts/docs/page/slots/toc.tsx, src/layouts/docs/slots/container.tsx, src/layouts/docs/slots/header.tsx, src/layouts/docs/slots/sidebar.tsx, src/layouts/flux/index.tsx, src/layouts/flux/page/index.tsx, src/layouts/flux/page/slots/breadcrumb.tsx, src/layouts/flux/page/slots/container.tsx, src/layouts/flux/page/slots/footer.tsx, src/layouts/flux/page/slots/toc.tsx, src/layouts/flux/slots/container.tsx, src/layouts/flux/slots/sidebar.tsx, src/layouts/flux/slots/tab-dropdown.tsx, src/layouts/glass/index.tsx, src/layouts/glass/page/index.tsx, src/layouts/glass/page/slots/breadcrumb.tsx, src/layouts/glass/page/slots/footer.tsx, src/layouts/glass/page/slots/toc.tsx, src/layouts/glass/slots/header.tsx, src/layouts/glass/slots/sidebar.tsx, src/layouts/home/index.tsx, src/layouts/home/navbar.tsx, src/layouts/home/not-found.tsx, src/layouts/home/slots/container.tsx, src/layouts/home/slots/header.tsx, src/layouts/notebook/index.tsx, src/layouts/notebook/page/index.tsx, src/layouts/notebook/page/slots/breadcrumb.tsx, src/layouts/notebook/page/slots/container.tsx, src/layouts/notebook/page/slots/footer.tsx, src/layouts/notebook/page/slots/toc.tsx, src/layouts/notebook/slots/container.tsx, src/layouts/notebook/slots/header.tsx, src/layouts/notebook/slots/sidebar.tsx, src/layouts/shared/index.tsx, src/layouts/shared/slots/language-select.tsx, src/layouts/shared/slots/search-trigger.tsx, src/layouts/shared/slots/theme-switch.tsx, src/mdx.server.tsx, src/mdx.tsx, src/og.tsx, src/og/takumi.tsx, src/provider/astro.tsx, src/provider/base.tsx, src/provider/next.tsx, src/provider/react-router.tsx, src/provider/tanstack.tsx, src/provider/waku.tsx, src/tailwind/typography.ts, src/utils/use-copy-button.ts, src/utils/use-footer-items.ts, src/utils/use-is-scroll-top.ts
 docs-radix-ui:build: ℹ target: es2023
 docs-radix-ui:build: ℹ tsconfig: tsconfig.json
 docs-radix-ui:build: ℹ Build start
+docs-content:build: ℹ config file: /Users/cyclone/github/kumo-group/kumo-ui/packages/docs-content/tsdown.config.ts 
 docs-content:build: ℹ entry: src/index.ts, src/runtime.ts
 docs-content:build: ℹ target: es2023
 docs-content:build: ℹ tsconfig: tsconfig.json
 docs-content:build: ℹ Build start
-docs-epub:build: ℹ Cleaning 2 files
 docs-ui:build: 
 docs-ui:build:  ERROR  Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'tinyexec' imported from /Users/cyclone/github/kumo-group/kumo-ui/packages/docs-ui/tsdown.config.ts
 docs-ui:build: Did you mean to import "tinyexec/dist/main.mjs"?
@@ -715,28 +716,18 @@ docs-ui:build:     at resolve (file:///Users/cyclone/github/kumo-group/kumo-ui/n
 docs-ui:build:     at nextStep (node:internal/modules/customization_hooks:189:26)
 docs-ui:build:     at resolveWithHooks (node:internal/modules/customization_hooks:417:10)
 docs-ui:build: 
-docs-epub:build: 
-docs-epub:build:  WARN  The `tsgo` generator on TypeScript 7.0 is deprecated and will be removed in the next minor. Upgrade to TypeScript 7.1 or later.
-docs-epub:build: 
-docs-epub:build: ℹ Emit types with typescript@7.0.2
-docs-content-collections:build: ℹ tsdown v0.23.8 powered by rolldown v1.3.4
 docs-ui:build: [ELIFECYCLE] Command failed with exit code 1.
-docs-content-collections:build: ℹ config file: /Users/cyclone/github/kumo-group/kumo-ui/packages/docs-content-collections/tsdown.config.ts 
-docs-content-collections:build: ℹ entry: src/configuration.ts, src/index.ts
-docs-content-collections:build: ℹ target: node22
-docs-content-collections:build: ℹ tsconfig: tsconfig.json
-docs-content-collections:build: ℹ Build start
-docs-mdx-remote:build: [ELIFECYCLE] Command failed.
+docs-local-content:build: [ELIFECYCLE] Command failed.
+docs-epub:build: [ELIFECYCLE] Command failed.
 docs-content:build: [ELIFECYCLE] Command failed.
 @kumo-group/ui:build: [ELIFECYCLE] Command failed.
-docs-epub:build: [ELIFECYCLE] Command failed.
 docs-radix-ui:build: [ELIFECYCLE] Command failed.
 docs-content-collections:build: [ELIFECYCLE] Command failed.
-docs-local-content:build: [ELIFECYCLE] Command failed.
+docs-mdx-remote:build: [ELIFECYCLE] Command failed.
 
  Tasks:    12 successful, 20 total
 Cached:    11 cached, 20 total
-  Time:    4.192s 
+  Time:    4.412s 
 Failed:    docs-ui#build
 
 [ELIFECYCLE] Command failed with exit code 1.
