@@ -1,11 +1,16 @@
-
 {
   "name": "@kumo/theme",
   "version": "0.0.0",
   "type": "module",
-  "private": true,
   "exports": {
-    "./index.css": "./src/index.css",
-    "./tokens.css": "./src/tokens.css"
+    "./index.css": "./dist/index.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./theme.css": "./dist/theme.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node ./scripts/build.mjs"
   }
 }
