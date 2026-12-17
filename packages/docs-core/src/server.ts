@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { isValidElement, type ElementType, type ReactElement, type ReactNode } from 'react';
 import { markdownTable } from '@/mdx-plugins/stringifier';
-import { toHtmlTag } from '../../shared/code-output';
+import { toHtmlTag } from '../../docs-shared/code-output';
 
 /**
  * Render React trees (RSC) into Markdown.

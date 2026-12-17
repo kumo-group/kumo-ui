@@ -270,8 +270,8 @@
   },
   "inlinedDependencies": {
     "@formatjs/fast-memoize": "3.1.8",
-    "@formatjs/intl-localematcher": "0.10.3",
-    "@shikijs/transformers": "4.6.0",
-    "path-to-regexp": "9.0.0"
+    "@formatjs/intl-localematcher": "0.10.4",
+    "@shikijs/transformers": "4.6.1",
+    "path-to-regexp": "9.0.1"
   }
 }

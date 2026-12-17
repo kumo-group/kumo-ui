@@ -2,14 +2,17 @@
 #!/usr/bin/env python3
 from pathlib import Path
 from datetime import datetime
+import re
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "1.txt"
+SOURCE = ROOT / "packages/docs-core/src"
 
-OLD_PREFIX = "../../../shared/"
-NEW_PREFIX = "../../../docs-shared/"
+# 只匹配相对路径中名为 shared 的旧目录。
+# 保留原有 ../ 层级，只将 shared 改为 docs-shared。
+OLD_IMPORT = re.compile(r"""(?P<prefix>['"](?:\.\./)+)shared/""")
 
 def log(message=""):
     print(message)
@@ -17,11 +20,11 @@ def log(message=""):
         f.write(message + "\n")
 
 def fix_docs_core_imports():
-    source = ROOT / "packages/docs-core/src"
     changed = []
     remaining = []
+    total = 0
 
-    for path in source.rglob("*"):
+    for path in sorted(SOURCE.rglob("*")):
         if not path.is_file():
             continue
 
@@ -30,26 +33,42 @@ def fix_docs_core_imports():
         except (UnicodeDecodeError, OSError):
             continue
 
-        if OLD_PREFIX not in content:
-            continue
+        updated, count = OLD_IMPORT.subn(
+            lambda match: match.group("prefix") + "docs-shared/",
+            content,
+        )
 
-        updated = content.replace(OLD_PREFIX, NEW_PREFIX)
-        path.write_text(updated, encoding="utf-8")
-        changed.append(path.relative_to(ROOT))
+        if count:
+            path.write_text(updated, encoding="utf-8")
+            changed.append(path.relative_to(ROOT))
+            total += count
 
-        if OLD_PREFIX in updated:
-            remaining.append(path.relative_to(ROOT))
+    log(f"[docs-core] 修复文件数: {len(changed)}")
+    log(f"[docs-core] 修复引用数: {total}")
 
-    log(f"[docs-core] 修改文件数: {len(changed)}")
     for path in changed:
         log(f"  UPDATED {path}")
 
+    # 再检查是否还存在指向旧 shared 目录的相对路径。
+    for path in sorted(SOURCE.rglob("*")):
+        if not path.is_file():
+            continue
+
+        try:
+            content = path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+
+        if OLD_IMPORT.search(content):
+            remaining.append(path.relative_to(ROOT))
+
     if remaining:
-        log("[docs-core] 仍存在旧路径:")
+        log("[docs-core] ERROR: 仍存在旧路径")
         for path in remaining:
-            log(f"  ERROR {path}")
+            log(f"  {path}")
         return False
 
+    log("[docs-core] 旧路径检查通过")
     return True
 
 def check_ui_types():
@@ -57,7 +76,7 @@ def check_ui_types():
     config = ROOT / "packages/ui/tsconfig.build.json"
 
     if not tsc.exists():
-        log("[ui] ERROR: 找不到根目录 node_modules/.bin/tsc")
+        log("[ui] ERROR: 找不到 node_modules/.bin/tsc")
         return False
 
     command = [
@@ -68,7 +87,7 @@ def check_ui_types():
         "false",
     ]
 
-    log("[ui] 开始执行 TypeScript 构建检查")
+    log("[ui] 开始 TypeScript 检查")
 
     result = subprocess.run(
         command,
@@ -79,7 +98,7 @@ def check_ui_types():
     )
 
     output = result.stdout or "(no output)"
-    print(output)
+    print(output, end="" if output.endswith("\n") else "\n")
 
     with LOG.open("a", encoding="utf-8") as f:
         f.write(output)
@@ -90,6 +109,8 @@ def check_ui_types():
     return result.returncode == 0
 
 def main():
+    LOG.touch(exist_ok=True)
+
     log("")
     log("=" * 72)
     log(f"Build issue repair: {datetime.now().isoformat()}")
