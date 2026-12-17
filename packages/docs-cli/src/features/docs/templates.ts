@@ -17,7 +17,7 @@ export type Template = (input: TemplateInput) => Record<string, string>;
 const wrapper = (children: string) =>
   `<div className="flex flex-col min-h-screen">${children}</div>`;
 
-const i18nConfig = (optionalLocale: boolean) => `import { defineI18n } from 'fumadocs-core/i18n';
+const i18nConfig = (optionalLocale: boolean) => `import { defineI18n } from 'docs-core/i18n';
 
 export const i18n = defineI18n({
   defaultLanguage: 'en',
@@ -28,8 +28,8 @@ export const i18n = defineI18n({
 const sharedConstants = `export const docsRoute = '/docs';
 `;
 
-const source = (i18n: boolean, client: boolean) => `import { loader } from 'fumadocs-core/source';
-import { defineDocs } from 'fumadocs-mdx/macro';
+const source = (i18n: boolean, client: boolean) => `import { loader } from 'docs-core/source';
+import { defineDocs } from 'docs-mdx/macro';
 import { docsRoute } from './shared';
 ${i18n ? "import { i18n } from '@/lib/i18n';\n" : ''}
 const docs = defineDocs({
@@ -43,8 +43,8 @@ export const source = loader(docs.toFumadocsSource(), {
 
 const layoutShared = (i18n: I18nInfo | null) =>
   i18n
-    ? `import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { uiTranslations } from 'fumadocs-ui/i18n';
+    ? `import type { BaseLayoutProps } from 'docs-ui/layouts/shared';
+import { uiTranslations } from 'docs-ui/i18n';
 import { zhTW } from 'docs-language/zh-tw';
 import { i18n } from '@/lib/i18n';
 
@@ -59,7 +59,7 @@ export function baseOptions(locale: string = i18n.defaultLanguage): BaseLayoutPr
   };
 }
 `
-    : `import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+    : `import type { BaseLayoutProps } from 'docs-ui/layouts/shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -70,7 +70,7 @@ export function baseOptions(): BaseLayoutProps {
 }
 `;
 
-const mdx = `import defaultMdxComponents from 'fumadocs-ui/mdx';
+const mdx = `import defaultMdxComponents from 'docs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 
 export function getMDXComponents(components?: MDXComponents) {
@@ -97,10 +97,10 @@ import {
   SearchDialogInput,
   SearchDialogList,
   SearchDialogOverlay,
-} from 'fumadocs-ui/components/dialog/search';
-import type { SharedProps } from 'fumadocs-ui/contexts/search';
-import { useStaticSearch } from 'fumadocs-core/search/client';
-${i18n ? "import { useI18n } from 'fumadocs-ui/contexts/i18n';\n" : ''}
+} from 'docs-ui/components/dialog/search';
+import type { SharedProps } from 'docs-ui/contexts/search';
+import { useStaticSearch } from 'docs-core/search/client';
+${i18n ? "import { useI18n } from 'docs-ui/contexts/i18n';\n" : ''}
 export default function DefaultSearchDialog(props: SharedProps) {
 ${i18n ? '  const { locale } = useI18n();\n' : ''}  const search = useStaticSearch(${i18n ? '{ locale }' : ''});
 
@@ -140,7 +140,7 @@ const providerImports = (input: TemplateInput) =>
   `import { RootProvider } from '${input.provider}';
 ${searchImport(input)}${
     input.i18n
-      ? `import { i18nProvider } from 'fumadocs-ui/i18n';
+      ? `import { i18nProvider } from 'docs-ui/i18n';
 import { translations } from '@/lib/layout.shared';
 `
       : ''
@@ -180,11 +180,11 @@ const clientContent = `function Content({
 
 const searchRoute = {
   next: (input: TemplateInput) => `import { source } from '@/lib/source';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'docs-core/search/server';
 ${input.static ? '\nexport const revalidate = false;\n' : ''}
 export const { ${input.static ? 'staticGET: GET' : 'GET'} } = createFromSource(source);
 `,
-  waku: `import { createFromSource } from 'fumadocs-core/search/server';
+  waku: `import { createFromSource } from 'docs-core/search/server';
 import { source } from '@/lib/source';
 
 export const { GET } = createFromSource(source);
@@ -222,7 +222,7 @@ ${i18n ? '  const { lang } = await params;\n\n' : ''}  return (
 }
 `,
       [`${dir}/docs/layout.tsx`]: `import { source } from '@/lib/source';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'docs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
 
 export default ${i18n ? 'async ' : ''}function Layout({ ${i18n ? 'params, ' : ''}children }: LayoutProps<'${route}/docs'>) {
@@ -234,11 +234,11 @@ ${i18n ? '  const { lang } = await params;\n\n' : ''}  return (
 }
 `,
       [`${dir}/docs/[[...slug]]/page.tsx`]: `import { source } from '@/lib/source';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'docs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
-import { createRelativeLink } from 'fumadocs-ui/mdx';
+import { createRelativeLink } from 'docs-ui/mdx';
 
 export default async function Page(props: PageProps<'${route}/docs/[[...slug]]'>) {
   const params = await props.params;
@@ -297,11 +297,11 @@ ${i18n ? '  const { lang = i18n.defaultLanguage } = useParams();\n\n' : ''}  ret
 }
 `,
       'routes/docs/page.tsx': `import type { Route } from './+types/page';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsLayout } from 'docs-ui/layouts/docs';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'docs-ui/layouts/docs/page';
 import { docsClient, source } from '@/lib/source';
 import { baseOptions } from '@/lib/layout.shared';
-import { useFumadocsLoader } from 'fumadocs-core/source/client';
+import { useFumadocsLoader } from 'docs-core/source/client';
 import { useMDXComponents } from '@/components/mdx';
 import { use } from 'react';
 
@@ -332,7 +332,7 @@ export default function Page({ loaderData${i18n ? ', params' : ''} }: Route.Comp
 }
 `,
       'routes/docs/search.ts': `import type { Route } from './+types/search';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'docs-core/search/server';
 import { source } from '@/lib/source';
 
 const server = createFromSource(source);
@@ -365,8 +365,8 @@ ${i18n ? '  const { lang = i18n.defaultLanguage } = useParams({ strict: false })
 `,
       [`routes/_docs/${seg}docs/route.tsx`]: `import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { useFumadocsLoader } from 'fumadocs-core/source/client';
+import { DocsLayout } from 'docs-ui/layouts/docs';
+import { useFumadocsLoader } from 'docs-core/source/client';
 import { source } from '@/lib/source';
 import { baseOptions } from '@/lib/layout.shared';
 
@@ -397,7 +397,7 @@ ${i18n ? '  const { lang } = Route.useParams();\n' : ''}  const { pageTree } = u
       [`routes/_docs/${seg}docs/$.tsx`]: `import { createFileRoute, notFound } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
 import { docsClient, source } from '@/lib/source';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'docs-ui/layouts/docs/page';
 import { Suspense, use } from 'react';
 import { useMDXComponents } from '@/components/mdx';
 
@@ -443,7 +443,7 @@ function Page() {
 `,
       'routes/api/search.ts': `import { createFileRoute } from '@tanstack/react-router';
 import { source } from '@/lib/source';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'docs-core/search/server';
 
 const server = createFromSource(source);
 
@@ -463,10 +463,10 @@ export const Route = createFileRoute('/api/search')({
     const page = `import { source } from '@/lib/source';
 import type { PageProps } from 'waku/router';
 import { unstable_notFound } from 'waku/router/server';
-import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { createRelativeLink } from 'docs-ui/mdx';
+import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'docs-ui/layouts/docs/page';
 import { getMDXComponents } from '@/components/mdx';
-${i18n ? "import { DocsLayout } from 'fumadocs-ui/layouts/docs';\nimport { baseOptions } from '@/lib/layout.shared';\n" : ''}
+${i18n ? "import { DocsLayout } from 'docs-ui/layouts/docs';\nimport { baseOptions } from '@/lib/layout.shared';\n" : ''}
 export default async function Page({ slug${i18n ? ', lang' : ''} }: PageProps<'${i18n ? '/[lang]' : ''}/docs/[...slug]'>) {
   const page = source.getPage(slug${i18n ? ', lang' : ''});
   if (!page) unstable_notFound();
@@ -549,7 +549,7 @@ export function Provider({ children }: { children: ReactNode }) {
           }
         : {
             'pages/(docs)/docs/_layout.tsx': `import type { ReactNode } from 'react';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'docs-ui/layouts/docs';
 import { source } from '@/lib/source';
 import { baseOptions } from '@/lib/layout.shared';
 
@@ -572,8 +572,8 @@ export default function Layout({ children }: { children: ReactNode }) {
     return {
       ...shared(input),
       'lib/source.ts': `import { getCollection } from 'astro:content';
-import { loader } from 'fumadocs-core/source';
-import { toFumadocsSource } from '@fumadocs/astro/source';
+import { loader } from 'docs-core/source';
+import { toFumadocsSource } from 'docs-astro/source';
 import { docsRoute } from './shared';
 ${i18n ? i18nImport : ''}
 export const source = loader(
@@ -583,8 +583,8 @@ export const source = loader(
   },
 );
 `,
-      'components/mdx.tsx': `import defaultMdxComponents from 'fumadocs-ui/mdx';
-${i18n ? "import { DynamicLink } from 'fumadocs-core/dynamic-link';\n" : ''}import { DocsBody } from 'fumadocs-ui/layouts/docs/page';
+      'components/mdx.tsx': `import defaultMdxComponents from 'docs-ui/mdx';
+${i18n ? "import { DynamicLink } from 'docs-core/dynamic-link';\n" : ''}import { DocsBody } from 'docs-ui/layouts/docs/page';
 import type { MDXComponents } from 'mdx/types';
 ${i18n ? "import { ContentProvider, type ProviderProps } from '@/components/provider';\n" : ''}
 export function getMDXComponents(components?: MDXComponents) {
@@ -649,10 +649,10 @@ export function ContentProvider({ lang, pathname, params, children }: ProviderPr
 `
     : ''
 }`,
-      'components/docs.tsx': `import { type SerializedPageTree, useFumadocsLoader } from 'fumadocs-core/source/client';
-import type { TOCItemType } from 'fumadocs-core/toc';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+      'components/docs.tsx': `import { type SerializedPageTree, useFumadocsLoader } from 'docs-core/source/client';
+import type { TOCItemType } from 'docs-core/toc';
+import { DocsLayout } from 'docs-ui/layouts/docs';
+import { DocsDescription, DocsPage, DocsTitle } from 'docs-ui/layouts/docs/page';
 import { Provider, type ProviderProps } from '@/components/provider';
 import { baseOptions } from '@/lib/layout.shared';
 
@@ -712,7 +712,7 @@ ${i18n ? 'const provider = { lang, pathname: Astro.url.pathname, params: Astro.p
 </Layout>
 `,
       'pages/api/search.ts': `import type { APIRoute } from 'astro';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'docs-core/search/server';
 import { source } from '@/lib/source';
 
 const server = createFromSource(source);
@@ -724,7 +724,7 @@ ${input.static ? 'export const GET: APIRoute = () => server.staticGET();' : 'exp
 };
 
 export const astroContentConfig = `import { defineCollection } from 'astro:content';
-import { metaLoader, pageLoader } from '@fumadocs/astro/loaders';
+import { metaLoader, pageLoader } from 'docs-astro/loaders';
 
 export const collections = {
   docs: defineCollection({ loader: pageLoader() }),
@@ -732,7 +732,7 @@ export const collections = {
 };
 `;
 
-export const nextProxy = `import { createI18nMiddleware } from 'fumadocs-core/i18n/middleware';
+export const nextProxy = `import { createI18nMiddleware } from 'docs-core/i18n/middleware';
 import { i18n } from '@/lib/i18n';
 
 export default createI18nMiddleware(i18n);

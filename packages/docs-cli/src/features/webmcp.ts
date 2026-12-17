@@ -14,9 +14,9 @@ interface Input {
 
 export const component = ({ static: isStatic, i18n, prefix }: Input) => `'use client';
 import { useEffect } from 'react';
-import { useRouter } from 'fumadocs-core/framework';
-import { ${isStatic ? 'staticClient' : 'fetchClient'} } from 'fumadocs-core/search/client/${isStatic ? 'orama-static' : 'fetch'}';
-${i18n ? "import { useI18n } from 'fumadocs-ui/contexts/i18n';\n" : ''}
+import { useRouter } from 'docs-core/framework';
+import { ${isStatic ? 'staticClient' : 'fetchClient'} } from 'docs-core/search/client/${isStatic ? 'orama-static' : 'fetch'}';
+${i18n ? "import { useI18n } from 'docs-ui/contexts/i18n';\n" : ''}
 interface ModelContextTool<Input> {
   name: string;
   title?: string;

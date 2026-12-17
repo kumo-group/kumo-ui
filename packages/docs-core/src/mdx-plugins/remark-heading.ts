@@ -20,7 +20,7 @@ export interface RemarkHeadingOptions {
 
   /**
    * The module that slugs IDs when rendering, compiled pages import `createHeadingIds()` from it like the JSX runtime
-   * from `jsxImportSource`. It replaces `fumadocs-core/mdx-plugins/remark-heading.runtime`, which it can call with
+   * from `jsxImportSource`. It replaces `docs-core/mdx-plugins/remark-heading.runtime`, which it can call with
    * its own slugger.
    *
    * @defaultValue the runtime of Fumadocs, or with a custom `slug`, none: IDs are slugged from the source

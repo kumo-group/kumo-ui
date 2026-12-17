@@ -1,8 +1,8 @@
 'use client';
 import { useTranslations } from '@fuma-translate/react';
-import { usePathname } from 'fumadocs-core/framework';
-import Link from 'fumadocs-core/link';
-import type * as PageTree from 'fumadocs-core/page-tree';
+import { usePathname } from 'docs-core/framework';
+import Link from 'docs-core/link';
+import type * as PageTree from 'docs-core/page-tree';
 import { ArrowLeftIcon, ArrowRightIcon } from 'lucide-react';
 import { type ComponentProps, useMemo } from 'react';
 import { cn } from '@/utils/cn';

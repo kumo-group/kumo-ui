@@ -10,8 +10,8 @@ import { registerReactRouterRoutes, requiresMarkdown, type SourceRef, sourceRef 
 const server = ({
   ref,
 }: SourceRef) => `import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
-import { registerSearchTool, registerSourceTools } from 'fumadocs-core/mcp';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { registerSearchTool, registerSourceTools } from 'docs-core/mcp';
+import { createFromSource } from 'docs-core/search/server';
 import { docsLlms, ${ref} } from '@/lib/source';
 
 // shared by requests, the index is built on the first search

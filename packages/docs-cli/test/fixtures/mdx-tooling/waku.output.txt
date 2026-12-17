@@ -9,11 +9,11 @@
   }
 }
 ",
-  "source.config.ts": "import { defineConfig } from 'fumadocs-mdx/config';
+  "source.config.ts": "import { defineConfig } from 'docs-mdx/config';
 import { remarkAutoTypeTable, createGenerator, createFileSystemGeneratorCache } from 'fumadocs-typescript';
 import { transformerTwoslash } from 'fumadocs-twoslash';
 import { createFileSystemTypesCache } from 'fumadocs-twoslash/cache-fs';
-import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
+import { rehypeCodeDefaultOptions } from 'docs-core/mdx-plugins';
 
 const generator = createGenerator({
   cache: createFileSystemGeneratorCache('.cache/fumadocs-typescript'),
@@ -31,9 +31,9 @@ export default defineConfig({
   },
 });
 ",
-  "src/components/mdx.tsx": "import defaultMdxComponents from 'fumadocs-ui/mdx';
+  "src/components/mdx.tsx": "import defaultMdxComponents from 'docs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
-import { TypeTable } from 'fumadocs-ui/components/type-table';
+import { TypeTable } from 'docs-ui/components/type-table';
 import * as Twoslash from 'fumadocs-twoslash/ui';
 
 export function getMDXComponents(components?: MDXComponents) {
@@ -46,7 +46,7 @@ export function getMDXComponents(components?: MDXComponents) {
 }
 ",
   "src/styles/globals.css": "@import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
+@import 'docs-ui/css/neutral.css';
 @import 'fumadocs-twoslash/twoslash.css';
 
 html {

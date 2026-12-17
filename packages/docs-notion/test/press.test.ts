@@ -1,6 +1,6 @@
 import type { Client } from '@notionhq/client';
-import type { ApiRoute, PluginContext } from 'fumadocs-core/framework/plugin';
-import { dynamicLoader } from 'fumadocs-core/source/dynamic';
+import type { ApiRoute, PluginContext } from 'docs-core/framework/plugin';
+import { dynamicLoader } from 'docs-core/source/dynamic';
 import { renderToReadableStream } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import notionPlugin, { type NotionPluginOptions } from '../src/press';

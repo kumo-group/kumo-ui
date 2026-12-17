@@ -6,7 +6,7 @@ import type { LoaderConfig, LoaderOutput } from '@/source/loader';
 import type { Awaitable } from '@/types';
 
 /**
- * Register a `search` tool, backed by a search server from `fumadocs-core/search/server`.
+ * Register a `search` tool, backed by a search server from `docs-core/search/server`.
  */
 export function registerSearchTool(mcp: McpServer, server: SearchServer): void {
   mcp.registerTool(

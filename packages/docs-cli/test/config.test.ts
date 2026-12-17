@@ -56,14 +56,14 @@ test('customise: rewrite layout imports of route files', async () => {
   await fs.writeFile(path.join(cwd, 'package.json'), '{"dependencies":{"next":"*"}}');
   await fs.writeFile(
     file,
-    "import { DocsLayout } from 'fumadocs-ui/layouts/docs';\nimport { baseOptions } from '@/lib/layout.shared';\n",
+    "import { DocsLayout } from 'docs-ui/layouts/docs';\nimport { baseOptions } from '@/lib/layout.shared';\n",
   );
   const config = await getDefaultConfig(cwd);
   const prev = process.cwd();
   process.chdir(cwd);
   const updated = await rewriteLayoutImports(
     config,
-    new Map([['fumadocs-ui/layouts/docs', '@/layouts/docs']]),
+    new Map([['docs-ui/layouts/docs', '@/layouts/docs']]),
   ).finally(() => process.chdir(prev));
   expect(updated).toEqual(['app/(docs)/layout.tsx']);
   expect(await fs.readFile(file, 'utf-8')).toBe(
@@ -77,12 +77,12 @@ test('customise: rewrite layout imports of React components on Astro', async () 
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(path.join(cwd, 'package.json'), '{"dependencies":{"astro":"*"}}');
   await fs.writeFile(path.join(cwd, 'astro.config.mjs'), 'export default {};');
-  await fs.writeFile(file, "import { DocsLayout } from 'fumadocs-ui/layouts/docs';\n");
+  await fs.writeFile(file, "import { DocsLayout } from 'docs-ui/layouts/docs';\n");
   const prev = process.cwd();
   process.chdir(cwd);
   const updated = await getDefaultConfig(cwd)
     .then((config) =>
-      rewriteLayoutImports(config, new Map([['fumadocs-ui/layouts/docs', '@/layouts/docs']])),
+      rewriteLayoutImports(config, new Map([['docs-ui/layouts/docs', '@/layouts/docs']])),
     )
     .finally(() => process.chdir(prev));
   expect(updated).toEqual(['src/components/docs.tsx']);

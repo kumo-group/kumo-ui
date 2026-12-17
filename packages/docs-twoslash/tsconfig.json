@@ -8,7 +8,7 @@
     },
     "types": [
       "@types/node",
-      "fumadocs-core/mdx-plugins/rehype-code.core"
+      "docs-core/mdx-plugins/rehype-code.core"
     ]
   },
   "exclude": [

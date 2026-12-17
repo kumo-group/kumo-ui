@@ -50,8 +50,8 @@ export async function customise(config: LoadedConfig, connector: RegistryConnect
                 print: () =>
                   printLayout(
                     config,
-                    ['fumadocs-ui/layouts/docs', '@/layouts/docs'],
-                    ['fumadocs-ui/layouts/docs/page', '@/layouts/docs/page'],
+                    ['docs-ui/layouts/docs', '@/layouts/docs'],
+                    ['docs-ui/layouts/docs/page', '@/layouts/docs/page'],
                   ),
               },
               hint: 'the default docs layout',
@@ -64,8 +64,8 @@ export async function customise(config: LoadedConfig, connector: RegistryConnect
                 print: () =>
                   printLayout(
                     config,
-                    ['fumadocs-ui/layouts/notebook', '@/layouts/notebook'],
-                    ['fumadocs-ui/layouts/notebook/page', '@/layouts/notebook/page'],
+                    ['docs-ui/layouts/notebook', '@/layouts/notebook'],
+                    ['docs-ui/layouts/notebook/page', '@/layouts/notebook/page'],
                   ),
               },
               hint: 'a more compact version of docs layout',
@@ -78,8 +78,8 @@ export async function customise(config: LoadedConfig, connector: RegistryConnect
                 print: () =>
                   printLayout(
                     config,
-                    ['fumadocs-ui/layouts/flux', '@/layouts/flux'],
-                    ['fumadocs-ui/layouts/flux/page', '@/layouts/flux/page'],
+                    ['docs-ui/layouts/flux', '@/layouts/flux'],
+                    ['docs-ui/layouts/flux/page', '@/layouts/flux/page'],
                   ),
               },
               hint: 'the experimental variant of docs layout',
@@ -92,8 +92,8 @@ export async function customise(config: LoadedConfig, connector: RegistryConnect
                 print: () =>
                   printLayout(
                     config,
-                    ['fumadocs-ui/layouts/glass', '@/layouts/glass'],
-                    ['fumadocs-ui/layouts/glass/page', '@/layouts/glass/page'],
+                    ['docs-ui/layouts/glass', '@/layouts/glass'],
+                    ['docs-ui/layouts/glass/page', '@/layouts/glass/page'],
                   ),
               },
               hint: 'a docs layout with floating, translucent panels',
@@ -108,8 +108,8 @@ export async function customise(config: LoadedConfig, connector: RegistryConnect
                       print: () =>
                         printLayout(
                           config,
-                          ['fumadocs-ui/layouts/spacious', '@/layouts/spacious'],
-                          ['fumadocs-ui/layouts/spacious/page', '@/layouts/spacious/page'],
+                          ['docs-ui/layouts/spacious', '@/layouts/spacious'],
+                          ['docs-ui/layouts/spacious/page', '@/layouts/spacious/page'],
                         ),
                     },
                     hint: 'a docs layout with the page in an inset panel',
@@ -121,7 +121,7 @@ export async function customise(config: LoadedConfig, connector: RegistryConnect
               value: {
                 id: 'home',
                 targets: [{ registry, name: 'layouts/home' }],
-                print: () => printLayout(config, ['fumadocs-ui/layouts/home', '@/layouts/home']),
+                print: () => printLayout(config, ['docs-ui/layouts/home', '@/layouts/home']),
               },
               hint: 'the layout for other non-docs pages',
             },
@@ -175,8 +175,8 @@ export async function customise(config: LoadedConfig, connector: RegistryConnect
                 print: () =>
                   printLayout(
                     config,
-                    ['fumadocs-ui/layouts/docs', '@/layouts/docs'],
-                    ['fumadocs-ui/layouts/docs/page', '@/layouts/docs/page'],
+                    ['docs-ui/layouts/docs', '@/layouts/docs'],
+                    ['docs-ui/layouts/docs/page', '@/layouts/docs/page'],
                   ),
               },
             },

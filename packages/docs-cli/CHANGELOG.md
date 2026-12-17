@@ -200,7 +200,7 @@
 
 ### Search hooks for each provider
 
-`fumadocs-core/search/client` exports a hook for each search client, like `useFetchSearch()`. They return the props of `<SearchDialog />`:
+`docs-core/search/client` exports a hook for each search client, like `useFetchSearch()`. They return the props of `<SearchDialog />`:
 
 ```tsx
 const search = useFetchSearch({ locale });
@@ -223,7 +223,7 @@ const search = useFetchSearch({ locale });
 
 ### Sync Mixedbread stores with `sync()`
 
-- `sync()` and `toDocuments()` from `fumadocs-core/search/mixedbread` upload a file for each page, whose chunks are its title, headings and paragraphs. Results link to their headings and render tables like other search integrations.
+- `sync()` and `toDocuments()` from `docs-core/search/mixedbread` upload a file for each page, whose chunks are its title, headings and paragraphs. Results link to their headings and render tables like other search integrations.
 - Stores synced with `mxbai store sync` need a re-sync, the frontmatter of pages is no longer read.
 - Tag filters match the tags of pages, `locale` filters results by language, and the `limit` of requests can only lower `topK`.
 - The Mixedbread template of Fumadocs CLI syncs a pre-rendered `static.json` with `sync()`, debounces searches by 300 ms, and reads the API key from `MXBAI_API_KEY`.
@@ -250,7 +250,7 @@ The `ai` feature of Fumadocs CLI now renders your docs layout from a client comp
 
 A less compact version of Docs Layout, the page sits in an inset panel beside the sidebar, with page-level actions at the top of the panel.
 
-- Use it from `fumadocs-ui/layouts/spacious` and `fumadocs-ui/layouts/spacious/page`, and import the styles from `fumadocs-ui/css/generated/spacious.css`.
+- Use it from `docs-ui/layouts/spacious` and `docs-ui/layouts/spacious/page`, and import the styles from `docs-ui/css/generated/spacious.css`.
 - Pass `aiChat.panel` to render your AI chat in the layout, docked beside the page on wide screens and floating over it on smaller ones.
 - Customize it with `npx @fumadocs/cli customize`, only available for Base UI.
 
@@ -262,8 +262,8 @@ The Chinese presets of `@fumadocs/language` include translations for its new str
 
 Search your docs with [Meilisearch](https://www.meilisearch.com), self-hosted or on Meilisearch Cloud.
 
-- `toDocuments()` and `sync()` from `fumadocs-core/search/meilisearch` export your pages and replace the documents of an index, old documents stay searchable until the new ones are indexed.
-- `meilisearchClient()` from `fumadocs-core/search/client/meilisearch` searches from the browser with `useDocsSearch()`, filtered by tag and locale.
+- `toDocuments()` and `sync()` from `docs-core/search/meilisearch` export your pages and replace the documents of an index, old documents stay searchable until the new ones are indexed.
+- `meilisearchClient()` from `docs-core/search/client/meilisearch` searches from the browser with `useDocsSearch()`, filtered by tag and locale.
 
 ```tsx
 const client = new Meilisearch({ host, apiKey: searchKey });

@@ -10,7 +10,7 @@
 
 ### Removed deprecated APIs
 
-- Removed `fumadocs-ui/page`: use `fumadocs-ui/layouts/<layout>/page`.
+- Removed `docs-ui/page`: use `docs-ui/layouts/<layout>/page`.
 - Removed the layout options `nav.component`, `searchToggle.components`, `themeSwitch.component` and `sidebar.component`: use `slots`.
 - Removed `sidebar.tabs` and `sidebar.tabMode`: use the `tabs` and `tabMode` of the layout.
 - Removed the layout option `i18n`, as the language select shows when there is more than one locale.
@@ -19,7 +19,7 @@
 - `isLayoutTabActive()` takes the result of `useTreePath()` as its second argument.
 - Removed the `preload` search option, which had no effect.
 - Removed the `rmiz` prop of `ImageZoom`.
-- Removed `fumadocs-ui/components/ui/navigation-menu`.
+- Removed `docs-ui/components/ui/navigation-menu`.
 - Radix UI: removed `legacy/*`, `css/preset-legacy.css`, `utils/get-sidebar-tabs` and `components/tabs.unstyled`.
 
 ### Highlights replaces Shiki
@@ -27,7 +27,7 @@
 - Code is highlighted with [Highlights](https://diffs.com/highlights) instead of Shiki, which is no longer installed.
 - `rehypeCode` keeps its options, including `theme`, `themes`, `defaultColor`, `fallbackLanguage`, `langAlias`, and Shiki `transformers`.
 - Removed `lazy` and `engine` from `rehypeCode`, along with Shiki TextMate themes and grammars (`langs` now takes custom Highlights `Language` objects): use Shiki through `createShikiHighlighter()` to keep TextMate themes or grammars.
-- `createShikiHighlighter()` from `fumadocs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
+- `createShikiHighlighter()` from `docs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
 - Removed `getHighlighter()`, `createShikiFactory()`, `highlight/shiki/full`, `highlight/shiki/react` and `highlight/client`: use `createHighlights()`, or Shiki's `createHighlighter()` with `createShikiHighlighter()`.
 - `createHighlights()` loads only the languages in use, also in the browser: call `loadLanguage()` before `codeToHast()`.
 - `createHighlights()` passes its options to Highlights (`theme`, `themes`, `defaultColor`, `cssVariablePrefix`, `tokenizeMaxLineLength`, `langs`), accepts theme names or `@pierre/highlights` theme objects, and renames `shikiTransformers` to `transformers`.
@@ -262,10 +262,10 @@ Fix [#3754](https://github.com/fuma-nama/fumadocs/issues/3754)
 
 Shiki stays the default, and isn't loaded when you highlight code with another highlighter.
 
-- `fumadocs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `fumadocs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `fumadocs-core/highlight/shiki`, `override()` creates one with other options.
-- `rehypeCodeFromHighlighter` from `fumadocs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Fumadocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@fumadocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
+- `docs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `docs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `docs-core/highlight/shiki`, `override()` creates one with other options.
+- `rehypeCodeFromHighlighter` from `docs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Fumadocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@fumadocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
 - `createServerCodeBlock()` and `createDynamicCodeBlock()` in Fumadocs UI create code blocks from a highlighter. Dynamic code blocks are highlighted on the server too.
-- `toJsx()` from `fumadocs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Fumadocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
+- `toJsx()` from `docs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Fumadocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
 - Twoslash loads the languages of code blocks in popups before highlighting, an unknown language there no longer fails the code block.
 - OpenAPI Standalone highlights code blocks with Highlights, in its server-rendered pages too.
 - The page factories of OpenAPI, GraphQL and AsyncAPI, type tables, `createPython()`, `createPythonComponents()`, `localHtml()` and the shadcn `createSnippet()` take a `highlighter`.
@@ -291,7 +291,7 @@ Small prose in TOC items, type tables, API descriptions and AI chat scales its c
 Zoomable images inside `<Lightbox />` open in one viewer, browse them with arrow keys, swipes or the side buttons.
 
 ```tsx
-import { Lightbox } from 'fumadocs-ui/components/image-zoom';
+import { Lightbox } from 'docs-ui/components/image-zoom';
 
 <Lightbox>
   <MDX components={getMDXComponents()} />
@@ -320,7 +320,7 @@ Fix [#3698](https://github.com/fuma-nama/fumadocs/issues/3698)
 
 ### Highlight search results with CSS
 
-Search results no longer wrap matches in `<mark>`, `content` is the indexed Markdown. The search dialog highlights matches with the [CSS Custom Highlight API](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API), style them with `::highlight(fd-search)`. Custom search UIs can use `useHighlightQuery()` from `fumadocs-core/search/client`.
+Search results no longer wrap matches in `<mark>`, `content` is the indexed Markdown. The search dialog highlights matches with the [CSS Custom Highlight API](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API), style them with `::highlight(fd-search)`. Custom search UIs can use `useHighlightQuery()` from `docs-core/search/client`.
 
 - `createContentHighlighter()` is deprecated.
 - Removed `contentWithHighlights` from search results, and the `renderHighlights` prop of `<SearchDialogListItem />`.
@@ -328,7 +328,7 @@ Search results no longer wrap matches in `<mark>`, `content` is the indexed Mark
 
 ### Search hooks for each provider
 
-`fumadocs-core/search/client` exports a hook for each search client, like `useFetchSearch()`. They return the props of `<SearchDialog />`:
+`docs-core/search/client` exports a hook for each search client, like `useFetchSearch()`. They return the props of `<SearchDialog />`:
 
 ```tsx
 const search = useFetchSearch({ locale });
@@ -354,7 +354,7 @@ const search = useFetchSearch({ locale });
 Structured data records each table row as a Markdown table of its header row and itself, instead of a record per cell. Type tables from `auto-type-table` record a row for each prop instead of the `TypeTable` element. Re-sync your search indexes to pick them up.
 
 - `remarkStructure()` defaults `types` to `table` instead of `tableCell`.
-- `tableRowToStructuredData()` from `fumadocs-core/search` creates the structured data of a table row, `typeTableToStructuredData()` from `fumadocs-typescript` of a type table.
+- `tableRowToStructuredData()` from `docs-core/search` creates the structured data of a table row, `typeTableToStructuredData()` from `fumadocs-typescript` of a type table.
 - Search hooks group the rows of a table into a `table` item, `<SearchDialogList />` renders it with `Table`, `<SearchDialogListTable />` by default.
 - Algolia and Orama Cloud link to the anchor of every record, like the props of type tables.
 - Orama Cloud searches `title`, `section` and `content` by default, set `params.properties` to search other fields.
@@ -390,7 +390,7 @@ The `ai` feature of Fumadocs CLI now renders your docs layout from a client comp
 
 ### Export Glass layout as `DocsLayout`
 
-Like other docs layouts, `fumadocs-ui/layouts/glass` exports `DocsLayout`, `DocsLayoutProps`, and `DocsSlots`. The `GlassLayout` names remain as aliases.
+Like other docs layouts, `docs-ui/layouts/glass` exports `DocsLayout`, `DocsLayoutProps`, and `DocsSlots`. The `GlassLayout` names remain as aliases.
 
 ## docs-ui@16.15.17
 
@@ -460,7 +460,7 @@ Use `useSyncExternalStore()` from React.
 
 ### Shadcn UI compatible primitives
 
-The primitives in `fumadocs-ui/components/ui/*` now follow the API of Shadcn UI, so components installed by the CLI can use the ones you already have.
+The primitives in `docs-ui/components/ui/*` now follow the API of Shadcn UI, so components installed by the CLI can use the ones you already have.
 
 `buttonVariants` accepts the `default` variant of Shadcn UI:
 
@@ -470,7 +470,7 @@ buttonVariants({ variant: 'default', size: 'sm' });
 
 `primary` and the `color` alias still work.
 
-`fumadocs-ui/components/ui/scroll-area` is removed, the sidebars render the scroll area primitives directly.
+`docs-ui/components/ui/scroll-area` is removed, the sidebars render the scroll area primitives directly.
 
 ### Mark packages side-effect free
 
@@ -529,12 +529,12 @@ Layout tabs are now grouped by the root folders on the current page's path, with
 - `getLayoutTabs()` includes typed root folders too, so a custom `transform` also decorates them. Custom `tabs` entries bound to a page tree folder are grouped the same way, other entries are appended to the `root: true` dropdown.
 - `tabs={false}` disables the dropdowns of typed root folders as well.
 
-### `findProjection()` in `fumadocs-core/page-tree`
+### `findProjection()` in `docs-core/page-tree`
 
 Find the structural projection of a page in another root folder, the page at the same file path relative to the root folder:
 
 ```ts
-import { findProjection } from 'fumadocs-core/page-tree';
+import { findProjection } from 'docs-core/page-tree';
 
 findProjection(v1, v2, page)?.url;
 ```
@@ -578,7 +578,7 @@ The page container slot now wraps `<article id="nd-page">` in a `<main class="co
 The built-in search engine moved from `@orama/orama` to [ZBSearch](https://www.zbsearch.dev), a near drop-in successor. All module paths and APIs are unchanged, and search now works with **every language out of the box**: the new default `multilingual` mode uses Unicode word segmentation, so i18n search needs zero config.
 
 ```ts
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'docs-core/search/server';
 
 // no `localeMap`, no `@orama/tokenizers`, CJK included
 export const { GET } = createFromSource(source);
@@ -587,7 +587,7 @@ export const { GET } = createFromSource(source);
 All locales now share a single search database — results are filtered by the locale of your pages at query time. Same for static mode:
 
 ```ts
-import { staticClient } from 'fumadocs-core/search/client/orama-static';
+import { staticClient } from 'docs-core/search/client/orama-static';
 
 const client = staticClient({ locale });
 ```
@@ -605,7 +605,7 @@ const client = staticClient({ locale });
 
 - `language`, `components`, `plugins` and `search` options are now typed against ZBSearch instead of `@orama/orama` — custom tokenizers or plugins written for Orama must be swapped to their ZBSearch equivalents.
 - The exported static search data is now a ZBSearch database (i18n exports became a single unified database), so server and client should be on the same docs-core version.
-- `@orama/orama` and `@orama/tokenizers` can be removed from your dependencies unless you use them directly. Orama **Cloud** integrations (`fumadocs-core/search/orama-cloud`) are unaffected.
+- `@orama/orama` and `@orama/tokenizers` can be removed from your dependencies unless you use them directly. Orama **Cloud** integrations (`docs-core/search/orama-cloud`) are unaffected.
 
 ## docs-ui@16.13.0
 
@@ -1404,21 +1404,21 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
   ```ts
   // for docs layout
-  import { DocsPage } from "fumadocs-ui/layouts/docs/page";
+  import { DocsPage } from "docs-ui/layouts/docs/page";
 
   // for notebook layout
-  import { DocsPage } from "fumadocs-ui/layouts/notebook/page";
+  import { DocsPage } from "docs-ui/layouts/notebook/page";
   ```
 
-  While the default `fumadocs-ui/page` will redirect to the correct layout, we highly recommend you to update the import.
+  While the default `docs-ui/page` will redirect to the correct layout, we highly recommend you to update the import.
 
 - 5d65002: Remove `container` styles, this includes `--spacing-fd-container` as they are no longer used.
 - 9a39883: **Move Sidebar context into docs layouts**
 
-  `fumadocs-ui/contexts/sidebar` is removed, you can still reference the context with:
+  `docs-ui/contexts/sidebar` is removed, you can still reference the context with:
 
   ```ts
-  import { useSidebar } from "fumadocs-ui/components/sidebar/base";
+  import { useSidebar } from "docs-ui/components/sidebar/base";
   ```
 
   Make sure you're only accessing it in `<DocsLayout />`.
@@ -1578,11 +1578,11 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   As a consequence, Next.js 16 is now the minimal version when using Fumadocs UI because Next.js always uses the internal canary version of React.js.
 
 - 42f09c3: **Remove deprecated APIs**
-  - `fumadocs-ui/page`:
+  - `docs-ui/page`:
     - removed `<DocsCategory />`.
     - removed `breadcrumbs.full` option from `<DocsPage />`.
-  - `fumadocs-core/search/algolia`: renamed option `document` to `indexName`.
-  - `fumadocs-core/search`:
+  - `docs-core/search/algolia`: renamed option `document` to `indexName`.
+  - `docs-core/search`:
     - remove deprecated signature of `createFromSource()`: migrate to newer usage instead.
       ```ts
       export function createFromSource<S extends LoaderOutput<LoaderConfig>>(
@@ -1592,16 +1592,16 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
       ): SearchAPI;
       ```
     - remove deprecated parameters in `useSearch()`, pass them in the client object instead.
-  - `fumadocs-core/highlight`: remove deprecated `withPrerenderScript` and `loading` options from `useShiki()`.
-  - `fumadocs-core/i18n`: removed `createI18nMiddleware`, import from `fumadocs-core/i18n/middleware` instead.
-  - `fumadocs-core/source`:
+  - `docs-core/highlight`: remove deprecated `withPrerenderScript` and `loading` options from `useShiki()`.
+  - `docs-core/i18n`: removed `createI18nMiddleware`, import from `docs-core/i18n/middleware` instead.
+  - `docs-core/source`:
     - removed deprecated `transformers`, `pageTree.attach*` options from `loader()`.
     - removed deprecated `page.file` property.
     - removed `FileInfo` & `parseFilePath` utilities.
 
 ### Patch Changes
 
-- 1494340: Drop `fumadocs-core/hide-if-empty` usage, prefer user-side component overrides for precise control
+- 1494340: Drop `docs-core/hide-if-empty` usage, prefer user-side component overrides for precise control
 - de0ce6d: Add a `toc-title` ID to the table of contents heading for styling purposes
 - 5966e23: Fix root toggle overflow
 - Updated dependencies [230c6bf]
@@ -1627,7 +1627,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 ### Patch Changes
 
 - a3a14e7: Bump deps
-- 7b0d839: Hotfix `fumadocs-ui/provider`
+- 7b0d839: Hotfix `docs-ui/provider`
 - Updated dependencies [a3a14e7]
   - docs-core@15.8.3
 
@@ -1636,8 +1636,8 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 ### Patch Changes
 
 - 90cf1fe: Support `tabMode` on `<DocsLayout />`
-- 6c3bde5: **Prefer importing `<RootProvider />` from `fumadocs-ui/provider/<framework>`**
-  - Old `fumadocs-ui/provider` will be kept, as it's used by majority of previous projects.
+- 6c3bde5: **Prefer importing `<RootProvider />` from `docs-ui/provider/<framework>`**
+  - Old `docs-ui/provider` will be kept, as it's used by majority of previous projects.
   - New guides & templates will follow the new recommendation.
 
 - Updated dependencies [ad9a004]
@@ -1813,7 +1813,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
   ```ts
   // lib/source.ts
-  import { defineI18n } from "fumadocs-core/i18n";
+  import { defineI18n } from "docs-core/i18n";
 
   export const i18n = defineI18n({
     defaultLanguage: "en",
@@ -1823,7 +1823,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
   ```tsx
   // root layout
-  import { defineI18nUI } from "fumadocs-ui/i18n";
+  import { defineI18nUI } from "docs-ui/i18n";
   import { i18n } from "@/lib/i18n";
 
   const { provider } = defineI18nUI(i18n, {
@@ -1847,7 +1847,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
   ```ts
   // here!
-  import { createI18nMiddleware } from "fumadocs-core/i18n/middleware";
+  import { createI18nMiddleware } from "docs-core/i18n/middleware";
   import { i18n } from "@/lib/i18n";
 
   export default createI18nMiddleware(i18n);
@@ -2034,7 +2034,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 ### Patch Changes
 
 - b4916d2: Move `hide-if-empty` component to Fumadocs Core
-- 68526ea: Redesign `fumadocs-ui/components/dialog/search` usage to make it composable, and mark it as stable API.
+- 68526ea: Redesign `docs-ui/components/dialog/search` usage to make it composable, and mark it as stable API.
 - Updated dependencies [b4916d2]
 - Updated dependencies [8738b9c]
 - Updated dependencies [a66886b]
@@ -2093,7 +2093,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
   ```ts
   import { algoliasearch } from "algoliasearch";
-  import { sync } from "fumadocs-core/search/algolia";
+  import { sync } from "docs-core/search/algolia";
   const client = algoliasearch("id", "key");
 
   void sync(client, {
@@ -2108,8 +2108,8 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   "use client";
 
   import { liteClient } from "algoliasearch/lite";
-  import type { SharedProps } from "fumadocs-ui/components/dialog/search";
-  import SearchDialog from "fumadocs-ui/components/dialog/search-algolia";
+  import type { SharedProps } from "docs-ui/components/dialog/search";
+  import SearchDialog from "docs-ui/components/dialog/search-algolia";
 
   const client = liteClient(appId, apiKey);
 
@@ -2182,7 +2182,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
   Mobile sidebar is now a separate component from the desktop one, with its own id `nd-sidebar-mobile`.
 
-  note to advanced use cases: Fumadocs UI now stopped using `fumadocs-core/sidebar`, avoid using the primitive directly as provider is not used.
+  note to advanced use cases: Fumadocs UI now stopped using `docs-core/sidebar`, avoid using the primitive directly as provider is not used.
 
 ### Patch Changes
 
@@ -2413,7 +2413,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
 ### Patch Changes
 
-- 3534a10: Move `docs-core` highlighting utils to `fumadocs-core/highlight` and `fumadocs-core/highlight/client`
+- 3534a10: Move `docs-core` highlighting utils to `docs-core/highlight` and `docs-core/highlight/client`
 - ecacb53: Improve performance
 - Updated dependencies [3534a10]
 - Updated dependencies [93952db]
@@ -2517,8 +2517,8 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
   ```css
   @import "tailwindcss";
-  @import "fumadocs-ui/css/neutral.css";
-  @import "fumadocs-ui/css/preset.css";
+  @import "docs-ui/css/neutral.css";
+  @import "docs-ui/css/preset.css";
   /* if you have Twoslash enabled */
   @import "fumadocs-twoslash/twoslash.css";
 
@@ -2527,9 +2527,9 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   @source '../node_modules/fumadocs-openapi/dist/**/*.js';
   ```
 
-  The `fumadocs-ui/css/preset.css` import is required, it declares necessary plugins & styles for Fumadocs UI, and `fumadocs-ui/css/neutral.css` defines the color palette of UI.
+  The `docs-ui/css/preset.css` import is required, it declares necessary plugins & styles for Fumadocs UI, and `docs-ui/css/neutral.css` defines the color palette of UI.
 
-  Like the previous `preset` option in Tailwind CSS plugin, you can import other color presets like `fumadocs-ui/css/vitepress.css`.
+  Like the previous `preset` option in Tailwind CSS plugin, you can import other color presets like `docs-ui/css/vitepress.css`.
 
   You should also pay attention to `@source`, the file paths are relative to the CSS file itself. For your project, it might not be `../node_modules/fumadocs-ui/dist/**/*.js`.
 
@@ -2777,7 +2777,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 ### Patch Changes
 
 - 5145123: Fix sidebar footer issues
-- 64defe0: Support `fumadocs-ui/layouts/notebook` layout
+- 64defe0: Support `docs-ui/layouts/notebook` layout
   - docs-core@14.4.0
 
 ## 14.3.1
@@ -2859,21 +2859,21 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   **migrate:** Use
 
   ```ts
-  import { DocsLayout } from "fumadocs-ui/layouts/docs";
+  import { DocsLayout } from "docs-ui/layouts/docs";
 
-  import { HomeLayout } from "fumadocs-ui/layouts/home";
+  import { HomeLayout } from "docs-ui/layouts/home";
 
-  import { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
+  import { BaseLayoutProps } from "docs-ui/layouts/shared";
   ```
 
   Instead of
 
   ```ts
-  import { DocsLayout } from "fumadocs-ui/layout";
+  import { DocsLayout } from "docs-ui/layout";
 
-  import { HomeLayout } from "fumadocs-ui/home-layout";
+  import { HomeLayout } from "docs-ui/home-layout";
 
-  import { HomeLayoutProps } from "fumadocs-ui/home-layout";
+  import { HomeLayoutProps } from "docs-ui/home-layout";
   ```
 
 - 9a10262: **Move Twoslash UI components to `fumadocs-twoslash`**
@@ -2885,9 +2885,9 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   Before:
 
   ```ts
-  import "fumadocs-ui/twoslash.css";
+  import "docs-ui/twoslash.css";
 
-  import { Popup } from "fumadocs-ui/twoslash/popup";
+  import { Popup } from "docs-ui/twoslash/popup";
   ```
 
   After:
@@ -2900,11 +2900,11 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
   **Tailwind CSS is now required for Twoslash integration.**
 
-- d9e908e: **Remove `getImageMeta` from `fumadocs-ui/og`**
+- d9e908e: **Remove `getImageMeta` from `docs-ui/og`**
 
-  **migrate:** Use Metadata API from `fumadocs-core/server`
+  **migrate:** Use Metadata API from `docs-core/server`
 
-- d9e908e: Replace `fumadocs-core/search/shared` with `fumadocs-core/server`
+- d9e908e: Replace `docs-core/search/shared` with `docs-core/server`
 - be53a0e: **`DocsCategory` now accept `from` prop instead of `pages` prop.**
 
   **why:** This allows sharing the order of items with page tree.
@@ -2914,7 +2914,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
   ```tsx
   import { source } from "@/lib/source";
-  import { DocsCategory } from "fumadocs-ui/page";
+  import { DocsCategory } from "docs-ui/page";
 
   const page = source.getPage(params.slug);
 
@@ -3200,7 +3200,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   **migrate:** Rename the option.
 
   ```js
-  import { createPreset } from "fumadocs-ui/tailwind-plugin";
+  import { createPreset } from "docs-ui/tailwind-plugin";
 
   /** @type {import('tailwindcss').Config} */
   export default {
@@ -3221,7 +3221,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   Enable `keepBackground` on `<CodeBlock />`, and remove deprecated usage.
 
   ```tsx
-  import { Pre, CodeBlock } from "fumadocs-ui/components/codeblock";
+  import { Pre, CodeBlock } from "docs-ui/components/codeblock";
 
   <MDX
     components={{
@@ -3247,9 +3247,9 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   **migrate:**
 
   ```tsx
-  import { RootProvider } from "fumadocs-ui/provider";
+  import { RootProvider } from "docs-ui/provider";
   import type { ReactNode } from "react";
-  import { I18nProvider } from "fumadocs-ui/i18n";
+  import { I18nProvider } from "docs-ui/i18n";
 
   export default function Layout({
     params: { lang },
@@ -3314,7 +3314,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 
   **migrate:** Use ESM syntax in your Tailwind CSS config.
 
-- c901e6b: **Remove deprecated `fumadocs-ui/components/api` components**
+- c901e6b: **Remove deprecated `docs-ui/components/api` components**
 
   **why:** The new OpenAPI integration has its own UI implementation.
 
@@ -3327,7 +3327,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   **migrate:** Enable `addGlobalColors` on Tailwind CSS Plugin or add the `fd-` prefix to class names.
 
   ```js
-  import { createPreset } from "fumadocs-ui/tailwind-plugin";
+  import { createPreset } from "docs-ui/tailwind-plugin";
 
   /** @type {import('tailwindcss').Config} */
   export default {
@@ -3349,7 +3349,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   This also includes class names, change your custom styles if necessary.
 
   ```tsx
-  import { Pre, CodeBlock } from "fumadocs-ui/components/codeblock";
+  import { Pre, CodeBlock } from "docs-ui/components/codeblock";
 
   <MDX
     components={{
@@ -3435,7 +3435,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 ### Minor Changes
 
 - b9fa99d: Support tag filters in search dialog
-- a4bcaa7: Rename `Layout` in `fumadocs-ui/layout` to `HomeLayout` in `fumadocs-ui/home-layout`
+- a4bcaa7: Rename `Layout` in `docs-ui/layout` to `HomeLayout` in `docs-ui/home-layout`
 
 ### Patch Changes
 
@@ -3713,7 +3713,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   Remove your `<LanguageSelect />` component from the layout. Enable the new language toggle with:
 
   ```tsx
-  import { DocsLayout } from "fumadocs-ui/layout";
+  import { DocsLayout } from "docs-ui/layout";
 
   export default function Layout({ children }: { children: React.ReactNode }) {
     return <DocsLayout i18n>{children}</DocsLayout>;
@@ -4021,7 +4021,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   migrate: Use `fumadocs-typescript` instead.
 
   ```diff
-  - import { AutoTypeTable } from "fumadocs-ui/components/auto-type-table"
+  - import { AutoTypeTable } from "docs-ui/components/auto-type-table"
   + import { AutoTypeTable } from "fumadocs-typescript/ui"
   ```
 
@@ -4085,7 +4085,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
 ### Minor Changes
 
 - b0003d44: Add `purple` theme
-- 9bdb49dd: Add `Folder` export to `fumadocs-ui/components/files`
+- 9bdb49dd: Add `Folder` export to `docs-ui/components/files`
 - 99d66d2d: Rename `title` prop to `name` in `File` and `Folder` component
 
 ### Patch Changes
@@ -4156,7 +4156,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   migrate: Use `createPreset` instead
 
   ```js
-  const { createPreset } = require("fumadocs-ui/tailwind-plugin");
+  const { createPreset } = require("docs-ui/tailwind-plugin");
 
   /** @type {import('tailwindcss').Config} */
   module.exports = {
@@ -4177,7 +4177,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   Before:
 
   ```tsx
-  import { CodeBlock, Pre } from "fumadocs-ui/mdx/pre";
+  import { CodeBlock, Pre } from "docs-ui/mdx/pre";
 
   <Pre title={title} allowCopy {...props} />;
   ```
@@ -4185,7 +4185,7 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   After:
 
   ```tsx
-  import { CodeBlock, Pre } from "fumadocs-ui/components/codeblock";
+  import { CodeBlock, Pre } from "docs-ui/components/codeblock";
 
   <CodeBlock title={title} allowCopy>
     <Pre {...props} />
@@ -4199,14 +4199,14 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   migrate:
 
   ```diff
-  - import { Card, Cards } from "fumadocs-ui/mdx/card"
-  + import { Card, Cards } from "fumadocs-ui/components/card"
+  - import { Card, Cards } from "docs-ui/mdx/card"
+  + import { Card, Cards } from "docs-ui/components/card"
 
-  - import { Heading } from "fumadocs-ui/mdx/heading"
-  + import { Heading } from "fumadocs-ui/components/heading"
+  - import { Heading } from "docs-ui/mdx/heading"
+  + import { Heading } from "docs-ui/components/heading"
 
-  - import { Codeblock, Pre } from "fumadocs-ui/mdx/pre"
-  + import { Codeblock, Pre } from "fumadocs-ui/components/codeblock"
+  - import { Codeblock, Pre } from "docs-ui/mdx/pre"
+  + import { Codeblock, Pre } from "docs-ui/components/codeblock"
   ```
 
 - 2b11c20: **Rename to Fumadocs**
@@ -4228,8 +4228,8 @@ ChatGPT now uses the `prompt` query parameter (it redirects `q` to `prompt`), so
   migration: Use the Layout component for sharing the navbar across pages
 
   ```diff
-  - import { Nav } from "fumadocs-ui/nav"
-  + import { Layout } from "fumadocs-ui/layout"
+  - import { Nav } from "docs-ui/nav"
+  + import { Layout } from "docs-ui/layout"
   ```
 
 ### Minor Changes

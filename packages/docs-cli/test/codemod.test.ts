@@ -83,7 +83,7 @@ test('transform react router config: remove exclude', async () => {
 test('transform jsx', () => {
   const sourceFile = parseSourceFile(
     'layout.tsx',
-    `import { RootProvider } from 'fumadocs-ui/provider';
+    `import { RootProvider } from 'docs-ui/provider';
 
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (
@@ -120,7 +120,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
   addImport(sourceFile, { from: '@/components/search', default: 'SearchDialog' });
   addImport(sourceFile, { from: '@/components/ai', named: ['AISearch', 'AISearchTrigger'] });
   expect(sourceFile.s.toString()).toMatchInlineSnapshot(`
-    "import { RootProvider } from 'fumadocs-ui/provider';
+    "import { RootProvider } from 'docs-ui/provider';
     import SearchDialog from '@/components/search';
     import { AISearch, AISearchTrigger } from '@/components/ai';
 
@@ -169,10 +169,10 @@ export default defineConfig({
 });
 `,
   );
-  expect(addVitePlugin(file, { name: 'fumadocsMdx', from: 'fumadocs-mdx/vite' })).toBe(true);
+  expect(addVitePlugin(file, { name: 'fumadocsMdx', from: 'docs-mdx/vite' })).toBe(true);
   expect(file.s.toString()).toMatchInlineSnapshot(`
     "import { defineConfig } from 'vite';
-    import { fumadocsMdx } from 'fumadocs-mdx/vite';
+    import { fumadocsMdx } from 'docs-mdx/vite';
 
     export default defineConfig({
       plugins: [react(), fumadocsMdx()],
@@ -190,7 +190,7 @@ test('add vite plugin: nested path & skip existing', () => {
 `,
   );
   expect(
-    addVitePlugin(file, { name: 'fumadocsMdx', from: 'fumadocs-mdx/vite' }, ['vite', 'plugins']),
+    addVitePlugin(file, { name: 'fumadocsMdx', from: 'docs-mdx/vite' }, ['vite', 'plugins']),
   ).toBe(true);
   expect(file.s.hasChanged()).toBe(false);
 });
@@ -302,7 +302,7 @@ export default config;
   );
   expect(wrapNextConfig(file)).toBe(true);
   expect(file.s.toString()).toMatchInlineSnapshot(`
-    "import { createMDX } from 'fumadocs-mdx/next';
+    "import { createMDX } from 'docs-mdx/next';
 
     const config = {
       reactStrictMode: true,

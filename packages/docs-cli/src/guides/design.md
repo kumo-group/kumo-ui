@@ -41,7 +41,7 @@ When the product already has a website, redirect the home page to the docs and l
 
 ## Colors
 
-Keep the gray preset that the global CSS file imports, `fumadocs-ui/css/neutral.css`. Set the primary color to the brand color after the imports, where it also replaces the color an art style sets in `theme.css`. It colors the active sidebar item, buttons and highlighted lines of code:
+Keep the gray preset that the global CSS file imports, `docs-ui/css/neutral.css`. Set the primary color to the brand color after the imports, where it also replaces the color an art style sets in `theme.css`. It colors the active sidebar item, buttons and highlighted lines of code:
 
 ```css
 @theme {
@@ -57,7 +57,7 @@ Keep the gray preset that the global CSS file imports, `fumadocs-ui/css/neutral.
 
 Set `--color-fd-primary-foreground` too when the text on buttons is hard to read. Other presets and all variables: https://fumadocs.dev/docs/ui/theme.md
 
-Open Graph images have their own color. In the file that imports `fumadocs-ui/og`, pass a translucent tint of the brand color as `primaryColor`, like `rgba(37, 99, 235, 0.3)`, and the logo as `icon`.
+Open Graph images have their own color. In the file that imports `docs-ui/og`, pass a translucent tint of the brand color as `primaryColor`, like `rgba(37, 99, 235, 0.3)`, and the logo as `icon`.
 
 ## Layout
 
@@ -68,7 +68,7 @@ Open Graph images have their own color. In the file that imports `fumadocs-ui/og
 | `flux`     | Small sites that want a minimal, floating navigation              |
 | `glass`    | Brands with a strong visual style: floating, translucent panels   |
 
-To switch, change `fumadocs-ui/layouts/docs` in the docs layout file and `fumadocs-ui/layouts/docs/page` in the docs page file to the other layout, like `fumadocs-ui/layouts/notebook` and `fumadocs-ui/layouts/notebook/page`. Options: https://fumadocs.dev/docs/ui/layouts.md
+To switch, change `docs-ui/layouts/docs` in the docs layout file and `docs-ui/layouts/docs/page` in the docs page file to the other layout, like `docs-ui/layouts/notebook` and `docs-ui/layouts/notebook/page`. Options: https://fumadocs.dev/docs/ui/layouts.md
 
 ## Checking
 

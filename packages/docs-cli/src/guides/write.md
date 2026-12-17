@@ -84,7 +84,7 @@ These fail the build:
 | A code block language that Shiki doesn't know     | `bash` for commands, `text` for plain output                                                                                                          |
 | An image that is not in `public/`                 | `/dashboard.png` is the file `public/dashboard.png`                                                                                                   |
 | A `twoslash` sample with a type error             | Correct the sample from the types of the product, the error names what is wrong. `// @noErrors` only for a sample that is incomplete on purpose       |
-| A component that MDX doesn't have, like `<Steps>` | Import it from `fumadocs-ui/components/<name>` in `components/mdx.tsx` and add it to the components there. https://fumadocs.dev/docs/ui/components.md |
+| A component that MDX doesn't have, like `<Steps>` | Import it from `docs-ui/components/<name>` in `components/mdx.tsx` and add it to the components there. https://fumadocs.dev/docs/ui/components.md |
 
 Use these when the product calls for them:
 

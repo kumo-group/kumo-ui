@@ -11,7 +11,7 @@
 - Code is highlighted with [Highlights](https://diffs.com/highlights) instead of Shiki, which is no longer installed.
 - `rehypeCode` keeps its options, including `theme`, `themes`, `defaultColor`, `fallbackLanguage`, `langAlias`, and Shiki `transformers`.
 - Removed `lazy` and `engine` from `rehypeCode`, along with Shiki TextMate themes and grammars (`langs` now takes custom Highlights `Language` objects): use Shiki through `createShikiHighlighter()` to keep TextMate themes or grammars.
-- `createShikiHighlighter()` from `fumadocs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
+- `createShikiHighlighter()` from `docs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
 - Removed `getHighlighter()`, `createShikiFactory()`, `highlight/shiki/full`, `highlight/shiki/react` and `highlight/client`: use `createHighlights()`, or Shiki's `createHighlighter()` with `createShikiHighlighter()`.
 - `createHighlights()` loads only the languages in use, also in the browser: call `loadLanguage()` before `codeToHast()`.
 - `createHighlights()` passes its options to Highlights (`theme`, `themes`, `defaultColor`, `cssVariablePrefix`, `tokenizeMaxLineLength`, `langs`), accepts theme names or `@pierre/highlights` theme objects, and renames `shikiTransformers` to `transformers`.
@@ -117,7 +117,7 @@
 
 ### Framework plugins
 
-- Added `fumadocs-core/framework/plugin`: the plugin API for integrations to add routes and page content to frameworks.
+- Added `docs-core/framework/plugin`: the plugin API for integrations to add routes and page content to frameworks.
 - Integrations export their plugin as the default export of `/press`: `openapiPlugin()`, `asyncapiPlugin()`, `graphqlPlugin()`, `notionPlugin()`, `obsidianPlugin()` and `sanityPlugin()`.
 - The pages of `staticSource()` and `dynamicSource()` of OpenAPI, AsyncAPI and GraphQL have `full: true` in their page data, like generated files.
 
@@ -131,10 +131,10 @@
 
 Shiki stays the default, and isn't loaded when you highlight code with another highlighter.
 
-- `fumadocs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `fumadocs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `fumadocs-core/highlight/shiki`, `override()` creates one with other options.
-- `rehypeCodeFromHighlighter` from `fumadocs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Fumadocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@fumadocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
+- `docs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `docs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `docs-core/highlight/shiki`, `override()` creates one with other options.
+- `rehypeCodeFromHighlighter` from `docs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Fumadocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@fumadocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
 - `createServerCodeBlock()` and `createDynamicCodeBlock()` in Fumadocs UI create code blocks from a highlighter. Dynamic code blocks are highlighted on the server too.
-- `toJsx()` from `fumadocs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Fumadocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
+- `toJsx()` from `docs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Fumadocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
 - Twoslash loads the languages of code blocks in popups before highlighting, an unknown language there no longer fails the code block.
 - OpenAPI Standalone highlights code blocks with Highlights, in its server-rendered pages too.
 - The page factories of OpenAPI, GraphQL and AsyncAPI, type tables, `createPython()`, `createPythonComponents()`, `localHtml()` and the shadcn `createSnippet()` take a `highlighter`.
@@ -169,14 +169,14 @@ Shiki stays the default, and isn't loaded when you highlight code with another h
 | pages of named types by default                                         | `includeTypes: true`, also for `per: 'file'`               |
 | `useOperation().example`                                                | `examples`, with `selected` and `select()`                 |
 | `slots.relations` and `slots.scalar` of `renderTypeLayout`              | `slots.definition`, `usages` and `sdl`                     |
-| `@fumadocs/graphql/utils/snippets`                                      | the `codeUsages` option                                    |
+| `docs-graphql/utils/snippets`                                      | the `codeUsages` option                                    |
 | `inputTypeToJsonSchema(type, depth)`                                    | `inputTypeToJsonSchema(type)`, recursive inputs are shared |
 | `slots.directives` of `renderOperationLayout` and `renderTypeLayout`    | in `slots.playground` and `slots.definition`               |
 | `renderArguments` of `generateGraphQLSchemaUI()`, `SchemaViewRoot.args` | arguments open in their own panel                          |
 
-- Added `createCodeUsageGeneratorRegistry()` and `registerDefaultCodeUsages()` to `@fumadocs/graphql/ui`.
-- Added `usePlayground()`, `useRequestValues()` and `subscribeGraphQL()` to `@fumadocs/graphql/playground`, the installed playground runs on them.
-- Removed `HeaderItem`, `filterHeaderItems()`, `readStored()`, `writeStored()`, `getEndpointOrigin()` and `syncOperationVariables()` from `@fumadocs/graphql/playground`, `usePlayground()` keeps headers by endpoint origin.
+- Added `createCodeUsageGeneratorRegistry()` and `registerDefaultCodeUsages()` to `docs-graphql/ui`.
+- Added `usePlayground()`, `useRequestValues()` and `subscribeGraphQL()` to `docs-graphql/playground`, the installed playground runs on them.
+- Removed `HeaderItem`, `filterHeaderItems()`, `readStored()`, `writeStored()`, `getEndpointOrigin()` and `syncOperationVariables()` from `docs-graphql/playground`, `usePlayground()` keeps headers by endpoint origin.
 - Added `relations.unions` to `useNamedType()`.
 - The Schema UI root also takes a schema coordinate, like `Query.orders()` for the arguments of `Query.orders`.
 
@@ -263,10 +263,10 @@ export const GraphQLPage = createGraphQLRenderer({
 - `<OperationProvider />` and `useOperation()` derive an operation: its `field`, `title`, `directives` and generated `example`.
 - `<TypeProvider />` and `useNamedType()` derive a named type: its `kind`, `directives`, `relations` and usages.
 - `useGraphQL()`, `useComponents()`, `useRenderContext()`, `useTypeLink()` and `useOperationLink()` expose the page state.
-- `generateRequestSnippets()` from `@fumadocs/graphql/utils/snippets` builds the cURL and `fetch` snippets of an example.
+- `generateRequestSnippets()` from `docs-graphql/utils/snippets` builds the cURL and `fetch` snippets of an example.
 - `generateGraphQLSchemaUI()` turns a type, field or argument into the data the Schema UI draws, the installed Schema UI only renders it.
 
-`@fumadocs/graphql/ui` is built on it, its rendering is unchanged. `typeLinks` and `operationLinks` receive the name (and kind) only, the `ctx` argument is gone.
+`docs-graphql/ui` is built on it, its rendering is unchanged. `typeLinks` and `operationLinks` receive the name (and kind) only, the `ctx` argument is gone.
 
 #### Install the UI
 
@@ -288,7 +288,7 @@ export const GraphQLPage = createGraphQLPage({
 
 See [Headless](https://fumadocs.dev/docs/integrations/graphql/headless).
 
-#### `@fumadocs/graphql/ui/playground`
+#### `docs-graphql/ui/playground`
 
 The playground is its own entry, so installing the operation or page UI no longer copies it:
 
@@ -296,7 +296,7 @@ The playground is its own entry, so installing the operation or page UI no longe
 npx @fumadocs/cli add fumadocs/graphql/playground
 ```
 
-What it runs on comes from `@fumadocs/graphql/playground`: `executeGraphQL()` (moved from the package entry), `inputTypeToJsonSchema()` for the form model of arguments, and the stored endpoint and headers.
+What it runs on comes from `docs-graphql/playground`: `executeGraphQL()` (moved from the package entry), `inputTypeToJsonSchema()` for the form model of arguments, and the stored endpoint and headers.
 
 #### Highlighting out of the box
 
@@ -478,7 +478,7 @@ Use GraphQL.js v18.
 Generate API reference docs from your GraphQL schemas, similar to the OpenAPI/AsyncAPI integration.
 
 ```ts
-import { createGraphQL } from '@fumadocs/graphql/server';
+import { createGraphQL } from 'docs-graphql/server';
 
 export const graphql = createGraphQL({
   input: ['./schema.graphql'],
@@ -488,7 +488,7 @@ export const graphql = createGraphQL({
 Add the generated pages to your source:
 
 ```ts
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'docs-core/source';
 
 export const source = loader(
   {
@@ -505,7 +505,7 @@ export const source = loader(
 );
 ```
 
-And render them with `createGraphQLPage` from `@fumadocs/graphql/ui`, with an optional interactive playground:
+And render them with `createGraphQLPage` from `docs-graphql/ui`, with an optional interactive playground:
 
 ```tsx
 export const GraphQLPage = createGraphQLPage({

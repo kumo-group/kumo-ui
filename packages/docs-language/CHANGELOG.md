@@ -81,14 +81,14 @@
 | pages of named types by default                                         | `includeTypes: true`, also for `per: 'file'`               |
 | `useOperation().example`                                                | `examples`, with `selected` and `select()`                 |
 | `slots.relations` and `slots.scalar` of `renderTypeLayout`              | `slots.definition`, `usages` and `sdl`                     |
-| `@fumadocs/graphql/utils/snippets`                                      | the `codeUsages` option                                    |
+| `docs-graphql/utils/snippets`                                      | the `codeUsages` option                                    |
 | `inputTypeToJsonSchema(type, depth)`                                    | `inputTypeToJsonSchema(type)`, recursive inputs are shared |
 | `slots.directives` of `renderOperationLayout` and `renderTypeLayout`    | in `slots.playground` and `slots.definition`               |
 | `renderArguments` of `generateGraphQLSchemaUI()`, `SchemaViewRoot.args` | arguments open in their own panel                          |
 
-- Added `createCodeUsageGeneratorRegistry()` and `registerDefaultCodeUsages()` to `@fumadocs/graphql/ui`.
-- Added `usePlayground()`, `useRequestValues()` and `subscribeGraphQL()` to `@fumadocs/graphql/playground`, the installed playground runs on them.
-- Removed `HeaderItem`, `filterHeaderItems()`, `readStored()`, `writeStored()`, `getEndpointOrigin()` and `syncOperationVariables()` from `@fumadocs/graphql/playground`, `usePlayground()` keeps headers by endpoint origin.
+- Added `createCodeUsageGeneratorRegistry()` and `registerDefaultCodeUsages()` to `docs-graphql/ui`.
+- Added `usePlayground()`, `useRequestValues()` and `subscribeGraphQL()` to `docs-graphql/playground`, the installed playground runs on them.
+- Removed `HeaderItem`, `filterHeaderItems()`, `readStored()`, `writeStored()`, `getEndpointOrigin()` and `syncOperationVariables()` from `docs-graphql/playground`, `usePlayground()` keeps headers by endpoint origin.
 - Added `relations.unions` to `useNamedType()`.
 - The Schema UI root also takes a schema coordinate, like `Query.orders()` for the arguments of `Query.orders`.
 
@@ -135,9 +135,9 @@
 | `preloaded.proxyUrl` of `AsyncAPIPageProps_Preloaded`           | removed, it was never used          |
 | `meta.groupStyle` of `generateFiles()`                          | removed, use `folderStyle`          |
 
-- Added the `playground` option of `createAsyncAPIPage()` with `transports`, and `usePlayground()`, `usePlaygroundTransport()` and `sseTransport` from `@fumadocs/asyncapi/playground`.
+- Added the `playground` option of `createAsyncAPIPage()` with `transports`, and `usePlayground()`, `usePlaygroundTransport()` and `sseTransport` from `docs-asyncapi/playground`.
 - Added the `generateTypeScriptDefinitions` option, payloads and headers can be copied as TypeScript types.
-- Added the `codeUsages` option and `slots.usage` of `renderOperationLayout`, with `createCodeUsageGeneratorRegistry()` and `registerDefaultCodeUsages()` from `@fumadocs/asyncapi/ui`.
+- Added the `codeUsages` option and `slots.usage` of `renderOperationLayout`, with `createCodeUsageGeneratorRegistry()` and `registerDefaultCodeUsages()` from `docs-asyncapi/ui`.
 - Added `getText()` to the data of AsyncAPI pages, their operations in Markdown for LLMs.
 - Added `received` to `OperationMessage`, whether readers receive the message.
 
@@ -171,7 +171,7 @@
 Zoomable images inside `<Lightbox />` open in one viewer, browse them with arrow keys, swipes or the side buttons.
 
 ```tsx
-import { Lightbox } from 'fumadocs-ui/components/image-zoom';
+import { Lightbox } from 'docs-ui/components/image-zoom';
 
 <Lightbox>
   <MDX components={getMDXComponents()} />
@@ -252,7 +252,7 @@ Extra props of `<PlaygroundClient />` like `className` now go to its endpoint ba
 
 A less compact version of Docs Layout, the page sits in an inset panel beside the sidebar, with page-level actions at the top of the panel.
 
-- Use it from `fumadocs-ui/layouts/spacious` and `fumadocs-ui/layouts/spacious/page`, and import the styles from `fumadocs-ui/css/generated/spacious.css`.
+- Use it from `docs-ui/layouts/spacious` and `docs-ui/layouts/spacious/page`, and import the styles from `docs-ui/css/generated/spacious.css`.
 - Pass `aiChat.panel` to render your AI chat in the layout, docked beside the page on wide screens and floating over it on smaller ones.
 - Customize it with `npx @fumadocs/cli customize`, only available for Base UI.
 

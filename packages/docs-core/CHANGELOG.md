@@ -5,9 +5,9 @@
 - Removed `Source`, `configure` and `multiple()`: use `StaticSource`, `configureDynamic` and a record of sources in `loader()`.
 - Removed `remarkAdmonition`: use `remarkDirectiveAdmonition` with `remark-directive`.
 - Removed `createRehypeCode`: use `rehypeCodeFromHighlighter()` with `createHighlights()`.
-- Removed `mdxAsPlaceholder` of `remarkLLMs`, `renderPlaceholder()` and `fumadocs-core/mdx-plugins/remark-llms.runtime`: use `output: 'function'` with `asMarkdown()`.
+- Removed `mdxAsPlaceholder` of `remarkLLMs`, `renderPlaceholder()` and `docs-core/mdx-plugins/remark-llms.runtime`: use `output: 'function'` with `asMarkdown()`.
 - Removed `useDocsSearch()`: use the hook of your search provider, like `useFetchSearch()`.
-- Removed `fumadocs-core/search/client/mixedbread`: query `createMixedbreadSearchAPI()` with `useFetchSearch()`.
+- Removed `docs-core/search/client/mixedbread`: query `createMixedbreadSearchAPI()` with `useFetchSearch()`.
 - Removed `HighlightedText` and `createContentHighlighter()`: use `useHighlightQuery()`.
 - Removed `localeMap` of the ZBSearch server, as the default tokenizer supports every language.
 - Removed `initOrama`: use `initDB`.
@@ -17,12 +17,12 @@
 ### Removed legacy APIs
 
 - Removed the search client factories, like `fetchClient()`, and the `SearchClient` type: use the search hooks, or `experimental_useSearch()` with a search function.
-- Removed `fumadocs-core/source/plugins/slugs`: use the `slugs` and `baseSlugs` options of `loader()`.
+- Removed `docs-core/source/plugins/slugs`: use the `slugs` and `baseSlugs` options of `loader()`.
 - Removed `remarkFeedbackBlock`: use `remarkBlockId({ addDataAttribute: 'feedback' })`.
 
 ### Dropped `fumadocs-docgen`
 
-- Moved `remarkTypeScriptToJavaScript` to `fumadocs-core/mdx-plugins/remark-ts2js`, which needs `docs-oxc-wasm` installed.
+- Moved `remarkTypeScriptToJavaScript` to `docs-core/mdx-plugins/remark-ts2js`, which needs `docs-oxc-wasm` installed.
 - Replaced `remarkDocGen` and `fileGenerator()` with `<include>`.
 - Replaced `remarkInstall` and `remarkShow` with `remarkNpm` and `<show when>`.
 
@@ -31,7 +31,7 @@
 - Code is highlighted with [Highlights](https://diffs.com/highlights) instead of Shiki, which is no longer installed.
 - `rehypeCode` keeps its options, including `theme`, `themes`, `defaultColor`, `fallbackLanguage`, `langAlias`, and Shiki `transformers`.
 - Removed `lazy` and `engine` from `rehypeCode`, along with Shiki TextMate themes and grammars (`langs` now takes custom Highlights `Language` objects): use Shiki through `createShikiHighlighter()` to keep TextMate themes or grammars.
-- `createShikiHighlighter()` from `fumadocs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
+- `createShikiHighlighter()` from `docs-core/highlight/shiki` needs `shiki` installed, and takes your own Shiki instance.
 - Removed `getHighlighter()`, `createShikiFactory()`, `highlight/shiki/full`, `highlight/shiki/react` and `highlight/client`: use `createHighlights()`, or Shiki's `createHighlighter()` with `createShikiHighlighter()`.
 - `createHighlights()` loads only the languages in use, also in the browser: call `loadLanguage()` before `codeToHast()`.
 - `createHighlights()` passes its options to Highlights (`theme`, `themes`, `defaultColor`, `cssVariablePrefix`, `tokenizeMaxLineLength`, `langs`), accepts theme names or `@pierre/highlights` theme objects, and renames `shikiTransformers` to `transformers`.
@@ -129,9 +129,9 @@
 
 ### Removed dynamic mode
 
-- `docs-mdx`: removed the `dynamic` option of collections, the `.source/dynamic.ts` entry and `fumadocs-mdx/runtime/dynamic`. Use [local-md](https://fumadocs.dev/docs/integrations/content/local-md) for content compiled at runtime.
-- `docs-mdx`: removed `fumadocs-mdx/node/loader`.
-- `docs-mdx`: removed the deprecated `frontmatterSchema` and `metaSchema` of `fumadocs-mdx/config`: import `pageSchema` and `metaSchema` from `fumadocs-core/source/schema`.
+- `docs-mdx`: removed the `dynamic` option of collections, the `.source/dynamic.ts` entry and `docs-mdx/runtime/dynamic`. Use [local-md](https://fumadocs.dev/docs/integrations/content/local-md) for content compiled at runtime.
+- `docs-mdx`: removed `docs-mdx/node/loader`.
+- `docs-mdx`: removed the deprecated `frontmatterSchema` and `metaSchema` of `docs-mdx/config`: import `pageSchema` and `metaSchema` from `docs-core/source/schema`.
 - `docs-mdx`: removed the deprecated `components` option of `getText('processed')`: pass components as page props with the `props` option of `getPage()`.
 - `docs-mdx`: `mdxOptions` and `satteriOptions` functions no longer receive the build environment.
 
@@ -141,7 +141,7 @@
 
 ### Index breadcrumbs for Algolia and Orama Cloud
 
-- `toDocuments()` of `fumadocs-core/search/algolia` and `fumadocs-core/search/orama-cloud` now includes page breadcrumbs, like Meilisearch, so search results show them.
+- `toDocuments()` of `docs-core/search/algolia` and `docs-core/search/orama-cloud` now includes page breadcrumbs, like Meilisearch, so search results show them.
 
 ### Async collections and processed Markdown by default
 
@@ -418,7 +418,7 @@
 
 ### Framework plugins
 
-- Added `fumadocs-core/framework/plugin`: the plugin API for integrations to add routes and page content to frameworks.
+- Added `docs-core/framework/plugin`: the plugin API for integrations to add routes and page content to frameworks.
 - Integrations export their plugin as the default export of `/press`: `openapiPlugin()`, `asyncapiPlugin()`, `graphqlPlugin()`, `notionPlugin()`, `obsidianPlugin()` and `sanityPlugin()`.
 - The pages of `staticSource()` and `dynamicSource()` of OpenAPI, AsyncAPI and GraphQL have `full: true` in their page data, like generated files.
 
@@ -450,9 +450,9 @@ Fix [#3758](https://github.com/fuma-nama/fumadocs/issues/3758)
 
 ### `remarkInclude` in `docs-core`
 
-`<include>` moved from Fumadocs MDX to `fumadocs-core/mdx-plugins/remark-include`, a unified plugin for any MDX or Markdown pipeline.
+`<include>` moved from Fumadocs MDX to `docs-core/mdx-plugins/remark-include`, a unified plugin for any MDX or Markdown pipeline.
 
-- `fumadocs-mdx/config` still exports `remarkInclude`, forwarded from `docs-core`.
+- `docs-mdx/config` still exports `remarkInclude`, forwarded from `docs-core`.
 - `getProcessor` parses included files by their format, like a `.md` file included in an `.mdx` page.
 - Headings in an included section get IDs unique among the page's own headings.
 - Circular includes throw instead of hanging, and included code files no longer end with an empty line.
@@ -469,10 +469,10 @@ Fix [#3758](https://github.com/fuma-nama/fumadocs/issues/3758)
 
 Shiki stays the default, and isn't loaded when you highlight code with another highlighter.
 
-- `fumadocs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `fumadocs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `fumadocs-core/highlight/shiki`, `override()` creates one with other options.
-- `rehypeCodeFromHighlighter` from `fumadocs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Fumadocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@fumadocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
+- `docs-core/highlight` exports a `Highlighter` interface, created with `createHighlights()` from `docs-core/highlight/highlights` (`@pierre/highlights`) or `createShikiHighlighter()` from `docs-core/highlight/shiki`, `override()` creates one with other options.
+- `rehypeCodeFromHighlighter` from `docs-core/mdx-plugins/rehype-code.core` highlights code blocks with a highlighter, or a function creating one with the transformers of Fumadocs. `createRehypeCode` is deprecated, Sätteri has `rehypeCodeFromHighlighter` in `@fumadocs/satteri/rehype-code`. Pass `transformerTwoslash()` in its `transformers` option to analyze Twoslash blocks in batches.
 - `createServerCodeBlock()` and `createDynamicCodeBlock()` in Fumadocs UI create code blocks from a highlighter. Dynamic code blocks are highlighted on the server too.
-- `toJsx()` from `fumadocs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Fumadocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
+- `toJsx()` from `docs-core/utils/hast-to-jsx` converts hast into React elements like `toJsxRuntime()` of `hast-util-to-jsx-runtime`, MDX nodes through an `evaluator`, over 10x faster on highlighted code, whose spans render as one HTML string. Every Fumadocs renderer uses it, `hast-util-to-jsx-runtime` is no longer a dependency.
 - Twoslash loads the languages of code blocks in popups before highlighting, an unknown language there no longer fails the code block.
 - OpenAPI Standalone highlights code blocks with Highlights, in its server-rendered pages too.
 - The page factories of OpenAPI, GraphQL and AsyncAPI, type tables, `createPython()`, `createPythonComponents()`, `localHtml()` and the shadcn `createSnippet()` take a `highlighter`.
@@ -524,7 +524,7 @@ Fix [#3720](https://github.com/fuma-nama/fumadocs/issues/3720)
 ### Format generated Markdown tables
 
 - Generated tables have aligned columns: the type tables of `auto-type-table`, the tables of `renderToMarkdown()` and the table rows of search records.
-- `markdownTable()` from `fumadocs-core/mdx-plugins/stringifier` creates a formatted table for your plugins.
+- `markdownTable()` from `docs-core/mdx-plugins/stringifier` creates a formatted table for your plugins.
 - `fumadocs-typescript` requires `docs-core` 16.17.1.
 
 ## docs-core@16.17.0
@@ -535,7 +535,7 @@ Since 16.15.9, `index()` and `indexNode()` of `llms()` returned a promise, so co
 
 ### Highlight search results with CSS
 
-Search results no longer wrap matches in `<mark>`, `content` is the indexed Markdown. The search dialog highlights matches with the [CSS Custom Highlight API](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API), style them with `::highlight(fd-search)`. Custom search UIs can use `useHighlightQuery()` from `fumadocs-core/search/client`.
+Search results no longer wrap matches in `<mark>`, `content` is the indexed Markdown. The search dialog highlights matches with the [CSS Custom Highlight API](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API), style them with `::highlight(fd-search)`. Custom search UIs can use `useHighlightQuery()` from `docs-core/search/client`.
 
 - `createContentHighlighter()` is deprecated.
 - Removed `contentWithHighlights` from search results, and the `renderHighlights` prop of `<SearchDialogListItem />`.
@@ -543,7 +543,7 @@ Search results no longer wrap matches in `<mark>`, `content` is the indexed Mark
 
 ### Search hooks for each provider
 
-`fumadocs-core/search/client` exports a hook for each search client, like `useFetchSearch()`. They return the props of `<SearchDialog />`:
+`docs-core/search/client` exports a hook for each search client, like `useFetchSearch()`. They return the props of `<SearchDialog />`:
 
 ```tsx
 const search = useFetchSearch({ locale });
@@ -569,7 +569,7 @@ const search = useFetchSearch({ locale });
 Structured data records each table row as a Markdown table of its header row and itself, instead of a record per cell. Type tables from `auto-type-table` record a row for each prop instead of the `TypeTable` element. Re-sync your search indexes to pick them up.
 
 - `remarkStructure()` defaults `types` to `table` instead of `tableCell`.
-- `tableRowToStructuredData()` from `fumadocs-core/search` creates the structured data of a table row, `typeTableToStructuredData()` from `fumadocs-typescript` of a type table.
+- `tableRowToStructuredData()` from `docs-core/search` creates the structured data of a table row, `typeTableToStructuredData()` from `fumadocs-typescript` of a type table.
 - Search hooks group the rows of a table into a `table` item, `<SearchDialogList />` renders it with `Table`, `<SearchDialogListTable />` by default.
 - Algolia and Orama Cloud link to the anchor of every record, like the props of type tables.
 - Orama Cloud searches `title`, `section` and `content` by default, set `params.properties` to search other fields.
@@ -579,7 +579,7 @@ Structured data records each table row as a Markdown table of its header row and
 
 `remarkLLMs()` and `remarkStructure()` of `docs-core` slice their Markdown from the authored source like Sätteri, instead of stringifying the syntax tree. It is much faster, Markdown is no longer escaped or reformatted, and local images keep their addresses. Re-sync your search indexes to pick up the new records.
 
-- Plugins record the Markdown of content they replace with `replaceSource()` or `embedSource()` from `fumadocs-core/mdx-plugins/stringifier`, in place of `data._stringify`, and add search records with `data.structuredData`. Nodes they insert otherwise are left out. A `namespace` limits an edit to the stringifiers of that namespace, like `search` for search records.
+- Plugins record the Markdown of content they replace with `replaceSource()` or `embedSource()` from `docs-core/mdx-plugins/stringifier`, in place of `data._stringify`, and add search records with `data.structuredData`. Nodes they insert otherwise are left out. A `namespace` limits an edit to the stringifiers of that namespace, like `search` for search records.
 - Search records are always Markdown, also in Sätteri. `filterElement` replaces `stringify.filterElement`, it chooses the JSX elements kept as HTML tags (`File`, `TypeTable`, `Callout` and `Card` by default) that search dialogs render as components. Other elements and links are replaced by their content, images are removed, and an element on one line is recorded like a paragraph.
 - Removed `defaultStringifier()` (use `createStringifier()`), `StringifyOptions`, `allowedMdxAttributes`, `filterMdxAttributes`, `placeholder()` (use `mdxAsPlaceholder`), and the `stringify` and `mdast-util-to-markdown` options of both plugins.
 - Included content goes through the plugins like the document's own, Sätteri includes `.md` files as Markdown.
@@ -602,7 +602,7 @@ Fix [#3662](https://github.com/fuma-nama/fumadocs/issues/3662)
 
 ### Sync Mixedbread stores with `sync()`
 
-- `sync()` and `toDocuments()` from `fumadocs-core/search/mixedbread` upload a file for each page, whose chunks are its title, headings and paragraphs. Results link to their headings and render tables like other search integrations.
+- `sync()` and `toDocuments()` from `docs-core/search/mixedbread` upload a file for each page, whose chunks are its title, headings and paragraphs. Results link to their headings and render tables like other search integrations.
 - Stores synced with `mxbai store sync` need a re-sync, the frontmatter of pages is no longer read.
 - Tag filters match the tags of pages, `locale` filters results by language, and the `limit` of requests can only lower `topK`.
 - The Mixedbread template of Fumadocs CLI syncs a pre-rendered `static.json` with `sync()`, debounces searches by 300 ms, and reads the API key from `MXBAI_API_KEY`.
@@ -622,8 +622,8 @@ With `hideLocale: 'always'`, `createI18nMiddleware()` ignores locale cookies tha
 
 Search your docs with [Meilisearch](https://www.meilisearch.com), self-hosted or on Meilisearch Cloud.
 
-- `toDocuments()` and `sync()` from `fumadocs-core/search/meilisearch` export your pages and replace the documents of an index, old documents stay searchable until the new ones are indexed.
-- `meilisearchClient()` from `fumadocs-core/search/client/meilisearch` searches from the browser with `useDocsSearch()`, filtered by tag and locale.
+- `toDocuments()` and `sync()` from `docs-core/search/meilisearch` export your pages and replace the documents of an index, old documents stay searchable until the new ones are indexed.
+- `meilisearchClient()` from `docs-core/search/client/meilisearch` searches from the browser with `useDocsSearch()`, filtered by tag and locale.
 
 ```tsx
 const client = new Meilisearch({ host, apiKey: searchKey });
@@ -711,7 +711,7 @@ Without the `language` argument every language is looked up, unlike `getPageByHr
 `llms()` used to build the `llms.txt` index only, turning a page into Markdown was left to your own `getLLMText()`. Pass `renderPage` and it covers both:
 
 ```ts
-import { llms } from 'fumadocs-core/source';
+import { llms } from 'docs-core/source';
 
 export const docsLlms = llms(source, {
   renderPage: async (page) => `# ${page.data.title} (${page.url})
@@ -730,14 +730,14 @@ export const GET = async () => new Response(await docsLlms.full());
 
 Both methods exist only when `renderPage` is given, in types and at runtime. Fumadocs cannot know how your content source exposes Markdown: `page.data.getText('processed')` on Fumadocs MDX, `page.data.content` on `@fumadocs/local-md`.
 
-### `fumadocs-core/mcp`: docs tools for your MCP server
+### `docs-core/mcp`: docs tools for your MCP server
 
 Register the docs tools on a server you own, rather than on a handler Fumadocs builds for you:
 
 ```ts
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
-import { registerSearchTool, registerSourceTools } from 'fumadocs-core/mcp';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { registerSearchTool, registerSourceTools } from 'docs-core/mcp';
+import { createFromSource } from 'docs-core/search/server';
 import { docsLlms, source } from '@/lib/source';
 
 const handler = createMcpHandler(() => {
@@ -769,7 +769,7 @@ Build the search indexes of every page, instead of mapping pages by hand:
 
 ```ts
 // app/static.json/route.ts
-import { toDocuments } from 'fumadocs-core/search/algolia';
+import { toDocuments } from 'docs-core/search/algolia';
 import { source } from '@/lib/source';
 
 export const GET = async () => Response.json(await toDocuments(source));
@@ -781,14 +781,14 @@ It awaits `structuredData` when your collection is async (React Router and TanSt
 toDocuments(source, { tag: (page) => page.slugs[0] });
 ```
 
-Exported from `fumadocs-core/search/algolia` and `fumadocs-core/search/orama-cloud`.
+Exported from `docs-core/search/algolia` and `docs-core/search/orama-cloud`.
 
 ### Marked as side-effect free
 
 `docs-core` now declares `"sideEffects": false`. No module in the package imports for side effects or ships CSS, so bundlers that rely on the hint (webpack in particular) can drop unused modules instead of keeping them alive:
 
 ```ts
-import { createGetUrl } from 'fumadocs-core/source';
+import { createGetUrl } from 'docs-core/source';
 ```
 
 ## docs-core@16.15.7
@@ -830,12 +830,12 @@ Layout tabs are now grouped by the root folders on the current page's path, with
 - `getLayoutTabs()` includes typed root folders too, so a custom `transform` also decorates them. Custom `tabs` entries bound to a page tree folder are grouped the same way, other entries are appended to the `root: true` dropdown.
 - `tabs={false}` disables the dropdowns of typed root folders as well.
 
-### `findProjection()` in `fumadocs-core/page-tree`
+### `findProjection()` in `docs-core/page-tree`
 
 Find the structural projection of a page in another root folder, the page at the same file path relative to the root folder:
 
 ```ts
-import { findProjection } from 'fumadocs-core/page-tree';
+import { findProjection } from 'docs-core/page-tree';
 
 findProjection(v1, v2, page)?.url;
 ```
@@ -859,10 +859,10 @@ postprocess: {
 },
 ```
 
-Render it with `renderToMarkdown` from `fumadocs-core/server`. Elements resolve from `props.components`: a component can call `asMarkdown()` to output its own Markdown form, other components (including missing ones) are serialized as JSX syntax.
+Render it with `renderToMarkdown` from `docs-core/server`. Elements resolve from `props.components`: a component can call `asMarkdown()` to output its own Markdown form, other components (including missing ones) are serialized as JSX syntax.
 
 ```tsx
-import { renderToMarkdown } from 'fumadocs-core/server';
+import { renderToMarkdown } from 'docs-core/server';
 
 const { _markdown: Content } = await page.data.load();
 const text = await renderToMarkdown(<Content components={getMDXComponents()} />);
@@ -876,12 +876,12 @@ const text = await page.data.getText('processed', { components: getMDXComponents
 
 Supported in bundler collections with both compilers, and in `dynamic: true` collections & `@fumadocs/satteri/local-md` with the Sätteri compiler.
 
-### `fumadocs-core/server`: render React trees into Markdown
+### `docs-core/server`: render React trees into Markdown
 
 The Markdown renderer of Fumapress is now part of Fumadocs core. `renderToMarkdown()` converts RSC output into Markdown, and calling `asMarkdown()` is how a server component opts in with its own Markdown form:
 
 ```tsx
-import { asMarkdown, md, renderToMarkdown } from 'fumadocs-core/server';
+import { asMarkdown, md, renderToMarkdown } from 'docs-core/server';
 
 async function Callout({ title, children }) {
   if (asMarkdown()) return md.linePrefix('> ')`**${title}**\n${children}`;
@@ -905,7 +905,7 @@ Components that never call `asMarkdown()` are kept as JSX syntax with their seri
 
 ## docs-core@16.15.1
 
-### Forward dynamic loader from `fumadocs-core/source`
+### Forward dynamic loader from `docs-core/source`
 
 
 
@@ -1035,7 +1035,7 @@ createFromSource(source, {
 The built-in search engine moved from `@orama/orama` to [ZBSearch](https://www.zbsearch.dev), a near drop-in successor. All module paths and APIs are unchanged, and search now works with **every language out of the box**: the new default `multilingual` mode uses Unicode word segmentation, so i18n search needs zero config.
 
 ```ts
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'docs-core/search/server';
 
 // no `localeMap`, no `@orama/tokenizers`, CJK included
 export const { GET } = createFromSource(source);
@@ -1044,7 +1044,7 @@ export const { GET } = createFromSource(source);
 All locales now share a single search database — results are filtered by the locale of your pages at query time. Same for static mode:
 
 ```ts
-import { staticClient } from 'fumadocs-core/search/client/orama-static';
+import { staticClient } from 'docs-core/search/client/orama-static';
 
 const client = staticClient({ locale });
 ```
@@ -1062,7 +1062,7 @@ const client = staticClient({ locale });
 
 - `language`, `components`, `plugins` and `search` options are now typed against ZBSearch instead of `@orama/orama` — custom tokenizers or plugins written for Orama must be swapped to their ZBSearch equivalents.
 - The exported static search data is now a ZBSearch database (i18n exports became a single unified database), so server and client should be on the same docs-core version.
-- `@orama/orama` and `@orama/tokenizers` can be removed from your dependencies unless you use them directly. Orama **Cloud** integrations (`fumadocs-core/search/orama-cloud`) are unaffected.
+- `@orama/orama` and `@orama/tokenizers` can be removed from your dependencies unless you use them directly. Orama **Cloud** integrations (`docs-core/search/orama-cloud`) are unaffected.
 
 ## docs-core@16.13.0
 
@@ -1570,9 +1570,9 @@ The peer dependencies now include v8, note that previous versions can also work 
   For creating fully typed plugins (with custom properties), use the following pattern:
 
   ```ts
-  import { loader } from "fumadocs-core/source";
+  import { loader } from "docs-core/source";
   import { docs } from "collections/
-  import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
+  import { lucideIconsPlugin } from "docs-core/source/lucide-icons";
 
   export const source = loader(docs.toFumadocsSource(), {
     baseUrl: "/docs",
@@ -1636,7 +1636,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 ### Patch Changes
 
 - bc97236: Fix `rehypeCode()` tsdoc for `lazy` option
-- ca09b6a: Core: Support accessing MDX plugins separately at `fumadocs-core/mdx-plugins/*`
+- ca09b6a: Core: Support accessing MDX plugins separately at `docs-core/mdx-plugins/*`
 - 117ad86: Add support for using a custom GitHub API base URL
 
 ## 16.0.7
@@ -1682,24 +1682,24 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Major Changes
 
-- 851897c: **Remove `fumadocs-core/sidebar` API**
+- 851897c: **Remove `docs-core/sidebar` API**
 
   why: no longer used by Fumadocs UI, and the abstraction isn't good enough.
 
   migrate: The original component is mostly a wrapper of `react-remove-scroll`, you can use Shadcn UI for pre-built sidebars.
 
-- 4049ccc: **Remove `fumadocs-core/server` export**
-  - **`getGithubLastEdit`:** Moved to `fumadocs-core/content/github`.
-  - **`getTableOfContents`:** Moved to `fumadocs-core/content/toc`.
-  - **`PageTree` and page tree utilities:** Moved to `fumadocs-core/page-tree`.
-  - **`TOCItemType`, `TableOfContents`:** Moved to `fumadocs-core/toc`.
+- 4049ccc: **Remove `docs-core/server` export**
+  - **`getGithubLastEdit`:** Moved to `docs-core/content/github`.
+  - **`getTableOfContents`:** Moved to `docs-core/content/toc`.
+  - **`PageTree` and page tree utilities:** Moved to `docs-core/page-tree`.
+  - **`TOCItemType`, `TableOfContents`:** Moved to `docs-core/toc`.
   - **`createMetadataImage`:** Use the Next.js Metadata API instead.
 
 - 429c41a: **Switch to Shiki JavaScript Regex engine by default**
 
   This is important for Cloudflare Worker compatibility, JavaScript engine is the new default over Oniguruma (WASM).
   - `rehype-code`: replaced the `experimentalJSEngine` option with `engine: js | oniguruma`.
-  - `fumadocs-core/highlight`: use JS engine by default, drop custom engine support, use Shiki directly instead.
+  - `docs-core/highlight`: use JS engine by default, drop custom engine support, use Shiki directly instead.
 
 - 5210f18: **Set minimal React.js version to 19.2.0**
 
@@ -1708,11 +1708,11 @@ The peer dependencies now include v8, note that previous versions can also work 
   As a consequence, Next.js 16 is now the minimal version when using Fumadocs UI because Next.js always uses the internal canary version of React.js.
 
 - 42f09c3: **Remove deprecated APIs**
-  - `fumadocs-ui/page`:
+  - `docs-ui/page`:
     - removed `<DocsCategory />`.
     - removed `breadcrumbs.full` option from `<DocsPage />`.
-  - `fumadocs-core/search/algolia`: renamed option `document` to `indexName`.
-  - `fumadocs-core/search`:
+  - `docs-core/search/algolia`: renamed option `document` to `indexName`.
+  - `docs-core/search`:
     - remove deprecated signature of `createFromSource()`: migrate to newer usage instead.
       ```ts
       export function createFromSource<S extends LoaderOutput<LoaderConfig>>(
@@ -1722,9 +1722,9 @@ The peer dependencies now include v8, note that previous versions can also work 
       ): SearchAPI;
       ```
     - remove deprecated parameters in `useSearch()`, pass them in the client object instead.
-  - `fumadocs-core/highlight`: remove deprecated `withPrerenderScript` and `loading` options from `useShiki()`.
-  - `fumadocs-core/i18n`: removed `createI18nMiddleware`, import from `fumadocs-core/i18n/middleware` instead.
-  - `fumadocs-core/source`:
+  - `docs-core/highlight`: remove deprecated `withPrerenderScript` and `loading` options from `useShiki()`.
+  - `docs-core/i18n`: removed `createI18nMiddleware`, import from `docs-core/i18n/middleware` instead.
+  - `docs-core/source`:
     - removed deprecated `transformers`, `pageTree.attach*` options from `loader()`.
     - removed deprecated `page.file` property.
     - removed `FileInfo` & `parseFilePath` utilities.
@@ -1736,7 +1736,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   When using Fumadocs' Orama Cloud integration, you need to use the new client instead:
 
   ```ts
-  import { sync } from "fumadocs-core/search/orama-cloud";
+  import { sync } from "docs-core/search/orama-cloud";
   import { OramaCloud } from "@orama/core";
 
   // update this
@@ -1753,7 +1753,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Minor Changes
 
-- cbc93e9: Disable `single` by default on `fumadocs-core/toc` API
+- cbc93e9: Disable `single` by default on `docs-core/toc` API
 
 ### Patch Changes
 
@@ -1776,15 +1776,15 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Patch Changes
 
-- ad9a004: **Deprecate `fumadocs-core/server` export**
+- ad9a004: **Deprecate `docs-core/server` export**
 
   It will be removed on Fumadocs 16, as some APIs under the `/server` export are actually available (and even used) under browser environment.
 
   A more modularized design will be introduced over the original naming.
-  - **`getGithubLastEdit`:** Moved to `fumadocs-core/content/github`.
-  - **`getTableOfContents`:** Moved to `fumadocs-core/content/toc`.
-  - **`PageTree` and page tree utilities:** Moved to `fumadocs-core/page-tree`.
-  - **`TOCItemType`, `TableOfContents`:** Moved to `fumadocs-core/toc`.
+  - **`getGithubLastEdit`:** Moved to `docs-core/content/github`.
+  - **`getTableOfContents`:** Moved to `docs-core/content/toc`.
+  - **`PageTree` and page tree utilities:** Moved to `docs-core/page-tree`.
+  - **`TOCItemType`, `TableOfContents`:** Moved to `docs-core/toc`.
   - **`createMetadataImage`:** Deprecated, use the Next.js Metadata API instead.
 
 - 90cf1fe: Support Negotiation API
@@ -1801,7 +1801,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Minor Changes
 
-- d1ae3e8: **Move `SortedResult` and other search-related types to `fumadocs-core/search`**
+- d1ae3e8: **Move `SortedResult` and other search-related types to `docs-core/search`**
 
   This also exposed the search result highlighter API, you may now use it for highlighting results of your own search integration
 
@@ -1996,7 +1996,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
   ```ts
   // lib/source.ts
-  import { defineI18n } from "fumadocs-core/i18n";
+  import { defineI18n } from "docs-core/i18n";
 
   export const i18n = defineI18n({
     defaultLanguage: "en",
@@ -2006,7 +2006,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
   ```tsx
   // root layout
-  import { defineI18nUI } from "fumadocs-ui/i18n";
+  import { defineI18nUI } from "docs-ui/i18n";
   import { i18n } from "@/lib/i18n";
 
   const { provider } = defineI18nUI(i18n, {
@@ -2030,7 +2030,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
   ```ts
   // here!
-  import { createI18nMiddleware } from "fumadocs-core/i18n/middleware";
+  import { createI18nMiddleware } from "docs-core/i18n/middleware";
   import { i18n } from "@/lib/i18n";
 
   export default createI18nMiddleware(i18n);
@@ -2156,7 +2156,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   The new usage passes options to a single object, improving the readability:
 
   ```ts
-  import { useDocsSearch } from "fumadocs-core/search/client";
+  import { useDocsSearch } from "docs-core/search/client";
 
   const { search, setSearch, query } = useDocsSearch({
     type: "fetch",
@@ -2189,7 +2189,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
   ```ts
   import { algoliasearch } from "algoliasearch";
-  import { sync } from "fumadocs-core/search/algolia";
+  import { sync } from "docs-core/search/algolia";
   const client = algoliasearch("id", "key");
 
   void sync(client, {
@@ -2204,8 +2204,8 @@ The peer dependencies now include v8, note that previous versions can also work 
   "use client";
 
   import { liteClient } from "algoliasearch/lite";
-  import type { SharedProps } from "fumadocs-ui/components/dialog/search";
-  import SearchDialog from "fumadocs-ui/components/dialog/search-algolia";
+  import type { SharedProps } from "docs-ui/components/dialog/search";
+  import SearchDialog from "docs-ui/components/dialog/search-algolia";
 
   const client = liteClient(appId, apiKey);
 
@@ -2279,7 +2279,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
   ```ts
   import { source } from "@/lib/source";
-  import { createFromSource } from "fumadocs-core/search/server";
+  import { createFromSource } from "docs-core/search/server";
 
   // from
   export const { GET } = createFromSource(
@@ -2434,7 +2434,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Patch Changes
 
-- 3534a10: Move `docs-core` highlighting utils to `fumadocs-core/highlight` and `fumadocs-core/highlight/client`
+- 3534a10: Move `docs-core` highlighting utils to `docs-core/highlight` and `docs-core/highlight/client`
 - 93952db: Generate a `$id` attribute to page tree nodes
 
 ## 15.0.11
@@ -2483,7 +2483,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   **before:**
 
   ````mdx
-  import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+  import { Tab, Tabs } from "docs-ui/components/tabs";
 
   <Tabs items={["Tab 1", "Tab 2"]}>
 
@@ -2501,7 +2501,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   **after:**
 
   ````mdx
-  import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+  import { Tab, Tabs } from "docs-ui/components/tabs";
 
   ```ts tab="Tab 1"
   console.log("A");
@@ -2673,9 +2673,9 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Major Changes
 
-- e45bc67: **Remove deprecated `fumadocs-core/middleware` export**
+- e45bc67: **Remove deprecated `docs-core/middleware` export**
 
-  **migrate:** Use `fumadocs-core/i18n`.
+  **migrate:** Use `docs-core/i18n`.
 
 - d9e908e: **Remove deprecated `languages` and `defaultLanguage` option from loader**
 
@@ -2690,7 +2690,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   Pass client option, it can be algolia, static, or fetch (default).
 
   ```ts
-  import { useDocsSearch } from "fumadocs-core/search/client";
+  import { useDocsSearch } from "docs-core/search/client";
 
   const { search, setSearch, query } = useDocsSearch({
     type: "fetch",
@@ -2705,7 +2705,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   **migrate:**
 
   ```ts
-  import { useDocsSearch } from "fumadocs-core/search/client";
+  import { useDocsSearch } from "docs-core/search/client";
 
   const { search, setSearch, query } = useDocsSearch({
     type: "algolia",
@@ -2714,9 +2714,9 @@ The peer dependencies now include v8, note that previous versions can also work 
   });
   ```
 
-- 9a0b09f: **Refactor import path of `fumadocs-core/search-algolia/server` to `fumadocs-core/search/algolia`**
+- 9a0b09f: **Refactor import path of `docs-core/search-algolia/server` to `docs-core/search/algolia`**
 - d9e908e: Improved usage for `createI18nSearchAPI` (replaced `createI18nSearchAPIExperimental`)
-- d9e908e: Replace `fumadocs-core/search/shared` with `fumadocs-core/server`
+- d9e908e: Replace `docs-core/search/shared` with `docs-core/server`
 
 ### Minor Changes
 
@@ -2813,7 +2813,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 - fd46eb6: Export new `createI18nSearchAPIExperimental` API for i18n config
 - fd46eb6: Introduce `i18n` config for Core APIs
 - fd46eb6: Deprecated `languages` and `defaultLanguage` option on Source API, replaced with `i18n` config
-- fd46eb6: Move I18n middleware to `fumadocs-core/i18n`
+- fd46eb6: Move I18n middleware to `docs-core/i18n`
 - 9aae448: Support multiple toc active items
 - c542561: Use cookie to store active locale on `always` mode
 
@@ -2893,7 +2893,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   Instead of
 
   ```tsx
-  import * as Base from "fumadocs-core/toc";
+  import * as Base from "docs-core/toc";
 
   return (
     <Base.TOCProvider>
@@ -2905,7 +2905,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   Use
 
   ```tsx
-  import * as Base from "fumadocs-core/toc";
+  import * as Base from "docs-core/toc";
 
   return (
     <Base.AnchorProvider>
@@ -3036,7 +3036,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 - 0a377a9: **Support writing code blocks as a `<Tab />` element.**
 
   ````mdx
-  import { Tabs } from "fumadocs-ui/components/tabs";
+  import { Tabs } from "docs-ui/components/tabs";
 
   <Tabs items={["Tab 1", "Tab 2"]}>
 
@@ -3311,7 +3311,7 @@ The peer dependencies now include v8, note that previous versions can also work 
 
 ### Patch Changes
 
-- 10e099a: Remove deprecated options from `fumadocs-core/toc`
+- 10e099a: Remove deprecated options from `docs-core/toc`
 
 ## 10.0.1
 
@@ -3332,7 +3332,7 @@ The peer dependencies now include v8, note that previous versions can also work 
   migrate: Use `fumadocs-typescript` instead.
 
   ```diff
-  - import { AutoTypeTable } from "fumadocs-ui/components/auto-type-table"
+  - import { AutoTypeTable } from "docs-ui/components/auto-type-table"
   + import { AutoTypeTable } from "fumadocs-typescript/ui"
   ```
 
@@ -3414,10 +3414,10 @@ The peer dependencies now include v8, note that previous versions can also work 
   Install `fumadocs-contentlayer`.
 
   ```diff
-  - import { createContentlayerSource } from "fumadocs-core/contentlayer"
+  - import { createContentlayerSource } from "docs-core/contentlayer"
   + import { createContentlayerSource } from "fumadocs-contentlayer"
 
-  - import { createConfig } from "fumadocs-core/contentlayer/configuration"
+  - import { createConfig } from "docs-core/contentlayer/configuration"
   + import { createConfig } from "fumadocs-contentlayer/configuration"
   ```
 

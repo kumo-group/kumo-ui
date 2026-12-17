@@ -34,7 +34,7 @@ export interface LLMsOptions {
    * Form of the export:
    *
    * - `string`: the output Markdown, authored expressions keep their source.
-   * - `function`: a component, render it with `renderToMarkdown` from `fumadocs-core/server`: JSX elements are kept
+   * - `function`: a component, render it with `renderToMarkdown` from `docs-core/server`: JSX elements are kept
    *   as JSX, receiving their original props and resolving like in the content, a component can call `asMarkdown()`
    *   to define its own Markdown form.
    *
@@ -50,7 +50,7 @@ export interface LLMsOptions {
 
 /**
  * Generate Markdown for LLMs from the authored source, other plugins can edit it with
- * `replaceSource()` from `fumadocs-core/mdx-plugins/stringifier`.
+ * `replaceSource()` from `docs-core/mdx-plugins/stringifier`.
  *
  * Authored expressions and the branches of `<show>` are rendered from code.
  */

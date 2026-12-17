@@ -2,9 +2,9 @@
 import { type ReactNode, useSyncExternalStore } from 'react';
 import { Check, Clipboard } from 'lucide-react';
 import { useTranslations } from '@fuma-translate/react';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
-import { useCopyButton } from 'fumadocs-ui/utils/use-copy-button';
-import type { CodeBlockProps } from 'fumadocs-ui/components/codeblock';
+import { buttonVariants } from 'docs-ui/components/ui/button';
+import { useCopyButton } from 'docs-ui/utils/use-copy-button';
+import type { CodeBlockProps } from 'docs-ui/components/codeblock';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select';
 import { cn } from '@/utils/cn';
 

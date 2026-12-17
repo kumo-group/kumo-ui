@@ -24,7 +24,7 @@ test('Remark LLMs: jsx', async () => {
 
   // evaluate with the runtime resolved to `src/server.ts`, so it shares the test's module instance
   const evalFile = path.resolve(cwd, './fixtures/remark-llms-jsx.out.js');
-  await fs.writeFile(evalFile, compiled.replace('"fumadocs-core/server"', '"../../src/server.ts"'));
+  await fs.writeFile(evalFile, compiled.replace('"docs-core/server"', '"../../src/server.ts"'));
   const { _markdown: Md } = (await import(evalFile)) as {
     _markdown: FC<{ components?: Record<string, unknown> }>;
   };
@@ -78,7 +78,7 @@ test('Remark LLMs: URLs of imported images', async () => {
     const evalFile = path.resolve(cwd, `./fixtures/remark-llms-image-${output}.out.js`);
     await fs.writeFile(
       evalFile,
-      compiled.replace('"fumadocs-core/server"', '"../../src/server.ts"'),
+      compiled.replace('"docs-core/server"', '"../../src/server.ts"'),
     );
     const { _markdown } = await import(evalFile);
     await fs.rm(evalFile);

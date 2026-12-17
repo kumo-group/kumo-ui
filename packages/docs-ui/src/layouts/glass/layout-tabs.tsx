@@ -1,12 +1,12 @@
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useTabsGroups, useTreePath } from '@/contexts/tree';
 import { useTranslations } from '@fuma-translate/react';
-import { usePathname } from 'fumadocs-core/framework';
+import { usePathname } from 'docs-core/framework';
 import { ChevronsUpDown } from 'lucide-react';
 import { type ComponentProps, useState } from 'react';
 import { type LayoutTab, isLayoutTabActive } from '../shared';
 import { cn } from '@/utils/cn';
-import Link from 'fumadocs-core/link';
+import Link from 'docs-core/link';
 
 export function LayoutTabsDropdown({
   tabs: allTabs,

@@ -3,7 +3,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { generateFiles, generateFilesOnly, type OutputFile } from '@/generate-file';
 import { createOpenAPI } from '@/server';
 import path from 'node:path';
-import { loader } from 'fumadocs-core/source';
+import { loader } from 'docs-core/source';
 
 const cwd = fileURLToPath(new URL('./', import.meta.url));
 

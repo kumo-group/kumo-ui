@@ -1,6 +1,6 @@
 'use client';
 import { Popover } from '@base-ui/react/popover';
-import { type TOCItemInfo, useTOCSelector } from 'fumadocs-core/toc';
+import { type TOCItemInfo, useTOCSelector } from 'docs-core/toc';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import * as Base from '@/components/toc';
 import * as TocDefault from '@/components/toc/default';

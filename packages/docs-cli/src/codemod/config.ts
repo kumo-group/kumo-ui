@@ -129,7 +129,7 @@ export function addVitePlugin(
  * Wrap the default export of `next.config.*` with `createMDX()`
  */
 export function wrapNextConfig(file: SourceFile): boolean {
-  if (file.code.includes('fumadocs-mdx/next')) return true;
+  if (file.code.includes('docs-mdx/next')) return true;
   const exported = getDefaultExport(file);
   if (!exported) return false;
   const { declaration, start } = exported;
@@ -139,7 +139,7 @@ export function wrapNextConfig(file: SourceFile): boolean {
   file.s.prependLeft(start!, `const withMDX = createMDX();\n\n`);
   file.s.appendLeft(declaration.start!, 'withMDX(');
   file.s.appendRight(declaration.end!, ')');
-  addImport(file, { from: 'fumadocs-mdx/next', named: ['createMDX'] });
+  addImport(file, { from: 'docs-mdx/next', named: ['createMDX'] });
   return true;
 }
 

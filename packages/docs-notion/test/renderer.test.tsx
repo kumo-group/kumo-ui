@@ -1,7 +1,7 @@
 import type { RichTextItemResponse, TextRichTextItemResponse } from '@notionhq/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import type { Highlighter } from 'fumadocs-core/highlight';
+import type { Highlighter } from 'docs-core/highlight';
 import { NotionRenderer, NotionRichText } from '../src/renderer';
 import type { NotionBlock } from '../src/source';
 import { block, richText } from './fixtures';

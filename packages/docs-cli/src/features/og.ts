@@ -32,7 +32,7 @@ export function getPageImageUrl(page: { slugs: string[]; locale?: string }) {
 }`;
 
 const imports = (engine: Engine) =>
-  `import { generateOGImage } from 'fumadocs-ui/og${engine === 'takumi' ? '/takumi' : ''}';`;
+  `import { generateOGImage } from 'docs-ui/og${engine === 'takumi' ? '/takumi' : ''}';`;
 
 const image = (engine: Engine) => `generateOGImage({
     title: page.data.title,

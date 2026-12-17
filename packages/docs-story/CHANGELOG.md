@@ -112,7 +112,7 @@ The request pipeline of the playground stays in the package too, so an installed
 The control panel is no longer fixed, `defineStoryFactory()` takes your own:
 
 ```tsx title="lib/story.tsx"
-import { defineStoryFactory } from '@fumadocs/story/vite/client';
+import { defineStoryFactory } from 'docs-story/vite/client';
 import { WithControl } from '@/components/story';
 
 export const { defineStory } = defineStoryFactory({ WithControl });
@@ -126,7 +126,7 @@ npx @fumadocs/cli add fumadocs/story/controls
 
 Or build your own on `docs-story`: `<StoryProvider />` holds the selected variant and the form engine, `useStory()` exposes the presets and `useStoryArgs()` the arguments of the rendered component.
 
-The entry ships a stubbed build under the `browser` condition, so client components can import them without pulling the story factory's Node dependencies. `@fumadocs/story/type-tree` does the same: `collapse()` is stubbed under the `browser` condition, so the installed controls import the sampler, stringifier and validator from it.
+The entry ships a stubbed build under the `browser` condition, so client components can import them without pulling the story factory's Node dependencies. `docs-story/type-tree` does the same: `collapse()` is stubbed under the `browser` condition, so the installed controls import the sampler, stringifier and validator from it.
 
 See [Headless](https://fumadocs.dev/docs/integrations/story/headless).
 
@@ -134,7 +134,7 @@ See [Headless](https://fumadocs.dev/docs/integrations/story/headless).
 
 The control of a union prop validated the field against the index of each branch, so it picked an arbitrary one. It now validates against the current value, falling back to the first branch.
 
-`validate()` from `@fumadocs/story/type-tree` also rejected `null` for `null` nodes, it compared against the string `'null'`.
+`validate()` from `docs-story/type-tree` also rejected `null` for `null` nodes, it compared against the string `'null'`.
 
 ## docs-story@1.3.1
 
@@ -156,7 +156,7 @@ Transforming a story file is about 5x faster (first file 300 ms → 30 ms, edits
 
 **Behavior changes**
 
-- Custom handlers of `@fumadocs/story/type-tree` receive TypeScript 7 API objects (`Type`, `Node`, and a `Project` exposing `project.checker`) instead of ts-morph wrappers.
+- Custom handlers of `docs-story/type-tree` receive TypeScript 7 API objects (`Type`, `Node`, and a `Project` exposing `project.checker`) instead of ts-morph wrappers.
 - Properties of mapped types (e.g. `Pick<Props, ...>`) and members of string literal unions may appear in a different order in the generated controls, following the native compiler.
 
 ## docs-story@1.2.0

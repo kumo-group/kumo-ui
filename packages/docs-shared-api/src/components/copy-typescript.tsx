@@ -1,8 +1,8 @@
 'use client';
 import { Check, Copy } from 'lucide-react';
 import { useTranslations } from '@fuma-translate/react';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
-import { useCopyButton } from 'fumadocs-ui/utils/use-copy-button';
+import { buttonVariants } from 'docs-ui/components/ui/button';
+import { useCopyButton } from 'docs-ui/utils/use-copy-button';
 import { cn } from '@/utils/cn';
 
 /** copies the TypeScript definitions of a schema, generated on click */

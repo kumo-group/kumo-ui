@@ -1,4 +1,4 @@
-import type { Params } from 'fumadocs-core/source';
+import type { Params } from 'docs-core/source';
 
 export interface SourceFile {
   /** path relative to the content directory */

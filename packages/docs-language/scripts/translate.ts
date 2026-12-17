@@ -104,13 +104,13 @@ const packages: Record<string, string> = {
   'docs-ai-chat': 'ai-chat',
 };
 
-const header = `import type { TranslationPreset } from 'fumadocs-core/i18n';
-import type { Translations as UITranslations } from 'fumadocs-ui/i18n';
+const header = `import type { TranslationPreset } from 'docs-core/i18n';
+import type { Translations as UITranslations } from 'docs-ui/i18n';
 import type { Translations as OpenAPITranslations } from 'fumadocs-openapi/i18n';
-import type { Translations as AsyncAPITranslations } from '@fumadocs/asyncapi/i18n';
-import type { Translations as GraphQLTranslations } from '@fumadocs/graphql/i18n';
-import type { Translations as StoryTranslations } from '@fumadocs/story/i18n';
-import type { Translations as AIChatTranslations } from '@fumadocs/ai-chat/i18n';
+import type { Translations as AsyncAPITranslations } from 'docs-asyncapi/i18n';
+import type { Translations as GraphQLTranslations } from 'docs-graphql/i18n';
+import type { Translations as StoryTranslations } from 'docs-story/i18n';
+import type { Translations as AIChatTranslations } from 'docs-ai-chat/i18n';
 
 type Translations = UITranslations &
   OpenAPITranslations &

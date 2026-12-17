@@ -10,15 +10,15 @@ import {
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
-import { remarkGfm } from 'fumadocs-core/mdx-plugins/remark-gfm';
-import { toJsx, type ToJsxOptions } from 'fumadocs-core/utils/hast-to-jsx';
-import defaultMdxComponents from 'fumadocs-ui/mdx';
-import { Heading } from 'fumadocs-ui/components/heading';
+import { remarkGfm } from 'docs-core/mdx-plugins/remark-gfm';
+import { toJsx, type ToJsxOptions } from 'docs-core/utils/hast-to-jsx';
+import defaultMdxComponents from 'docs-ui/mdx';
+import { Heading } from 'docs-ui/components/heading';
 import {
   createDynamicCodeBlock,
   type DynamicCodeblockProps,
-} from 'fumadocs-ui/components/dynamic-codeblock.core';
-import type { Highlighter } from 'fumadocs-core/highlight';
+} from 'docs-ui/components/dynamic-codeblock.core';
+import type { Highlighter } from 'docs-core/highlight';
 
 export type CodeBlockProps = Omit<DynamicCodeblockProps, 'highlighter'>;
 

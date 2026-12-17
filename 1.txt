@@ -8294,3 +8294,1761 @@ PACKAGE docs-vite: 1 replacements
 Changed files: 156
 Total replacements: 2428
 Errors: 0
+
+Fumadocs package-name migration
+Time: 2026-12-18T03:55:33.032736+08:00
+Repository: /Users/cyclone/github/kumo-group/kumo-ui
+Packages: 42
+Mode: replace
+
+PACKAGE docs-ai-chat: 0 replacements
+PACKAGE docs-astro: 0 replacements
+PACKAGE docs-asyncapi: 0 replacements
+PACKAGE docs-base-ui: 0 replacements
+PACKAGE docs-changelog: 0 replacements
+PACKAGE docs-cli: 0 replacements
+PACKAGE docs-content: 0 replacements
+PACKAGE docs-content-collections: 0 replacements
+PACKAGE docs-core: 0 replacements
+FIXED packages/docs-create-app/template/+next+fuma-docs-mdx+static/package.json: 3 replacements
+FIXED packages/docs-create-app/template/react-router-spa/package.json: 3 replacements
+FIXED packages/docs-create-app/template/tanstack-start-spa/package.json: 3 replacements
+FIXED packages/docs-create-app/template/tanstack-start-spa/content/docs/test.mdx: 2 replacements
+FIXED packages/docs-create-app/template/+next+fuma-docs-mdx/package.json: 3 replacements
+FIXED packages/docs-create-app/template/astro/astro.config.mjs: 1 replacements
+FIXED packages/docs-create-app/template/astro/package.json: 3 replacements
+FIXED packages/docs-create-app/template/waku/package.json: 3 replacements
+FIXED packages/docs-create-app/template/waku/content/docs/test.mdx: 2 replacements
+FIXED packages/docs-create-app/template/react-router/package.json: 3 replacements
+FIXED packages/docs-create-app/template/tanstack-start/package.json: 3 replacements
+FIXED packages/docs-create-app/template/tanstack-start/content/docs/test.mdx: 2 replacements
+PACKAGE docs-create-app: 31 replacements
+PACKAGE docs-create-app-versions: 0 replacements
+PACKAGE docs-epub: 0 replacements
+PACKAGE docs-graphql: 0 replacements
+PACKAGE docs-image-size: 0 replacements
+PACKAGE docs-json-schema: 0 replacements
+PACKAGE docs-language: 0 replacements
+PACKAGE docs-linear: 0 replacements
+PACKAGE docs-local-content: 0 replacements
+PACKAGE docs-local-html: 0 replacements
+PACKAGE docs-local-md: 0 replacements
+PACKAGE docs-mdx: 0 replacements
+PACKAGE docs-mdx-remote: 0 replacements
+PACKAGE docs-notion: 0 replacements
+PACKAGE docs-obsidian: 0 replacements
+PACKAGE docs-openapi: 0 replacements
+PACKAGE docs-openapi-standalone: 0 replacements
+PACKAGE docs-oxc-wasm: 0 replacements
+PACKAGE docs-preview: 0 replacements
+PACKAGE docs-python: 0 replacements
+PACKAGE docs-radix-ui: 0 replacements
+PACKAGE docs-sanity: 0 replacements
+PACKAGE docs-satteri: 0 replacements
+PACKAGE docs-shared: 0 replacements
+PACKAGE docs-shared-api: 0 replacements
+PACKAGE docs-stf: 0 replacements
+PACKAGE docs-story: 0 replacements
+PACKAGE docs-tailwind: 0 replacements
+PACKAGE docs-tsconfig: 0 replacements
+PACKAGE docs-twoslash: 0 replacements
+PACKAGE docs-typescript: 0 replacements
+PACKAGE docs-ui: 0 replacements
+PACKAGE docs-vite: 0 replacements
+
+Changed files: 12
+Total replacements: 31
+Errors: 0
+
+Fumadocs package-name migration
+Time: 2026-12-18T03:55:40.029202+08:00
+Repository: /Users/cyclone/github/kumo-group/kumo-ui
+Packages: 42
+Mode: replace
+
+PACKAGE docs-ai-chat: 0 replacements
+PACKAGE docs-astro: 0 replacements
+PACKAGE docs-asyncapi: 0 replacements
+PACKAGE docs-base-ui: 0 replacements
+PACKAGE docs-changelog: 0 replacements
+PACKAGE docs-cli: 0 replacements
+PACKAGE docs-content: 0 replacements
+PACKAGE docs-content-collections: 0 replacements
+PACKAGE docs-core: 0 replacements
+PACKAGE docs-create-app: 0 replacements
+PACKAGE docs-create-app-versions: 0 replacements
+PACKAGE docs-epub: 0 replacements
+PACKAGE docs-graphql: 0 replacements
+PACKAGE docs-image-size: 0 replacements
+PACKAGE docs-json-schema: 0 replacements
+PACKAGE docs-language: 0 replacements
+PACKAGE docs-linear: 0 replacements
+PACKAGE docs-local-content: 0 replacements
+PACKAGE docs-local-html: 0 replacements
+PACKAGE docs-local-md: 0 replacements
+PACKAGE docs-mdx: 0 replacements
+PACKAGE docs-mdx-remote: 0 replacements
+PACKAGE docs-notion: 0 replacements
+PACKAGE docs-obsidian: 0 replacements
+PACKAGE docs-openapi: 0 replacements
+PACKAGE docs-openapi-standalone: 0 replacements
+PACKAGE docs-oxc-wasm: 0 replacements
+PACKAGE docs-preview: 0 replacements
+PACKAGE docs-python: 0 replacements
+PACKAGE docs-radix-ui: 0 replacements
+PACKAGE docs-sanity: 0 replacements
+PACKAGE docs-satteri: 0 replacements
+PACKAGE docs-shared: 0 replacements
+PACKAGE docs-shared-api: 0 replacements
+PACKAGE docs-stf: 0 replacements
+PACKAGE docs-story: 0 replacements
+PACKAGE docs-tailwind: 0 replacements
+PACKAGE docs-tsconfig: 0 replacements
+PACKAGE docs-twoslash: 0 replacements
+PACKAGE docs-typescript: 0 replacements
+PACKAGE docs-ui: 0 replacements
+PACKAGE docs-vite: 0 replacements
+
+Changed files: 0
+Total replacements: 0
+Errors: 0
+
+==============================================================================
+FUMADOCS PACKAGE NAME MIGRATION
+Time: 2026-12-18T03:57:26.963755+08:00
+Repository: /Users/cyclone/github/kumo-group/kumo-ui
+Package count: 42
+Mode: REPLACE
+==============================================================================
+
+REPLACED packages/docs-ai-chat/CHANGELOG.md
+    fumadocs-core -> docs-core: 5
+
+PACKAGE docs-ai-chat
+    Scanned files: 13
+    Changed files: 1
+    Replacements: 5
+    Remaining: 0
+
+
+PACKAGE docs-astro
+    Scanned files: 19
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+REPLACED packages/docs-asyncapi/CHANGELOG.md
+    @fumadocs/asyncapi -> docs-asyncapi: 3
+    fumadocs-core -> docs-core: 7
+REPLACED packages/docs-asyncapi/test/press.test.tsx
+    fumadocs-core -> docs-core: 3
+
+PACKAGE docs-asyncapi
+    Scanned files: 88
+    Changed files: 2
+    Replacements: 13
+    Remaining: 0
+
+REPLACED packages/docs-base-ui/CHANGELOG.md
+    fumadocs-core -> docs-core: 14
+    fumadocs-ui -> docs-ui: 10
+REPLACED packages/docs-base-ui/README.md
+    @fumadocs/base-ui -> docs-base-ui: 1
+    fumadocs-ui -> docs-ui: 1
+
+PACKAGE docs-base-ui
+    Scanned files: 4
+    Changed files: 2
+    Replacements: 26
+    Remaining: 0
+
+
+PACKAGE docs-changelog
+    Scanned files: 8
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+REPLACED packages/docs-cli/CHANGELOG.md
+    fumadocs-core -> docs-core: 4
+    fumadocs-ui -> docs-ui: 3
+REPLACED packages/docs-cli/test/codemod.test.ts
+    fumadocs-mdx -> docs-mdx: 4
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-cli/test/config.test.ts
+    fumadocs-ui -> docs-ui: 4
+REPLACED packages/docs-cli/test/project.test.ts
+    @fumadocs/astro -> docs-astro: 4
+    fumadocs-core -> docs-core: 2
+    fumadocs-mdx -> docs-mdx: 8
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-cli/test/fixtures/react-router-config(remove-exclude).output.txt
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-cli/test/fixtures/tanstack-vite-config.txt
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-cli/test/fixtures/tanstack-vite-config(add-pages).output.txt
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-cli/test/fixtures/react-router-config.txt
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-cli/test/fixtures/mdx-tooling/next.output.txt
+    fumadocs-core -> docs-core: 1
+    fumadocs-mdx -> docs-mdx: 2
+    fumadocs-ui -> docs-ui: 3
+REPLACED packages/docs-cli/test/fixtures/mdx-tooling/astro.output.txt
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 3
+REPLACED packages/docs-cli/test/fixtures/mdx-tooling/waku.output.txt
+    fumadocs-core -> docs-core: 1
+    fumadocs-mdx -> docs-mdx: 1
+    fumadocs-ui -> docs-ui: 3
+REPLACED packages/docs-cli/test/fixtures/mdx-tooling/tanstack-start.output.txt
+    fumadocs-core -> docs-core: 1
+    fumadocs-mdx -> docs-mdx: 1
+    fumadocs-ui -> docs-ui: 3
+REPLACED packages/docs-cli/test/fixtures/mdx-tooling/react-router.output.txt
+    fumadocs-core -> docs-core: 1
+    fumadocs-mdx -> docs-mdx: 1
+    fumadocs-ui -> docs-ui: 3
+REPLACED packages/docs-cli/src/features/og.ts
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-cli/src/features/search.ts
+    fumadocs-core -> docs-core: 13
+    fumadocs-ui -> docs-ui: 6
+REPLACED packages/docs-cli/src/features/llms.ts
+    fumadocs-core -> docs-core: 3
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-cli/src/features/twoslash.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-cli/src/features/type-table.ts
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-cli/src/features/mcp.ts
+    fumadocs-core -> docs-core: 2
+REPLACED packages/docs-cli/src/features/utils.ts
+    fumadocs-core -> docs-core: 1
+    fumadocs-mdx -> docs-mdx: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-cli/src/features/webmcp.ts
+    fumadocs-core -> docs-core: 2
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-cli/src/features/home.ts
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-cli/src/features/docs/templates.ts
+    @fumadocs/astro -> docs-astro: 2
+    fumadocs-core -> docs-core: 15
+    fumadocs-mdx -> docs-mdx: 1
+    fumadocs-ui -> docs-ui: 23
+REPLACED packages/docs-cli/src/features/docs/index.ts
+    fumadocs-core -> docs-core: 1
+    fumadocs-mdx -> docs-mdx: 3
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-cli/src/project/index.ts
+    @fumadocs/astro -> docs-astro: 1
+    fumadocs-ui -> docs-ui: 5
+REPLACED packages/docs-cli/src/guides/write.md
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-cli/src/guides/design.md
+    fumadocs-ui -> docs-ui: 6
+REPLACED packages/docs-cli/src/registry/installer.ts
+    @fumadocs/radix-ui -> docs-radix-ui: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-cli/src/templates/home/plotter.tsx
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-cli/src/templates/home/y2k.tsx
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-cli/src/templates/home/minimal.tsx
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-cli/src/commands/customise.ts
+    fumadocs-ui -> docs-ui: 13
+REPLACED packages/docs-cli/src/commands/file-tree.ts
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-cli/src/codemod/config.ts
+    fumadocs-mdx -> docs-mdx: 2
+
+PACKAGE docs-cli
+    Scanned files: 81
+    Changed files: 34
+    Replacements: 185
+    Remaining: 0
+
+
+PACKAGE docs-content
+    Scanned files: 8
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-content-collections
+    Scanned files: 10
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+REPLACED packages/docs-core/CHANGELOG.md
+    fumadocs-core -> docs-core: 86
+    fumadocs-mdx -> docs-mdx: 4
+    fumadocs-ui -> docs-ui: 8
+REPLACED packages/docs-core/test/mdx-plugins.test.ts
+    fumadocs-core -> docs-core: 2
+REPLACED packages/docs-core/test/remark-llms-jsx.test.tsx
+    fumadocs-core -> docs-core: 2
+REPLACED packages/docs-core/test/fixtures/remark-llms-jsx.output.js
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-core/src/mcp.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-core/src/mdx-plugins/remark-heading.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-core/src/mdx-plugins/remark-llms.ts
+    fumadocs-core -> docs-core: 2
+REPLACED packages/docs-core/src/source/plugins/status-badges.tsx
+    fumadocs-core -> docs-core: 2
+
+PACKAGE docs-core
+    Scanned files: 192
+    Changed files: 8
+    Replacements: 109
+    Remaining: 0
+
+REPLACED packages/docs-create-app/CHANGELOG.md
+    fumadocs-core -> docs-core: 7
+    fumadocs-mdx -> docs-mdx: 3
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx+static/next.config.mjs
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx+static/app/global.css
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx+static/app/(home)/layout.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx+static/app/docs/layout.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx+static/app/docs/[[...slug]]/page.tsx
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx+static/app/api/search/route.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx+static/app/og/docs/[...slug]/route.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx+static/components/mdx.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx+static/components/search.tsx
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 3
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx+static/components/provider.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx+static/lib/layout.shared.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx+static/lib/source.ts
+    fumadocs-core -> docs-core: 2
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx+static/lib/shared.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/react-router-spa/react-router.config.ts
+    fumadocs-core -> docs-core: 1
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-create-app/template/react-router-spa/vite.config.ts
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-create-app/template/react-router-spa/app/app.css
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/react-router-spa/app/root.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/react-router-spa/app/components/mdx.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/react-router-spa/app/components/search.tsx
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 3
+REPLACED packages/docs-create-app/template/react-router-spa/app/lib/layout.shared.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/react-router-spa/app/lib/source.ts
+    fumadocs-core -> docs-core: 1
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-create-app/template/react-router-spa/app/lib/shared.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/react-router-spa/app/routes/search.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/react-router-spa/app/routes/home.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/react-router-spa/app/routes/docs.tsx
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/react-router-spa/app/routes/not-found.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/react-router-spa/app/routes/og.docs.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/tanstack-start-spa/vite.config.ts
+    fumadocs-core -> docs-core: 1
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-create-app/template/tanstack-start-spa/src/styles/app.css
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/tanstack-start-spa/src/components/mdx.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/tanstack-start-spa/src/components/search.tsx
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 3
+REPLACED packages/docs-create-app/template/tanstack-start-spa/src/components/not-found.tsx
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/tanstack-start-spa/src/lib/layout.shared.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/tanstack-start-spa/src/lib/source.ts
+    fumadocs-core -> docs-core: 1
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-create-app/template/tanstack-start-spa/src/lib/shared.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/tanstack-start-spa/src/routes/index.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/tanstack-start-spa/src/routes/__root.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/tanstack-start-spa/src/routes/docs/route.tsx
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/tanstack-start-spa/src/routes/docs/$.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/tanstack-start-spa/src/routes/api/search.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/tanstack-start-spa/src/routes/og/docs/$.ts
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx/next.config.mjs
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx/proxy.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx/app/global.css
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx/app/layout.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx/app/(home)/layout.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx/app/docs/layout.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx/app/docs/[[...slug]]/page.tsx
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx/app/api/search/route.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx/app/og/docs/[...slug]/route.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx/components/mdx.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx/lib/layout.shared.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx/lib/source.ts
+    fumadocs-core -> docs-core: 2
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-create-app/template/+next+fuma-docs-mdx/lib/shared.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/astro/src/content.config.ts
+    @fumadocs/astro -> docs-astro: 1
+REPLACED packages/docs-create-app/template/astro/src/styles/global.css
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/astro/src/components/mdx.tsx
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/astro/src/components/home.tsx
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/astro/src/components/search.tsx
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 3
+REPLACED packages/docs-create-app/template/astro/src/components/docs.tsx
+    fumadocs-core -> docs-core: 2
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/astro/src/components/provider.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/astro/src/lib/layout.shared.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/astro/src/lib/source.ts
+    @fumadocs/astro -> docs-astro: 1
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/astro/src/lib/shared.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/astro/src/pages/api/search.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/astro/src/pages/og/docs/[...slug]/image.webp.ts
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/waku/waku.config.ts
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-create-app/template/waku/src/middleware/llms.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/waku/src/styles/globals.css
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/waku/src/components/mdx.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/waku/src/components/provider.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/waku/src/lib/layout.shared.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/waku/src/lib/source.ts
+    fumadocs-core -> docs-core: 2
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-create-app/template/waku/src/lib/shared.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/waku/src/pages/(home)/404.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/waku/src/pages/(home)/_layout.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/waku/src/pages/_api/api/search.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/waku/src/pages/_api/og/docs/[...slugs]/image.webp.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/waku/src/pages/docs/_layout.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/waku/src/pages/docs/[...slugs].tsx
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/react-router/react-router.config.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/react-router/vite.config.ts
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-create-app/template/react-router/app/app.css
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/react-router/app/root.tsx
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/react-router/app/components/mdx.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/react-router/app/lib/layout.shared.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/react-router/app/lib/source.ts
+    fumadocs-core -> docs-core: 1
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-create-app/template/react-router/app/lib/shared.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/react-router/app/routes/search.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/react-router/app/routes/home.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/react-router/app/routes/docs.tsx
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/react-router/app/routes/not-found.tsx
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/react-router/app/routes/og.docs.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/tanstack-start/vite.config.ts
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-create-app/template/tanstack-start/src/start.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/tanstack-start/src/styles/app.css
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/tanstack-start/src/components/mdx.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/tanstack-start/src/components/not-found.tsx
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-create-app/template/tanstack-start/src/lib/layout.shared.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/tanstack-start/src/lib/source.ts
+    fumadocs-core -> docs-core: 1
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-create-app/template/tanstack-start/src/lib/shared.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/tanstack-start/src/routes/index.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/tanstack-start/src/routes/__root.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/tanstack-start/src/routes/docs/route.tsx
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/tanstack-start/src/routes/docs/$.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-create-app/template/tanstack-start/src/routes/api/search.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-create-app/template/tanstack-start/src/routes/og/docs/$.ts
+    fumadocs-ui -> docs-ui: 1
+
+PACKAGE docs-create-app
+    Scanned files: 233
+    Changed files: 108
+    Replacements: 168
+    Remaining: 0
+
+
+PACKAGE docs-create-app-versions
+    Scanned files: 2
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-epub
+    Scanned files: 16
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+REPLACED packages/docs-graphql/CHANGELOG.md
+    @fumadocs/graphql -> docs-graphql: 10
+    fumadocs-core -> docs-core: 8
+REPLACED packages/docs-graphql/README.md
+    fumadocs-mdx -> docs-mdx: 1
+REPLACED packages/docs-graphql/test/press.test.tsx
+    fumadocs-core -> docs-core: 3
+
+PACKAGE docs-graphql
+    Scanned files: 107
+    Changed files: 3
+    Replacements: 22
+    Remaining: 0
+
+
+PACKAGE docs-image-size
+    Scanned files: 25
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-json-schema
+    Scanned files: 31
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+REPLACED packages/docs-language/CHANGELOG.md
+    @fumadocs/asyncapi -> docs-asyncapi: 2
+    @fumadocs/graphql -> docs-graphql: 4
+    fumadocs-ui -> docs-ui: 4
+REPLACED packages/docs-language/test/types.ts
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/scripts/translate.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/zh-tw.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/da.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/fa.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/pa.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/ga.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/de.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/ta.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/ca.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/cy.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/te.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/ig.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/nb.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/be.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/zh-cn.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/ar.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/sk.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/it.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/bn.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/es.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/ur.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/ro.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/eo.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/sw.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/so.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/tr.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/bs.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/sv.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/uk.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/hi.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/fr.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/nl.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/cs.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/sr.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/hu.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/lt.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/ml.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/ms.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/hr.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/fi.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/th.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/eu.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/mk.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/ru.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/yo.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/kn.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/zgh.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/sq.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/gu.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/sr-latn.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/pt.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/kk.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/vi.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/lv.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/mn.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/pl.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/gl.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/mr.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/el.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/et.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/ko.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/nn.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/is.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/sl.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/am.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/uz.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/my.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/la.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/af.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/fil.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/id.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/az.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/ja.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/ka.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/bg.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/he.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/hy.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-language/src/ha.ts
+    @fumadocs/ai-chat -> docs-ai-chat: 1
+    @fumadocs/asyncapi -> docs-asyncapi: 1
+    @fumadocs/graphql -> docs-graphql: 1
+    @fumadocs/story -> docs-story: 1
+    fumadocs-core -> docs-core: 1
+    fumadocs-ui -> docs-ui: 1
+
+PACKAGE docs-language
+    Scanned files: 84
+    Changed files: 80
+    Replacements: 483
+    Remaining: 0
+
+
+PACKAGE docs-linear
+    Scanned files: 14
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+REPLACED packages/docs-local-content/src/integration.ts
+    fumadocs-core -> docs-core: 1
+
+PACKAGE docs-local-content
+    Scanned files: 18
+    Changed files: 1
+    Replacements: 1
+    Remaining: 0
+
+REPLACED packages/docs-local-html/CHANGELOG.md
+    fumadocs-core -> docs-core: 6
+
+PACKAGE docs-local-html
+    Scanned files: 21
+    Changed files: 1
+    Replacements: 6
+    Remaining: 0
+
+REPLACED packages/docs-local-md/CHANGELOG.md
+    fumadocs-core -> docs-core: 6
+    fumadocs-mdx -> docs-mdx: 3
+
+PACKAGE docs-local-md
+    Scanned files: 37
+    Changed files: 1
+    Replacements: 9
+    Remaining: 0
+
+
+PACKAGE docs-mdx
+    Scanned files: 74
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-mdx-remote
+    Scanned files: 22
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+REPLACED packages/docs-notion/CHANGELOG.md
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-notion/test/press.test.ts
+    fumadocs-core -> docs-core: 2
+REPLACED packages/docs-notion/test/renderer.test.tsx
+    fumadocs-core -> docs-core: 1
+
+PACKAGE docs-notion
+    Scanned files: 28
+    Changed files: 3
+    Replacements: 4
+    Remaining: 0
+
+REPLACED packages/docs-obsidian/CHANGELOG.md
+    fumadocs-core -> docs-core: 8
+
+PACKAGE docs-obsidian
+    Scanned files: 38
+    Changed files: 1
+    Replacements: 8
+    Remaining: 0
+
+REPLACED packages/docs-openapi/CHANGELOG.md
+    fumadocs-core -> docs-core: 10
+    fumadocs-ui -> docs-ui: 4
+REPLACED packages/docs-openapi/test/index.test.ts
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-openapi/test/press.test.tsx
+    fumadocs-core -> docs-core: 3
+
+PACKAGE docs-openapi
+    Scanned files: 138
+    Changed files: 3
+    Replacements: 18
+    Remaining: 0
+
+
+PACKAGE docs-openapi-standalone
+    Scanned files: 16
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-oxc-wasm
+    Scanned files: 15
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-preview
+    Scanned files: 42
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+REPLACED packages/docs-python/CHANGELOG.md
+    fumadocs-core -> docs-core: 8
+
+PACKAGE docs-python
+    Scanned files: 30
+    Changed files: 1
+    Replacements: 8
+    Remaining: 0
+
+
+PACKAGE docs-radix-ui
+    Scanned files: 132
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+REPLACED packages/docs-sanity/CHANGELOG.md
+    fumadocs-core -> docs-core: 1
+
+PACKAGE docs-sanity
+    Scanned files: 22
+    Changed files: 1
+    Replacements: 1
+    Remaining: 0
+
+REPLACED packages/docs-satteri/CHANGELOG.md
+    fumadocs-core -> docs-core: 11
+    fumadocs-mdx -> docs-mdx: 3
+
+PACKAGE docs-satteri
+    Scanned files: 80
+    Changed files: 1
+    Replacements: 14
+    Remaining: 0
+
+
+PACKAGE docs-shared
+    Scanned files: 16
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+REPLACED packages/docs-shared-api/src/components/copy-typescript.tsx
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-shared-api/src/components/dialog.tsx
+    fumadocs-ui -> docs-ui: 1
+REPLACED packages/docs-shared-api/src/components/example.tsx
+    fumadocs-ui -> docs-ui: 3
+REPLACED packages/docs-shared-api/src/components/defaults.tsx
+    fumadocs-core -> docs-core: 3
+    fumadocs-ui -> docs-ui: 3
+
+PACKAGE docs-shared-api
+    Scanned files: 45
+    Changed files: 4
+    Replacements: 12
+    Remaining: 0
+
+
+PACKAGE docs-stf
+    Scanned files: 12
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+REPLACED packages/docs-story/CHANGELOG.md
+    @fumadocs/story -> docs-story: 4
+REPLACED packages/docs-story/src/client/with-control.tsx
+    fumadocs-ui -> docs-ui: 1
+
+PACKAGE docs-story
+    Scanned files: 39
+    Changed files: 2
+    Replacements: 5
+    Remaining: 0
+
+
+PACKAGE docs-tailwind
+    Scanned files: 12
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-tsconfig
+    Scanned files: 4
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+REPLACED packages/docs-twoslash/CHANGELOG.md
+    fumadocs-core -> docs-core: 6
+    fumadocs-ui -> docs-ui: 2
+REPLACED packages/docs-twoslash/tsconfig.json
+    fumadocs-core -> docs-core: 1
+
+PACKAGE docs-twoslash
+    Scanned files: 20
+    Changed files: 2
+    Replacements: 9
+    Remaining: 0
+
+REPLACED packages/docs-typescript/CHANGELOG.md
+    fumadocs-core -> docs-core: 10
+
+PACKAGE docs-typescript
+    Scanned files: 27
+    Changed files: 1
+    Replacements: 10
+    Remaining: 0
+
+REPLACED packages/docs-ui/CHANGELOG.md
+    fumadocs-core -> docs-core: 30
+    fumadocs-ui -> docs-ui: 59
+REPLACED packages/docs-ui/src/layouts/spacious/page/slots/footer.tsx
+    fumadocs-core -> docs-core: 3
+REPLACED packages/docs-ui/src/layouts/spacious/page/slots/breadcrumb.tsx
+    fumadocs-core -> docs-core: 2
+REPLACED packages/docs-ui/src/layouts/spacious/page/slots/toc.tsx
+    fumadocs-core -> docs-core: 1
+REPLACED packages/docs-ui/src/layouts/spacious/slots/sidebar.tsx
+    fumadocs-core -> docs-core: 2
+REPLACED packages/docs-ui/src/layouts/glass/layout-tabs.tsx
+    fumadocs-core -> docs-core: 2
+
+PACKAGE docs-ui
+    Scanned files: 148
+    Changed files: 6
+    Replacements: 99
+    Remaining: 0
+
+
+PACKAGE docs-vite
+    Scanned files: 11
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+==============================================================================
+SUMMARY
+==============================================================================
+Packages: 42
+Scanned text files: 1982
+Skipped binary files: 7
+Changed files: 266
+Total replacements: 1215
+
+Replacement totals:
+    @fumadocs/ai-chat -> docs-ai-chat: 78
+    @fumadocs/astro -> docs-astro: 9
+    @fumadocs/asyncapi -> docs-asyncapi: 84
+    @fumadocs/base-ui -> docs-base-ui: 1
+    @fumadocs/graphql -> docs-graphql: 93
+    @fumadocs/radix-ui -> docs-radix-ui: 1
+    @fumadocs/story -> docs-story: 83
+    fumadocs-core -> docs-core: 440
+    fumadocs-mdx -> docs-mdx: 55
+    fumadocs-ui -> docs-ui: 371
+
+Remaining references: 0
+
+Errors: 0
+
+RESULT: PASS
+==============================================================================
+
+==============================================================================
+FUMADOCS PACKAGE NAME MIGRATION
+Time: 2026-12-18T03:57:37.267179+08:00
+Repository: /Users/cyclone/github/kumo-group/kumo-ui
+Package count: 42
+Mode: REPLACE
+==============================================================================
+
+
+PACKAGE docs-ai-chat
+    Scanned files: 13
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-astro
+    Scanned files: 19
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-asyncapi
+    Scanned files: 88
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-base-ui
+    Scanned files: 4
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-changelog
+    Scanned files: 8
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-cli
+    Scanned files: 81
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-content
+    Scanned files: 8
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-content-collections
+    Scanned files: 10
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-core
+    Scanned files: 192
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-create-app
+    Scanned files: 233
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-create-app-versions
+    Scanned files: 2
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-epub
+    Scanned files: 16
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-graphql
+    Scanned files: 107
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-image-size
+    Scanned files: 25
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-json-schema
+    Scanned files: 31
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-language
+    Scanned files: 84
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-linear
+    Scanned files: 14
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-local-content
+    Scanned files: 18
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-local-html
+    Scanned files: 21
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-local-md
+    Scanned files: 37
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-mdx
+    Scanned files: 74
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-mdx-remote
+    Scanned files: 22
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-notion
+    Scanned files: 28
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-obsidian
+    Scanned files: 38
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-openapi
+    Scanned files: 138
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-openapi-standalone
+    Scanned files: 16
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-oxc-wasm
+    Scanned files: 15
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-preview
+    Scanned files: 42
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-python
+    Scanned files: 30
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-radix-ui
+    Scanned files: 132
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-sanity
+    Scanned files: 22
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-satteri
+    Scanned files: 80
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-shared
+    Scanned files: 16
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-shared-api
+    Scanned files: 45
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-stf
+    Scanned files: 12
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-story
+    Scanned files: 39
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-tailwind
+    Scanned files: 12
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-tsconfig
+    Scanned files: 4
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-twoslash
+    Scanned files: 20
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-typescript
+    Scanned files: 27
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-ui
+    Scanned files: 148
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+
+PACKAGE docs-vite
+    Scanned files: 11
+    Changed files: 0
+    Replacements: 0
+    Remaining: 0
+
+==============================================================================
+SUMMARY
+==============================================================================
+Packages: 42
+Scanned text files: 1982
+Skipped binary files: 7
+Changed files: 0
+Total replacements: 0
+
+Replacement totals:
+
+Remaining references: 0
+
+Errors: 0
+
+RESULT: PASS
+==============================================================================

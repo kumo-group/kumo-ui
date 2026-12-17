@@ -2,7 +2,7 @@
 
 import { cn } from '@/utils/cn';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from './components/select';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
+import { buttonVariants } from 'docs-ui/components/ui/button';
 import { CircleAlert, Maximize } from 'lucide-react';
 import {
   type RefObject,

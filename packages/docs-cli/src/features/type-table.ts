@@ -33,7 +33,7 @@ export const typeTable: Feature = {
       declaration: generator,
     });
     await addMdxComponents(ctx, ['TypeTable'], {
-      from: 'fumadocs-ui/components/type-table',
+      from: 'docs-ui/components/type-table',
       named: ['TypeTable'],
     });
     await ctx.append('.gitignore', ['.cache']);

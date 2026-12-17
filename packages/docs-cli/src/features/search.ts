@@ -43,8 +43,8 @@ const dialogImports = `import {
   SearchDialogInput,
   SearchDialogList,
   SearchDialogOverlay,
-} from 'fumadocs-ui/components/dialog/search';
-import type { SharedProps } from 'fumadocs-ui/contexts/search';`;
+} from 'docs-ui/components/dialog/search';
+import type { SharedProps } from 'docs-ui/contexts/search';`;
 
 /** `legacy` for hooks returning `{ search, setSearch, query }`, like the Typesense adapter */
 const dialogBody = (footer: string, url: string, legacy = false) => `  return (
@@ -150,7 +150,7 @@ const providers = {
     static: true,
     dialog: (env) => `'use client';
 ${dialogImports}
-import { useOramaCloudSearch } from 'fumadocs-core/search/client';
+import { useOramaCloudSearch } from 'docs-core/search/client';
 import { OramaCloud } from '@orama/core';
 
 const client = new OramaCloud({
@@ -164,13 +164,13 @@ export default function CustomSearchDialog(props: SharedProps) {
 ${dialogBody('Orama', 'https://orama.com')}`,
     exportIndexes: ({ ref }) => ({
       head: `import { ${ref} } from '@/lib/source';
-import { toDocuments } from 'fumadocs-core/search/orama-cloud';`,
+import { toDocuments } from 'docs-core/search/orama-cloud';`,
       documents: `toDocuments(${ref})`,
     }),
     sync: (env, { output }) =>
       syncScript(
         output,
-        `import { type OramaDocument as DocumentRecord, sync } from 'fumadocs-core/search/orama-cloud';
+        `import { type OramaDocument as DocumentRecord, sync } from 'docs-core/search/orama-cloud';
 import { OramaCloud } from '@orama/core';`,
         `const orama = new OramaCloud({
   projectId: process.env.${env.prefix}ORAMA_PROJECT_ID!,
@@ -193,8 +193,8 @@ await sync(orama, {
     static: true,
     dialog: (env) => `'use client';
 ${dialogImports}
-import { useI18n } from 'fumadocs-ui/contexts/i18n';
-import { useAlgoliaSearch } from 'fumadocs-core/search/client';
+import { useI18n } from 'docs-ui/contexts/i18n';
+import { useAlgoliaSearch } from 'docs-core/search/client';
 import { liteClient } from 'algoliasearch/lite';
 
 const algolia = liteClient(${env.read}ALGOLIA_APP_ID!, ${env.read}ALGOLIA_SEARCH_KEY!);
@@ -210,13 +210,13 @@ export default function CustomSearchDialog(props: SharedProps) {
 ${dialogBody('Algolia', 'https://algolia.com')}`,
     exportIndexes: ({ ref }) => ({
       head: `import { ${ref} } from '@/lib/source';
-import { toDocuments } from 'fumadocs-core/search/algolia';`,
+import { toDocuments } from 'docs-core/search/algolia';`,
       documents: `toDocuments(${ref})`,
     }),
     sync: (env, { output }) =>
       syncScript(
         output,
-        `import { type DocumentRecord, sync } from 'fumadocs-core/search/algolia';
+        `import { type DocumentRecord, sync } from 'docs-core/search/algolia';
 import { algoliasearch } from 'algoliasearch';`,
         `const client = algoliasearch(
   process.env.${env.prefix}ALGOLIA_APP_ID!,
@@ -239,8 +239,8 @@ await sync(client, {
     static: true,
     dialog: (env) => `'use client';
 ${dialogImports}
-import { useI18n } from 'fumadocs-ui/contexts/i18n';
-import { useMeilisearch } from 'fumadocs-core/search/client';
+import { useI18n } from 'docs-ui/contexts/i18n';
+import { useMeilisearch } from 'docs-core/search/client';
 import { Meilisearch } from 'meilisearch';
 
 const client = new Meilisearch({
@@ -259,13 +259,13 @@ export default function CustomSearchDialog(props: SharedProps) {
 ${dialogBody('Meilisearch', 'https://www.meilisearch.com')}`,
     exportIndexes: ({ ref }) => ({
       head: `import { ${ref} } from '@/lib/source';
-import { toDocuments } from 'fumadocs-core/search/meilisearch';`,
+import { toDocuments } from 'docs-core/search/meilisearch';`,
       documents: `toDocuments(${ref})`,
     }),
     sync: (env, { output }) =>
       syncScript(
         output,
-        `import { type DocumentRecord, sync } from 'fumadocs-core/search/meilisearch';
+        `import { type DocumentRecord, sync } from 'docs-core/search/meilisearch';
 import { Meilisearch } from 'meilisearch';`,
         `const client = new Meilisearch({
   host: process.env.${env.prefix}MEILISEARCH_HOST!,
@@ -288,7 +288,7 @@ await sync(client, {
     static: true,
     dialog: (env) => `'use client';
 ${dialogImports}
-import { useI18n } from 'fumadocs-ui/contexts/i18n';
+import { useI18n } from 'docs-ui/contexts/i18n';
 import { Client } from 'typesense';
 import { useTypesenseSearch } from 'typesense-fumadocs-adapter/client';
 
@@ -337,8 +337,8 @@ await sync(client, {
     static: false,
     dialog: () => `'use client';
 ${dialogImports}
-import { useI18n } from 'fumadocs-ui/contexts/i18n';
-import { useFetchSearch } from 'fumadocs-core/search/client';
+import { useI18n } from 'docs-ui/contexts/i18n';
+import { useFetchSearch } from 'docs-core/search/client';
 
 export default function CustomSearchDialog(props: SharedProps) {
   const { locale } = useI18n();
@@ -352,13 +352,13 @@ export default function CustomSearchDialog(props: SharedProps) {
 ${dialogBody('Mixedbread', 'https://mixedbread.com')}`,
     exportIndexes: ({ ref }) => ({
       head: `import { ${ref} } from '@/lib/source';
-import { toDocuments } from 'fumadocs-core/search/mixedbread';`,
+import { toDocuments } from 'docs-core/search/mixedbread';`,
       documents: `toDocuments(${ref})`,
     }),
     sync: (_env, { output }) =>
       syncScript(
         output,
-        `import { type DocumentRecord, sync } from 'fumadocs-core/search/mixedbread';
+        `import { type DocumentRecord, sync } from 'docs-core/search/mixedbread';
 import Mixedbread from '@mixedbread/sdk';`,
         `await sync(new Mixedbread(), {
   storeIdentifier: process.env.MIXEDBREAD_STORE_ID!,
@@ -370,7 +370,7 @@ import Mixedbread from '@mixedbread/sdk';`,
       // Astro inlines `import.meta.env` at build time, `getSecret()` reads secrets at runtime
       const server = (
         astro = false,
-      ) => `import { createMixedbreadSearchAPI } from 'fumadocs-core/search/mixedbread';
+      ) => `import { createMixedbreadSearchAPI } from 'docs-core/search/mixedbread';
 import Mixedbread from '@mixedbread/sdk';${astro ? "\nimport { getSecret } from 'astro:env/server';" : ''}
 
 const server = createMixedbreadSearchAPI({

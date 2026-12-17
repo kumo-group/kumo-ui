@@ -65,7 +65,7 @@ export async function addPageUrl(ctx: FeatureContext, name: string, code: string
   if (!(await addExport(ctx, file, name, code))) return false;
 
   await ctx.source(file, (source) =>
-    addImport(source, { from: 'fumadocs-core/source', named: ['createGetUrl'] }),
+    addImport(source, { from: 'docs-core/source', named: ['createGetUrl'] }),
   );
   // a second pass, so the import lands after the one above instead of before it
   if (ctx.project.i18n) {
@@ -240,7 +240,7 @@ export async function addMdxPlugin(ctx: FeatureContext, key: string[], plugin: M
     await ctx.source(options.file, (file) => {
       if (getDefaultExport(file)) return;
       file.s.append(`${file.code.trim() ? '\n' : ''}export default defineConfig({});\n`);
-      addImport(file, { from: 'fumadocs-mdx/config', named: ['defineConfig'] });
+      addImport(file, { from: 'docs-mdx/config', named: ['defineConfig'] });
     });
   }
 
@@ -273,7 +273,7 @@ export async function addMdxComponents(ctx: FeatureContext, items: string[], spe
     file,
     (source) => {
       if (source.code.includes(`'${spec.from}'`)) return;
-      const defaults = getDefaultImport(source, 'fumadocs-ui/mdx');
+      const defaults = getDefaultImport(source, 'docs-ui/mdx');
       let spread: ObjectExpression['properties'][number] | undefined;
       const components = find(source.program, 'ObjectExpression', ({ properties }) => {
         spread = properties.find(

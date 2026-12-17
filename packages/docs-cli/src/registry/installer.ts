@@ -175,7 +175,7 @@ function radixUIPackage(): InstallerPlugin {
         dependencies['docs-ui'] = 'npm:docs-radix-ui';
       }
     },
-    transform: (code) => code.replaceAll(`'@fumadocs/radix-ui/`, `'fumadocs-ui/`),
+    transform: (code) => code.replaceAll(`'docs-radix-ui/`, `'docs-ui/`),
   };
 }
 

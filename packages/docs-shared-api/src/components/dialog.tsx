@@ -3,7 +3,7 @@ import { Dialog } from '@base-ui/react/dialog';
 import type { ReactNode } from 'react';
 import { Play } from 'lucide-react';
 import { useTranslations } from '@fuma-translate/react';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
+import { buttonVariants } from 'docs-ui/components/ui/button';
 import { cn } from '@/utils/cn';
 
 /** the popup of a dialog, a window on larger screens and the full screen on smaller ones */

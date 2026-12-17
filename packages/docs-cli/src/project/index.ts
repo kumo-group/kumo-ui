@@ -24,33 +24,33 @@ export interface FrameworkInfo {
 
 export const frameworks: Record<Framework, FrameworkInfo> = {
   next: {
-    provider: 'fumadocs-ui/provider/next',
+    provider: 'docs-ui/provider/next',
     rootFile: 'app/layout.tsx',
     routesDir: 'app',
     configFiles: ['next.config.mjs', 'next.config.ts', 'next.config.js'],
     isStatic: (config) => /output:\s*['"]export['"]/.test(config),
   },
   'react-router': {
-    provider: 'fumadocs-ui/provider/react-router',
+    provider: 'docs-ui/provider/react-router',
     rootFile: 'root.tsx',
     routesDir: 'routes',
     configFiles: ['vite.config.ts'],
   },
   'tanstack-start': {
-    provider: 'fumadocs-ui/provider/tanstack',
+    provider: 'docs-ui/provider/tanstack',
     rootFile: 'routes/__root.tsx',
     routesDir: 'routes',
     configFiles: ['vite.config.ts'],
     isStatic: (config) => /\bspa:\s*\{/.test(config),
   },
   waku: {
-    provider: 'fumadocs-ui/provider/waku',
+    provider: 'docs-ui/provider/waku',
     rootFile: 'pages/_root.tsx',
     routesDir: 'pages',
     configFiles: ['waku.config.ts'],
   },
   astro: {
-    provider: 'fumadocs-ui/provider/astro',
+    provider: 'docs-ui/provider/astro',
     rootFile: 'layouts/Layout.astro',
     routesDir: 'pages',
     configFiles: ['astro.config.mjs', 'astro.config.ts', 'astro.config.js', 'astro.config.mts'],
@@ -177,7 +177,7 @@ async function detectSource(
   const source = (await read(sourceFile)) ?? '';
   let collections: string | null = null;
   let content = source;
-  const astro = source.includes('@fumadocs/astro/source');
+  const astro = source.includes('docs-astro/source');
   if (source.includes('defineDocs(')) {
     collections = sourceFile;
   } else if (astro) {

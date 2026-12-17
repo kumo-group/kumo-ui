@@ -875,7 +875,7 @@ test('Remark Structure: components render in outputs that read the props', async
   const { compile, run } = await import('@mdx-js/mdx');
   const runtime = await import('react/jsx-runtime');
   // the module instance that renders records
-  const server = await import('fumadocs-core/server');
+  const server = await import('docs-core/server');
   const code = await compile(
     {
       value: `export function Local() {
@@ -1007,7 +1007,7 @@ After the branch.
       rehypePlugins: [rehypeToc, rehypeHeading],
     },
   );
-  // the generated imports of `fumadocs-core/server`, from the source
+  // the generated imports of `docs-core/server`, from the source
   const body = String(code).replace(
     /await import\([^)]*"docs-core\/server"\)\)?/g,
     'arguments[0]._server',

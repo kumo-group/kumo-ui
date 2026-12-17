@@ -196,7 +196,9 @@
     }
   },
   "inlinedDependencies": {
-    "@ramka/react": "0.1.0",
-    "lucide-react": "1.87.0"
+    "@fumadocs/tailwind": "0.1.5",
+    "@ramka/react": "0.1.1",
+    "lucide-react": "1.92.0",
+    "tailwindcss": "4.3.5"
   }
 }

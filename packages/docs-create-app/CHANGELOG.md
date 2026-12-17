@@ -43,9 +43,9 @@
 
 ### Removed dynamic mode
 
-- `docs-mdx`: removed the `dynamic` option of collections, the `.source/dynamic.ts` entry and `fumadocs-mdx/runtime/dynamic`. Use [local-md](https://fumadocs.dev/docs/integrations/content/local-md) for content compiled at runtime.
-- `docs-mdx`: removed `fumadocs-mdx/node/loader`.
-- `docs-mdx`: removed the deprecated `frontmatterSchema` and `metaSchema` of `fumadocs-mdx/config`: import `pageSchema` and `metaSchema` from `fumadocs-core/source/schema`.
+- `docs-mdx`: removed the `dynamic` option of collections, the `.source/dynamic.ts` entry and `docs-mdx/runtime/dynamic`. Use [local-md](https://fumadocs.dev/docs/integrations/content/local-md) for content compiled at runtime.
+- `docs-mdx`: removed `docs-mdx/node/loader`.
+- `docs-mdx`: removed the deprecated `frontmatterSchema` and `metaSchema` of `docs-mdx/config`: import `pageSchema` and `metaSchema` from `docs-core/source/schema`.
 - `docs-mdx`: removed the deprecated `components` option of `getText('processed')`: pass components as page props with the `props` option of `getPage()`.
 - `docs-mdx`: `mdxOptions` and `satteriOptions` functions no longer receive the build environment.
 
@@ -203,7 +203,7 @@
 
 ### Search hooks for each provider
 
-`fumadocs-core/search/client` exports a hook for each search client, like `useFetchSearch()`. They return the props of `<SearchDialog />`:
+`docs-core/search/client` exports a hook for each search client, like `useFetchSearch()`. They return the props of `<SearchDialog />`:
 
 ```tsx
 const search = useFetchSearch({ locale });
@@ -230,8 +230,8 @@ const search = useFetchSearch({ locale });
 
 Search your docs with [Meilisearch](https://www.meilisearch.com), self-hosted or on Meilisearch Cloud.
 
-- `toDocuments()` and `sync()` from `fumadocs-core/search/meilisearch` export your pages and replace the documents of an index, old documents stay searchable until the new ones are indexed.
-- `meilisearchClient()` from `fumadocs-core/search/client/meilisearch` searches from the browser with `useDocsSearch()`, filtered by tag and locale.
+- `toDocuments()` and `sync()` from `docs-core/search/meilisearch` export your pages and replace the documents of an index, old documents stay searchable until the new ones are indexed.
+- `meilisearchClient()` from `docs-core/search/client/meilisearch` searches from the browser with `useDocsSearch()`, filtered by tag and locale.
 
 ```tsx
 const client = new Meilisearch({ host, apiKey: searchKey });
@@ -335,7 +335,7 @@ Internal refactor only.
 The built-in search engine moved from `@orama/orama` to [ZBSearch](https://www.zbsearch.dev), a near drop-in successor. All module paths and APIs are unchanged, and search now works with **every language out of the box**: the new default `multilingual` mode uses Unicode word segmentation, so i18n search needs zero config.
 
 ```ts
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createFromSource } from 'docs-core/search/server';
 
 // no `localeMap`, no `@orama/tokenizers`, CJK included
 export const { GET } = createFromSource(source);
@@ -344,7 +344,7 @@ export const { GET } = createFromSource(source);
 All locales now share a single search database — results are filtered by the locale of your pages at query time. Same for static mode:
 
 ```ts
-import { staticClient } from 'fumadocs-core/search/client/orama-static';
+import { staticClient } from 'docs-core/search/client/orama-static';
 
 const client = staticClient({ locale });
 ```
@@ -362,7 +362,7 @@ const client = staticClient({ locale });
 
 - `language`, `components`, `plugins` and `search` options are now typed against ZBSearch instead of `@orama/orama` — custom tokenizers or plugins written for Orama must be swapped to their ZBSearch equivalents.
 - The exported static search data is now a ZBSearch database (i18n exports became a single unified database), so server and client should be on the same docs-core version.
-- `@orama/orama` and `@orama/tokenizers` can be removed from your dependencies unless you use them directly. Orama **Cloud** integrations (`fumadocs-core/search/orama-cloud`) are unaffected.
+- `@orama/orama` and `@orama/tokenizers` can be removed from your dependencies unless you use them directly. Orama **Cloud** integrations (`docs-core/search/orama-cloud`) are unaffected.
 
 ## create-fumadocs-app@16.1.8
 

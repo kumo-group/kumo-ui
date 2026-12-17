@@ -59,8 +59,8 @@ export const home: Feature<{ template: keyof typeof templates }> = {
     if (framework === 'next' || framework === 'waku')
       page = page
         .replaceAll(
-          'fumadocs-ui/components/dynamic-codeblock',
-          'fumadocs-ui/components/codeblock.rsc',
+          'docs-ui/components/dynamic-codeblock',
+          'docs-ui/components/codeblock.rsc',
         )
         .replaceAll('DynamicCodeBlock', 'ServerCodeBlock');
 

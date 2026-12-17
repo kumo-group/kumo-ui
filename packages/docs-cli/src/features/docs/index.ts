@@ -22,8 +22,8 @@ import {
 import { findCssEntry, findNextProxy, registerReactRouterRoutes } from '../utils';
 
 const cssImports = (preset: string) => [
-  `@import 'fumadocs-ui/css/${preset}.css';`,
-  `@import 'fumadocs-ui/css/preset.css';`,
+  `@import 'docs-ui/css/${preset}.css';`,
+  `@import 'docs-ui/css/preset.css';`,
 ];
 
 export const docs: Feature<{ i18n: boolean }> = {
@@ -150,7 +150,7 @@ async function configureProxy(ctx: FeatureContext) {
   }
 
   ctx.note(
-    `A proxy already exists at ${existing}, handle the docs locale there. Fumadocs provides \`createI18nMiddleware\` from 'fumadocs-core/i18n/middleware', see https://fumadocs.dev/docs/internationalization/next.`,
+    `A proxy already exists at ${existing}, handle the docs locale there. Fumadocs provides \`createI18nMiddleware\` from 'docs-core/i18n/middleware', see https://fumadocs.dev/docs/internationalization/next.`,
   );
 }
 
@@ -182,7 +182,7 @@ function bundlerEdits({ framework, baseDir }: Project): ((file: SourceFile) => b
     (file) =>
       addVitePlugin(
         file,
-        { name: 'fumadocsMdx', from: 'fumadocs-mdx/vite' },
+        { name: 'fumadocsMdx', from: 'docs-mdx/vite' },
         framework === 'waku' ? ['vite', 'plugins'] : ['plugins'],
       ),
   ];
@@ -206,7 +206,7 @@ async function configureBundler(ctx: FeatureContext) {
 
   if (framework === 'next') {
     ctx.note(
-      "Wrap your Next.js config with `createMDX()` from 'fumadocs-mdx/next', see https://fumadocs.dev/docs/mdx/next.",
+      "Wrap your Next.js config with `createMDX()` from 'docs-mdx/next', see https://fumadocs.dev/docs/mdx/next.",
     );
   } else if (framework === 'astro') {
     ctx.note(
@@ -214,7 +214,7 @@ async function configureBundler(ctx: FeatureContext) {
     );
   } else {
     ctx.note(
-      "Add `fumadocsMdx()` from 'fumadocs-mdx/vite' to the Vite plugins of your config file.",
+      "Add `fumadocsMdx()` from 'docs-mdx/vite' to the Vite plugins of your config file.",
     );
   }
 }

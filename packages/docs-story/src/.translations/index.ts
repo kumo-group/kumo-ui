@@ -1,0 +1,22 @@
+export type Translations = {
+  "1 item(story arguments form)": string;
+  "Add Item(story arguments form)": string;
+  "Back(story controls)": string;
+  "Breadcrumb(story controls)": string;
+  "Encountered error when rendering the component.(story error boundary)": string;
+  "Enter value(story arguments form)": string;
+  "Fullscreen(story controls)": string;
+  "Not set(story arguments form)": string;
+  "Props(story controls)": string;
+  "Remove Item(story arguments form)(aria-label)": string;
+  "Remove(story arguments form)": string;
+  "Reset(story controls)": string;
+  "Reset(story error boundary)": string;
+  "Select(story arguments form)": string;
+  "Show Property(story arguments form)": string;
+  "Switch Field(story controls)": string;
+  "Type(story arguments form)": string;
+  "Unset(story arguments form)": string;
+  "Variant(story controls)": string;
+  "{count} items(story arguments form)": string;
+};

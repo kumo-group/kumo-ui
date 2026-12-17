@@ -26,7 +26,7 @@ Add the generated pages to your source:
 ```ts
 // lib/source.ts
 import { loader } from 'docs-core/source';
-import { defineDocs } from 'fumadocs-mdx/macro';
+import { defineDocs } from 'docs-mdx/macro';
 import { graphql } from './graphql';
 
 const docs = defineDocs({

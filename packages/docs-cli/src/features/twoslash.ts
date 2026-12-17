@@ -32,7 +32,7 @@ export const twoslash: Feature = {
       imports: [
         { from: 'fumadocs-twoslash', named: ['transformerTwoslash'] },
         { from: 'fumadocs-twoslash/cache-fs', named: ['createFileSystemTypesCache'] },
-        { from: 'fumadocs-core/mdx-plugins', named: ['rehypeCodeDefaultOptions'] },
+        { from: 'docs-core/mdx-plugins', named: ['rehypeCodeDefaultOptions'] },
       ],
     });
     await addMdxComponents(ctx, ['...Twoslash'], {

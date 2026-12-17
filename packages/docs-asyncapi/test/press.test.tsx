@@ -1,9 +1,9 @@
 import { fileURLToPath } from 'node:url';
 import type { ReactElement } from 'react';
 import { describe, expect, test } from 'vitest';
-import type { PluginContext } from 'fumadocs-core/framework/plugin';
-import { flattenTree } from 'fumadocs-core/page-tree';
-import { loader } from 'fumadocs-core/source';
+import type { PluginContext } from 'docs-core/framework/plugin';
+import { flattenTree } from 'docs-core/page-tree';
+import { loader } from 'docs-core/source';
 import asyncapiPlugin, { type AsyncAPIPluginOptions } from '@/press';
 import { AsyncAPIPage } from '@/ui/press';
 import { createAsyncAPI, type AsyncAPIOptions } from '@/server';
