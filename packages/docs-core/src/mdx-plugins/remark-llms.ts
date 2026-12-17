@@ -1,8 +1,8 @@
 import type { Transformer } from 'unified';
-import { isStaticOutput } from '../../../shared/show';
+import { isStaticOutput } from '../../../docs-shared/show';
 import { createCodeOutput, esmScope } from './utils';
 import type { Nodes, Root } from 'mdast';
-import { stringifyHeadingId } from '../../../shared/heading-id';
+import { stringifyHeadingId } from '../../../docs-shared/heading-id';
 
 export interface LLMsOptions {
   /**

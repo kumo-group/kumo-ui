@@ -4844,3 +4844,26 @@
   }
 }
 
+
+========================================================================
+Build issue repair: 2026-12-18T03:01:14.622296
+Repository: /Users/cyclone/github/kumo-group/kumo-ui
+========================================================================
+[docs-core] 修改文件数: 10
+  UPDATED packages/docs-core/src/mdx-plugins/rehype-toc.ts
+  UPDATED packages/docs-core/src/mdx-plugins/remark-code-tab.ts
+  UPDATED packages/docs-core/src/mdx-plugins/remark-heading.ts
+  UPDATED packages/docs-core/src/mdx-plugins/remark-show.ts
+  UPDATED packages/docs-core/src/mdx-plugins/remark-include.ts
+  UPDATED packages/docs-core/src/mdx-plugins/utils.ts
+  UPDATED packages/docs-core/src/mdx-plugins/remark-structure.ts
+  UPDATED packages/docs-core/src/mdx-plugins/stringifier.ts
+  UPDATED packages/docs-core/src/mdx-plugins/remark-steps.ts
+  UPDATED packages/docs-core/src/mdx-plugins/remark-llms.ts
+[ui] 开始执行 TypeScript 构建检查
+(no output)
+[ui] TypeScript exit code: 0
+
+结果:
+  docs-core import repair: PASS
+  ui TypeScript check: PASS

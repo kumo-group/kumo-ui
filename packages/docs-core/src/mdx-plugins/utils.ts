@@ -8,12 +8,12 @@ import type Hast from 'hast';
 import type { VFile } from 'vfile';
 import type { Processor } from 'unified';
 import { createStringifier, replaceSource } from './stringifier';
-import { applyHeadingHooks, type HeadingHookContext } from '../../../shared/heading-id';
+import { applyHeadingHooks, type HeadingHookContext } from '../../../docs-shared/heading-id';
 import {
   createCodeOutput as createSharedCodeOutput,
   moduleScope,
   type CodeOutputOptions,
-} from '../../../shared/code-output';
+} from '../../../docs-shared/code-output';
 
 export function isJsxElement(node: Nodes): node is MdxJsxFlowElement | MdxJsxTextElement {
   return node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement';

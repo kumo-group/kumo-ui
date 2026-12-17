@@ -2,7 +2,7 @@ import type { Processor, Transformer } from 'unified';
 import type { Nodes, Root } from 'mdast';
 import { parseCodeBlockAttributes } from '@/mdx-plugins/codeblock-utils';
 import { toAttributeValue, walk } from '@/mdx-plugins/utils';
-import { groupCodeTabs, type CodeTabType } from '../../../shared/code-tab';
+import { groupCodeTabs, type CodeTabType } from '../../../docs-shared/code-tab';
 
 export interface RemarkCodeTabOptions {
   Tabs?: CodeTabType;

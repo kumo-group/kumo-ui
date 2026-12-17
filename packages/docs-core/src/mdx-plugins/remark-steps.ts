@@ -1,7 +1,7 @@
 import type { Processor, Transformer } from 'unified';
 import type { Heading, Nodes, Root } from 'mdast';
 import { readHeading, walk } from './utils';
-import { groupSteps, stepHook } from '../../../shared/steps';
+import { groupSteps, stepHook } from '../../../docs-shared/steps';
 
 export interface RemarkStepsOptions {
   /**

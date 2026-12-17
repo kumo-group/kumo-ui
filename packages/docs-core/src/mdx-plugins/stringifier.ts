@@ -2,7 +2,7 @@ import type { MarkdownTarget } from '@/server';
 import type { Expression } from 'estree-jsx';
 import type { Nodes } from 'mdast';
 import type { VFile } from 'vfile';
-import type { HeadingIds } from '../../../shared/heading-id';
+import type { HeadingIds } from '../../../docs-shared/heading-id';
 
 /**
  * The Markdown of a node. A string covers the edits inside the node made before it and blocks those made after, a

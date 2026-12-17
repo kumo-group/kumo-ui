@@ -11,7 +11,7 @@
   "author": "Fuma Nama",
   "repository": "github:fuma-nama/fumadocs",
   "bin": {
-    "cli": "./dist/index.js"
+    "docs-cli": "./dist/index.js"
   },
   "files": [
     "dist"
@@ -70,8 +70,8 @@
     "node": "^22.18.0 || >=24.11.0"
   },
   "inlinedDependencies": {
-    "@babel/parser": "8.1.5",
-    "@babel/types": "8.1.5",
+    "@babel/parser": "8.1.8",
+    "@babel/types": "8.1.8",
     "@jridgewell/sourcemap-codec": "1.6.0",
     "fuma-cli": "0.3.4",
     "magic-string": "1.4.5",

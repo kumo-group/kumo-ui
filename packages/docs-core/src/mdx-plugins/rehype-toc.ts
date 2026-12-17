@@ -3,15 +3,15 @@ import type { Root, Element, Nodes } from 'hast';
 import { toEstree } from 'hast-util-to-estree';
 import type { Expression, JSXElement } from 'estree-jsx';
 import { esmScope, toEsm } from './utils';
-import { tocHook } from '../../../shared/toc';
+import { tocHook } from '../../../docs-shared/toc';
 import {
   componentsCode,
   jsxComponents,
   listCode,
   type ListEntry,
-} from '../../../shared/code-output';
-import { isStaticOutput, walkBranches } from '../../../shared/show';
-import { stepNumberCode } from '../../../shared/steps';
+} from '../../../docs-shared/code-output';
+import { isStaticOutput, walkBranches } from '../../../docs-shared/show';
+import { stepNumberCode } from '../../../docs-shared/steps';
 
 export interface RehypeTocOptions {
   /**

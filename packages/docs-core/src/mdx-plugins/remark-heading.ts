@@ -6,10 +6,10 @@ import type { ExpressionStatement, JSXElement } from 'estree-jsx';
 import { toEstree } from 'hast-util-to-estree';
 import type { TOCItemType } from '@/toc';
 import { esmScope, flattenNode, parse, readHeading, toEsm, walk } from '@/mdx-plugins/utils';
-import { walkBranches } from '../../../shared/show';
-import { headingIdCode, headingIdRegex, type HeadingHook } from '../../../shared/heading-id';
+import { walkBranches } from '../../../docs-shared/show';
+import { headingIdCode, headingIdRegex, type HeadingHook } from '../../../docs-shared/heading-id';
 
-export type { HeadingHook, HeadingHookContext } from '../../../shared/heading-id';
+export type { HeadingHook, HeadingHookContext } from '../../../docs-shared/heading-id';
 
 export interface RemarkHeadingOptions {
   /**
