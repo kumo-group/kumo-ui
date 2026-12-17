@@ -3,7 +3,7 @@ import { SearchProvider } from "@/components/search-provider"
 import { UIPrimitivesShowcase } from "@/components/ui-primitives-showcase"
 import { Search as SearchButton } from "@/components/search"
 import { useTheme } from "@/components/theme-provider"
-import type { CommandMenuGroup } from "@/components/command-menu"
+import type { CommandMenuGroup } from "@kumo-group/ui/components/command-menu"
 import {
   Blocks,
   Calendar,

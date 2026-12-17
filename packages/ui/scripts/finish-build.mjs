@@ -13,6 +13,8 @@ const requiredFiles = [
   "dist/components/sidebar.d.ts",
   "dist/components/sonner.js",
   "dist/components/sonner.d.ts",
+  "dist/components/command-menu.js",
+  "dist/components/command-menu.d.ts",
 ];
 
 for (const file of requiredFiles) {
@@ -47,5 +49,16 @@ for (const file of [
   }
 }
 
+
+for (const file of [
+  "dist/components/command-menu.d.ts",
+  "dist/components/command-menu.js",
+]) {
+  const content = await readFile(file, "utf8");
+  if (!content.includes("CommandMenu")) {
+    throw new Error(`CommandMenu export missing in ${file}`);
+  }
+}
+
 console.log("@kumo-group/ui: build output validated");
-console.log("@kumo-group/ui: DataTable exports validated (6)");
+console.log("@kumo-group/ui: DataTable exports validated (6); CommandMenu export validated");

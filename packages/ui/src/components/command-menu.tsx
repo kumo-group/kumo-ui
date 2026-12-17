@@ -1,4 +1,4 @@
-import * as React from "react"
+import * as React from 'react'
 import {
   CommandDialog,
   CommandEmpty,
@@ -8,7 +8,7 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut,
-} from "@kumo-group/ui/components/command"
+} from './command'
 
 export type CommandMenuItem = {
   id: string
@@ -41,10 +41,10 @@ function CommandMenu({
   open,
   onOpenChange,
   groups,
-  placeholder = "Type a command or search...",
-  emptyMessage = "No results found.",
-  title = "Command Palette",
-  description = "Search for a command to run...",
+  placeholder = 'Type a command or search...',
+  emptyMessage = 'No results found.',
+  title = 'Command Palette',
+  description = 'Search for a command to run...',
 }: CommandMenuProps) {
   const handleSelect = React.useCallback(
     (item: CommandMenuItem) => {

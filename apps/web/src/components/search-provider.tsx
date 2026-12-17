@@ -3,7 +3,7 @@ import * as React from "react"
 import {
   CommandMenu,
   type CommandMenuGroup,
-} from "@/components/command-menu"
+} from "@kumo-group/ui/components/command-menu"
 
 type SearchContextValue = {
   open: boolean
