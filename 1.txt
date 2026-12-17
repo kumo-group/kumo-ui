@@ -1,180 +1,652 @@
-python3 scripts/migrate_next_ui_batch.pyNext UI batch source inspection
-
-================================================================================
-FILE: shadcn-admin-main/src/hooks/use-dialog-state.tsx
-================================================================================
-import { useState } from 'react'
-
-/**
- * Custom hook for confirm dialog
- * @param initialState string | null
- * @returns A stateful value, and a function to update it.
- * @example const [open, setOpen] = useDialogState<"approve" | "reject">()
- */
-export default function useDialogState<T extends string | boolean>(
-  initialState: T | null = null
-) {
-  const [open, _setOpen] = useState<T | null>(initialState)
-
-  const setOpen = (str: T | null) =>
-    _setOpen((prev) => (prev === str ? null : str))
-
-  return [open, setOpen] as const
-}
-
-
-================================================================================
-FILE: shadcn-admin-main/src/hooks/use-mobile.tsx
-================================================================================
 import * as React from 'react'
-
-const MOBILE_BREAKPOINT = 768
-const MOBILE_QUERY = `(max-width: ${MOBILE_BREAKPOINT - 1}px)`
-
-export function useIsMobile() {
-  return React.useSyncExternalStore(
-    (callback) => {
-      const mql = window.matchMedia(MOBILE_QUERY)
-      mql.addEventListener('change', callback)
-      return () => mql.removeEventListener('change', callback)
-    },
-    () => window.matchMedia(MOBILE_QUERY).matches,
-    () => false
-  )
-}
-
-
-================================================================================
-FILE: shadcn-admin-main/src/lib/cookies.ts
-================================================================================
-/**
- * Cookie utility functions using manual document.cookie approach
- * Replaces js-cookie dependency for better consistency
- */
-
-const DEFAULT_MAX_AGE = 60 * 60 * 24 * 7 // 7 days
-
-/**
- * Get a cookie value by name
- */
-export function getCookie(name: string): string | undefined {
-  if (typeof document === 'undefined') return undefined
-
-  const value = `; ${document.cookie}`
-  const parts = value.split(`; ${name}=`)
-  if (parts.length === 2) {
-    const cookieValue = parts.pop()?.split(';').shift()
-    return cookieValue
-  }
-  return undefined
-}
-
-/**
- * Set a cookie with name, value, and optional max age
- */
-export function setCookie(
-  name: string,
-  value: string,
-  maxAge: number = DEFAULT_MAX_AGE
-): void {
-  if (typeof document === 'undefined') return
-
-  document.cookie = `${name}=${value}; path=/; max-age=${maxAge}`
-}
-
-/**
- * Remove a cookie by setting its max age to 0
- */
-export function removeCookie(name: string): void {
-  if (typeof document === 'undefined') return
-
-  document.cookie = `${name}=; path=/; max-age=0`
-}
-
-
-================================================================================
-FILE: shadcn-admin-main/src/components/ui/input-otp.tsx
-================================================================================
-import * as React from 'react'
-import { OTPInput, OTPInputContext } from 'input-otp'
-import { MinusIcon } from 'lucide-react'
+import {
+  Controller,
+  FormProvider,
+  useFormContext,
+  useFormState,
+  type ControllerProps,
+  type FieldPath,
+  type FieldValues,
+} from 'react-hook-form'
+import * as LabelPrimitive from '@radix-ui/react-label'
+import { Slot } from '@radix-ui/react-slot'
 import { cn } from '@/lib/utils'
+import { Label } from '@/components/ui/label'
 
-function InputOTP({
-  className,
-  containerClassName,
+const Form = FormProvider
+
+type FormFieldContextValue<
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+> = {
+  name: TName
+}
+
+const FormFieldContext = React.createContext<FormFieldContextValue>(
+  {} as FormFieldContextValue
+)
+
+const FormField = <
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+>({
   ...props
-}: React.ComponentProps<typeof OTPInput> & {
-  containerClassName?: string
-}) {
+}: ControllerProps<TFieldValues, TName>) => {
   return (
-    <OTPInput
-      data-slot='input-otp'
-      containerClassName={cn(
-        'flex items-center gap-2 has-disabled:opacity-50',
-        containerClassName
-      )}
-      className={cn('disabled:cursor-not-allowed', className)}
+    <FormFieldContext.Provider value={{ name: props.name }}>
+      <Controller {...props} />
+    </FormFieldContext.Provider>
+  )
+}
+
+const useFormField = () => {
+  const fieldContext = React.useContext(FormFieldContext)
+  const itemContext = React.useContext(FormItemContext)
+  const { getFieldState } = useFormContext()
+  const formState = useFormState({ name: fieldContext.name })
+  const fieldState = getFieldState(fieldContext.name, formState)
+
+  if (!fieldContext) {
+    throw new Error('useFormField should be used within <FormField>')
+  }
+
+  const { id } = itemContext
+
+  return {
+    id,
+    name: fieldContext.name,
+    formItemId: `${id}-form-item`,
+    formDescriptionId: `${id}-form-item-description`,
+    formMessageId: `${id}-form-item-message`,
+    ...fieldState,
+  }
+}
+
+type FormItemContextValue = {
+  id: string
+}
+
+const FormItemContext = React.createContext<FormItemContextValue>(
+  {} as FormItemContextValue
+)
+
+function FormItem({ className, ...props }: React.ComponentProps<'div'>) {
+  const id = React.useId()
+
+  return (
+    <FormItemContext.Provider value={{ id }}>
+      <div
+        data-slot='form-item'
+        className={cn('grid gap-2', className)}
+        {...props}
+      />
+    </FormItemContext.Provider>
+  )
+}
+
+function FormLabel({
+  className,
+  ...props
+}: React.ComponentProps<typeof LabelPrimitive.Root>) {
+  const { error, formItemId } = useFormField()
+
+  return (
+    <Label
+      data-slot='form-label'
+      data-error={!!error}
+      className={cn('data-[error=true]:text-destructive', className)}
+      htmlFor={formItemId}
       {...props}
     />
   )
 }
 
-function InputOTPGroup({ className, ...props }: React.ComponentProps<'div'>) {
+function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
+  const { error, formItemId, formDescriptionId, formMessageId } = useFormField()
+
   return (
-    <div
-      data-slot='input-otp-group'
-      className={cn('flex items-center', className)}
+    <Slot
+      data-slot='form-control'
+      id={formItemId}
+      aria-describedby={
+        !error
+          ? `${formDescriptionId}`
+          : `${formDescriptionId} ${formMessageId}`
+      }
+      aria-invalid={!!error}
       {...props}
     />
   )
 }
 
-function InputOTPSlot({
-  index,
-  className,
-  ...props
-}: React.ComponentProps<'div'> & {
-  index: number
-}) {
-  const inputOTPContext = React.useContext(OTPInputContext)
-  const { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {}
+function FormDescription({ className, ...props }: React.ComponentProps<'p'>) {
+  const { formDescriptionId } = useFormField()
 
   return (
-    <div
-      data-slot='input-otp-slot'
-      data-active={isActive}
-      className={cn(
-        'relative flex h-9 w-9 items-center justify-center border-y border-r border-input text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-[3px] data-[active=true]:ring-ring/50 data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:ring-destructive/20 dark:bg-input/30 dark:data-[active=true]:aria-invalid:ring-destructive/40',
-        className
-      )}
+    <p
+      data-slot='form-description'
+      id={formDescriptionId}
+      className={cn('text-sm text-muted-foreground', className)}
+      {...props}
+    />
+  )
+}
+
+function FormMessage({ className, ...props }: React.ComponentProps<'p'>) {
+  const { error, formMessageId } = useFormField()
+  const body = error ? String(error?.message ?? '') : props.children
+
+  if (!body) {
+    return null
+  }
+
+  return (
+    <p
+      data-slot='form-message'
+      id={formMessageId}
+      className={cn('text-sm text-destructive', className)}
       {...props}
     >
-      {char}
-      {hasFakeCaret && (
-        <div className='pointer-events-none absolute inset-0 flex items-center justify-center'>
-          <div className='h-4 w-px animate-caret-blink bg-foreground duration-1000' />
-        </div>
-      )}
-    </div>
+      {body}
+    </p>
   )
 }
 
-function InputOTPSeparator({ ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div data-slot='input-otp-separator' role='separator' {...props}>
-      <MinusIcon />
-    </div>
-  )
+export {
+  useFormField,
+  Form,
+  FormItem,
+  FormLabel,
+  FormControl,
+  FormDescription,
+  FormMessage,
+  FormField,
 }
 
-export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator }
+grep -n -E '"(react-hook-form|@hookform/resolvers|@radix-ui/react-label|@radix-ui/react-slot)"' shadcn-admin-main/package.json packages/ui/package.json
+shadcn-admin-main/package.json:23:    "@hookform/resolvers": "^5.2.2",
+shadcn-admin-main/package.json:32:    "@radix-ui/react-label": "^2.1.8",
+shadcn-admin-main/package.json:38:    "@radix-ui/react-slot": "^1.2.4",
+shadcn-admin-main/package.json:56:    "react-hook-form": "^7.72.1",
+packages/ui/package.json:20:    "@radix-ui/react-slot": "^1.5.3",
+cyclone@caucy kumo-ui %
 
-
-================================================================================
-PACKAGE DEPENDENCIES
-================================================================================
-input-otp: NOT DECLARED
-react: ^19.3.1
-lucide-react: ^1.92.0
-class-variance-authority: ^0.7.1
+ grep -R -n -E 'FormField|FormItem|FormLabel|FormControl|FormDescription|FormMessage|useFormField' shadcn-admin-main/src --include='*.tsx' --include='*.ts'
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:13:  FormControl,
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:14:  FormDescription,
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:15:  FormField,
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:16:  FormItem,
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:17:  FormLabel,
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:18:  FormMessage,
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:54:        <FormField
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:58:            <FormItem>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:59:              <FormLabel>Font</FormLabel>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:61:                <FormControl>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:76:                </FormControl>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:79:              <FormDescription className='font-manrope'>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:81:              </FormDescription>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:82:              <FormMessage />
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:83:            </FormItem>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:86:        <FormField
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:90:            <FormItem>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:91:              <FormLabel>Theme</FormLabel>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:92:              <FormDescription>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:94:              </FormDescription>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:95:              <FormMessage />
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:101:                <FormItem>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:102:                  <FormLabel className='[&:has([data-state=checked])>div]:border-primary'>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:103:                    <FormControl>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:105:                    </FormControl>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:125:                  </FormLabel>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:126:                </FormItem>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:127:                <FormItem>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:128:                  <FormLabel className='[&:has([data-state=checked])>div]:border-primary'>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:129:                    <FormControl>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:131:                    </FormControl>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:151:                  </FormLabel>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:152:                </FormItem>
+shadcn-admin-main/src/features/settings/appearance/appearance-form.tsx:154:            </FormItem>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:10:  FormControl,
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:11:  FormDescription,
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:12:  FormField,
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:13:  FormItem,
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:14:  FormLabel,
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:15:  FormMessage,
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:77:        <FormField
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:81:            <FormItem>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:82:              <FormLabel>Username</FormLabel>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:83:              <FormControl>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:85:              </FormControl>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:86:              <FormDescription>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:89:              </FormDescription>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:90:              <FormMessage />
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:91:            </FormItem>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:94:        <FormField
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:98:            <FormItem>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:99:              <FormLabel>Email</FormLabel>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:101:                <FormControl>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:105:                </FormControl>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:112:              <FormDescription>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:115:              </FormDescription>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:116:              <FormMessage />
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:117:            </FormItem>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:120:        <FormField
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:124:            <FormItem>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:125:              <FormLabel>Bio</FormLabel>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:126:              <FormControl>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:132:              </FormControl>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:133:              <FormDescription>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:136:              </FormDescription>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:137:              <FormMessage />
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:138:            </FormItem>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:143:            <FormField
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:148:                <FormItem>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:149:                  <FormLabel className={cn(index !== 0 && 'sr-only')}>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:151:                  </FormLabel>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:152:                  <FormDescription className={cn(index !== 0 && 'sr-only')}>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:154:                  </FormDescription>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:155:                  <FormControl className={cn(index !== 0 && 'mt-1.5')}>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:157:                  </FormControl>
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:158:                  <FormMessage />
+shadcn-admin-main/src/features/settings/profile/profile-form.tsx:159:                </FormItem>
+shadcn-admin-main/src/features/settings/display/display-form.tsx:9:  FormControl,
+shadcn-admin-main/src/features/settings/display/display-form.tsx:10:  FormDescription,
+shadcn-admin-main/src/features/settings/display/display-form.tsx:11:  FormField,
+shadcn-admin-main/src/features/settings/display/display-form.tsx:12:  FormItem,
+shadcn-admin-main/src/features/settings/display/display-form.tsx:13:  FormLabel,
+shadcn-admin-main/src/features/settings/display/display-form.tsx:14:  FormMessage,
+shadcn-admin-main/src/features/settings/display/display-form.tsx:69:        <FormField
+shadcn-admin-main/src/features/settings/display/display-form.tsx:73:            <FormItem>
+shadcn-admin-main/src/features/settings/display/display-form.tsx:75:                <FormLabel className='text-base'>Sidebar</FormLabel>
+shadcn-admin-main/src/features/settings/display/display-form.tsx:76:                <FormDescription>
+shadcn-admin-main/src/features/settings/display/display-form.tsx:78:                </FormDescription>
+shadcn-admin-main/src/features/settings/display/display-form.tsx:81:                <FormField
+shadcn-admin-main/src/features/settings/display/display-form.tsx:87:                      <FormItem
+shadcn-admin-main/src/features/settings/display/display-form.tsx:91:                        <FormControl>
+shadcn-admin-main/src/features/settings/display/display-form.tsx:104:                        </FormControl>
+shadcn-admin-main/src/features/settings/display/display-form.tsx:105:                        <FormLabel className='font-normal'>
+shadcn-admin-main/src/features/settings/display/display-form.tsx:107:                        </FormLabel>
+shadcn-admin-main/src/features/settings/display/display-form.tsx:108:                      </FormItem>
+shadcn-admin-main/src/features/settings/display/display-form.tsx:113:              <FormMessage />
+shadcn-admin-main/src/features/settings/display/display-form.tsx:114:            </FormItem>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:18:  FormControl,
+shadcn-admin-main/src/features/settings/account/account-form.tsx:19:  FormDescription,
+shadcn-admin-main/src/features/settings/account/account-form.tsx:20:  FormField,
+shadcn-admin-main/src/features/settings/account/account-form.tsx:21:  FormItem,
+shadcn-admin-main/src/features/settings/account/account-form.tsx:22:  FormLabel,
+shadcn-admin-main/src/features/settings/account/account-form.tsx:23:  FormMessage,
+shadcn-admin-main/src/features/settings/account/account-form.tsx:75:        <FormField
+shadcn-admin-main/src/features/settings/account/account-form.tsx:79:            <FormItem>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:80:              <FormLabel>Name</FormLabel>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:81:              <FormControl>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:83:              </FormControl>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:84:              <FormDescription>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:87:              </FormDescription>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:88:              <FormMessage />
+shadcn-admin-main/src/features/settings/account/account-form.tsx:89:            </FormItem>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:92:        <FormField
+shadcn-admin-main/src/features/settings/account/account-form.tsx:96:            <FormItem className='flex flex-col'>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:97:              <FormLabel>Date of birth</FormLabel>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:99:              <FormDescription>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:101:              </FormDescription>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:102:              <FormMessage />
+shadcn-admin-main/src/features/settings/account/account-form.tsx:103:            </FormItem>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:106:        <FormField
+shadcn-admin-main/src/features/settings/account/account-form.tsx:110:            <FormItem className='flex flex-col'>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:111:              <FormLabel>Language</FormLabel>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:114:                  <FormControl>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:130:                  </FormControl>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:162:              <FormDescription>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:164:              </FormDescription>
+shadcn-admin-main/src/features/settings/account/account-form.tsx:165:              <FormMessage />
+shadcn-admin-main/src/features/settings/account/account-form.tsx:166:            </FormItem>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:10:  FormControl,
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:11:  FormDescription,
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:12:  FormField,
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:13:  FormItem,
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:14:  FormLabel,
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:15:  FormMessage,
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:56:        <FormField
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:60:            <FormItem className='relative space-y-3'>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:61:              <FormLabel>Notify me about...</FormLabel>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:62:              <FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:68:                  <FormItem className='flex items-center'>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:69:                    <FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:71:                    </FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:72:                    <FormLabel className='font-normal'>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:74:                    </FormLabel>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:75:                  </FormItem>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:76:                  <FormItem className='flex items-center'>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:77:                    <FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:79:                    </FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:80:                    <FormLabel className='font-normal'>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:82:                    </FormLabel>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:83:                  </FormItem>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:84:                  <FormItem className='flex items-center'>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:85:                    <FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:87:                    </FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:88:                    <FormLabel className='font-normal'>Nothing</FormLabel>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:89:                  </FormItem>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:91:              </FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:92:              <FormMessage />
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:93:            </FormItem>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:99:            <FormField
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:103:                <FormItem className='flex flex-row items-center justify-between rounded-lg border p-4'>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:105:                    <FormLabel className='text-base'>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:107:                    </FormLabel>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:108:                    <FormDescription>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:110:                    </FormDescription>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:112:                  <FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:117:                  </FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:118:                </FormItem>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:121:            <FormField
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:125:                <FormItem className='flex flex-row items-center justify-between rounded-lg border p-4'>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:127:                    <FormLabel className='text-base'>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:129:                    </FormLabel>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:130:                    <FormDescription>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:132:                    </FormDescription>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:134:                  <FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:139:                  </FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:140:                </FormItem>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:143:            <FormField
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:147:                <FormItem className='flex flex-row items-center justify-between rounded-lg border p-4'>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:149:                    <FormLabel className='text-base'>Social emails</FormLabel>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:150:                    <FormDescription>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:152:                    </FormDescription>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:154:                  <FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:159:                  </FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:160:                </FormItem>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:163:            <FormField
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:167:                <FormItem className='flex flex-row items-center justify-between rounded-lg border p-4'>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:169:                    <FormLabel className='text-base'>Security emails</FormLabel>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:170:                    <FormDescription>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:172:                    </FormDescription>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:174:                  <FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:181:                  </FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:182:                </FormItem>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:187:        <FormField
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:191:            <FormItem className='relative flex flex-row items-start'>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:192:              <FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:197:              </FormControl>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:199:                <FormLabel>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:201:                </FormLabel>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:202:                <FormDescription>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:211:                </FormDescription>
+shadcn-admin-main/src/features/settings/notifications/notifications-form.tsx:213:            </FormItem>
+shadcn-admin-main/src/features/tasks/components/tasks-import-dialog.tsx:17:  FormControl,
+shadcn-admin-main/src/features/tasks/components/tasks-import-dialog.tsx:18:  FormField,
+shadcn-admin-main/src/features/tasks/components/tasks-import-dialog.tsx:19:  FormItem,
+shadcn-admin-main/src/features/tasks/components/tasks-import-dialog.tsx:20:  FormLabel,
+shadcn-admin-main/src/features/tasks/components/tasks-import-dialog.tsx:21:  FormMessage,
+shadcn-admin-main/src/features/tasks/components/tasks-import-dialog.tsx:84:            <FormField
+shadcn-admin-main/src/features/tasks/components/tasks-import-dialog.tsx:88:                <FormItem className='my-2'>
+shadcn-admin-main/src/features/tasks/components/tasks-import-dialog.tsx:89:                  <FormLabel>File</FormLabel>
+shadcn-admin-main/src/features/tasks/components/tasks-import-dialog.tsx:90:                  <FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-import-dialog.tsx:97:                  </FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-import-dialog.tsx:98:                  <FormMessage />
+shadcn-admin-main/src/features/tasks/components/tasks-import-dialog.tsx:99:                </FormItem>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:8:  FormControl,
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:9:  FormField,
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:10:  FormItem,
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:11:  FormLabel,
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:12:  FormMessage,
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:90:            <FormField
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:94:                <FormItem>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:95:                  <FormLabel>Title</FormLabel>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:96:                  <FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:98:                  </FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:99:                  <FormMessage />
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:100:                </FormItem>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:103:            <FormField
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:107:                <FormItem>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:108:                  <FormLabel>Status</FormLabel>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:121:                  <FormMessage />
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:122:                </FormItem>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:125:            <FormField
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:129:                <FormItem className='relative'>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:130:                  <FormLabel>Label</FormLabel>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:131:                  <FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:137:                      <FormItem className='flex items-center'>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:138:                        <FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:140:                        </FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:141:                        <FormLabel className='font-normal'>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:143:                        </FormLabel>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:144:                      </FormItem>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:145:                      <FormItem className='flex items-center'>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:146:                        <FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:148:                        </FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:149:                        <FormLabel className='font-normal'>Feature</FormLabel>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:150:                      </FormItem>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:151:                      <FormItem className='flex items-center'>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:152:                        <FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:154:                        </FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:155:                        <FormLabel className='font-normal'>Bug</FormLabel>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:156:                      </FormItem>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:158:                  </FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:159:                  <FormMessage />
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:160:                </FormItem>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:163:            <FormField
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:167:                <FormItem className='relative'>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:168:                  <FormLabel>Priority</FormLabel>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:169:                  <FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:175:                      <FormItem className='flex items-center'>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:176:                        <FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:178:                        </FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:179:                        <FormLabel className='font-normal'>High</FormLabel>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:180:                      </FormItem>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:181:                      <FormItem className='flex items-center'>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:182:                        <FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:184:                        </FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:185:                        <FormLabel className='font-normal'>Medium</FormLabel>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:186:                      </FormItem>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:187:                      <FormItem className='flex items-center'>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:188:                        <FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:190:                        </FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:191:                        <FormLabel className='font-normal'>Low</FormLabel>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:192:                      </FormItem>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:194:                  </FormControl>
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:195:                  <FormMessage />
+shadcn-admin-main/src/features/tasks/components/tasks-mutate-drawer.tsx:196:                </FormItem>
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:12:  FormControl,
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:13:  FormField,
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:14:  FormItem,
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:15:  FormLabel,
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:16:  FormMessage,
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:73:        <FormField
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:77:            <FormItem>
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:78:              <FormLabel>Email</FormLabel>
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:79:              <FormControl>
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:81:              </FormControl>
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:82:              <FormMessage />
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:83:            </FormItem>
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:86:        <FormField
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:90:            <FormItem>
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:91:              <FormLabel>Password</FormLabel>
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:92:              <FormControl>
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:94:              </FormControl>
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:95:              <FormMessage />
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:96:            </FormItem>
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:99:        <FormField
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:103:            <FormItem>
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:104:              <FormLabel>Confirm Password</FormLabel>
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:105:              <FormControl>
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:107:              </FormControl>
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:108:              <FormMessage />
+shadcn-admin-main/src/features/auth/sign-up/components/sign-up-form.tsx:109:            </FormItem>
+shadcn-admin-main/src/features/auth/otp/components/otp-form.tsx:11:  FormControl,
+shadcn-admin-main/src/features/auth/otp/components/otp-form.tsx:12:  FormField,
+shadcn-admin-main/src/features/auth/otp/components/otp-form.tsx:13:  FormItem,
+shadcn-admin-main/src/features/auth/otp/components/otp-form.tsx:14:  FormLabel,
+shadcn-admin-main/src/features/auth/otp/components/otp-form.tsx:15:  FormMessage,
+shadcn-admin-main/src/features/auth/otp/components/otp-form.tsx:62:        <FormField
+shadcn-admin-main/src/features/auth/otp/components/otp-form.tsx:66:            <FormItem>
+shadcn-admin-main/src/features/auth/otp/components/otp-form.tsx:67:              <FormLabel className='sr-only'>One-Time Password</FormLabel>
+shadcn-admin-main/src/features/auth/otp/components/otp-form.tsx:68:              <FormControl>
+shadcn-admin-main/src/features/auth/otp/components/otp-form.tsx:89:              </FormControl>
+shadcn-admin-main/src/features/auth/otp/components/otp-form.tsx:90:              <FormMessage />
+shadcn-admin-main/src/features/auth/otp/components/otp-form.tsx:91:            </FormItem>
+shadcn-admin-main/src/features/auth/forgot-password/components/forgot-password-form.tsx:12:  FormControl,
+shadcn-admin-main/src/features/auth/forgot-password/components/forgot-password-form.tsx:13:  FormField,
+shadcn-admin-main/src/features/auth/forgot-password/components/forgot-password-form.tsx:14:  FormItem,
+shadcn-admin-main/src/features/auth/forgot-password/components/forgot-password-form.tsx:15:  FormLabel,
+shadcn-admin-main/src/features/auth/forgot-password/components/forgot-password-form.tsx:16:  FormMessage,
+shadcn-admin-main/src/features/auth/forgot-password/components/forgot-password-form.tsx:60:        <FormField
+shadcn-admin-main/src/features/auth/forgot-password/components/forgot-password-form.tsx:64:            <FormItem>
+shadcn-admin-main/src/features/auth/forgot-password/components/forgot-password-form.tsx:65:              <FormLabel>Email</FormLabel>
+shadcn-admin-main/src/features/auth/forgot-password/components/forgot-password-form.tsx:66:              <FormControl>
+shadcn-admin-main/src/features/auth/forgot-password/components/forgot-password-form.tsx:68:              </FormControl>
+shadcn-admin-main/src/features/auth/forgot-password/components/forgot-password-form.tsx:69:              <FormMessage />
+shadcn-admin-main/src/features/auth/forgot-password/components/forgot-password-form.tsx:70:            </FormItem>
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:14:  FormControl,
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:15:  FormField,
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:16:  FormItem,
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:17:  FormLabel,
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:18:  FormMessage,
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:91:        <FormField
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:95:            <FormItem>
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:96:              <FormLabel>Email</FormLabel>
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:97:              <FormControl>
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:99:              </FormControl>
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:100:              <FormMessage />
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:101:            </FormItem>
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:104:        <FormField
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:108:            <FormItem className='relative'>
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:109:              <FormLabel>Password</FormLabel>
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:110:              <FormControl>
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:112:              </FormControl>
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:113:              <FormMessage />
+shadcn-admin-main/src/features/auth/sign-in/components/user-auth-form.tsx:120:            </FormItem>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:18:  FormControl,
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:19:  FormField,
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:20:  FormItem,
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:21:  FormLabel,
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:22:  FormMessage,
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:161:              <FormField
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:165:                  <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:166:                    <FormLabel className='col-span-2 text-end'>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:168:                    </FormLabel>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:169:                    <FormControl>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:176:                    </FormControl>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:177:                    <FormMessage className='col-span-4 col-start-3' />
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:178:                  </FormItem>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:181:              <FormField
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:185:                  <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:186:                    <FormLabel className='col-span-2 text-end'>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:188:                    </FormLabel>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:189:                    <FormControl>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:196:                    </FormControl>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:197:                    <FormMessage className='col-span-4 col-start-3' />
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:198:                  </FormItem>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:201:              <FormField
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:205:                  <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:206:                    <FormLabel className='col-span-2 text-end'>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:208:                    </FormLabel>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:209:                    <FormControl>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:215:                    </FormControl>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:216:                    <FormMessage className='col-span-4 col-start-3' />
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:217:                  </FormItem>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:220:              <FormField
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:224:                  <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:225:                    <FormLabel className='col-span-2 text-end'>Email</FormLabel>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:226:                    <FormControl>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:232:                    </FormControl>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:233:                    <FormMessage className='col-span-4 col-start-3' />
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:234:                  </FormItem>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:237:              <FormField
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:241:                  <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:242:                    <FormLabel className='col-span-2 text-end'>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:244:                    </FormLabel>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:245:                    <FormControl>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:251:                    </FormControl>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:252:                    <FormMessage className='col-span-4 col-start-3' />
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:253:                  </FormItem>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:256:              <FormField
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:260:                  <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:261:                    <FormLabel className='col-span-2 text-end'>Role</FormLabel>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:272:                    <FormMessage className='col-span-4 col-start-3' />
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:273:                  </FormItem>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:276:              <FormField
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:280:                  <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:281:                    <FormLabel className='col-span-2 text-end'>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:283:                    </FormLabel>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:284:                    <FormControl>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:290:                    </FormControl>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:291:                    <FormMessage className='col-span-4 col-start-3' />
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:292:                  </FormItem>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:295:              <FormField
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:299:                  <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:300:                    <FormLabel className='col-span-2 text-end'>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:302:                    </FormLabel>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:303:                    <FormControl>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:310:                    </FormControl>
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:311:                    <FormMessage className='col-span-4 col-start-3' />
+shadcn-admin-main/src/features/users/components/users-action-dialog.tsx:312:                  </FormItem>
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:18:  FormControl,
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:19:  FormField,
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:20:  FormItem,
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:21:  FormLabel,
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:22:  FormMessage,
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:84:            <FormField
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:88:                <FormItem>
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:89:                  <FormLabel>Email</FormLabel>
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:90:                  <FormControl>
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:96:                  </FormControl>
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:97:                  <FormMessage />
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:98:                </FormItem>
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:101:            <FormField
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:105:                <FormItem>
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:106:                  <FormLabel>Role</FormLabel>
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:116:                  <FormMessage />
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:117:                </FormItem>
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:120:            <FormField
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:124:                <FormItem className=''>
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:125:                  <FormLabel>Description (optional)</FormLabel>
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:126:                  <FormControl>
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:132:                  </FormControl>
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:133:                  <FormMessage />
+shadcn-admin-main/src/features/users/components/users-invite-dialog.tsx:134:                </FormItem>
+shadcn-admin-main/src/components/ui/form.tsx:18:type FormFieldContextValue<
+shadcn-admin-main/src/components/ui/form.tsx:25:const FormFieldContext = React.createContext<FormFieldContextValue>(
+shadcn-admin-main/src/components/ui/form.tsx:26:  {} as FormFieldContextValue
+shadcn-admin-main/src/components/ui/form.tsx:29:const FormField = <
+shadcn-admin-main/src/components/ui/form.tsx:36:    <FormFieldContext.Provider value={{ name: props.name }}>
+shadcn-admin-main/src/components/ui/form.tsx:38:    </FormFieldContext.Provider>
+shadcn-admin-main/src/components/ui/form.tsx:42:const useFormField = () => {
+shadcn-admin-main/src/components/ui/form.tsx:43:  const fieldContext = React.useContext(FormFieldContext)
+shadcn-admin-main/src/components/ui/form.tsx:44:  const itemContext = React.useContext(FormItemContext)
+shadcn-admin-main/src/components/ui/form.tsx:50:    throw new Error('useFormField should be used within <FormField>')
+shadcn-admin-main/src/components/ui/form.tsx:65:type FormItemContextValue = {
+shadcn-admin-main/src/components/ui/form.tsx:69:const FormItemContext = React.createContext<FormItemContextValue>(
+shadcn-admin-main/src/components/ui/form.tsx:70:  {} as FormItemContextValue
+shadcn-admin-main/src/components/ui/form.tsx:73:function FormItem({ className, ...props }: React.ComponentProps<'div'>) {
+shadcn-admin-main/src/components/ui/form.tsx:77:    <FormItemContext.Provider value={{ id }}>
+shadcn-admin-main/src/components/ui/form.tsx:83:    </FormItemContext.Provider>
+shadcn-admin-main/src/components/ui/form.tsx:87:function FormLabel({
+shadcn-admin-main/src/components/ui/form.tsx:91:  const { error, formItemId } = useFormField()
+shadcn-admin-main/src/components/ui/form.tsx:104:function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
+shadcn-admin-main/src/components/ui/form.tsx:105:  const { error, formItemId, formDescriptionId, formMessageId } = useFormField()
+shadcn-admin-main/src/components/ui/form.tsx:122:function FormDescription({ className, ...props }: React.ComponentProps<'p'>) {
+shadcn-admin-main/src/components/ui/form.tsx:123:  const { formDescriptionId } = useFormField()
+shadcn-admin-main/src/components/ui/form.tsx:135:function FormMessage({ className, ...props }: React.ComponentProps<'p'>) {
+shadcn-admin-main/src/components/ui/form.tsx:136:  const { error, formMessageId } = useFormField()
+shadcn-admin-main/src/components/ui/form.tsx:156:  useFormField,
+shadcn-admin-main/src/components/ui/form.tsx:158:  FormItem,
+shadcn-admin-main/src/components/ui/form.tsx:159:  FormLabel,
+shadcn-admin-main/src/components/ui/form.tsx:160:  FormControl,
+shadcn-admin-main/src/components/ui/form.tsx:161:  FormDescription,
+shadcn-admin-main/src/components/ui/form.tsx:162:  FormMessage,
+shadcn-admin-main/src/components/ui/form.tsx:163:  FormField,
+shadcn-admin-main/src/components/password-input.test.tsx:7:  FormControl,
+shadcn-admin-main/src/components/password-input.test.tsx:8:  FormField,
+shadcn-admin-main/src/components/password-input.test.tsx:9:  FormItem,
+shadcn-admin-main/src/components/password-input.test.tsx:10:  FormLabel,
+shadcn-admin-main/src/components/password-input.test.tsx:64:  it('works with FormLabel and react-hook-form field spread', async () => {
+shadcn-admin-main/src/components/password-input.test.tsx:73:            <FormField
+shadcn-admin-main/src/components/password-input.test.tsx:77:                <FormItem>
+shadcn-admin-main/src/components/password-input.test.tsx:78:                  <FormLabel>Password</FormLabel>
+shadcn-admin-main/src/components/password-input.test.tsx:79:                  <FormControl>
+shadcn-admin-main/src/components/password-input.test.tsx:81:                  </FormControl>
+shadcn-admin-main/src/components/password-input.test.tsx:82:                </FormItem>
+shadcn-admin-main/src/components/select-dropdown.tsx:3:import { FormControl } from '@/components/ui/form'
+shadcn-admin-main/src/components/select-dropdown.tsx:38:      <FormControl>
+shadcn-admin-main/src/components/select-dropdown.tsx:42:      </FormControl>
