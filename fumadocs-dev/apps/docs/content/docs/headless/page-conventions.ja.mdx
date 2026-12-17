@@ -1,0 +1,436 @@
+---
+title: ページスラッグとページツリー
+description: 生成されるページスラッグとページツリーをカスタマイズします。
+---
+
+> このガイドは、**Fumadocs MDX** など、`loader()` API を使用するコンテンツソースにのみ該当します。
+
+## 概要 [#overview]
+
+Fumadocs は [`loader()`](/docs/headless/source-api) を使用して、コンテンツディレクトリから**ページスラッグ**と**ページツリー** (サイドバーの項目) を生成します。
+ルーティング機能は、お使いの React フレームワークが担います。
+
+ファイルシステムベースのルーティングと同じ要領で、フォルダーとページを定義できます。
+
+<Files>
+  <Folder name="content/docs (コンテンツディレクトリ)" defaultOpen>
+    <File name="index.mdx" />
+
+    <File name="getting-started.mdx" />
+  </Folder>
+</Files>
+
+出力をさらにカスタマイズしたい場合は、[ローダープラグイン](/docs/headless/source-api/plugins)を利用できます。
+
+## ファイル [#file]
+
+[MDX](https://mdxjs.com) および Markdown ファイルでは、フロントマターでページ情報をカスタマイズできます。
+
+```mdx
+---
+title: My Page
+description: Best document ever
+icon: House
+---
+
+## Learn More
+```
+
+Fumadocs は、以下のプロパティを検出してページツリーを構築します。
+
+| 名前            | 説明                                                                            |
+| ------------- | ----------------------------------------------------------------------------- |
+| `title`       | ページのタイトル。デフォルトでは、`getting-started.mdx` の場合は &quot;Getting started&quot; になります |
+| `description` | ページの説明                                                                        |
+| `icon`        | アイコン名または要素。[アイコン](#icons)を参照してください                                            |
+
+<Callout title="補足">
+  ページ情報は、**Fumadocs MDX** などのコンテンツソースから提供されます。
+
+  Fumadocs MDX では、[`schema`](/docs/mdx/collections#schema) オプションを指定することで、フロントマターのスキーマをカスタマイズできます。
+</Callout>
+
+### スラッグ [#slugs]
+
+ページのスラッグは、そのファイルパスから生成されます。
+
+| パス (コンテンツフォルダーからの相対パス)  | スラッグ              |
+| ----------------------- | ----------------- |
+| `./dir/page.mdx`        | `['dir', 'page']` |
+| `./dir/index.mdx`       | `['dir']`         |
+
+## フォルダー [#folder]
+
+複数のページはフォルダーに入れてグループ化できます。フォルダーをカスタマイズするには、[メタファイル](#meta)を作成します。
+
+ページが `index` のみのフォルダーは、メタファイルがない場合、ページツリー上では単一のページアイテムとして扱われます。
+たとえば、`guide/index.mdx` はサイドバー上で `guide.mdx` と同じように表示されます。
+
+### フォルダーグループ [#folder-group]
+
+デフォルトでは、ファイルをフォルダーに入れるとスラッグが変わります。
+フォルダー名を括弧で囲むと、子ファイルのスラッグに影響を与えずに済みます。
+
+| パス (コンテンツフォルダーからの相対パス)    | スラッグ       |
+| ------------------------- | ---------- |
+| `./(group-name)/page.mdx` | `['page']` |
+
+### ルートフォルダー [#root-folder]
+
+フォルダーをルートフォルダーとして指定します。開いているルートフォルダー内のアイテムのみが表示されます。
+
+```json title="meta.json"
+{
+  "title": "Name of Folder",
+  "description": "The description of root folder (optional)",
+  "root": true
+}
+```
+
+たとえば、ルートフォルダー `framework` を開いている場合、ほかのフォルダー (例: `headless`) はサイドバーやその他のナビゲーション要素に表示されません。
+
+<Files>
+  <Folder name="framework" defaultOpen>
+    <File name="index.mdx" />
+
+    <File name="current-page.mdx" className="text-fd-primary! bg-fd-primary/10!" />
+
+    <File name="other-pages.mdx" />
+  </Folder>
+
+  <Folder name="headless (hidden)" className="opacity-50" disabled defaultOpen>
+    <File name="my-page.mdx" />
+  </Folder>
+</Files>
+
+<Callout title="Fumadocs UI">
+  Fumadocs UI では、ルートフォルダーが [Layout Tabs](/docs/ui/layouts/docs#layout-tabs) としてレンダリングされ、ユーザーはタブでルートフォルダーを切り替えられます。
+</Callout>
+
+### ルートタイプ [#root-type]
+
+`root` には文字列も指定でき、これはルートフォルダーの**タイプ**を表します。
+同じ親スコープ内にある同じタイプのルートフォルダーは、同じドキュメントの各バージョンのように、互いに切り替え可能なものとして扱われます。
+
+<Files>
+  <Folder name="v1" defaultOpen>
+    <File name="meta.json" />
+
+    <File name="index.mdx" />
+
+    <File name="guide.mdx" className="text-fd-primary! bg-fd-primary/10!" />
+  </Folder>
+
+  <Folder name="v2" defaultOpen>
+    <File name="meta.json" />
+
+    <File name="index.mdx" />
+
+    <File name="guide.mdx" className="text-fd-primary! bg-fd-primary/10!" />
+  </Folder>
+</Files>
+
+```json tab="v1/meta.json"
+{
+  "title": "1.0.0",
+  "root": "version"
+}
+```
+
+```json tab="v2/meta.json"
+{
+  "title": "2.0.0",
+  "root": "version"
+}
+```
+
+`root: true` は単にデフォルトのタイプであり、タブとして表示されます。
+
+同じタイプの別のルートフォルダーに切り替えると、ページはその**構造的射影**、つまりルートフォルダーからの相対パスが同じページに対応付けられます。
+
+| ページ                   | `v2` での射影                                      |
+| --------------------- | ---------------------------------------------- |
+| `v1/guide.mdx`        | `v2/guide.mdx`                                 |
+| `v1/python/guide.mdx` | `v2/python/guide.mdx` (ネストされたルートフォルダーは維持されます)  |
+
+<Callout title="Fumadocs UI">
+  Fumadocs UI は、現在のページのパス上にある各ルートフォルダーに対して[ドロップダウン](/docs/ui/layouts/docs#tabs-groups)をレンダリングし、同じタイプのルートフォルダー間で切り替えられるようにします。完全な例については[バージョニング](/docs/navigation#versioning)を参照してください。
+</Callout>
+
+## Meta [#meta]
+
+フォルダー内に `meta.json` ファイルを作成すると、そのフォルダーをカスタマイズできます。
+
+```json tab="meta.json"
+{
+  "title": "Display Name",
+  "icon": "MyIcon",
+  "pages": ["index", "getting-started"],
+  "defaultOpen": true
+}
+```
+
+```ts tab="meta.ts"
+export default {
+  title: 'Display Name',
+  icon: 'MyIcon',
+  pages: ['index', 'getting-started'],
+  defaultOpen: true,
+};
+```
+
+コンテンツソースが対応している場合は、メタファイルをコード (`meta.ts`、`meta.js`、`meta.tsx`、`meta.jsx`) で記述し、データをデフォルトエクスポートとして公開できます。
+
+| 名前            | 説明                                   |
+| ------------- | ------------------------------------ |
+| `title`       | 表示名                                  |
+| `icon`        | アイコン名または要素 ([アイコン](#icons)を参照)       |
+| `defaultOpen` | フォルダーをデフォルトで開く                       |
+| `collapsible` | フォルダーの内容を折りたたみ可能にする (デフォルト: `true`)  |
+| `pages`       | フォルダー内の項目 (後述)                       |
+| `pagesIndex`  | インデックス項目 (後述)                        |
+
+### Pages [#pages]
+
+フォルダー内の項目は、デフォルトではアルファベット順に並びます。`pages` を使用すると、項目を追加したり、並び順を制御したりできます。
+
+```json title="meta.json"
+{
+  "pages": ["index", "getting-started"]
+}
+```
+
+> 指定した場合、`pages` に記載されていない項目は含まれません。
+
+| 種類                | 構文                                                                 | 説明                                                               |
+| ----------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| **パス**            | `./path/to/page`                                                   | ページまたはフォルダーへのパスです。                                               |
+| **セパレーター**        | `---Label---`<br />`---[Icon]Label---`                             | 2つのセクション間の区切りです (アイコン対応) 。                                       |
+| **リンク**           | `[Text](url)`<br />`[Icon][Text](url)`<br />`external:[Text](url)` | リンクを挿入します (アイコン対応) 。<br />`external:` プレフィックスを付けると外部リンクとして扱われます。 |
+| **Rest**          | `...`                                                              | 残りのページを含めます (アルファベット順) 。                                         |
+| **Reversed Rest** | `z...a`                                                            | **Rest** 項目を逆順にしたものです。                                           |
+| **Extract**       | `...folder`                                                        | フォルダー内の項目を展開します。                                                 |
+| **Except**        | `!item`                                                            | `...` または `z...a` から項目を除外します。                                    |
+
+```json title="meta.json"
+{
+  "pages": [
+    "components",
+    "---My Separator---",
+    "...folder",
+    "...",
+    "!file",
+    "!otherFolder",
+    "[Vercel](https://vercel.com)",
+    "[Triangle][Vercel](https://vercel.com)"
+  ]
+}
+```
+
+<Callout type="warn" title="URLの重複は不可">
+  同じページURLを、ページツリー全体で複数回使用することはできません。
+  同様の理由で、ページ項目を重複させることもできません。
+
+  これは意図的な仕様です。これにより、Fumadocs は現在のパス名だけを基にアクティブなツリー項目を特定できます。
+</Callout>
+
+### フォルダーのインデックス [#folder-index]
+
+フォルダーにインデックス項目がある場合、そのフォルダーはクリック可能になり、クリックするとインデックス項目に移動します。
+
+デフォルトでは、各フォルダー配下の `index` ファイルがインデックス項目になります。フォルダーのインデックス項目は個別に指定することもでき、**パス**または**リンク**を指定できます。
+
+```json tab="meta.json (Path)"
+{
+  // フォルダー内に "overview.mdx" ファイルがあるものとします
+  "pagesIndex": "overview"
+}
+```
+
+```json tab="meta.json (Link)"
+{
+  "pagesIndex": "[Example](https://example.com)"
+}
+```
+
+## アイコン [#icons]
+
+`icon` にはアイコン名または React 要素を指定します。Fumadocs にはアイコンライブラリが含まれていないため、アイコン名をレンダリングするには、`loader()` に [`icon` ハンドラー](/docs/headless/source-api#icons)または [`lucideIconsPlugin()`](/docs/headless/source-api/plugins) を追加してください。
+
+Fumadocs MDX では、[コードで定義したフロントマター](/docs/mdx#customize-frontmatter)やコードで定義した meta ファイルで、要素を直接設定できます。
+
+```mdx tab="page.mdx"
+---
+title: Getting Started
+---
+
+import { RocketIcon } from 'lucide-react';
+
+export const frontmatter = { icon: <RocketIcon /> };
+```
+
+```tsx tab="meta.tsx"
+import { BookIcon } from 'lucide-react';
+
+export default { title: 'Guide', icon: <BookIcon /> };
+```
+
+## i18n ルーティング [#i18n-routing]
+
+i18n ルーティングには、さまざまなスタイルを定義できます。
+
+```ts title="lib/i18n.ts"
+import type { I18nConfig } from 'fumadocs-core/i18n';
+
+export const i18n: I18nConfig = {
+  // デフォルト
+  parser: 'dot',
+  // または
+  parser: 'dir',
+};
+```
+
+<Tabs items={['dot', 'dir']}>
+  <Tab>
+    言語ごとの Markdown/meta ファイルを追加するには、次のようにファイル名の末尾に `.{locale}` を付けます。
+
+    <Files>
+      <Folder name="content/docs" defaultOpen>
+        <File name="meta.json" />
+
+        <File name="meta.cn.json" />
+
+        <File name="get-started.mdx" />
+
+        <File name="get-started.cn.mdx" />
+      </Folder>
+    </Files>
+
+    デフォルトのロケールでは、ロケールコードを省略できます。
+  </Tab>
+
+  <Tab>
+    すべてのコンテンツファイルを、次のように言語ごとのフォルダーにまとめます。
+
+    <Files>
+      <Folder name="content/docs" defaultOpen>
+        <Folder name="en" defaultOpen>
+          <File name="meta.json" />
+
+          <File name="get-started.mdx" />
+        </Folder>
+
+        <Folder name="cn" defaultOpen>
+          <File name="meta.json" />
+
+          <File name="get-started.mdx" />
+        </Folder>
+      </Folder>
+    </Files>
+  </Tab>
+</Tabs>
+
+## パスパラメーター [#path-params]
+
+`[name]` という名前のフォルダーは、パラメーターの値ごとに生成されます。値はそのフォルダーの meta ファイルにある `staticParams` に列挙してください。
+
+<Files>
+  <Folder name="content/docs" defaultOpen>
+    <Folder name="[framework]" defaultOpen>
+      <File name="meta.json" />
+
+      <File name="deploy.mdx" />
+    </Folder>
+  </Folder>
+</Files>
+
+```json title="[framework]/meta.json"
+{
+  "title": "Framework",
+  "staticParams": [{ "framework": "waku" }, { "framework": "astro" }]
+}
+```
+
+| パス(コンテンツフォルダーからの相対パス)      | slugs                                       |
+| -------------------------- | ------------------------------------------- |
+| `./[framework]/deploy.mdx` | `['waku', 'deploy']`, `['astro', 'deploy']` |
+
+meta ファイルは、生成されるすべてのフォルダーに適用されます。ページは params を [props](/docs/markdown#props) として受け取るほか、`loader()` からも `page.params` として取得できます。
+
+`meta.ts` では、代わりに params を引数に取る関数をエクスポートし、あわせて `staticParams` を名前付きエクスポートとして定義することもできます。
+
+```ts title="[framework]/meta.ts"
+const names = { waku: 'Waku', astro: 'Astro' };
+
+export const staticParams = [{ framework: 'waku' }, { framework: 'astro' }];
+
+export default ({ framework }: { framework: keyof typeof names }) => ({
+  title: names[framework],
+});
+```
+
+<Callout title="補足">
+  `[name]` フォルダーの値がどこにも列挙されていない場合、そのフォルダーは通常のフォルダーとして扱われます。
+</Callout>
+
+### ページのパラメーター [#page-params]
+
+ページのフロントマターに `staticParams` を記述すると、フォルダーで指定されたリストを置き換えられます。次のページは `waku` に対してのみ生成されます。
+
+```mdx title="[framework]/fumadocs-mdx.mdx"
+---
+title: Fumadocs MDX
+staticParams:
+  - framework: waku
+---
+```
+
+フォルダーは、配下のページが持つ値についてのみ生成されます。`deploy.mdx` がない場合、`astro` フォルダーは生成されません。
+
+各 `[name]` の値は、値が定義されている最も近いリストから取得されます。優先順位は、ページのフロントマター、そのフォルダーの meta ファイル、親フォルダーの meta ファイルの順です。ネストされた動的フォルダーでは、パラメーターごとに異なるファイルから値を取得できます。
+
+<Files>
+  <Folder name="content/docs" defaultOpen>
+    <Folder name="[version]" defaultOpen>
+      <File name="meta.json" />
+
+      <Folder name="[framework]" defaultOpen>
+        <File name="deploy.mdx" />
+      </Folder>
+    </Folder>
+  </Folder>
+</Files>
+
+```json tab="[version]/meta.json"
+{
+  "staticParams": [{ "version": "v1" }, { "version": "v2" }]
+}
+```
+
+```mdx tab="[version]/[framework]/deploy.mdx"
+---
+title: Deploy
+staticParams:
+  - framework: waku
+  - framework: astro
+---
+```
+
+`deploy.mdx` は、`['v2', 'astro', 'deploy']` のように、2つのリストの組み合わせごとに生成されます。
+
+### 静的パス [#static-paths]
+
+固定のパスに配置されたファイルは、生成されたファイルよりも優先されます。たとえば、`astro/deploy.mdx` は `[framework]/deploy.mdx` から生成される `astro` ページを置き換えます。meta ファイルについても同様です。
+
+### ローカライズされたページ [#localized-pages]
+
+[i18n](#i18n-routing) を使用する場合は、まずそのロケールのファイル、次に[共有ファイル](/docs/headless/internationalization/config#fallback-language) (`$`) 、最後にフォールバックロケールのファイルの順で参照されます。`/cn/docs/astro/deploy` の場合は、以下のうち最初に見つかったファイルが使用されます。
+
+1. `astro/deploy.cn.mdx`
+2. `[framework]/deploy.cn.mdx`
+3. `astro/deploy.$.mdx`
+4. `[framework]/deploy.$.mdx`
+5. `astro/deploy.mdx`
+6. `[framework]/deploy.mdx`
+
+メタファイルも同じ順序で参照されます。`deploy.cn.mdx` のようなローカライズされたページは、まず `meta.cn.json` から `staticParams` を読み取り、次に `meta.$.json`、`meta.json` の順に参照します。`dir` パーサーを使用する場合は、言語ごとのフォルダーにそれぞれ独自の値を記述します。

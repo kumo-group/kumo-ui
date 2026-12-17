@@ -1,0 +1,73 @@
+import { createFileRoute, notFound } from '@tanstack/react-router';
+import { createServerFn } from '@tanstack/react-start';
+import { getSource } from '@/lib/source';
+import {
+  DocsBody,
+  DocsDescription,
+  DocsPage,
+  DocsTitle,
+  MarkdownCopyButton,
+  ViewOptionsPopover,
+} from 'fumadocs-ui/layouts/docs/page';
+import { gitConfig } from '@/lib/shared';
+import { useMemo } from 'react';
+import { useMDXComponents } from '@/components/mdx';
+import { rendererFromSerialized } from '@fumadocs/local-md/client';
+import type { MarkdownRendererSerializedOptions } from '@fumadocs/local-md';
+
+// TanStack Start validates that server function results are serializable, but its type-level
+// check cannot verify the HAST tree inside the payload: register it as a serializable type.
+declare module '@tanstack/router-core' {
+  interface SerializableExtensions {
+    fumadocsMarkdownRenderer: MarkdownRendererSerializedOptions;
+  }
+}
+
+export const Route = createFileRoute('/docs/$')({
+  component: Page,
+  loader: async ({ params }) => {
+    const slugs = params._splat?.split('/') ?? [];
+    return serverLoader({ data: slugs });
+  },
+});
+
+const serverLoader = createServerFn({
+  method: 'GET',
+})
+  .validator((slugs: string[]) => slugs)
+  .handler(async ({ data: slugs }) => {
+    const source = await getSource();
+    const page = source.getPage(slugs);
+    if (!page) throw notFound();
+
+    const { serialize } = await page.data.load();
+
+    return {
+      path: page.path,
+      title: page.data.title,
+      description: page.data.description,
+      render: serialize(),
+      markdownUrl: `${page.url}.md`,
+    };
+  });
+
+function Page() {
+  const { path, title, description, markdownUrl, render } = Route.useLoaderData();
+  const renderer = useMemo(() => rendererFromSerialized(render), [render]);
+  const { body, toc } = renderer.renderSync(useMDXComponents());
+
+  return (
+    <DocsPage toc={toc}>
+      <DocsTitle>{title}</DocsTitle>
+      <DocsDescription>{description}</DocsDescription>
+      <div className="flex flex-row gap-2 items-center border-b -mt-4 pb-6">
+        <MarkdownCopyButton markdownUrl={markdownUrl} />
+        <ViewOptionsPopover
+          markdownUrl={markdownUrl}
+          githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${encodeURI(path)}`}
+        />
+      </div>
+      <DocsBody>{body}</DocsBody>
+    </DocsPage>
+  );
+}

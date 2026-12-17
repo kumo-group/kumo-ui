@@ -1,0 +1,598 @@
+---
+title: Local Markdown
+description: Load Markdown and MDX files from a folder at runtime.
+---
+
+`@fumadocs/local-md` reads Markdown and MDX files from a folder and compiles them at runtime, with frontmatter, meta files and search data like other content sources.
+
+<show when={props.framework !== 'astro'}>
+
+Unlike [Fumadocs MDX](/docs/mdx), it doesn't go through the bundler, so:
+
+</show>
+
+<show when={props.framework === 'astro'}>
+
+Unlike Astro content collections, it doesn't go through the bundler, so:
+
+</show>
+
+- Images aren't optimized at build time.
+- MDX files can't import modules. Pass components when rendering instead.
+
+## Setup
+
+```package-install
+@fumadocs/local-md
+```
+
+Create the source, and get its [loader](/docs/headless/source-api) from `getSource()`:
+
+```ts title="lib/source.ts"
+import { dynamicLoader } from 'fumadocs-core/source';
+import { localMd } from '@fumadocs/local-md';
+
+const docs = localMd({
+  dir: 'content/docs',
+});
+
+const docsLoader = dynamicLoader(docs.dynamicSource(), {
+  baseUrl: '/docs',
+});
+
+export async function getSource() {
+  return docsLoader.get();
+}
+```
+
+### Rendering Pages
+
+`page.data.load()` compiles a page and returns its renderer.
+
+<show when={props.framework === 'next' || props.framework === 'waku'}>
+
+Render it in your page:
+
+</show>
+
+<show when={props.framework === 'react-router' || props.framework === 'tanstack-start'}>
+
+Serialize it in the loader, and render it on the client:
+
+</show>
+
+<show when={props.framework === 'astro'}>
+
+Serialize it in the page, and render it in a React island:
+
+</show>
+
+<show when={props.framework === 'next'}>
+
+```tsx tab="app/docs/layout.tsx"
+import { getSource } from '@/lib/source';
+import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+
+export default async function Layout({ children }: LayoutProps<'/docs'>) {
+  const source = await getSource();
+
+  return <DocsLayout tree={source.getPageTree()}>{children}</DocsLayout>;
+}
+```
+
+```tsx tab="app/docs/[[...slug]]/page.tsx"
+import { notFound } from 'next/navigation';
+import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { getSource } from '@/lib/source';
+import { getMDXComponents } from '@/components/mdx';
+
+export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
+  const params = await props.params;
+  const source = await getSource();
+  const page = source.getPage(params.slug);
+  if (!page) notFound();
+
+  const { render } = await page.data.load();
+  const { body, toc } = await render(getMDXComponents());
+
+  return (
+    <DocsPage toc={toc}>
+      <DocsTitle>{page.data.title}</DocsTitle>
+      <DocsBody>{body}</DocsBody>
+    </DocsPage>
+  );
+}
+```
+
+</show>
+
+<show when={props.framework === 'react-router'}>
+
+```tsx title="app/routes/docs.tsx"
+import type { Route } from './+types/docs';
+import { useMemo } from 'react';
+import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { useFumadocsLoader } from 'fumadocs-core/source/client';
+import { rendererFromSerialized } from '@fumadocs/local-md/client';
+import { getSource } from '@/lib/source';
+import { useMDXComponents } from '@/components/mdx';
+
+export async function loader({ params }: Route.LoaderArgs) {
+  const source = await getSource();
+  const page = source.getPage(params['*'].split('/').filter((v) => v.length > 0));
+  if (!page) throw new Response('Not found', { status: 404 });
+
+  const { serialize } = await page.data.load();
+  return {
+    title: page.data.title,
+    // the syntax tree, rendered on the client
+    render: serialize(),
+    pageTree: await source.serializePageTree(source.getPageTree()),
+  };
+}
+
+export default function Page({ loaderData }: Route.ComponentProps) {
+  const { title, render, pageTree } = useFumadocsLoader(loaderData);
+  const renderer = useMemo(() => rendererFromSerialized(render), [render]);
+  const { body, toc } = renderer.renderSync(useMDXComponents());
+
+  return (
+    <DocsLayout tree={pageTree}>
+      <DocsPage toc={toc}>
+        <DocsTitle>{title}</DocsTitle>
+        <DocsBody>{body}</DocsBody>
+      </DocsPage>
+    </DocsLayout>
+  );
+}
+```
+
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+
+```tsx tab="src/routes/docs/route.tsx"
+import { createFileRoute, Outlet } from '@tanstack/react-router';
+import { createServerFn } from '@tanstack/react-start';
+import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { useFumadocsLoader } from 'fumadocs-core/source/client';
+import { getSource } from '@/lib/source';
+
+export const Route = createFileRoute('/docs')({
+  component: Layout,
+  loader: () => serverLoader(),
+  // the page tree is the same for every page, load it once
+  staleTime: Infinity,
+});
+
+const serverLoader = createServerFn({
+  method: 'GET',
+}).handler(async () => {
+  const source = await getSource();
+  return { pageTree: await source.serializePageTree(source.getPageTree()) };
+});
+
+function Layout() {
+  const { pageTree } = useFumadocsLoader(Route.useLoaderData());
+
+  return (
+    <DocsLayout tree={pageTree}>
+      <Outlet />
+    </DocsLayout>
+  );
+}
+```
+
+```tsx tab="src/routes/docs/$.tsx"
+import { createFileRoute, notFound } from '@tanstack/react-router';
+import { createServerFn } from '@tanstack/react-start';
+import { useMemo } from 'react';
+import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { rendererFromSerialized } from '@fumadocs/local-md/client';
+import type { MarkdownRendererSerializedOptions } from '@fumadocs/local-md';
+import { getSource } from '@/lib/source';
+import { useMDXComponents } from '@/components/mdx';
+
+// the type-level check of server function results can't verify the syntax tree,
+// register it as serializable (install `@tanstack/router-core` if it isn't resolvable)
+declare module '@tanstack/router-core' {
+  interface SerializableExtensions {
+    fumadocsMarkdownRenderer: MarkdownRendererSerializedOptions;
+  }
+}
+
+export const Route = createFileRoute('/docs/$')({
+  component: Page,
+  loader: ({ params }) => serverLoader({ data: params._splat?.split('/') ?? [] }),
+});
+
+const serverLoader = createServerFn({
+  method: 'GET',
+})
+  .validator((slugs: string[]) => slugs)
+  .handler(async ({ data: slugs }) => {
+    const source = await getSource();
+    const page = source.getPage(slugs);
+    if (!page) throw notFound();
+
+    const { serialize } = await page.data.load();
+    return {
+      title: page.data.title,
+      // the syntax tree, rendered on the client
+      render: serialize(),
+    };
+  });
+
+function Page() {
+  const { title, render } = Route.useLoaderData();
+  const renderer = useMemo(() => rendererFromSerialized(render), [render]);
+  const { body, toc } = renderer.renderSync(useMDXComponents());
+
+  return (
+    <DocsPage toc={toc}>
+      <DocsTitle>{title}</DocsTitle>
+      <DocsBody>{body}</DocsBody>
+    </DocsPage>
+  );
+}
+```
+
+</show>
+
+<show when={props.framework === 'waku'}>
+
+```tsx tab="src/pages/docs/_layout.tsx"
+import type { ReactNode } from 'react';
+import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { getSource } from '@/lib/source';
+
+export default async function Layout({ children }: { children: ReactNode }) {
+  const source = await getSource();
+
+  return <DocsLayout tree={source.getPageTree()}>{children}</DocsLayout>;
+}
+```
+
+```tsx tab="src/pages/docs/[...slugs].tsx"
+import type { PageProps } from 'waku/router';
+import { unstable_notFound } from 'waku/router/server';
+import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { getSource } from '@/lib/source';
+import { getMDXComponents } from '@/components/mdx';
+
+export default async function Page({ slugs }: PageProps<'/docs/[...slugs]'>) {
+  const source = await getSource();
+  const page = source.getPage(slugs);
+  if (!page) unstable_notFound();
+
+  const { render } = await page.data.load();
+  const { body, toc } = await render(getMDXComponents());
+
+  return (
+    <DocsPage toc={toc}>
+      <DocsTitle>{page.data.title}</DocsTitle>
+      <DocsBody>{body}</DocsBody>
+    </DocsPage>
+  );
+}
+
+export async function getConfig() {
+  const source = await getSource();
+  return {
+    render: 'static',
+    staticPaths: source.generateParams().map((item) => item.slug),
+  } as const;
+}
+```
+
+</show>
+
+<show when={props.framework === 'astro'}>
+
+```astro tab="src/pages/docs/[...slug].astro"
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import Layout from '@/layouts/Layout.astro';
+import { Docs } from '@/components/docs';
+import { getSource } from '@/lib/source';
+
+export const prerender = true;
+
+export const getStaticPaths = (async () => {
+  const source = await getSource();
+  return source.getPages().map((page) => ({
+    params: { slug: decodeURI(page.slugs.join('/')) || undefined },
+    props: { page },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page } = Astro.props;
+const source = await getSource();
+const pageTree = await source.serializePageTree(source.getPageTree());
+const { serialize } = await page.data.load();
+---
+
+<Layout title={page.data.title}>
+  <Docs
+    client:load
+    pathname={Astro.url.pathname}
+    params={Astro.params}
+    tree={pageTree}
+    title={page.data.title}
+    render={serialize()}
+  />
+</Layout>
+```
+
+```tsx tab="src/components/docs.tsx"
+import { useMemo } from 'react';
+import { type SerializedPageTree, useFumadocsLoader } from 'fumadocs-core/source/client';
+import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { rendererFromSerialized } from '@fumadocs/local-md/client';
+import type { MarkdownRendererSerializedOptions } from '@fumadocs/local-md';
+import { Provider, type ProviderProps } from '@/components/provider';
+import { getMDXComponents } from '@/components/mdx';
+
+export interface DocsProps extends ProviderProps {
+  tree: SerializedPageTree;
+  title: string;
+  // the syntax tree, rendered in the island
+  render: MarkdownRendererSerializedOptions;
+}
+
+export function Docs({ tree, title, render, ...props }: DocsProps) {
+  const data = useFumadocsLoader({ tree });
+  const renderer = useMemo(() => rendererFromSerialized(render), [render]);
+  const { body, toc } = renderer.renderSync(getMDXComponents());
+
+  return (
+    <Provider {...props}>
+      <DocsLayout tree={data.tree}>
+        <DocsPage toc={toc}>
+          <DocsTitle>{title}</DocsTitle>
+          <DocsBody>{body}</DocsBody>
+        </DocsPage>
+      </DocsLayout>
+    </Provider>
+  );
+}
+```
+
+</show>
+
+### Hot Reload
+
+During development, a watcher tells the source when content files change.
+
+<show when={props.framework === 'next'}>
+
+Run the `local-md` dev server alongside Next.js, and connect your source to it:
+
+```json title="package.json"
+{
+  "scripts": {
+    "dev": "local-md dev -- next dev"
+  }
+}
+```
+
+```ts title="lib/source.ts"
+import { watchWithDevServer } from '@fumadocs/local-md/dev/ws';
+
+if (process.env.NODE_ENV === 'development') {
+  void watchWithDevServer(docs);
+}
+```
+
+Render `<DevClient />` in your root layout, so the browser refreshes the page too:
+
+```tsx title="app/layout.tsx"
+import { RootProvider } from 'fumadocs-ui/provider/next';
+import { DevClient } from '@fumadocs/local-md/dev/react-client';
+
+export default function RootLayout({ children }: LayoutProps<'/'>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <RootProvider>
+          {/* [!code ++] */}
+          <DevClient />
+          {children}
+        </RootProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+</show>
+
+<show when={props.framework !== 'next'}>
+
+Add the Vite plugin, and connect your source to it:
+
+<show when={props.framework === 'react-router' || props.framework === 'tanstack-start'}>
+
+```ts tab="vite.config.ts"
+import { defineConfig } from 'vite';
+import { localContentPlugin } from '@fumadocs/local-md/dev/vite';
+
+export default defineConfig({
+  // reloads the browser after content changes, `{ reload: false }` to opt out
+  plugins: [localContentPlugin()],
+});
+```
+
+</show>
+
+<show when={props.framework === 'waku'}>
+
+```ts tab="waku.config.ts"
+import { defineConfig } from 'waku/config';
+import { localContentPlugin } from '@fumadocs/local-md/dev/vite';
+
+export default defineConfig({
+  vite: {
+    // reloads the browser after content changes, `{ reload: false }` to opt out
+    plugins: [localContentPlugin()],
+  },
+});
+```
+
+</show>
+
+<show when={props.framework === 'astro'}>
+
+```js tab="astro.config.mjs"
+import { defineConfig } from 'astro/config';
+import { localContentPlugin } from '@fumadocs/local-md/dev/vite';
+
+export default defineConfig({
+  vite: {
+    // reloads the browser after content changes, `{ reload: false }` to opt out
+    plugins: [localContentPlugin()],
+  },
+});
+```
+
+</show>
+
+```ts tab="lib/source.ts"
+import { watchWithVite } from '@fumadocs/local-md/dev/vite';
+
+if (import.meta.env.DEV) {
+  watchWithVite(docs);
+}
+```
+
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+
+### Deploying with Nitro
+
+Nitro needs an alias to bundle your app:
+
+```ts title="vite.config.ts"
+import { defineConfig } from 'vite';
+import { nitro } from 'nitro/vite';
+
+export default defineConfig({
+  plugins: [nitro()],
+  resolve: {
+    alias: [
+      // Nitro keeps the `require('react')` of this shim, which loads a second React at runtime
+      { find: /^use-sync-external-store\/shim$/, replacement: 'react' },
+    ],
+  },
+});
+```
+
+</show>
+
+## Configuration
+
+Markdown and MDX files compile with separate plugins, so each format has its own options:
+
+```ts title="lib/source.ts"
+import { localMd } from '@fumadocs/local-md';
+import { pageSchema, metaSchema } from 'fumadocs-core/source/schema';
+import remarkDirective from 'remark-directive';
+
+const docs = localMd({
+  dir: 'content/docs',
+  // validate frontmatter and meta files
+  frontmatterSchema: pageSchema.extend({
+    // ...
+  }),
+  metaSchema: metaSchema.extend({
+    // ...
+  }),
+  // `.md` files
+  mdOptions: {
+    // `<include>` only works in MDX, Markdown uses `::include[./file.md]`
+    remarkPlugins: [remarkDirective],
+  },
+  // `.mdx` files
+  mdxOptions: {
+    rehypeCodeOptions: {
+      themes: { light: 'github-light', dark: 'github-dark' },
+    },
+  },
+});
+```
+
+### Code Execution
+
+MDX files run as JavaScript with `new Function`. Don't put untrusted MDX files in `dir`. On runtimes without `eval()`, like Cloudflare Workers, use Markdown files instead.
+
+<show when={props.framework === 'next' || props.framework === 'waku'}>
+
+Markdown files render from the syntax tree, and a virtual JavaScript engine evaluates the JSX that plugins generate. `rendererOptions.executor` replaces the engine.
+
+</show>
+
+<show when={props.framework !== 'next' && props.framework !== 'waku'}>
+
+Markdown files render from the syntax tree, and a virtual JavaScript engine evaluates the JSX that plugins generate.
+
+</show>
+
+### Static Source
+
+`staticSource()` reads the files once, without hot reload, so a plain `loader()` works:
+
+```ts title="lib/source.ts"
+import { loader } from 'fumadocs-core/source';
+
+export const source = loader(await docs.staticSource(), {
+  baseUrl: '/docs',
+});
+```
+
+<show when={props.framework !== 'astro'}>
+
+## Migrating from Fumadocs MDX
+
+Replace your `lib/source.ts` with the one from [Setup](#setup), then:
+
+<show when={props.framework === 'next'}>
+
+- Delete `source.config.ts`, and remove `createMDX()` from `next.config.mjs`.
+
+</show>
+
+<show when={props.framework !== 'next'}>
+
+- Remove `fumadocsMdx()` from your Vite config.
+
+</show>
+
+- Replace the `source` object with `await getSource()`.
+- Set up [hot reload](#hot-reload).
+
+The page data changes:
+
+```tsx
+const source = await getSource();
+const page = source.getPage(slugs);
+
+// custom frontmatter properties
+page.data.full; // [!code --]
+page.data.frontmatter.full; // [!code ++]
+
+// the Markdown source
+await page.data.getText('raw'); // [!code --]
+page.data.content; // [!code ++]
+
+// the rendered content
+const { body: MDX, toc } = await page.data.load(); // [!code --]
+const { render } = await page.data.load(); // [!code ++]
+const { body, toc } = await render(getMDXComponents()); // [!code ++]
+```
+
+</show>

@@ -1,0 +1,436 @@
+---
+title: Page Slugs & Page Tree
+description: Customize generated page slugs and page tree.
+---
+
+> This guide only applies for content sources that uses `loader()` API, such as **Fumadocs MDX**.
+
+## Overview
+
+Fumadocs generates **page slugs** and **page tree** (sidebar items) from your content directory using [`loader()`](/docs/headless/source-api),
+the routing functionality will be handled by your React framework.
+
+You can define folders and pages similar to file-system based routing.
+
+<Files>
+  <Folder name="content/docs (content directory)" defaultOpen>
+    <File name="index.mdx" />
+    <File name="getting-started.mdx" />
+  </Folder>
+</Files>
+
+To customize its output further, you may use [Loader Plugins](/docs/headless/source-api/plugins).
+
+## File
+
+For [MDX](https://mdxjs.com) & Markdown file, you can customize page information from frontmatter.
+
+```mdx
+---
+title: My Page
+description: Best document ever
+icon: House
+---
+
+## Learn More
+```
+
+Fumadocs detects from the following properties to construct page trees.
+
+| name          | description                                                              |
+| ------------- | ------------------------------------------------------------------------ |
+| `title`       | The title of page, `getting-started.mdx` is "Getting started" by default |
+| `description` | The description of page                                                  |
+| `icon`        | An icon name or element, see [Icons](#icons)                             |
+
+<Callout title='Good to Know'>
+
+Page information is supplied by the content source such as **Fumadocs MDX**.
+
+On Fumadocs MDX, you can specify a [`schema`](/docs/mdx/collections#schema) option to customize frontmatter schema.
+
+</Callout>
+
+### Slugs
+
+The slugs of a page are generated from its file path.
+
+| path (relative to content folder) | slugs             |
+| --------------------------------- | ----------------- |
+| `./dir/page.mdx`                  | `['dir', 'page']` |
+| `./dir/index.mdx`                 | `['dir']`         |
+
+## Folder
+
+Put multiple pages in a folder to group them, and create a [meta file](#meta) to customize the folder.
+
+A folder with `index` as its only page becomes a page item in the page tree, unless the folder has a meta file.
+For example, `guide/index.mdx` appears in the sidebar the same way as `guide.mdx`.
+
+### Folder Group
+
+By default, putting a file into folder will change its slugs.
+You can wrap the folder name in parentheses to avoid impacting the slugs of child files.
+
+| path (relative to content folder) | slugs      |
+| --------------------------------- | ---------- |
+| `./(group-name)/page.mdx`         | `['page']` |
+
+### Root Folder
+
+Marks the folder as a root folder, only items in the opened root folder will be visible.
+
+```json title="meta.json"
+{
+  "title": "Name of Folder",
+  "description": "The description of root folder (optional)",
+  "root": true
+}
+```
+
+For example, when you are opening root folder `framework`, the other folders (e.g. `headless`) are not shown on the sidebar and other navigation elements.
+
+<Files>
+  <Folder name="framework" defaultOpen>
+    <File name="index.mdx" />
+    <File name="current-page.mdx" className="text-fd-primary! bg-fd-primary/10!" />
+    <File name="other-pages.mdx" />
+  </Folder>
+  <Folder name="headless (hidden)" className="opacity-50" disabled defaultOpen>
+    <File name="my-page.mdx" />
+  </Folder>
+</Files>
+
+<Callout title='Fumadocs UI'>
+
+Fumadocs UI renders root folders as [Layout Tabs](/docs/ui/layouts/docs#layout-tabs), which allows users to switch between them.
+
+</Callout>
+
+### Root Type
+
+`root` also accepts a string, the **type** of root folder:
+root folders of the same type under the same parent scope are interchangeable, such as versions of the same docs.
+
+<Files>
+  <Folder name="v1" defaultOpen>
+    <File name="meta.json" />
+    <File name="index.mdx" />
+    <File name="guide.mdx" className="text-fd-primary! bg-fd-primary/10!" />
+  </Folder>
+  <Folder name="v2" defaultOpen>
+    <File name="meta.json" />
+    <File name="index.mdx" />
+    <File name="guide.mdx" className="text-fd-primary! bg-fd-primary/10!" />
+  </Folder>
+</Files>
+
+```json tab="v1/meta.json"
+{
+  "title": "1.0.0",
+  "root": "version"
+}
+```
+
+```json tab="v2/meta.json"
+{
+  "title": "2.0.0",
+  "root": "version"
+}
+```
+
+`root: true` is simply the default type, displayed as tabs.
+
+Switching to another root folder of the same type maps a page to its **structural projection**, the page at the same path relative to the root folder:
+
+| Page                  | Projection in `v2`                                  |
+| --------------------- | --------------------------------------------------- |
+| `v1/guide.mdx`        | `v2/guide.mdx`                                      |
+| `v1/python/guide.mdx` | `v2/python/guide.mdx`, nested root folders are kept |
+
+<Callout title='Fumadocs UI'>
+
+Fumadocs UI renders a [dropdown](/docs/ui/layouts/docs#tabs-groups) for each root folder on the current page's path to switch between root folders of its type, see [Versioning](/docs/navigation#versioning) for a complete example.
+
+</Callout>
+
+## Meta
+
+Customize folders by creating a `meta.json` file in the folder.
+
+```json tab="meta.json"
+{
+  "title": "Display Name",
+  "icon": "MyIcon",
+  "pages": ["index", "getting-started"],
+  "defaultOpen": true
+}
+```
+
+```ts tab="meta.ts"
+export default {
+  title: 'Display Name',
+  icon: 'MyIcon',
+  pages: ['index', 'getting-started'],
+  defaultOpen: true,
+};
+```
+
+When your content source supports it, you can write meta files in code (`meta.ts`, `meta.js`, `meta.tsx` or `meta.jsx`), with the data as default export.
+
+| name          | description                                  |
+| ------------- | -------------------------------------------- |
+| `title`       | Display name                                 |
+| `icon`        | An icon name or element, see [Icons](#icons) |
+| `defaultOpen` | Open the folder by default                   |
+| `collapsible` | Collapsible folder content (default: `true`) |
+| `pages`       | Folder items (see below)                     |
+| `pagesIndex`  | The index item (see below)                   |
+
+### Pages
+
+Folder items are sorted alphabetically by default, you can add or control the order of items using `pages`.
+
+```json title="meta.json"
+{
+  "pages": ["index", "getting-started"]
+}
+```
+
+> When specified, items are not included unless they are listed in `pages`.
+
+| Type              | Syntax                                                           | Description                                                                           |
+| ----------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| **Path**          | `./path/to/page`                                                 | a path to page or folder.                                                             |
+| **Separator**     | `---Label---`<br/>`---[Icon]Label---`                            | a separator between two sections (icon supported).                                    |
+| **Link**          | `[Text](url)`<br/>`[Icon][Text](url)`<br/>`external:[Text](url)` | insert links (icon supported)<br/>add a `external:` prefix to mark links as external. |
+| **Rest**          | `...`                                                            | include remaining pages (sorted alphabetically).                                      |
+| **Reversed Rest** | `z...a`                                                          | reversed **Rest** item.                                                               |
+| **Extract**       | `...folder`                                                      | extract the items from a folder.                                                      |
+| **Except**        | `!item`                                                          | Exclude an item from `...` or `z...a`.                                                |
+
+```json title="meta.json"
+{
+  "pages": [
+    "components",
+    "---My Separator---",
+    "...folder",
+    "...",
+    "!file",
+    "!otherFolder",
+    "[Vercel](https://vercel.com)",
+    "[Triangle][Vercel](https://vercel.com)"
+  ]
+}
+```
+
+<Callout type='warn' title="No Duplicated URL">
+
+The same page URL must not appear more than once in the entire page tree.
+Duplicated page items are not allowed for the same reason.
+
+This is intentional, such that Fumadocs can locate the active tree item purely based on current pathname.
+
+</Callout>
+
+### Folder Index
+
+When folder owns a index item, it becomes clickable and jumps to the index item when clicked.
+
+By default, it is the `index` file under each folder. You can specify the index item of a folder, it accepts **Path** and **Link**.
+
+```json tab="meta.json (Path)"
+{
+  // assume there's a "overview.mdx" file under the folder
+  "pagesIndex": "overview"
+}
+```
+
+```json tab="meta.json (Link)"
+{
+  "pagesIndex": "[Example](https://example.com)"
+}
+```
+
+## Icons
+
+`icon` takes an icon name or a React element. Fumadocs doesn't include an icon library: to render icon names, add an [`icon` handler](/docs/headless/source-api#icons) or [`lucideIconsPlugin()`](/docs/headless/source-api/plugins) to `loader()`.
+
+On Fumadocs MDX, [frontmatter in code](/docs/mdx#customize-frontmatter) and meta files in code can set an element directly:
+
+```mdx tab="page.mdx"
+---
+title: Getting Started
+---
+
+import { RocketIcon } from 'lucide-react';
+
+export const frontmatter = { icon: <RocketIcon /> };
+```
+
+```tsx tab="meta.tsx"
+import { BookIcon } from 'lucide-react';
+
+export default { title: 'Guide', icon: <BookIcon /> };
+```
+
+## i18n Routing
+
+You can define different style for i18n routing.
+
+```ts title="lib/i18n.ts"
+import type { I18nConfig } from 'fumadocs-core/i18n';
+
+export const i18n: I18nConfig = {
+  // default
+  parser: 'dot',
+  // or
+  parser: 'dir',
+};
+```
+
+<Tabs items={['dot', 'dir']}>
+
+  <Tab>
+
+    Add Markdown/meta files for different languages by appending `.{locale}` to your file name, like:
+
+    <Files>
+      <Folder name="content/docs" defaultOpen>
+        <File name="meta.json" />
+        <File name="meta.cn.json" />
+        <File name="get-started.mdx" />
+        <File name="get-started.cn.mdx" />
+      </Folder>
+    </Files>
+
+    For the default locale, the locale code is optional.
+
+  </Tab>
+
+  <Tab>
+
+    All content files are grouped by language folders:
+
+    <Files>
+      <Folder name="content/docs" defaultOpen>
+        <Folder name='en' defaultOpen>
+          <File name="meta.json" />
+          <File name="get-started.mdx" />
+        </Folder>
+
+        <Folder name='cn' defaultOpen>
+          <File name="meta.json" />
+          <File name="get-started.mdx" />
+        </Folder>
+      </Folder>
+    </Files>
+
+  </Tab>
+
+</Tabs>
+
+## Path Params
+
+A folder named `[name]` is generated for each value of the param. List the values in `staticParams` of its meta file:
+
+<Files>
+  <Folder name="content/docs" defaultOpen>
+    <Folder name="[framework]" defaultOpen>
+      <File name="meta.json" />
+      <File name="deploy.mdx" />
+    </Folder>
+  </Folder>
+</Files>
+
+```json title="[framework]/meta.json"
+{
+  "title": "Framework",
+  "staticParams": [{ "framework": "waku" }, { "framework": "astro" }]
+}
+```
+
+| path (relative to content folder) | slugs                                       |
+| --------------------------------- | ------------------------------------------- |
+| `./[framework]/deploy.mdx`        | `['waku', 'deploy']`, `['astro', 'deploy']` |
+
+The meta file applies to every generated folder. Pages receive their params as [props](/docs/markdown#props), and as `page.params` from `loader()`.
+
+In `meta.ts`, you can export a function of the params instead, with `staticParams` as a named export:
+
+```ts title="[framework]/meta.ts"
+const names = { waku: 'Waku', astro: 'Astro' };
+
+export const staticParams = [{ framework: 'waku' }, { framework: 'astro' }];
+
+export default ({ framework }: { framework: keyof typeof names }) => ({
+  title: names[framework],
+});
+```
+
+<Callout title='Good to Know'>
+
+A `[name]` folder stays a normal folder when nothing lists its values.
+
+</Callout>
+
+### Page Params
+
+A page can list `staticParams` in its frontmatter, which replace the list of its folder. This page is only generated for `waku`:
+
+```mdx title="[framework]/fumadocs-mdx.mdx"
+---
+title: Fumadocs MDX
+staticParams:
+  - framework: waku
+---
+```
+
+A folder is only generated for the values of its pages. Without `deploy.mdx`, the `astro` folder isn't generated.
+
+Each `[name]` takes its values from the nearest list that has them: the page's frontmatter, then the meta file of its folder, then those of the parent folders. In nested dynamic folders, each param can come from a different file:
+
+<Files>
+  <Folder name="content/docs" defaultOpen>
+    <Folder name="[version]" defaultOpen>
+      <File name="meta.json" />
+      <Folder name="[framework]" defaultOpen>
+        <File name="deploy.mdx" />
+      </Folder>
+    </Folder>
+  </Folder>
+</Files>
+
+```json tab="[version]/meta.json"
+{
+  "staticParams": [{ "version": "v1" }, { "version": "v2" }]
+}
+```
+
+```mdx tab="[version]/[framework]/deploy.mdx"
+---
+title: Deploy
+staticParams:
+  - framework: waku
+  - framework: astro
+---
+```
+
+`deploy.mdx` is generated for every combination of the two lists, like `['v2', 'astro', 'deploy']`.
+
+### Static Paths
+
+Files at a literal path take priority over generated ones. For example, `astro/deploy.mdx` replaces the `astro` page of `[framework]/deploy.mdx`. The same applies to meta files.
+
+### Localized Pages
+
+With [i18n](#i18n-routing), the files of a locale come first, then the [shared files](/docs/headless/internationalization/config#fallback-language) (`$`), then the files of the fallback locale. For `/cn/docs/astro/deploy`, the first existing file is used:
+
+1. `astro/deploy.cn.mdx`
+2. `[framework]/deploy.cn.mdx`
+3. `astro/deploy.$.mdx`
+4. `[framework]/deploy.$.mdx`
+5. `astro/deploy.mdx`
+6. `[framework]/deploy.mdx`
+
+Meta files follow the same order. A localized page like `deploy.cn.mdx` reads `staticParams` from `meta.cn.json` first, then `meta.$.json` and `meta.json`. With the `dir` parser, each language folder lists its own values.

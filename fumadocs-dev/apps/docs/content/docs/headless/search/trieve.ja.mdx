@@ -1,0 +1,154 @@
+---
+title: Trieve 検索
+description: Trieve Search を Fumadocs に統合します
+---
+
+> これはコミュニティによってメンテナンスされているインテグレーションです。
+
+## はじめに [#introduction]
+
+Trieve インテグレーションは、サイト検索用に Trieve Search を自動で設定します。
+
+デフォルトでは、ドキュメントの**段落ごと**にチャンクを作成します。これは
+Trieve が公式に推奨している方法です。
+
+## セットアップ [#setup]
+
+### 依存関係のインストール [#install-dependencies]
+
+```package-install
+trieve-ts-sdk trieve-fumadocs-adapter
+```
+
+### Trieve に登録する [#sign-up-on-trieve]
+
+アカウントを登録して、データセットを作成します。次に、API キーを2つ取得します。1つは読み取り専用のキー、もう1つはチャンクの作成と削除ができる管理者権限を持つキーです。
+同期に使用するため、データセット ID と管理者キーを `.env.local` に保存してください。
+
+```dotenv
+TRIEVE_DATASET_ID="dataset ID"
+TRIEVE_ADMIN_API_KEY="admin API key"
+```
+
+<Callout title="注意">
+  一方の API Key には公開検索用に読み取り専用のアクセス権のみを付与し、もう一方には
+  チャンクの作成と削除を行えるよう管理者アクセス権を付与してください。
+</Callout>
+
+### データセットの同期 [#sync-dataset]
+
+Trieve は [Algolia 連携](/docs/headless/search/algolia)と同じレコードを使用します。事前レンダリングした `static.json` ルートでレコードをエクスポートし、ビルドのたびにスクリプトで Trieve に同期してください。
+
+<feature>search/trieve</feature>
+
+`build` スクリプトはビルドのたびに同期を実行するため、デプロイ先のプラットフォームにも同じ環境変数を設定してください。
+
+### 検索 UI [#search-ui]
+
+提供されている `SearchDialog` コンポーネントを使用できます。
+
+```tsx title="components/search.tsx"
+'use client';
+import type { SharedProps } from 'fumadocs-ui/contexts/search';
+import SearchDialog from 'trieve-fumadocs-adapter/components/dialog/search';
+import { TrieveSDK } from 'trieve-ts-sdk';
+
+const trieveClient = new TrieveSDK({
+  apiKey: 'readOnlyApiKey',
+  datasetId: 'datasetId',
+});
+
+export default function CustomSearchDialog(props: SharedProps) {
+  return <SearchDialog trieveClient={trieveClient} {...props} />;
+}
+```
+
+1. `apiKey` と `datasetId` を任意の値に置き換えてください。
+
+2. デフォルトの検索ダイアログを、作成した新しい検索ダイアログに置き換えてください。
+
+### 検索クライアント [#search-client]
+
+`useTrieveSearch` フックを追加します。
+
+```ts
+import { TrieveSDK } from 'trieve-ts-sdk';
+import { useTrieveSearch } from 'trieve-fumadocs-adapter/search/trieve';
+
+const client = new TrieveSDK({
+  apiKey: 'readOnlyApiKey',
+  datasetId: 'datasetId',
+});
+
+const { search, setSearch, query } = useTrieveSearch(client);
+```
+
+## オプション [#options]
+
+### タグフィルター [#tag-filter]
+
+タグによるフィルタリングを設定するには、インデックスに `tag` の値を追加します。
+
+```js
+import { sync } from 'trieve-fumadocs-adapter/search/sync';
+import { TrieveSDK } from 'trieve-ts-sdk';
+
+const client = new TrieveSDK({
+  apiKey: 'adminApiKey',
+  datasetId: 'datasetId',
+});
+
+const documents = records.map((index) => ({
+  ...index,
+  tag: 'value', // [!code highlight]
+}));
+
+sync(client, documents);
+```
+
+#### 検索 UI [#search-ui-1]
+
+タグフィルターを有効にします。
+
+```tsx title="components/search.tsx"
+import SearchDialog from 'trieve-fumadocs-adapter/components/dialog/search';
+
+<SearchDialog
+  defaultTag="value"
+  tags={[
+    {
+      name: 'Tag Name',
+      value: 'value',
+    },
+  ]}
+/>;
+```
+
+#### 検索クライアント [#search-client-1]
+
+`tag_set` フィールドはフィルタリング用の属性です。タグでインデックスを絞り込むには、Trieve の検索クライアントでフィルターを指定してください。
+
+```json
+{
+  "must": [
+    {
+      "field": "tag_set",
+      "match": ["value"]
+    }
+  ]
+}
+```
+
+または、`useTrieveSearch` フックを使う場合は次のとおりです。
+
+```ts
+import { TrieveSDK } from 'trieve-ts-sdk';
+import { useTrieveSearch } from 'trieve-fumadocs-adapter/search/trieve';
+
+const client = new TrieveSDK({
+  apiKey: 'readOnlyApiKey',
+  datasetId: 'datasetId',
+});
+
+const { search, setSearch, query } = useTrieveSearch(client, undefined, '<your tag value>');
+```

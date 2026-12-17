@@ -1,0 +1,62 @@
+---
+title: Remark TS to JS
+description: TypeScript のコードブロックを、TypeScript 版と JavaScript 版の 2 つのタブで構成されたコードブロックに変換する remark プラグインです。
+---
+
+## 使い方 [#usage]
+
+依存関係をインストールします。
+
+```package-install tab="unified"
+@fumari/oxc-wasm
+```
+
+```package-install tab="Sätteri"
+@fumadocs/satteri
+```
+
+Remark TS to JS は remark プラグインです。次のように設定に追加してください。
+
+```ts tab="unified" title="source.config.ts"
+import { remarkTypeScriptToJavaScript } from 'fumadocs-core/mdx-plugins/remark-ts2js';
+import { defineConfig } from 'fumadocs-mdx/config';
+
+export default defineConfig({
+  mdxOptions: {
+    remarkPlugins: [remarkTypeScriptToJavaScript],
+  },
+});
+```
+
+```ts tab="Sätteri" title="source.config.ts"
+import { remarkTs2js } from '@fumadocs/satteri/remark-ts2js';
+import { defineConfig } from 'fumadocs-mdx/config';
+
+export default defineConfig({
+  satteriOptions: {
+    mdastPlugins: [remarkTs2js()],
+  },
+});
+```
+
+[Remark NPM](/docs/headless/mdx/remark-npm#usage) と同じ `CodeBlockTabs` コンポーネントを生成します。このコンポーネントは Fumadocs UI にデフォルトで含まれています。
+
+これで、次のように TypeScript/TSX のコードブロックで有効にできます。
+
+````md
+```tsx ts2js
+import { ReactNode } from 'react';
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return <div>{children}</div>;
+}
+```
+````
+
+```tsx ts2js
+import { ReactNode } from 'react';
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return <div>{children}</div>;
+}
+```

@@ -1,0 +1,307 @@
+---
+title: 組み込み検索
+description: Fumadocs に組み込まれたドキュメント検索
+---
+
+Fumadocs は [ZBSearch](https://www.zbsearch.dev) によるドキュメント検索に対応しています。無料でセルフホストできるため、デフォルトかつ推奨のオプションとなっています。
+
+## セットアップ [#setup]
+
+検索リクエストを処理するサーバーをホストします。
+
+### ソースから作成する [#from-source]
+
+ソースオブジェクトからサーバーを作成します。
+
+<include cwd meta="tab=&#x22;Next.js&#x22; title=&#x22;app/api/search/route.ts&#x22;">
+  ../../examples/next/app/api/search/route.ts
+</include>
+
+<include cwd meta="tab=&#x22;React Router&#x22; title=&#x22;app/routes/search.ts&#x22;">
+  ../../examples/react-router-min/app/routes/search.ts
+</include>
+
+<include cwd meta="tab=&#x22;TanStack Start&#x22; title=&#x22;src/routes/api/search.ts&#x22;">
+  ../../examples/tanstack-start-min/src/routes/api/search.ts
+</include>
+
+<include cwd meta="tab=&#x22;Waku&#x22; title=&#x22;src/pages/_api/api/search.ts&#x22;">
+  ../../examples/waku/src/pages/&#95;api/api/search.ts
+</include>
+
+```ts tab="Astro" title="src/pages/api/search.ts"
+import type { APIRoute } from 'astro';
+import { createFromSource } from 'fumadocs-core/search/server';
+import { source } from '@/lib/source';
+
+// リクエストごとにレンダリングするため、アダプターが必要です
+export const prerender = false;
+
+const server = createFromSource(source);
+
+export const GET: APIRoute = ({ request }) => server.GET(request);
+```
+
+### 検索インデックスから作成する [#from-search-indexes]
+
+検索インデックスからサーバーを作成します。各インデックスには `structuredData` フィールドが必要です。
+
+通常、これはコンテンツソース (Fumadocs MDX など) から提供されます。[Remark Structure](/docs/headless/mdx/structure) プラグインを使って、Markdown/MDX ドキュメントから抽出することもできます。
+
+[検索ルート](#from-source)の `createFromSource(source)` を `createSearchAPI()` に置き換えてください。
+
+```ts
+import { createSearchAPI } from 'fumadocs-core/search/server';
+import { source } from '@/lib/source';
+
+const server = createSearchAPI('advanced', {
+  indexes: () =>
+    Promise.all(
+      source.getPages().map(async (page) => ({
+        title: page.data.title,
+        description: page.data.description,
+        url: page.url,
+        id: page.url,
+        structuredData: await page.data.structuredData(),
+      })),
+    ),
+});
+```
+
+### ドキュメントの検索 [#searching-documents]
+
+ドキュメントは次の方法で検索できます。
+
+* **Fumadocs UI**: 標準でサポートされています。詳しくは[検索 UI](/docs/search/orama)を参照してください。
+* **検索クライアント**:
+
+```ts twoslash
+import { useFetchSearch } from 'fumadocs-core/search/client';
+
+const { search, onSearchChange, isLoading, data } = useFetchSearch();
+```
+
+<auto-type-table type="import(&#x22;fumadocs-core/search/client/fetch&#x22;).FetchOptions" />
+
+## 設定 [#configurations]
+
+### タグフィルター [#tag-filter]
+
+タグによる検索結果の絞り込みをサポートしています。このドキュメントのように、複数のドキュメントを扱うサイト(マルチドキュメント)を実装する際に便利です。
+
+```ts
+import { source } from '@/lib/source';
+import { createFromSource } from 'fumadocs-core/search/server';
+
+const server = createFromSource(source, {
+  async buildIndex(page) {
+    return {
+      title: page.data.title,
+      description: page.data.description,
+      url: page.url,
+      id: page.url,
+      structuredData: await page.data.structuredData(),
+      // page.slugs[0] など、任意の値を指定します [!code ++:2]
+      tag: '<value>',
+    };
+  },
+});
+```
+
+さらに、検索クライアントを更新します。
+
+* **Fumadocs UI**: 検索 UI で[タグフィルター](/docs/search/orama#tag-filter)を設定します。
+* **検索クライアント**: `useFetchSearch()` にタグを渡します。
+
+```ts
+import { useFetchSearch } from 'fumadocs-core/search/client';
+
+const { search, onSearchChange, isLoading, data } = useFetchSearch({
+  tag: '<value>', // [!code ++]
+});
+```
+
+### 静的モード [#static-export]
+
+静的サイトで利用するには、検索サーバーの `staticGET` を使用し、ルートを静的にするか、事前レンダリングするようにしてください。
+
+```ts tab="Next.js" title="app/api/search/route.ts"
+import { source } from '@/lib/source';
+import { createFromSource } from 'fumadocs-core/search/server';
+
+// 静的にキャッシュされます [!code highlight:3]
+export const revalidate = false;
+export const { staticGET: GET } = createFromSource(source);
+```
+
+```ts tab="React Router" title="app/routes/search.ts"
+// `react-router.config.ts` で、このルートがプリレンダリングされるように設定してください。
+export async function loader() {
+  // [!code highlight]
+  return server.staticGET();
+}
+```
+
+```ts tab="TanStack Start" title="src/routes/api/search.ts"
+import { createFileRoute } from '@tanstack/react-router';
+
+export const Route = createFileRoute('/api/search')({
+  server: {
+    handlers: {
+      // [!code highlight]
+      GET: async () => server.staticGET(),
+    },
+  },
+});
+```
+
+```ts tab="TanStack Start" title="vite.config.ts"
+import { tanstackStart } from '@tanstack/react-start/plugin/vite';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  plugins: [
+    tanstackStart({
+      prerender: {
+        enabled: true,
+      },
+      // [!code ++:2] 検索インデックスファイルをプリレンダリングする
+      pages: [{ path: '/api/search' }],
+    }),
+  ],
+});
+```
+
+```ts tab="Waku" title="src/pages/_api/api/search.ts"
+import { source } from '@/lib/source';
+import { createFromSource } from 'fumadocs-core/search/server';
+
+// [!code highlight]
+export const { staticGET: GET } = createFromSource(source);
+
+// 静的にキャッシュ [!code highlight:4]
+export const getConfig = async () => ({
+  render: 'static',
+});
+```
+
+```ts tab="Astro" title="src/pages/api/search.ts"
+import type { APIRoute } from 'astro';
+import { createFromSource } from 'fumadocs-core/search/server';
+import { source } from '@/lib/source';
+
+const server = createFromSource(source);
+
+// デフォルトでプリレンダリング [!code highlight]
+export const GET: APIRoute = () => server.staticGET();
+```
+
+> `staticGET` は `createSearchAPI` でも利用できます。
+
+続いて、検索クライアントを更新します。
+
+* **Fumadocs UI**: 検索 UI で[静的クライアント](/docs/search/orama#static)を使用します。
+
+* **検索クライアント**: `useFetchSearch()` の代わりに `useStaticSearch()` を使用します。
+
+  ```ts
+  import { useStaticSearch } from 'fumadocs-core/search/client';
+
+  const { search, onSearchChange, isLoading, data } = useStaticSearch();
+  ```
+
+  <auto-type-table type="import(&#x22;fumadocs-core/search/client/orama-static&#x22;).StaticOptions" />
+
+<Callout type="warn" title="注意">
+  静的検索では、クライアント側でエクスポート済みの検索インデックスをダウンロードする必要があります。
+  大規模なドキュメントサイトでは、負荷が大きくなる場合があります。
+
+  そのような場合は、Orama Cloud や Algolia などのクラウドソリューションを使用してください。
+</Callout>
+
+## 国際化 [#internationalization]
+
+検索は、そのままですべての言語に対応しています。デフォルトの `multilingual` モードでは Unicode の単語分割を使用するため、すべてのロケール (中国語や日本語を含む) が設定不要で単一の検索データベースを共有できます。
+
+```ts title="app/api/search/route.ts" tab="From Source"
+import { source } from '@/lib/source';
+import { createFromSource } from 'fumadocs-core/search/server';
+
+// i18n 用の追加設定は不要です
+const server = createFromSource(source);
+```
+
+```ts tab="From Search Indexes"
+import { source } from '@/lib/source';
+import { createI18nSearchAPI } from 'fumadocs-core/search/server';
+import { i18n } from '@/lib/i18n';
+
+const server = createI18nSearchAPI('advanced', {
+  i18n, // [!code ++]
+  indexes: () =>
+    Promise.all(
+      source.getPages().map(async (page) => ({
+        title: page.data.title,
+        description: page.data.description,
+        structuredData: await page.data.structuredData(),
+        id: `${page.locale}:${page.url}`, // [!code ++]
+        url: page.url,
+        locale: page.locale!, // [!code ++]
+      })),
+    ),
+});
+```
+
+次に、検索クライアントを更新します。
+
+* **Fumadocs UI**: 変更は不要です。i18n が正しく設定されていれば、Fumadocs UI が自動的に処理します。
+* **検索クライアント**:
+  検索クライアントに `locale` を追加します。これにより、ユーザーが検索できるのは指定したロケールのページのみになります。
+
+```ts
+import { useFetchSearch } from 'fumadocs-core/search/client';
+
+const { search, onSearchChange, isLoading, data } = useFetchSearch({
+  locale: 'cn',
+});
+```
+
+これは **静的モード** でも同様です。その場合は、代わりに `useStaticSearch()` に `locale` を渡してください。
+
+<Callout title="言語固有のトークン化">
+  `multilingual` モードでは、言語固有のステミングやストップワードは適用されません。
+  ステミングがないと、`recordings` のような複数形のクエリは `recording` を含むページにマッチしません。
+
+  多言語の分かち書きを維持したままステマーを追加するには、`tokenizer` を渡してください。
+
+  ```ts
+  import { source } from '@/lib/source';
+  import { createFromSource } from 'fumadocs-core/search/server';
+  import { stemmer } from '@zbsearch/stemmers/english';
+
+  const server = createFromSource(source, {
+    tokenizer: { language: 'multilingual', stemming: true, stemmer }, // [!code ++]
+  });
+  ```
+
+  <Callout type="warn" title="静的モード">
+    クライアント側でもクエリを同じ方法でトークン化する必要があるため、カスタムの `tokenizer` はクライアントにも渡す必要があります。
+    `useStaticSearch()` の `initDB` 経由で渡してください。
+  </Callout>
+</Callout>
+
+## ヘッドレス [#headless]
+
+検索サーバーは、Express や Elysia などの他のバックエンドでホストすることもできます。
+
+```ts
+import { initAdvancedSearch } from 'fumadocs-core/search/server';
+
+const server = initAdvancedSearch({
+  // この場合もインデックスを渡す必要があります
+});
+
+server.search('query', {
+  // ここで `locale` と `tag` を指定できます
+});
+```

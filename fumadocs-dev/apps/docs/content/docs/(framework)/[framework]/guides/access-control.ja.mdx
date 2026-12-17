@@ -1,0 +1,239 @@
+---
+title: アクセス制御
+description: コンテンツへのアクセスを制限します。
+---
+
+import { frameworkName } from '@/lib/framework';
+
+## ソースのフィルタリング [#filtering-the-source]
+
+コンテンツソースのファイルは、[`loader()`](/docs/headless/source-api) に渡す前にフィルタリングします。除外されたページはローダーに渡らないため、ページツリーにも `getPage()` の結果にも含まれません。
+
+<show when={props.framework !== 'astro'}>
+  たとえば、次のソースはフロントマターに `permission: public` を持つページだけを残します。
+
+  ```ts title="lib/source.ts"
+  import { defineDocs } from 'fumadocs-mdx/macro';
+  import { loader, update } from 'fumadocs-core/source';
+  import { pageSchema } from 'fumadocs-core/source/schema';
+  import { z } from 'zod';
+
+  const docs = defineDocs({
+    dir: 'content/docs',
+    docs: {
+      schema: pageSchema.extend({
+        permission: z.enum(['public', 'admin']).optional(),
+      }),
+    },
+  });
+
+  const filteredSource = update(docs.toFumadocsSource())
+    .files((files) =>
+      files.filter((file) => {
+        // メタファイル(例: `meta.json`)は残す
+        if (file.type === 'meta') return true;
+
+        // ファイルデータにアクセス(型安全)
+        return file.data.permission === 'public';
+      }),
+    )
+    .build();
+
+  export const source = loader(filteredSource, {
+    baseUrl: '/docs',
+  });
+  ```
+
+  ユーザーごとにフィルタリングするには、同じファイル内で `source` を関数に置き換えます。
+
+  ```ts title="lib/source.ts"
+  // キャッシュなし。実際のアプリでは権限ごとにローダーをキャッシュしてください
+  export function createSource(permission: 'public' | 'admin') {
+    const filteredSource = update(docs.toFumadocsSource())
+      .files((files) =>
+        files.filter((file) => {
+          if (file.type === 'meta') return true;
+
+          return file.data.permission === permission;
+        }),
+      )
+      .build();
+
+    return loader(filteredSource, {
+      baseUrl: '/docs',
+    });
+  }
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  たとえば、次のソースはフロントマターに `permission: public` を持つページだけを残します。
+
+  ```ts title="src/lib/source.ts"
+  import { getCollection } from 'astro:content';
+  import { loader, update } from 'fumadocs-core/source';
+  import { toFumadocsSource } from '@fumadocs/astro/source';
+
+  const filteredSource = update(
+    toFumadocsSource(await getCollection('docs'), await getCollection('meta')),
+  )
+    .files((files) =>
+      files.filter((file) => {
+        // メタファイル(例: `meta.json`)は残す
+        if (file.type === 'meta') return true;
+
+        return file.data.permission === 'public';
+      }),
+    )
+    .build();
+
+  export const source = loader(filteredSource, {
+    baseUrl: '/docs',
+  });
+  ```
+
+  ユーザーごとにフィルタリングするには、関数内でソースを作成します。
+
+  ```ts title="src/lib/source.ts"
+  import { getCollection } from 'astro:content';
+  import { loader, update } from 'fumadocs-core/source';
+  import { toFumadocsSource } from '@fumadocs/astro/source';
+
+  const pages = await getCollection('docs');
+  const metas = await getCollection('meta');
+
+  // キャッシュなし。実際のアプリでは権限ごとにローダーをキャッシュしてください
+  export function createSource(permission: 'public' | 'admin') {
+    const filteredSource = update(toFumadocsSource(pages, metas))
+      .files((files) =>
+        files.filter((file) => {
+          if (file.type === 'meta') return true;
+
+          return file.data.permission === permission;
+        }),
+      )
+      .build();
+
+    return loader(filteredSource, {
+      baseUrl: '/docs',
+    });
+  }
+  ```
+</show>
+
+次に、ユーザーごとにソースを作成します。
+
+```ts
+// [!code --]
+import { source } from '@/lib/source';
+// [!code ++:4]
+import { createSource } from '@/lib/source';
+
+const user = await getUser();
+const source = createSource(user.permission);
+
+const page = source.getPage(params.slugs);
+```
+
+## ルートでのチェック [#checking-in-routes]
+
+{frameworkName(props.framework)} のルートやミドルウェアで、ページへのアクセス権をチェックすることもできます。
+
+<show when={props.framework === 'next'}>
+  ```tsx title="app/docs/[[...slug]]/page.tsx"
+  import { notFound } from 'next/navigation';
+  import { source } from '@/lib/source';
+
+  export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
+    const params = await props.params;
+    const user = await getUser();
+    const page = source.getPage(params.slug);
+
+    if (!page) notFound();
+    if (page.data.permission !== user.permission) notFound();
+
+    // ページをレンダリング...
+  }
+  ```
+</show>
+
+<show when={props.framework === 'react-router'}>
+  ```tsx title="app/routes/docs.tsx"
+  import type { Route } from './+types/docs';
+  import { source } from '@/lib/source';
+
+  export async function loader({ params, request }: Route.LoaderArgs) {
+    const user = await getUser(request);
+    const page = source.getPage(params['*'].split('/').filter((v) => v.length > 0));
+
+    if (!page) throw new Response('Not found', { status: 404 });
+    if (page.data.permission !== user.permission) throw new Response('Not found', { status: 404 });
+
+    // ページデータを返す...
+  }
+  ```
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  ```tsx title="src/routes/docs/$.tsx"
+  import { notFound } from '@tanstack/react-router';
+  import { createServerFn } from '@tanstack/react-start';
+  import { source } from '@/lib/source';
+
+  const serverLoader = createServerFn({ method: 'GET' })
+    .validator((slugs: string[]) => slugs)
+    .handler(async ({ data: slugs }) => {
+      const user = await getUser();
+      const page = source.getPage(slugs);
+
+      if (!page) throw notFound();
+      if (page.data.permission !== user.permission) throw notFound();
+
+      // ページデータを返す...
+    });
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  ```tsx title="src/pages/docs/[...slugs].tsx"
+  import type { PageProps } from 'waku/router';
+  import { unstable_notFound } from 'waku/router/server';
+  import { source } from '@/lib/source';
+
+  export default async function Page({ slugs }: PageProps<'/docs/[...slugs]'>) {
+    const user = await getUser();
+    const page = source.getPage(slugs);
+
+    if (!page) unstable_notFound();
+    if (page.data.permission !== user.permission) unstable_notFound();
+
+    // ページをレンダリング...
+  }
+
+  // リクエストごとにレンダリング（静的ページはユーザー情報なしでビルドされるため）
+  export const getConfig = async () => ({ render: 'dynamic' }) as const;
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  ```astro title="src/pages/docs/[...slug].astro"
+  ---
+  import { source } from '@/lib/source';
+
+  // リクエストごとにレンダリング（アダプターが必要）
+  export const prerender = false;
+
+  const slugs = Astro.params.slug?.split('/').filter((v) => v.length > 0) ?? [];
+  const user = await getUser(Astro.request);
+  const page = source.getPage(slugs);
+
+  if (!page || page.data.permission !== user.permission) {
+    return Astro.rewrite('/404');
+  }
+  ---
+
+  <!-- ページをレンダリング... -->
+  ```
+</show>
+
+ページツリー、検索、Markdown ルートにはそのページが引き続き含まれるため、これらは別途ご自身でフィルタリングしてください。

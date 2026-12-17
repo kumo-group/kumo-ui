@@ -1,0 +1,253 @@
+---
+title: Access Control
+description: Limit the access of content.
+---
+
+import { frameworkName } from '@/lib/framework';
+
+## Filtering the Source
+
+Filter the files of your content source before passing it to [`loader()`](/docs/headless/source-api). The loader never sees a filtered page, so it's missing from the page tree and `getPage()`.
+
+<show when={props.framework !== 'astro'}>
+
+For example, this source keeps the pages with `permission: public` in their frontmatter:
+
+```ts title="lib/source.ts"
+import { defineDocs } from 'fumadocs-mdx/macro';
+import { loader, update } from 'fumadocs-core/source';
+import { pageSchema } from 'fumadocs-core/source/schema';
+import { z } from 'zod';
+
+const docs = defineDocs({
+  dir: 'content/docs',
+  docs: {
+    schema: pageSchema.extend({
+      permission: z.enum(['public', 'admin']).optional(),
+    }),
+  },
+});
+
+const filteredSource = update(docs.toFumadocsSource())
+  .files((files) =>
+    files.filter((file) => {
+      // keep meta files (e.g. `meta.json`)
+      if (file.type === 'meta') return true;
+
+      // access file data (type-safe)
+      return file.data.permission === 'public';
+    }),
+  )
+  .build();
+
+export const source = loader(filteredSource, {
+  baseUrl: '/docs',
+});
+```
+
+To filter per user, replace `source` with a function in the same file:
+
+```ts title="lib/source.ts"
+// uncached, cache the loader of each permission in a real app
+export function createSource(permission: 'public' | 'admin') {
+  const filteredSource = update(docs.toFumadocsSource())
+    .files((files) =>
+      files.filter((file) => {
+        if (file.type === 'meta') return true;
+
+        return file.data.permission === permission;
+      }),
+    )
+    .build();
+
+  return loader(filteredSource, {
+    baseUrl: '/docs',
+  });
+}
+```
+
+</show>
+
+<show when={props.framework === 'astro'}>
+
+For example, this source keeps the pages with `permission: public` in their frontmatter:
+
+```ts title="src/lib/source.ts"
+import { getCollection } from 'astro:content';
+import { loader, update } from 'fumadocs-core/source';
+import { toFumadocsSource } from '@fumadocs/astro/source';
+
+const filteredSource = update(
+  toFumadocsSource(await getCollection('docs'), await getCollection('meta')),
+)
+  .files((files) =>
+    files.filter((file) => {
+      // keep meta files (e.g. `meta.json`)
+      if (file.type === 'meta') return true;
+
+      return file.data.permission === 'public';
+    }),
+  )
+  .build();
+
+export const source = loader(filteredSource, {
+  baseUrl: '/docs',
+});
+```
+
+To filter per user, create the source in a function:
+
+```ts title="src/lib/source.ts"
+import { getCollection } from 'astro:content';
+import { loader, update } from 'fumadocs-core/source';
+import { toFumadocsSource } from '@fumadocs/astro/source';
+
+const pages = await getCollection('docs');
+const metas = await getCollection('meta');
+
+// uncached, cache the loader of each permission in a real app
+export function createSource(permission: 'public' | 'admin') {
+  const filteredSource = update(toFumadocsSource(pages, metas))
+    .files((files) =>
+      files.filter((file) => {
+        if (file.type === 'meta') return true;
+
+        return file.data.permission === permission;
+      }),
+    )
+    .build();
+
+  return loader(filteredSource, {
+    baseUrl: '/docs',
+  });
+}
+```
+
+</show>
+
+Then create the source for each user:
+
+```ts
+// [!code --]
+import { source } from '@/lib/source';
+// [!code ++:4]
+import { createSource } from '@/lib/source';
+
+const user = await getUser();
+const source = createSource(user.permission);
+
+const page = source.getPage(params.slugs);
+```
+
+## Checking in Routes
+
+You can also check the access of a page in {frameworkName(props.framework)} routes or middleware:
+
+<show when={props.framework === 'next'}>
+
+```tsx title="app/docs/[[...slug]]/page.tsx"
+import { notFound } from 'next/navigation';
+import { source } from '@/lib/source';
+
+export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
+  const params = await props.params;
+  const user = await getUser();
+  const page = source.getPage(params.slug);
+
+  if (!page) notFound();
+  if (page.data.permission !== user.permission) notFound();
+
+  // render page...
+}
+```
+
+</show>
+
+<show when={props.framework === 'react-router'}>
+
+```tsx title="app/routes/docs.tsx"
+import type { Route } from './+types/docs';
+import { source } from '@/lib/source';
+
+export async function loader({ params, request }: Route.LoaderArgs) {
+  const user = await getUser(request);
+  const page = source.getPage(params['*'].split('/').filter((v) => v.length > 0));
+
+  if (!page) throw new Response('Not found', { status: 404 });
+  if (page.data.permission !== user.permission) throw new Response('Not found', { status: 404 });
+
+  // return page data...
+}
+```
+
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+
+```tsx title="src/routes/docs/$.tsx"
+import { notFound } from '@tanstack/react-router';
+import { createServerFn } from '@tanstack/react-start';
+import { source } from '@/lib/source';
+
+const serverLoader = createServerFn({ method: 'GET' })
+  .validator((slugs: string[]) => slugs)
+  .handler(async ({ data: slugs }) => {
+    const user = await getUser();
+    const page = source.getPage(slugs);
+
+    if (!page) throw notFound();
+    if (page.data.permission !== user.permission) throw notFound();
+
+    // return page data...
+  });
+```
+
+</show>
+
+<show when={props.framework === 'waku'}>
+
+```tsx title="src/pages/docs/[...slugs].tsx"
+import type { PageProps } from 'waku/router';
+import { unstable_notFound } from 'waku/router/server';
+import { source } from '@/lib/source';
+
+export default async function Page({ slugs }: PageProps<'/docs/[...slugs]'>) {
+  const user = await getUser();
+  const page = source.getPage(slugs);
+
+  if (!page) unstable_notFound();
+  if (page.data.permission !== user.permission) unstable_notFound();
+
+  // render page...
+}
+
+// render per request, static pages are built without a user
+export const getConfig = async () => ({ render: 'dynamic' }) as const;
+```
+
+</show>
+
+<show when={props.framework === 'astro'}>
+
+```astro title="src/pages/docs/[...slug].astro"
+---
+import { source } from '@/lib/source';
+
+// render per request, needs an adapter
+export const prerender = false;
+
+const slugs = Astro.params.slug?.split('/').filter((v) => v.length > 0) ?? [];
+const user = await getUser(Astro.request);
+const page = source.getPage(slugs);
+
+if (!page || page.data.permission !== user.permission) {
+  return Astro.rewrite('/404');
+}
+---
+
+<!-- render page... -->
+```
+
+</show>
+
+The page tree, search and Markdown routes still include the page, so filter them yourself.

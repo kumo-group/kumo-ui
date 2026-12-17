@@ -1,0 +1,85 @@
+---
+title: Remark LLMs
+description: Export the Markdown of your documents for LLMs.
+---
+
+The `remarkLLMs` plugin exports the Markdown of a document as `_markdown`, for LLMs. It keeps the Markdown you wrote. See [Stringification](/docs/headless/mdx/stringification) for how it's generated.
+
+```mdx tab="Input"
+import { Callout } from 'fumadocs-ui/components/callout';
+
+## Getting Started
+
+<Callout>Hello **world**.</Callout>
+```
+
+```md tab="Output"
+## Getting Started [#getting-started]
+
+<Callout>Hello **world**.</Callout>
+```
+
+ESM is removed, headings get their IDs (see `headingIds`), and included content is expanded with Fumadocs MDX.
+
+## Usage
+
+`remarkLLMs` is a remark plugin. Fumadocs MDX enables it by default, on both unified and Sätteri. Pass its options to `includeProcessedMarkdown`:
+
+```ts title="lib/source.ts"
+import { defineDocs } from 'fumadocs-mdx/macro';
+
+export const docs = defineDocs({
+  dir: 'content/docs',
+  docs: {
+    postprocess: {
+      // or `false` to disable it
+      includeProcessedMarkdown: {
+        // options of `remarkLLMs`
+      },
+    },
+  },
+});
+```
+
+Read it from your pages with `getText('processed')`, which renders the Markdown with the page props:
+
+```ts
+const markdown = await page.data.getText('processed');
+```
+
+## Images
+
+Images beside your pages, imported by [Remark Image](/docs/headless/mdx/remark-image), get the URLs your bundler serves them at:
+
+```md tab="Input"
+![How a calculation flows](./flow.png)
+```
+
+```md tab="Output"
+![How a calculation flows](/assets/flow-Dxg6sAyC.png)
+```
+
+Images in the public directory keep their address. Vite inlines images smaller than [`build.assetsInlineLimit`](https://vite.dev/config/build-options#build-assetsinlinelimit) as `data:` URLs.
+
+## Output
+
+The `output` option sets the form of `_markdown`:
+
+- `function`: `_markdown` is a component, which you render with [`renderToMarkdown()`](/docs/headless/utils/markdown). The Markdown is generated with the page props: content inside a [`<show>`](/docs/markdown#show) that isn't rendered is left out, expressions are replaced by their values, and JSX elements by their [Markdown form](#jsx-elements).
+- `string`: `_markdown` is a string. Expressions and JSX elements are kept as source text, and a document with `<show>` fails to compile.
+
+The default is `function` in Fumadocs MDX and `@fumadocs/astro`, and `string` elsewhere. A custom content source gets `function` with [runtime outputs](/docs/headless/source-api/source#runtime-outputs).
+
+## JSX Elements
+
+With [`output: 'function'`](#output), a component is looked up like in MDX: first in the imports and declarations of the file, then in the MDX components of the [page props](/docs/headless/source-api#custom-props). Pass MDX components to a page with `getPage()`:
+
+```ts
+const page = source.getPage(slugs, { props: { components } });
+```
+
+A component defines its Markdown form with [`asMarkdown()`](/docs/headless/utils/markdown#asmarkdown). A component without one is kept as JSX. To remove elements, or replace them with their children, use `filterElement` (unavailable on Sätteri).
+
+## Options
+
+<auto-type-table type="import('fumadocs-core/mdx-plugins/remark-llms').LLMsOptions" />

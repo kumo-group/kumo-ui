@@ -1,0 +1,432 @@
+---
+title: AI 與 LLM
+description: 讓 AI 代理能夠讀取您的文件，並加入 AI 聊天功能。
+---
+
+## 供 LLM 使用的 Markdown [#markdown-for-llms]
+
+以 Markdown 格式將您的文件提供給 AI 代理：
+
+```package-install
+npx @fumadocs/cli feature llms
+```
+
+接著，您的網站會提供：
+
+* `/llms.txt`：文件索引，並連結到每個頁面的 Markdown。
+* `/llms-full.txt`：將所有頁面合併成單一檔案。
+* `/docs/ui.md`：頁面的 Markdown；位於 `/` 的頁面則為 `/index.md`。
+
+CLI 會在 `lib/source.ts` 中加入 `docsLlms`，用來算繪這些檔案：
+
+```ts title="lib/source.ts"
+import { llms } from 'fumadocs-core/source';
+
+export const docsLlms = llms(source, {
+  // 頁面的 Markdown
+  renderPage: async (page) => `# ${page.data.title} (${page.url})
+
+${await page.data.getText('processed')}`,
+  // 排除草稿，`llms.txt` 會改為連結至它們的 HTML 頁面
+  filter: (page) => page.slugs[0] !== 'drafts',
+});
+```
+
+<show when={props.framework !== 'astro'}>
+  MDX 元件在 Markdown 中會維持 JSX 的形式。若要將其算繪為 Markdown，請為元件提供 [Markdown 形式](/docs/headless/utils/markdown#asmarkdown)，並[以頁面 props 傳入](/docs/headless/mdx/remark-llms#jsx-elements)。
+</show>
+
+<show when={props.framework === 'astro'}>
+  除非 MDX 元件定義了 [Markdown 形式](/docs/headless/utils/markdown#asmarkdown)，否則在 Markdown 中會維持 JSX 的形式。
+</show>
+
+### 區段 [#sections]
+
+每個根資料夾都是一個區段，各自擁有 `llms-full.txt`，例如 `/docs/ui/llms-full.txt`，讓 AI 代理能分段讀取篇幅較大的文件。您可以透過 `section` 選擇其他區段：
+
+```ts title="lib/source.ts"
+export const docsLlms = llms(source, {
+  section(folder) {
+    // 收合：在 `llms.txt` 中僅列為一個連結，指向該區段自己的 `llms.txt`
+    if (folder.root) return { collapse: true };
+
+    return folder.index !== undefined;
+  },
+  // ...
+});
+```
+
+### 頁面動作 [#page-actions]
+
+頁面動作可讓讀者複製頁面的 Markdown，或在 AI 應用程式中開啟該頁面。
+
+![AI 頁面動作](/docs/ai-page-actions.png)
+
+<show when={props.framework === 'next'}>
+  將它們加入您的文件頁面：
+
+  ```tsx
+  import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+
+  // 使用靜態匯出時改為 `/llms.mdx${page.url}.md`
+  const markdownUrl = `${page.url}.md`;
+
+  <div className="flex flex-row gap-2 items-center border-b pt-2 pb-6">
+    <MarkdownCopyButton markdownUrl={markdownUrl} />
+    <ViewOptionsPopover
+      markdownUrl={markdownUrl}
+      githubUrl={`https://github.com/${owner}/${repo}/blob/main/content/docs/${encodeURI(page.path)}`}
+    />
+  </div>;
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  將它們加入您的文件頁面：
+
+  ```tsx
+  import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+
+  // 靜態部署時同樣可提供此路徑
+  const markdownUrl = `/llms.mdx${page.url}.md`;
+
+  <div className="flex flex-row gap-2 items-center border-b pt-2 pb-6">
+    <MarkdownCopyButton markdownUrl={markdownUrl} />
+    <ViewOptionsPopover
+      markdownUrl={markdownUrl}
+      githubUrl={`https://github.com/${owner}/${repo}/blob/main/content/docs/${encodeURI(page.path)}`}
+    />
+  </div>;
+  ```
+</show>
+
+<show when={props.framework === 'react-router'}>
+  從載入器回傳 Markdown URL，並將它們加入您的文件頁面：
+
+  ```tsx
+  import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+
+  // 在載入器中
+  return {
+    path: page.path,
+    markdownUrl: `/llms.mdx${page.url}.md`,
+  };
+
+  // 在頁面中
+  <div className="flex flex-row gap-2 items-center border-b pt-2 pb-6">
+    <MarkdownCopyButton markdownUrl={markdownUrl} />
+    <ViewOptionsPopover
+      markdownUrl={markdownUrl}
+      githubUrl={`https://github.com/${owner}/${repo}/blob/main/content/docs/${encodeURI(path)}`}
+    />
+  </div>;
+  ```
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  從載入器回傳 Markdown URL，並將它們加入您的文件頁面：
+
+  ```tsx
+  import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+
+  // 在載入器中
+  return {
+    path: page.path,
+    markdownUrl: `${page.url}.md`,
+  };
+
+  // 在頁面中
+  <div className="flex flex-row gap-2 items-center border-b pt-2 pb-6">
+    <MarkdownCopyButton markdownUrl={markdownUrl} />
+    <ViewOptionsPopover
+      markdownUrl={markdownUrl}
+      githubUrl={`https://github.com/${owner}/${repo}/blob/main/content/docs/${encodeURI(path)}`}
+    />
+  </div>;
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  將它們加入文件頁面的 React island：
+
+  ```astro tab="src/pages/docs/[...slug].astro"
+  <Docs
+    client:load
+    markdownUrl={`${page.url}.md`}
+    githubUrl={`https://github.com/${owner}/${repo}/blob/main/content/docs/${encodeURI(page.path)}`}
+  >
+    <Content />
+  </Docs>
+  ```
+
+  ```tsx tab="src/components/docs.tsx"
+  import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+
+  <div className="flex flex-row gap-2 items-center border-b pt-2 pb-6">
+    <MarkdownCopyButton markdownUrl={markdownUrl} />
+    <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={githubUrl} />
+  </div>;
+  ```
+</show>
+
+### Accept 標頭 [#accept]
+
+<show when={props.framework === 'react-router' || props.framework === 'waku'}>
+  AI 代理可以透過 `Accept: text/markdown` 請求頁面的 Markdown。CLI 產生的中介軟體會回應這類請求，但預先算繪的頁面除外，因為這些頁面是以靜態檔案的形式提供。
+</show>
+
+<show when={props.framework === 'next'}>
+  AI 代理可以透過 `Accept: text/markdown` 請求頁面的 Markdown。請在您的 proxy 中回應這類請求：
+
+  ```ts title="proxy.ts"
+  import { NextRequest, NextResponse } from 'next/server';
+  import { isMarkdownPreferred, rewritePath } from 'fumadocs-core/negotiation';
+
+  const { rewrite: rewriteDocs } = rewritePath('/docs{/*path}', '/llms.mdx/docs{/*path}.md');
+
+  export default function proxy(request: NextRequest) {
+    const { pathname } = request.nextUrl;
+    const result =
+      isMarkdownPreferred(request) && !/\.(md|txt)$/.test(pathname) && rewriteDocs(pathname);
+
+    if (result) {
+      return NextResponse.rewrite(new URL(result, request.nextUrl), {
+        // 同一個 URL 有兩種表示形式，避免快取將兩者混淆
+        headers: { Vary: 'Accept' },
+      });
+    }
+
+    return NextResponse.next();
+  }
+  ```
+
+  Next.js 會從頁面的 HTML 回應中移除 `Vary`。若您的文件經由共用快取提供，請在 CDN 上設定此標頭。
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  AI 代理可以透過 `Accept: text/markdown` 請求頁面的 Markdown。請在請求中介軟體中將這類請求重新導向：
+
+  ```ts title="src/start.ts"
+  import { createMiddleware, createStart } from '@tanstack/react-start';
+  import { redirect } from '@tanstack/react-router';
+  import { isMarkdownPreferred } from 'fumadocs-core/negotiation';
+
+  const llmMiddleware = createMiddleware().server(({ next, request }) => {
+    const url = new URL(request.url);
+
+    if (
+      url.pathname.startsWith('/docs') &&
+      !/\.(md|txt)$/.test(url.pathname) &&
+      isMarkdownPreferred(request)
+    ) {
+      url.pathname += '.md';
+      // 同一個 URL 有兩種表示形式，避免快取將兩者混淆
+      throw redirect({ href: url.href, headers: { Vary: 'Accept' } });
+    }
+
+    return next();
+  });
+
+  export const startInstance = createStart(() => ({
+    requestMiddleware: [llmMiddleware],
+  }));
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  文件頁面是預先算繪的，因此無法針對 `Accept: text/markdown` 提供 Markdown。
+</show>
+
+<show when={props.framework !== 'astro'}>
+  ### 靜態輸出 [#static-output]
+</show>
+
+<show when={props.framework === 'next'}>
+  使用 `output: 'export'` 時，頁面的檔案會在 `/llms.mdx` 下提供，例如 `/llms.mdx/docs/ui.md`。
+</show>
+
+<show when={props.framework === 'waku'}>
+  靜態部署只會在 `/llms.mdx` 下提供頁面的檔案，例如 `/llms.mdx/docs/ui.md`。
+</show>
+
+<show when={props.framework === 'react-router'}>
+  在 SPA 模式下，請預先算繪這些檔案：
+
+  ```ts title="react-router.config.ts"
+  import type { Config } from '@react-router/dev/config';
+  import { fumadocsMdx } from 'fumadocs-mdx/vite';
+  import { runnerImport } from 'vite';
+
+  export default {
+    ssr: false,
+    async prerender({ getStaticPaths }) {
+      const paths = getStaticPaths();
+      // 載入設定檔時不會套用您的 Vite 外掛
+      const { docsLlms } = (
+        await runnerImport<typeof import('./app/lib/source')>('./app/lib/source.ts', {
+          plugins: [fumadocsMdx()],
+          resolve: { tsconfigPaths: true },
+        })
+      ).module;
+
+      for (const path of await docsLlms.files())
+        paths.push(path === '/llms.txt' || path === '/llms-full.txt' ? path : `/llms.mdx${path}`);
+      return paths;
+    },
+  } satisfies Config;
+  ```
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  在 SPA 模式下，請使用 Nitro 預先算繪這些檔案：
+
+  ```ts title="vite.config.ts"
+  import { defineConfig, runnerImport } from 'vite';
+  import { fumadocsMdx } from 'fumadocs-mdx/vite';
+  import { nitro } from 'nitro/vite';
+
+  // 載入此設定時，不會套用您的 Vite 外掛
+  const { docsLlms } = (
+    await runnerImport<typeof import('./src/lib/source')>('./src/lib/source.ts', {
+      plugins: [fumadocsMdx()],
+      resolve: { tsconfigPaths: true },
+    })
+  ).module;
+
+  export default defineConfig({
+    plugins: [
+      // 其他外掛
+      nitro({
+        prerender: { routes: await docsLlms.files() },
+      }),
+    ],
+  });
+  ```
+</show>
+
+## MCP 伺服器 [#mcp-server]
+
+透過 [MCP](https://modelcontextprotocol.io) 伺服器，讓 AI 代理列出、搜尋及閱讀您的文件：
+
+```package-install
+npx @fumadocs/cli feature mcp
+```
+
+<show when={props.framework === 'astro'}>
+  伺服器會在收到請求時才進行算繪，因此您的專案需要設定[轉接器](https://docs.astro.build/en/guides/on-demand-rendering/)。
+</show>
+
+接著，將 AI 代理連線至此伺服器：
+
+```json
+{
+  "mcpServers": {
+    "docs": { "url": "https://your-site.com/api/mcp" }
+  }
+}
+```
+
+若要自訂這些工具，請參閱 [`fumadocs-core/mcp`](/docs/headless/utils/mcp)。
+
+## WebMCP [#webmcp]
+
+<Callout type="warn" title="實驗性功能">
+  [WebMCP](https://webmachinelearning.github.io/webmcp/) 是一項仍在早期階段的 Web 標準，目前可在
+  Chrome 149+ 中透過 `#enable-webmcp-testing` 旗標及來源試用 (origin trial) 使用。
+</Callout>
+
+WebMCP 為讀者瀏覽器中的 AI 代理提供工具，讓它能搜尋並閱讀您的文件：
+
+```package-install
+npx @fumadocs/cli feature webmcp
+```
+
+在 `<RootProvider />` 內算繪產生出的 `WebMCP` 元件。
+
+## 詢問 AI [#ask-ai]
+
+![AI 搜尋](/docs/ai-search.png)
+
+在您的文件版面配置中加入 AI 聊天功能：
+
+```package-install
+npx @fumadocs/cli feature ai
+```
+
+請選擇一個供應商，並在 `.env.local` 中設定對應的 API 金鑰，例如 OpenRouter 為 `OPENROUTER_API_KEY`。若要改用其他模型，請編輯產生的 `/api/chat` 路由。
+
+CLI 會將聊天功能加入您的文件版面配置。如果 CLI 找不到您的版面配置，請手動加入聊天功能：
+
+```tsx tab="components/ai/layout.tsx"
+'use client';
+import { DocsLayout as Layout, type DocsLayoutProps } from 'fumadocs-ui/layouts/docs';
+import { AIChat, AIChatPanel, useAIChat } from './search';
+
+export function DocsLayout(props: DocsLayoutProps) {
+  return (
+    <AIChat>
+      <ChatLayout {...props} />
+    </AIChat>
+  );
+}
+
+function ChatLayout(props: DocsLayoutProps) {
+  const { open, setOpen } = useAIChat();
+
+  return (
+    <Layout
+      {...props}
+      aiChat={{ open, onOpenChange: setOpen, panel: <AIChatPanel />, trigger: true }}
+    />
+  );
+}
+```
+
+<show when={props.framework === 'next'}>
+  ```tsx tab="app/docs/layout.tsx"
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+  import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
+  ```
+</show>
+
+<show when={props.framework === 'react-router'}>
+  ```tsx tab="app/routes/docs.tsx"
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+  import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
+  ```
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  ```tsx tab="src/routes/docs/$.tsx"
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+  import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  ```tsx tab="src/pages/docs/_layout.tsx"
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+  import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  ```tsx tab="src/components/docs.tsx"
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+  import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
+  ```
+</show>
+
+回答中的程式碼區塊會使用 Highlights 進行語法突顯。若要改用您自己的[語法突顯器](/docs/headless/utils/shiki)，請將其傳入 `<AIChatProvider />`：
+
+```tsx title="components/ai/search.tsx"
+import { highlighter } from '@/lib/highlighter';
+
+<AIChatProvider
+  chat={chat}
+  renderPart={renderPart}
+  highlighter={highlighter} // [!code ++]
+>
+  {children}
+</AIChatProvider>;
+```

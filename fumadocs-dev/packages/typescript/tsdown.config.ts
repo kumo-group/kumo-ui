@@ -1,0 +1,16 @@
+import { defineConfig } from 'tsdown';
+
+export default defineConfig({
+  dts: {
+    sourcemap: false,
+    generator: 'tsgo',
+  },
+  fixedExtension: false,
+  target: 'es2023',
+  format: 'esm',
+  entry: ['src/index.ts', 'src/ui/index.ts'],
+  deps: {
+    onlyBundle: [],
+    neverBundle: ['server-only'],
+  },
+});

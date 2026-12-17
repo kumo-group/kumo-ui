@@ -1,0 +1,50 @@
+---
+title: Last Modified Time
+description: Output the last modified time of a document
+---
+
+## Usage
+
+Enable `lastModified` on a doc collection. It reads the date of the last Git commit of each file.
+
+<Callout type="warning" title="Git is required">
+  Please ensure you have Git installed on your machine, and **the repository is not shallow
+  cloned**, as it relies on your local Git history.
+</Callout>
+
+```ts tab="Docs" title="lib/source.ts"
+import { defineDocs } from 'fumadocs-mdx/macro';
+
+export const docs = defineDocs({
+  dir: 'content/docs',
+  docs: {
+    // [!code ++]
+    lastModified: true,
+  },
+});
+```
+
+```ts tab="Doc" title="lib/source.ts"
+import { defineCollections } from 'fumadocs-mdx/macro';
+
+export const blog = defineCollections({
+  type: 'doc',
+  dir: 'content/blog',
+  // [!code ++]
+  lastModified: true,
+});
+```
+
+### Access the Property
+
+`page.data.lastModified` is a `Date`, or `undefined` for a file without commits. It's added after validation, so your schema doesn't need to declare it.
+
+```ts
+import { source } from '@/lib/source';
+
+const page = source.getPage(['...']);
+
+console.log(page?.data.lastModified);
+```
+
+You can display it from UI like [`<DocsPage />`](/docs/ui/layouts/page#last-updated-time).

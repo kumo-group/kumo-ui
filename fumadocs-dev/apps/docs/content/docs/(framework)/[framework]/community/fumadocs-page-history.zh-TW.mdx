@@ -1,0 +1,108 @@
+---
+title: 頁面歷史紀錄
+description: 在文件頁面上顯示貢獻者與 Git 歷史紀錄。
+---
+
+> 這是由社群維護的整合。
+
+[fumadocs-page-history](https://github.com/shenxianovo/fumadocs-page-history) 會在每個頁面底部顯示貢獻者，以及可收合的變更歷史紀錄。它會在建置時讀取 Git 歷史紀錄。
+
+您可以試用[線上展示](https://fumadocs-page-history.vercel.app/docs/demo)，或參閱[套件文件](https://fumadocs-page-history.vercel.app/docs)，進一步了解 GitHub 大頭貼、已重新命名的頁面與翻譯等功能。
+
+## 設定 [#setup]
+
+需要 Node.js 24.14 以上版本，以及 Fumadocs 16.17 以上版本。
+
+### 1. 安裝套件 [#install-the-package]
+
+```package-install
+fumadocs-page-history
+```
+
+### 2. 匯入樣式 [#import-the-styles]
+
+請在 Fumadocs 樣式之後加入此樣式表：
+
+```css title="global.css"
+@import 'fumadocs-page-history/css/preset.css';
+```
+
+### 3. 註冊外掛 [#register-the-plugin]
+
+<show when={props.framework !== 'astro'}>
+  以您儲存庫的 URL 註冊外掛。它在 unified 上是 remark 外掛，在 Sätteri 上則是 mdast 外掛：
+
+  ```ts tab="unified" title="source.config.ts"
+  import { defineConfig } from 'fumadocs-mdx/config';
+  import { remarkGitChangelog } from 'fumadocs-page-history/remark';
+
+  export default defineConfig({
+    mdxOptions: {
+      remarkPlugins: [
+        [remarkGitChangelog, { repository: { url: 'https://github.com/owner/repository' } }],
+      ],
+    },
+  });
+  ```
+
+  ```ts tab="Sätteri" title="source.config.ts"
+  import { defineConfig } from 'fumadocs-mdx/config';
+  import { gitChangelog } from 'fumadocs-page-history/satteri';
+
+  export default defineConfig({
+    satteriOptions: {
+      mdastPlugins: [gitChangelog({ repository: { url: 'https://github.com/owner/repository' } })],
+    },
+  });
+  ```
+
+  全域選項會套用到所有集合。若只想在文件中顯示歷史記錄，請改將外掛傳入 [docs 集合的選項](/docs/mdx/collections#compilation)。
+</show>
+
+<show when={props.framework === 'astro'}>
+  以您儲存庫的 URL 註冊外掛，並將其元件加入您的 MDX 元件：
+
+  ```js tab="astro.config.mjs"
+  import { defineConfig } from 'astro/config';
+  import fumadocs from '@fumadocs/astro';
+  import { gitChangelog } from 'fumadocs-page-history/satteri';
+
+  export default defineConfig({
+    integrations: [
+      fumadocs({
+        components: './src/components/mdx.tsx',
+        mdastPlugins: [gitChangelog({ repository: { url: 'https://github.com/owner/repository' } })],
+      }),
+    ],
+  });
+  ```
+
+  ```tsx tab="src/components/mdx.tsx"
+  import defaultMdxComponents from 'fumadocs-ui/mdx';
+  import { DocsBody } from 'fumadocs-ui/layouts/docs/page';
+  import { gitChangelogComponents } from 'fumadocs-page-history/ui'; // [!code ++]
+  import type { MDXComponents } from 'mdx/types';
+
+  export function getMDXComponents(components?: MDXComponents) {
+    return {
+      ...defaultMdxComponents,
+      ...gitChangelogComponents, // [!code ++]
+      ...components,
+    } satisfies MDXComponents;
+  }
+
+  export default getMDXComponents({ wrapper: DocsBody });
+  ```
+</show>
+
+現在，每個已提交的頁面底部都會列出其貢獻者與歷史記錄。如要看到新的提交，請重新啟動開發伺服器。
+
+## Git 歷史紀錄 [#git-history]
+
+建置時需要 Git 以及儲存庫的完整歷史紀錄，若使用淺層複製 (shallow clone) 會導致建置失敗。在 GitHub Actions 中，請設定 `fetch-depth: 0`：
+
+```yaml
+- uses: actions/checkout@v6
+  with:
+    fetch-depth: 0
+```

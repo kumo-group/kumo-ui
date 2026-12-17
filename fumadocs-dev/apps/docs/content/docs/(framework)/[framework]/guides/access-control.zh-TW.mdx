@@ -1,0 +1,239 @@
+---
+title: 存取控制
+description: 限制內容的存取權限。
+---
+
+import { frameworkName } from '@/lib/framework';
+
+## 篩選來源 [#filtering-the-source]
+
+將內容來源傳給 [`loader()`](/docs/headless/source-api) 之前，請先篩選其中的檔案。被篩選掉的頁面完全不會傳到載入器，因此不會出現在頁面樹中，也無法透過 `getPage()` 取得。
+
+<show when={props.framework !== 'astro'}>
+  例如，下列來源只保留 frontmatter 中含有 `permission: public` 的頁面：
+
+  ```ts title="lib/source.ts"
+  import { defineDocs } from 'fumadocs-mdx/macro';
+  import { loader, update } from 'fumadocs-core/source';
+  import { pageSchema } from 'fumadocs-core/source/schema';
+  import { z } from 'zod';
+
+  const docs = defineDocs({
+    dir: 'content/docs',
+    docs: {
+      schema: pageSchema.extend({
+        permission: z.enum(['public', 'admin']).optional(),
+      }),
+    },
+  });
+
+  const filteredSource = update(docs.toFumadocsSource())
+    .files((files) =>
+      files.filter((file) => {
+        // 保留 meta 檔案（例如 `meta.json`）
+        if (file.type === 'meta') return true;
+
+        // 存取檔案資料（型別安全）
+        return file.data.permission === 'public';
+      }),
+    )
+    .build();
+
+  export const source = loader(filteredSource, {
+    baseUrl: '/docs',
+  });
+  ```
+
+  若要依使用者篩選，請在同一個檔案中將 `source` 改為函式：
+
+  ```ts title="lib/source.ts"
+  // 未快取；實際應用中請為每種權限快取對應的載入器
+  export function createSource(permission: 'public' | 'admin') {
+    const filteredSource = update(docs.toFumadocsSource())
+      .files((files) =>
+        files.filter((file) => {
+          if (file.type === 'meta') return true;
+
+          return file.data.permission === permission;
+        }),
+      )
+      .build();
+
+    return loader(filteredSource, {
+      baseUrl: '/docs',
+    });
+  }
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  例如，下列來源只保留 frontmatter 中含有 `permission: public` 的頁面：
+
+  ```ts title="src/lib/source.ts"
+  import { getCollection } from 'astro:content';
+  import { loader, update } from 'fumadocs-core/source';
+  import { toFumadocsSource } from '@fumadocs/astro/source';
+
+  const filteredSource = update(
+    toFumadocsSource(await getCollection('docs'), await getCollection('meta')),
+  )
+    .files((files) =>
+      files.filter((file) => {
+        // 保留 meta 檔案（例如 `meta.json`）
+        if (file.type === 'meta') return true;
+
+        return file.data.permission === 'public';
+      }),
+    )
+    .build();
+
+  export const source = loader(filteredSource, {
+    baseUrl: '/docs',
+  });
+  ```
+
+  若要依使用者篩選，請在函式中建立來源：
+
+  ```ts title="src/lib/source.ts"
+  import { getCollection } from 'astro:content';
+  import { loader, update } from 'fumadocs-core/source';
+  import { toFumadocsSource } from '@fumadocs/astro/source';
+
+  const pages = await getCollection('docs');
+  const metas = await getCollection('meta');
+
+  // 未快取；實際應用中請為每種權限快取對應的載入器
+  export function createSource(permission: 'public' | 'admin') {
+    const filteredSource = update(toFumadocsSource(pages, metas))
+      .files((files) =>
+        files.filter((file) => {
+          if (file.type === 'meta') return true;
+
+          return file.data.permission === permission;
+        }),
+      )
+      .build();
+
+    return loader(filteredSource, {
+      baseUrl: '/docs',
+    });
+  }
+  ```
+</show>
+
+接著為每位使用者建立來源：
+
+```ts
+// [!code --]
+import { source } from '@/lib/source';
+// [!code ++:4]
+import { createSource } from '@/lib/source';
+
+const user = await getUser();
+const source = createSource(user.permission);
+
+const page = source.getPage(params.slugs);
+```
+
+## 在路由中檢查 [#checking-in-routes]
+
+您也可以在 {frameworkName(props.framework)} 的路由或中介軟體中檢查頁面的存取權限：
+
+<show when={props.framework === 'next'}>
+  ```tsx title="app/docs/[[...slug]]/page.tsx"
+  import { notFound } from 'next/navigation';
+  import { source } from '@/lib/source';
+
+  export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
+    const params = await props.params;
+    const user = await getUser();
+    const page = source.getPage(params.slug);
+
+    if (!page) notFound();
+    if (page.data.permission !== user.permission) notFound();
+
+    // 算繪頁面...
+  }
+  ```
+</show>
+
+<show when={props.framework === 'react-router'}>
+  ```tsx title="app/routes/docs.tsx"
+  import type { Route } from './+types/docs';
+  import { source } from '@/lib/source';
+
+  export async function loader({ params, request }: Route.LoaderArgs) {
+    const user = await getUser(request);
+    const page = source.getPage(params['*'].split('/').filter((v) => v.length > 0));
+
+    if (!page) throw new Response('Not found', { status: 404 });
+    if (page.data.permission !== user.permission) throw new Response('Not found', { status: 404 });
+
+    // 回傳頁面資料...
+  }
+  ```
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  ```tsx title="src/routes/docs/$.tsx"
+  import { notFound } from '@tanstack/react-router';
+  import { createServerFn } from '@tanstack/react-start';
+  import { source } from '@/lib/source';
+
+  const serverLoader = createServerFn({ method: 'GET' })
+    .validator((slugs: string[]) => slugs)
+    .handler(async ({ data: slugs }) => {
+      const user = await getUser();
+      const page = source.getPage(slugs);
+
+      if (!page) throw notFound();
+      if (page.data.permission !== user.permission) throw notFound();
+
+      // 回傳頁面資料...
+    });
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  ```tsx title="src/pages/docs/[...slugs].tsx"
+  import type { PageProps } from 'waku/router';
+  import { unstable_notFound } from 'waku/router/server';
+  import { source } from '@/lib/source';
+
+  export default async function Page({ slugs }: PageProps<'/docs/[...slugs]'>) {
+    const user = await getUser();
+    const page = source.getPage(slugs);
+
+    if (!page) unstable_notFound();
+    if (page.data.permission !== user.permission) unstable_notFound();
+
+    // 算繪頁面...
+  }
+
+  // 每次請求時算繪，因為靜態頁面建置時沒有使用者資訊
+  export const getConfig = async () => ({ render: 'dynamic' }) as const;
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  ```astro title="src/pages/docs/[...slug].astro"
+  ---
+  import { source } from '@/lib/source';
+
+  // 每次請求時算繪，需要轉接器
+  export const prerender = false;
+
+  const slugs = Astro.params.slug?.split('/').filter((v) => v.length > 0) ?? [];
+  const user = await getUser(Astro.request);
+  const page = source.getPage(slugs);
+
+  if (!page || page.data.permission !== user.permission) {
+    return Astro.rewrite('/404');
+  }
+  ---
+
+  <!-- 算繪頁面... -->
+  ```
+</show>
+
+頁面樹、搜尋與 Markdown 路由仍會包含該頁面，請自行將其過濾掉。

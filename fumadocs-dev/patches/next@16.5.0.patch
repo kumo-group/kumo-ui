@@ -1,0 +1,25 @@
+diff --git a/dist/export/index.js b/dist/export/index.js
+index 6671ddf..28159c2 100644
+--- a/dist/export/index.js
++++ b/dist/export/index.js
+@@ -520,15 +520,13 @@ async function exportAppImpl(dir, options, span, staticWorker) {
+         // Calculate the number of workers needed to ensure each batch has at least
+         // minPageCountPerBatch pages.
+         const numWorkers = Math.min(options.numWorkers, Math.ceil(exportPaths.length / minPageCountPerBatch));
+-        // Calculate the page count per batch based on the number of workers.
+-        const pageCountPerBatch = Math.ceil(exportPaths.length / numWorkers);
++        // The pages of a route are next to each other and routes differ in cost: deal the pages out in turn, so that
++        // every worker gets its part of each route instead of one worker rendering the most expensive one (vercel/next.js#101655).
+         const batches = Array.from({
+             length: numWorkers
+-        }, (_, i)=>exportPaths.slice(i * pageCountPerBatch, (i + 1) * pageCountPerBatch));
+-        // Distribute remaining pages.
+-        const remainingPages = exportPaths.slice(numWorkers * pageCountPerBatch);
+-        remainingPages.forEach((page, index)=>{
+-            batches[index % batches.length].push(page);
++        }, ()=>[]);
++        exportPaths.forEach((page, index)=>{
++            batches[index % numWorkers].push(page);
+         });
+         return (await Promise.all(batches.map(async (batch)=>{
+             // Only send the seeds this batch needs. Sending the whole map to

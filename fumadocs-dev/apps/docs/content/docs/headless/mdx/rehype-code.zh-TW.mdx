@@ -1,0 +1,210 @@
+---
+title: Rehype Code
+description: 程式碼語法突顯器
+---
+
+一個 rehype 外掛，使用 [Highlights](/docs/headless/utils/shiki) 為程式碼區塊進行語法突顯。
+
+它會將原始的 `<pre />` 程式碼區塊轉換為已語法突顯的程式碼區塊：
+
+````md tab="Input"
+```ts
+console.log('Hello World');
+```
+````
+
+```html tab="Output"
+<pre>
+  <code>
+    <span class="line">
+      <span style="--shiki-light: #4C4F69; --shiki-dark: #CDD6F4;">console</span>...
+    </span>
+  </code>
+</pre>
+```
+
+## 使用方式 [#usage]
+
+Rehype Code 是一個 rehype 外掛，Fumadocs MDX 預設即會啟用。您可以透過 `rehypeCodeOptions` 傳入選項：
+
+```ts tab="unified" title="source.config.ts"
+import { defineConfig } from 'fumadocs-mdx/config';
+
+export default defineConfig({
+  mdxOptions: {
+    rehypeCodeOptions: {
+      themes: {
+        light: 'catppuccin-latte',
+        dark: 'catppuccin-mocha',
+      },
+    },
+  },
+});
+```
+
+```ts tab="Sätteri" title="source.config.ts"
+import { defineConfig } from 'fumadocs-mdx/config';
+
+export default defineConfig({
+  satteriOptions: {
+    rehypeCodeOptions: {
+      themes: {
+        light: 'catppuccin-latte',
+        dark: 'catppuccin-mocha',
+      },
+    },
+  },
+});
+```
+
+主題可以是名稱 (例如 `github-light` 或 `vesper`) ，也可以是 Highlights 的[主題物件](/docs/headless/utils/shiki#themes)。預設為 GitHub Light 與 GitHub Dark。
+
+### 語言 [#languages]
+
+若程式碼區塊使用了 Highlights 不支援的語言，建置就會失敗。若要改用其他語言進行語法突顯，請設定 `fallbackLanguage`。`langAlias` 則可讓某個語言改以另一個語言的規則進行語法突顯：
+
+```ts tab="unified" title="source.config.ts"
+import { defineConfig } from 'fumadocs-mdx/config';
+
+export default defineConfig({
+  mdxOptions: {
+    rehypeCodeOptions: {
+      fallbackLanguage: 'plaintext',
+      langAlias: { 'my-lang': 'ts' },
+    },
+  },
+});
+```
+
+```ts tab="Sätteri" title="source.config.ts"
+import { defineConfig } from 'fumadocs-mdx/config';
+
+export default defineConfig({
+  satteriOptions: {
+    rehypeCodeOptions: {
+      fallbackLanguage: 'plaintext',
+      langAlias: { 'my-lang': 'ts' },
+    },
+  },
+});
+```
+
+自訂語法需要搭配 [Shiki 語法突顯器](/docs/headless/utils/shiki#shiki)使用。
+
+### Transformer [#transformers]
+
+`transformers` 可接受 Shiki transformer，例如 `@shikijs/transformers` 所提供的 transformer。設定此選項會取代預設的 transformer，而預設 transformer 負責加入[標記法](/docs/markdown#highlighting-lines)支援，因此請記得將它們保留在清單中：
+
+```ts tab="unified" title="source.config.ts"
+import { defineConfig } from 'fumadocs-mdx/config';
+import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
+import { transformerMetaHighlight } from '@shikijs/transformers';
+
+export default defineConfig({
+  mdxOptions: {
+    rehypeCodeOptions: {
+      transformers: [...(rehypeCodeDefaultOptions.transformers ?? []), transformerMetaHighlight()],
+    },
+  },
+});
+```
+
+```ts tab="Sätteri" title="source.config.ts"
+import { defineConfig } from 'fumadocs-mdx/config';
+import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
+import { transformerMetaHighlight } from '@shikijs/transformers';
+
+export default defineConfig({
+  satteriOptions: {
+    rehypeCodeOptions: {
+      transformers: [...(rehypeCodeDefaultOptions.transformers ?? []), transformerMetaHighlight()],
+    },
+  },
+});
+```
+
+### Tokens [#tokens]
+
+Fumadocs MDX 會將程式碼區塊的 token 編譯成 HTML，讓頁面更精簡、建置速度更快。
+
+若要以您的 MDX 元件自訂 `span` 或 `code` 的子元素，請改為將每個 token 各自編譯成一個元素：
+
+```ts tab="unified" title="source.config.ts"
+import { defineConfig } from 'fumadocs-mdx/config';
+
+export default defineConfig({
+  mdxOptions: {
+    rehypeCodeOptions: {
+      tokens: 'jsx',
+    },
+  },
+});
+```
+
+```ts tab="Sätteri" title="source.config.ts"
+import { defineConfig } from 'fumadocs-mdx/config';
+
+export default defineConfig({
+  satteriOptions: {
+    rehypeCodeOptions: {
+      tokens: 'jsx',
+    },
+  },
+});
+```
+
+### Meta [#meta]
+
+它會解析 `title` meta 字串，並將其以屬性的形式加到 `pre` 元素上。
+
+````mdx tab="Input"
+```js title="Title"
+console.log('Hello');
+```
+````
+
+```jsx tab="Output"
+<pre title="Title">...</pre>
+```
+
+您可以透過 `filterMetaString` 選項，在處理 meta 字串之前先進行過濾。
+
+### 行內程式碼 [#inline-code]
+
+您可以透過 `inline` 選項啟用此功能：
+
+```ts
+import { type RehypeCodeOptions } from 'fumadocs-core/mdx-plugins';
+
+const rehypeCodeOptions: RehypeCodeOptions = {
+  // [!code ++]
+  inline: 'tailing-curly-colon',
+};
+```
+
+```md title="Syntax"
+這是經過語法突顯的行內程式碼： `console.log("hello world"){:js}`.
+```
+
+這是一段經過語法突顯的行內程式碼：`console.log("hello world"){:js}`。
+
+### 圖示 [#icon]
+
+此外掛會根據語言的 meta 字串，自動加入 `icon` 屬性。
+該屬性的值為 HTML 字串，您可以透過 React 的 `dangerouslySetInnerHTML` 將其算繪出來。
+
+````md tab="Input"
+```ts
+console.log('This should shows the logo of TypeScript');
+```
+````
+
+```jsx tab="Output"
+<pre icon="<svg />">...</pre>
+```
+
+您可以透過 `icon` 選項停用或自訂圖示。
+
+### 語法突顯器 [#highlighter]
+
+若要與程式碼區塊元件共用語法突顯器，或改用您自己的語法突顯器，請參閱[語法突顯器](/docs/headless/utils/shiki#usage)。

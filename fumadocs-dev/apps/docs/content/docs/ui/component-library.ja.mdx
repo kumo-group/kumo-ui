@@ -1,0 +1,56 @@
+---
+title: コンポーネントライブラリ
+description: 基盤となるヘッドレスコンポーネントライブラリです。
+---
+
+import { Library } from 'lucide-static';
+
+export const frontmatter = { icon: Library };
+
+## 概要 [#overview]
+
+Fumadocs UI は [Base UI](https://base-ui.com) をベースに構築されています。[Radix UI](https://radix-ui.com/primitives) ベースのバージョンも用意されています。
+
+Fumadocs CLI でコンポーネントをカスタマイズしている場合は、設定が異なることがあります。
+
+### Base UI [#base-ui]
+
+Base UI はデフォルトのコンポーネントライブラリです。`fumadocs-ui` パッケージをインストールしてください。
+
+```json title="package.json"
+{
+  "dependencies": {
+    "fumadocs-ui": "latest"
+  }
+}
+```
+
+Fumadocs CLI では、`uiLibrary` のデフォルト値は次のとおりです。
+
+```json title="cli.json"
+{
+  "uiLibrary": "base-ui"
+}
+```
+
+### Radix UI [#radix-ui]
+
+Radix UI 版は `@fumadocs/radix-ui` です。`fumadocs-core` の新しいバージョンとの互換性は維持されますが、新機能は追加されません。
+
+`fumadocs-ui` をインポートするインテグレーションでもこのパッケージが使われるよう、`fumadocs-ui` という名前でインストールしてください。
+
+```json title="package.json"
+{
+  "dependencies": {
+    "fumadocs-ui": "npm:@fumadocs/radix-ui@latest"
+  }
+}
+```
+
+Fumadocs CLI はエイリアスを自動で検出します。`cli.json` の設定で指定することもできます。
+
+```json title="cli.json"
+{
+  "uiLibrary": "radix-ui"
+}
+```

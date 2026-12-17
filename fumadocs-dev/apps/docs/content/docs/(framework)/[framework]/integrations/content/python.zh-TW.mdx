@@ -1,0 +1,193 @@
+---
+title: Python
+description: 從 Python 套件產生 API 參考文件。
+staticParams:
+  - framework: next
+  - framework: waku
+---
+
+<Callout type="warn">Python 支援目前為實驗性質。</Callout>
+
+`fumadocs-python` 會從 Python 套件的原始碼與 docstrings 產生文件，並為每個模組與類別建立獨立頁面。Python 指令會將套件彙整為 JSON 檔案，您可以將其作為內容來源載入，或是轉換為 MDX 檔案。
+
+## 設定 [#setup]
+
+```package-install
+fumadocs-python
+```
+
+使用 Python 指令產生 JSON 檔案：
+
+```bash
+# 將其安裝在您套件的 Python 環境中
+pip install ./node_modules/fumadocs-python
+
+# 寫入 httpx.json，`--dir` 可變更輸出目錄
+fumapy-generate httpx
+
+# 以 NumPy 或 Sphinx 樣式解析 docstring 區段，而非 Google 樣式
+fumapy-generate httpx --docstring-style numpy
+```
+
+新增其元件的樣式：
+
+```css title="Tailwind CSS"
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+/* [!code ++] */
+@import 'fumadocs-python/preset.css';
+```
+
+## 內容來源 [#content-source]
+
+從 JSON 檔案建立來源，並將其傳遞給 `loader()`：
+
+```ts title="lib/source.ts"
+import { loader } from 'fumadocs-core/source';
+import { createPython } from 'fumadocs-python';
+
+const python = createPython({
+  file: './httpx.json',
+  // `httpx._client.Client` 會在 `/docs/httpx/_client/Client` 提供，
+  // `none` 則會在 `/docs/_client/Client` 提供
+  groupBy: 'module',
+});
+
+export const source = loader(await python.staticSource(), {
+  baseUrl: '/docs',
+  // 為側邊欄中的頁面加入 `module` 或 `class` 徽章
+  plugins: [python.loaderPlugin()],
+});
+```
+
+編譯並算繪頁面：
+
+<show when={props.framework === 'next'}>
+  ```tsx title="app/docs/[[...slug]]/page.tsx"
+  import { source } from '@/lib/source';
+  import { notFound } from 'next/navigation';
+  import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+
+  export default async function Page({ params }: PageProps<'/docs/[[...slug]]'>) {
+    const page = source.getPage((await params).slug);
+    if (!page) notFound();
+
+    const data = await page.data.load();
+    // 傳遞 MDX 元件以覆寫預設元件
+    const { body, toc } = await data.render();
+
+    return (
+      <DocsPage toc={toc}>
+        <DocsTitle>{page.data.title}</DocsTitle>
+        <DocsBody>{body}</DocsBody>
+      </DocsPage>
+    );
+  }
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  ```tsx title="src/pages/docs/[...slugs].tsx"
+  import type { PageProps } from 'waku/router';
+  import { unstable_notFound } from 'waku/router/server';
+  import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { source } from '@/lib/source';
+
+  export default async function Page({ slugs }: PageProps<'/docs/[...slugs]'>) {
+    const page = source.getPage(slugs);
+    if (!page) unstable_notFound();
+
+    const data = await page.data.load();
+    // 傳遞 MDX 元件以覆寫預設元件
+    const { body, toc } = await data.render();
+
+    return (
+      <DocsPage toc={toc}>
+        <DocsTitle>{page.data.title}</DocsTitle>
+        <DocsBody>{body}</DocsBody>
+      </DocsPage>
+    );
+  }
+
+  export async function getConfig() {
+    return {
+      render: 'static',
+      staticPaths: source.generateParams().map((item) => item.slug),
+    } as const;
+  }
+  ```
+</show>
+
+### 編譯器選項 [#compiler-options]
+
+Docstrings 是 Markdown，因此 remark 與 rehype 外掛也適用：
+
+```ts title="lib/source.ts"
+import { createPython } from 'fumadocs-python';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+
+const python = createPython({
+  file: './httpx.json',
+  // 針對程式碼區塊（例如原始碼與 docstring 範例）的 Rehype Code 選項
+  rehypeCodeOptions: {
+    themes: {
+      light: 'github-light',
+      dark: 'github-dark',
+    },
+  },
+  remarkPlugins: [remarkMath],
+  rehypePlugins: [rehypeKatex],
+});
+```
+
+### Dynamic 來源 [#dynamic-source]
+
+`staticSource()` 只會讀取 JSON 檔案一次。若要在不重新啟動伺服器的情況下讀取重新產生的檔案，請將 `dynamicSource()` 與 `dynamicLoader()` 搭配使用：
+
+```ts title="lib/source.ts"
+import { dynamicLoader } from 'fumadocs-core/source';
+
+const pythonLoader = dynamicLoader(python.dynamicSource(), {
+  baseUrl: '/docs',
+  plugins: [python.loaderPlugin()],
+});
+
+export function getSource() {
+  return pythonLoader.get();
+}
+```
+
+使用 `await getSource()` 來取代 `source`。在您呼叫 `pythonLoader.invalidate()` 之後，下一次的 `getSource()` 會再次讀取該檔案。
+
+## MDX 檔案 [#mdx-files]
+
+若要將頁面與您的其他內容放在一起，請使用指令碼將 JSON 轉換為 MDX 檔案。頁面之間的連結會以 `baseUrl` 開頭，因此請將其設定為輸出目錄的 URL：
+
+```js tab="scripts/generate-docs.mjs"
+import * as fs from 'node:fs/promises';
+import * as Python from 'fumadocs-python';
+
+const content = JSON.parse(await fs.readFile('./httpx.json', 'utf-8'));
+// 移除已刪除模組的頁面
+await fs.rm('content/docs/httpx', { recursive: true, force: true });
+
+await Python.write(Python.convert(content, { baseUrl: '/docs' }), 'content/docs');
+```
+
+```tsx tab="components/mdx.tsx"
+import defaultMdxComponents from 'fumadocs-ui/mdx';
+import type { MDXComponents } from 'mdx/types';
+import * as Python from 'fumadocs-python/components';
+
+const { createPythonComponents, ...PythonComponents } = Python;
+
+export function getMDXComponents(components?: MDXComponents): MDXComponents {
+  return {
+    ...defaultMdxComponents,
+    ...PythonComponents,
+    ...components,
+  };
+}
+```

@@ -1,0 +1,33 @@
+{
+  "name": "root",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "clean": "turbo run clean",
+    "dev": "turbo run dev",
+    "dev:examples": "turbo run dev --filter=./examples/*",
+    "lint": "turbo run lint",
+    "lint:format": "oxfmt --check",
+    "format": "oxfmt",
+    "test": "vitest",
+    "tegami": "node tegami.ts",
+    "types:check": "turbo run types:check --continue"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "rimraf": "^6.1.4",
+    "tegami": "^1.5.0",
+    "tinyexec": "^1.4.0",
+    "turbo": "2.11.13",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">= 24.14.0"
+  },
+  "packageManager": "pnpm@12.14.0"
+}

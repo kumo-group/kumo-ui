@@ -1,0 +1,759 @@
+---
+title: 國際化
+---
+
+import { frameworkName } from '@/lib/framework';
+
+export const frontmatter = {
+  description: `讓您的 ${frameworkName(props.framework)} 文件支援多國語言。`,
+};
+
+Fumadocs 能以多種語言提供您的文件及其 UI，應用程式的其他部分則可以使用任何 i18n 函式庫。
+
+若要在應用程式中設定支援 i18n 的 Fumadocs，請執行：
+
+```package-install
+npx @fumadocs/cli init --i18n
+```
+
+若要在現有的 Fumadocs 專案中加入 i18n，請依照以下步驟操作。
+
+## 設定 [#setup]
+
+### 定義語言 [step] [#define-languages]
+
+<show when={props.framework !== 'waku'}>
+  ```ts title="lib/i18n.ts"
+  import { defineI18n } from 'fumadocs-core/i18n';
+
+  export const i18n = defineI18n({
+    defaultLanguage: 'en',
+    languages: ['en', 'cn'],
+    // 預設語言的網址不加前綴，例如使用 `/docs` 而非 `/en/docs`
+    hideLocale: 'default-locale',
+  });
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  ```ts title="lib/i18n.ts"
+  import { defineI18n } from 'fumadocs-core/i18n';
+
+  export const i18n = defineI18n({
+    defaultLanguage: 'en',
+    languages: ['en', 'cn'],
+  });
+  ```
+
+  Waku 不支援可選的路由區段，因此每個 URL 都會帶有語系前綴，例如 `/en/docs`。
+</show>
+
+如需其他選項 (例如備用語言) ，請參閱[設定](/docs/headless/internationalization/config)。
+
+### 新增語系區段 [step] [#add-a-locale-segment]
+
+<show when={props.framework === 'next'}>
+  將您的頁面與版面配置移至 `app/[lang]`，路由處理常式則保留在外層：
+
+  <Files>
+    <Folder name="app" defaultOpen>
+      <File name="api/search/route.ts" />
+
+      <Folder name="[lang]" defaultOpen>
+        <File name="layout.tsx" />
+
+        <File name="(home)/page.tsx" />
+
+        <File name="docs/[[...slug]]/page.tsx" />
+      </Folder>
+    </Folder>
+  </Files>
+
+  請更新已移動檔案中的相對路徑匯入，例如 `global.css` 的匯入。
+
+  #### 代理伺服器 &#91;#middleware&#93;
+
+  新增代理伺服器，依據 `hideLocale` 的設定，將不含語系的請求重新導向或重寫：
+
+  ```ts title="proxy.ts"
+  import { createI18nMiddleware } from 'fumadocs-core/i18n/middleware';
+  import { i18n } from '@/lib/i18n';
+
+  export default createI18nMiddleware(i18n);
+
+  export const config = {
+    // 略過 `/api` 與 Next.js 內部路徑，也請在此加入 `public` 中的檔案
+    matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'],
+  };
+  ```
+
+  只要能以相同方式處理 `hideLocale`，您也可以改用其他代理伺服器，例如 i18n 函式庫提供的代理伺服器。使用 `output: 'export'` 時，代理伺服器不會執行，因此請移除 `hideLocale`，讓所有 URL 都包含語系。
+</show>
+
+<show when={props.framework === 'react-router'}>
+  為您的頁面新增選用的 `:lang?` 區段：
+
+  ```ts title="app/routes.ts"
+  import { route, type RouteConfig } from '@react-router/dev/routes';
+
+  export default [
+    route(':lang?', 'routes/home.tsx'),
+    route(':lang?/docs/*', 'routes/docs.tsx'),
+    route('api/search', 'routes/search.ts'),
+  ] satisfies RouteConfig;
+  ```
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  將您的頁面移至選用的 `{-$lang}` 區段，路由處理常式則保留在外層：
+
+  <Files>
+    <Folder name="src/routes" defaultOpen>
+      <File name="__root.tsx" />
+
+      <File name="api/search.ts" />
+
+      <Folder name="{-$lang}" defaultOpen>
+        <File name="index.tsx" />
+
+        <File name="docs/$.tsx" />
+      </Folder>
+    </Folder>
+  </Files>
+</show>
+
+<show when={props.framework === 'waku'}>
+  將您的頁面移至 `[lang]` 區段：
+
+  <Files>
+    <Folder name="src/pages" defaultOpen>
+      <File name="_layout.tsx" />
+
+      <File name="_api/api/search.ts" />
+
+      <Folder name="[lang]" defaultOpen>
+        <File name="index.tsx" />
+
+        <File name="docs/[...slugs].tsx" />
+      </Folder>
+    </Folder>
+  </Files>
+</show>
+
+<show when={props.framework === 'astro'}>
+  將您的頁面移至 `[...lang]` 區段。使用預設語言時，此其餘參數會是空值：
+
+  <Files>
+    <Folder name="src/pages" defaultOpen>
+      <File name="api/search.ts" />
+
+      <Folder name="[...lang]" defaultOpen>
+        <File name="index.astro" />
+
+        <File name="docs/[...slug].astro" />
+      </Folder>
+    </Folder>
+  </Files>
+</show>
+
+### 翻譯 UI [step] [#translations]
+
+在版面配置選項旁定義 UI 翻譯，並讓 `baseOptions()` 接收語系參數：
+
+<show when={props.framework === 'next' || props.framework === 'waku'}>
+  ```tsx title="lib/layout.shared.tsx"
+  import { i18n } from '@/lib/i18n';
+  import { uiTranslations } from 'fumadocs-ui/i18n';
+  import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+
+  export const translations = i18n
+    .translations()
+    .extend(uiTranslations())
+    .add({
+      cn: {
+        // 語言切換器中顯示的名稱
+        displayName: '中文',
+        'Search(search trigger)': '搜尋文檔',
+      },
+    });
+
+  export function baseOptions(locale: string): BaseLayoutProps {
+    return {
+      nav: {
+        title: 'My App',
+        url: `/${locale}`,
+      },
+    };
+  }
+  ```
+</show>
+
+<show when={props.framework !== 'next' && props.framework !== 'waku'}>
+  ```tsx title="lib/layout.shared.tsx"
+  import { i18n } from '@/lib/i18n';
+  import { uiTranslations } from 'fumadocs-ui/i18n';
+  import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+
+  export const translations = i18n
+    .translations()
+    .extend(uiTranslations())
+    .add({
+      cn: {
+        // 語言切換器中顯示的名稱
+        displayName: '中文',
+        'Search(search trigger)': '搜尋文檔',
+      },
+    });
+
+  export function baseOptions(locale: string = i18n.defaultLanguage): BaseLayoutProps {
+    return {
+      nav: {
+        title: 'My App',
+        url: locale === i18n.defaultLanguage ? '/' : `/${locale}`,
+      },
+    };
+  }
+  ```
+</show>
+
+使用[語言套件](/docs/ui/translations#language-packs)即可一次翻譯整個 UI。
+
+將翻譯傳入 `<RootProvider />`：
+
+<show when={props.framework === 'next'}>
+  ```tsx title="app/[lang]/layout.tsx"
+  import { RootProvider } from 'fumadocs-ui/provider/next';
+  import { i18nProvider } from 'fumadocs-ui/i18n';
+  import { translations } from '@/lib/layout.shared';
+
+  export default async function Layout({ params, children }: LayoutProps<'/[lang]'>) {
+    const { lang } = await params;
+
+    return (
+      <html lang={lang} suppressHydrationWarning>
+        <body className="flex flex-col min-h-screen">
+          <RootProvider i18n={i18nProvider(translations, lang)}>{children}</RootProvider>
+        </body>
+      </html>
+    );
+  }
+  ```
+</show>
+
+<show when={props.framework === 'react-router'}>
+  ```tsx title="app/root.tsx"
+  import { useParams } from 'react-router';
+  import { RootProvider } from 'fumadocs-ui/provider/react-router';
+  import { i18nProvider } from 'fumadocs-ui/i18n';
+  import { i18n } from '@/lib/i18n';
+  import { translations } from '@/lib/layout.shared';
+
+  export function Layout({ children }: { children: React.ReactNode }) {
+    const { lang = i18n.defaultLanguage } = useParams();
+
+    return (
+      <html lang={lang} suppressHydrationWarning>
+        <head>{/* ... */}</head>
+        <body className="flex flex-col min-h-screen">
+          <RootProvider i18n={i18nProvider(translations, lang)}>{children}</RootProvider>
+          {/* ... */}
+        </body>
+      </html>
+    );
+  }
+  ```
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  ```tsx title="src/routes/__root.tsx"
+  import { HeadContent, Outlet, Scripts, useParams } from '@tanstack/react-router';
+  import { RootProvider } from 'fumadocs-ui/provider/tanstack';
+  import { i18nProvider } from 'fumadocs-ui/i18n';
+  import { i18n } from '@/lib/i18n';
+  import { translations } from '@/lib/layout.shared';
+
+  function RootComponent() {
+    const { lang = i18n.defaultLanguage } = useParams({ strict: false });
+
+    return (
+      <html lang={lang} suppressHydrationWarning>
+        <head>
+          <HeadContent />
+        </head>
+        <body className="flex flex-col min-h-screen">
+          <RootProvider i18n={i18nProvider(translations, lang)}>
+            <Outlet />
+          </RootProvider>
+          <Scripts />
+        </body>
+      </html>
+    );
+  }
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  ```tsx title="src/components/provider.tsx"
+  'use client';
+  import type { ReactNode } from 'react';
+  import { useRouter } from 'waku/router/client';
+  import { RootProvider } from 'fumadocs-ui/provider/waku';
+  import { i18nProvider } from 'fumadocs-ui/i18n';
+  import { i18n } from '@/lib/i18n';
+  import { translations } from '@/lib/layout.shared';
+
+  export function Provider({ children }: { children: ReactNode }) {
+    // 路徑的第一個區段
+    const lang = useRouter().path.split('/')[1] || i18n.defaultLanguage;
+
+    return <RootProvider i18n={i18nProvider(translations, lang)}>{children}</RootProvider>;
+  }
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  MDX 內容本身就是一個獨立的 React island，因此同樣需要 provider。MDX 元件中的 `wrapper` 會收到 `<Content />` 的 props：
+
+  ```tsx tab="src/components/provider.tsx"
+  import { navigate } from 'astro:transitions/client';
+  import type { ReactNode } from 'react';
+  import { RootProvider } from 'fumadocs-ui/provider/astro';
+  import { i18nProvider } from 'fumadocs-ui/i18n';
+  import { translations } from '@/lib/layout.shared';
+  import SearchDialog from '@/components/search';
+
+  export interface ProviderProps {
+    lang: string; // [!code ++]
+    pathname: string;
+    params: Record<string, string | undefined>;
+    children?: ReactNode;
+  }
+
+  export function Provider({ lang, pathname, params, children }: ProviderProps) {
+    return (
+      <RootProvider
+        pathname={pathname}
+        params={params}
+        navigate={navigate}
+        i18n={i18nProvider(translations, lang)} // [!code ++]
+        search={{ SearchDialog }}
+      >
+        {children}
+      </RootProvider>
+    );
+  }
+
+  // [!code ++:14]
+  export function ContentProvider({ lang, pathname, params, children }: ProviderProps) {
+    return (
+      <RootProvider
+        pathname={pathname}
+        params={params}
+        navigate={navigate}
+        i18n={i18nProvider(translations, lang)}
+        theme={{ enabled: false }}
+        search={{ enabled: false }}
+      >
+        {children}
+      </RootProvider>
+    );
+  }
+  ```
+
+  ```tsx tab="src/components/mdx.tsx"
+  import { ContentProvider, type ProviderProps } from '@/components/provider';
+
+  export default getMDXComponents({
+    wrapper: DocsBody, // [!code --]
+    // [!code ++:5]
+    wrapper: ({ children, ...props }: ProviderProps) => (
+      <ContentProvider {...props}>
+        <DocsBody>{children}</DocsBody>
+      </ContentProvider>
+    ),
+  });
+  ```
+</show>
+
+### 傳入語系 [step] [#pass-the-locale]
+
+將您的 i18n 設定加入 `loader()`：
+
+```ts title="lib/source.ts"
+import { i18n } from '@/lib/i18n';
+
+export const source = loader(docs.toFumadocsSource(), {
+  i18n, // [!code ++]
+  // ...
+});
+```
+
+<show when={props.framework !== 'waku'}>
+  接著，請將路由的語系傳入您的版面配置與頁面：
+</show>
+
+<show when={props.framework === 'next'}>
+  ```tsx tab="首頁版面配置" title="app/[lang]/(home)/layout.tsx"
+  export default async function Layout({ params, children }: LayoutProps<'/[lang]'>) {
+    const { lang } = await params;
+
+    return <HomeLayout {...baseOptions(lang)}>{children}</HomeLayout>;
+  }
+  ```
+
+  ```tsx tab="文件版面配置" title="app/[lang]/docs/layout.tsx"
+  export default async function Layout({ params, children }: LayoutProps<'/[lang]/docs'>) {
+    const { lang } = await params;
+
+    return (
+      <DocsLayout {...baseOptions(lang)} tree={source.getPageTree(lang)}>
+        {children}
+      </DocsLayout>
+    );
+  }
+  ```
+
+  ```tsx tab="文件頁面" title="app/[lang]/docs/[[...slug]]/page.tsx"
+  export default async function Page(props: PageProps<'/[lang]/docs/[[...slug]]'>) {
+    const params = await props.params;
+    // `generateMetadata()` 中也要這樣做
+    const page = source.getPage(params.slug, params.lang);
+    if (!page) notFound();
+
+    // ...
+  }
+
+  export function generateStaticParams() {
+    // 若區段名稱不是 `[lang]`，請傳入其名稱：`generateParams('slug', 'locale')`
+    return source.generateParams();
+  }
+  ```
+</show>
+
+<show when={props.framework === 'react-router'}>
+  ```tsx tab="首頁" title="app/routes/home.tsx"
+  export default function Home({ params }: Route.ComponentProps) {
+    return <HomeLayout {...baseOptions(params.lang)}>{/* ... */}</HomeLayout>;
+  }
+  ```
+
+  ```tsx tab="文件頁面" title="app/routes/docs.tsx"
+  export async function loader({ params }: Route.LoaderArgs) {
+    const slugs = params['*'].split('/').filter((v) => v.length > 0);
+    const page = source.getPage(slugs, params.lang);
+    if (!page) throw new Response('Not found', { status: 404 });
+
+    return {
+      path: page.path,
+      pageTree: await source.serializePageTree(source.getPageTree(params.lang)),
+    };
+  }
+
+  export default function Page({ loaderData, params }: Route.ComponentProps) {
+    const { path, pageTree } = useFumadocsLoader(loaderData);
+
+    return (
+      <DocsLayout {...baseOptions(params.lang)} tree={pageTree}>
+        <Content path={path} />
+      </DocsLayout>
+    );
+  }
+  ```
+
+  若要預先算繪文件頁面，請從 `source.getPages()` 取得頁面的 URL，不要用 glob 比對內容檔案，因為 `index.cn.mdx` 實際對應的網址是 `/cn/docs`。
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  ```tsx tab="首頁" title="src/routes/{-$lang}/index.tsx"
+  export const Route = createFileRoute('/{-$lang}/')({
+    component: Home,
+  });
+
+  function Home() {
+    const { lang } = Route.useParams();
+
+    return <HomeLayout {...baseOptions(lang)}>{/* ... */}</HomeLayout>;
+  }
+  ```
+
+  ```tsx tab="文件版面配置" title="src/routes/{-$lang}/docs/route.tsx"
+  export const Route = createFileRoute('/{-$lang}/docs')({
+    component: Layout,
+    loader: ({ params }) => serverLoader({ data: params.lang }),
+    // 同一語系的所有頁面共用相同的頁面樹，只需載入一次
+    staleTime: Infinity,
+  });
+
+  const serverLoader = createServerFn({ method: 'GET' })
+    .validator((lang?: string) => lang)
+    .handler(async ({ data: lang }) => ({
+      pageTree: await source.serializePageTree(source.getPageTree(lang)),
+    }));
+
+  function Layout() {
+    const { lang } = Route.useParams();
+    const { pageTree } = useFumadocsLoader(Route.useLoaderData());
+
+    return (
+      <DocsLayout {...baseOptions(lang)} tree={pageTree}>
+        <Outlet />
+      </DocsLayout>
+    );
+  }
+  ```
+
+  ```tsx tab="文件頁面" title="src/routes/{-$lang}/docs/$.tsx"
+  export const Route = createFileRoute('/{-$lang}/docs/$')({
+    component: Page,
+    loader: async ({ params }) => {
+      const data = await serverLoader({
+        data: { slugs: params._splat?.split('/') ?? [], lang: params.lang },
+      });
+      await docsClient.getPage(data.path)?.preload();
+      return data;
+    },
+  });
+
+  const serverLoader = createServerFn({ method: 'GET' })
+    .validator((data: { slugs: string[]; lang?: string }) => data)
+    .handler(async ({ data: { slugs, lang } }) => {
+      const page = source.getPage(slugs, lang);
+      if (!page) throw notFound();
+
+      return { path: page.path };
+    });
+
+  function Page() {
+    const { path } = Route.useLoaderData();
+
+    return (
+      <Suspense>
+        <Content path={path} />
+      </Suspense>
+    );
+  }
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  接著將語系傳入您的頁面。由於 Waku 的版面配置無法取得語系，請改在頁面中算繪 `<HomeLayout />` 與 `<DocsLayout />`：
+
+  ```tsx tab="首頁" title="src/pages/[lang]/index.tsx"
+  export default function Home({ lang }: PageProps<'/[lang]'>) {
+    return <HomeLayout {...baseOptions(lang)}>{/* ... */}</HomeLayout>;
+  }
+
+  export async function getConfig() {
+    return {
+      render: 'static',
+      staticPaths: i18n.languages,
+    } as const;
+  }
+  ```
+
+  ```tsx tab="文件頁面" title="src/pages/[lang]/docs/[...slugs].tsx"
+  export default function Page({ lang, slugs }: PageProps<'/[lang]/docs/[...slugs]'>) {
+    const page = source.getPage(slugs, lang);
+    if (!page) unstable_notFound();
+
+    return (
+      <DocsLayout {...baseOptions(lang)} tree={source.getPageTree(lang)}>
+        {/* ... */}
+      </DocsLayout>
+    );
+  }
+
+  export async function getConfig() {
+    return {
+      render: 'static',
+      staticPaths: source.generateParams().map((item) => [item.lang, ...item.slug]),
+    } as const;
+  }
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  ```astro tab="文件頁面" title="src/pages/[...lang]/docs/[...slug].astro"
+  ---
+  import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+  import Layout from '@/layouts/Layout.astro';
+  import { Docs } from '@/components/docs';
+  import { i18n } from '@/lib/i18n';
+  import { source } from '@/lib/source';
+
+  export const prerender = true;
+
+  export const getStaticPaths = (() => {
+    const paths = [];
+    for (const { language, pages } of source.getLanguages()) {
+      for (const page of pages) {
+        paths.push({
+          params: {
+            // 預設語言不加前綴
+            lang: language === i18n.defaultLanguage ? undefined : language,
+            slug: decodeURI(page.slugs.join('/')) || undefined,
+          },
+          props: { lang: language, page },
+        });
+      }
+    }
+    return paths;
+  }) satisfies GetStaticPaths;
+
+  type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+  const { lang, page } = Astro.props;
+  const { body: Content, toc } = await page.data.load();
+  const pageTree = await source.serializePageTree(source.getPageTree(lang));
+  const provider = { lang, pathname: Astro.url.pathname, params: Astro.params };
+  ---
+
+  <Layout lang={lang} title={page.data.title} description={page.data.description}>
+    <Docs
+      client:load
+      transition:persist="docs"
+      {...provider}
+      tree={pageTree}
+      title={page.data.title}
+      description={page.data.description}
+      toc={toc}
+    >
+      <Content {...provider} />
+    </Docs>
+  </Layout>
+  ```
+
+  ```astro tab="首頁" title="src/pages/[...lang]/index.astro"
+  ---
+  import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+  import Layout from '@/layouts/Layout.astro';
+  import { i18n } from '@/lib/i18n';
+
+  export const prerender = true;
+
+  export const getStaticPaths = (() => {
+    return i18n.languages.map((lang) => ({
+      params: { lang: lang === i18n.defaultLanguage ? undefined : lang },
+      props: { lang },
+    }));
+  }) satisfies GetStaticPaths;
+
+  type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+  const { lang } = Astro.props;
+  ---
+
+  <Layout lang={lang} title="My App">
+    <!-- ... -->
+  </Layout>
+  ```
+
+  ```tsx tab="src/components/docs.tsx"
+  export function Docs({ tree, title, description, toc, children, ...props }: DocsProps) {
+    const data = useFumadocsLoader({ tree });
+
+    return (
+      <Provider {...props}>
+        <DocsLayout {...baseOptions(props.lang)} tree={data.tree}>
+          {/* ... */}
+        </DocsLayout>
+      </Provider>
+    );
+  }
+  ```
+
+  ```astro tab="src/layouts/Layout.astro"
+  ---
+  interface Props {
+    lang: string; // [!code ++]
+    title: string;
+    description?: string;
+  }
+
+  const { lang, title, description } = Astro.props;
+  ---
+
+  <html lang={lang} transition:animate="none">
+    <!-- ... -->
+  </html>
+  ```
+</show>
+
+## 翻譯頁面 [#translated-pages]
+
+若要翻譯頁面或 meta 檔案，請在其檔名中加入語系：
+
+<Files>
+  <Folder name="content/docs" defaultOpen>
+    <File name="meta.json" />
+
+    <File name="meta.cn.json" />
+
+    <File name="get-started.mdx" />
+
+    <File name="get-started.cn.mdx" />
+  </Folder>
+</Files>
+
+沒有翻譯的頁面會改用預設語言顯示。若想改為依語言將檔案分別放在不同資料夾中，請參閱 [i18n 路由](/docs/page-conventions#i18n-routing)。
+
+## 連結 [#links]
+
+Fumadocs 的版面配置會自動在連結中加入語系。
+
+<show when={props.framework !== 'waku'}>
+  在您自己的元件與 MDX 內容中，`DynamicLink` 會以目前路由的語系填入 `[lang]`：
+
+  ```tsx
+  import { DynamicLink } from 'fumadocs-core/dynamic-link';
+
+  // 在中文頁面上會是 `/cn/docs`
+  <DynamicLink href="/[lang]/docs">Docs</DynamicLink>;
+  ```
+
+  若要在 MDX 中使用，請將它加入您的 MDX 元件：
+
+  ```tsx title="components/mdx.tsx"
+  import { DynamicLink } from 'fumadocs-core/dynamic-link';
+
+  export function getMDXComponents(components?: MDXComponents) {
+    return {
+      ...defaultMdxComponents,
+      DynamicLink, // [!code ++]
+      ...components,
+    } satisfies MDXComponents;
+  }
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  在 `.astro` 檔案中，請從 `Astro.params` 讀取語系：
+
+  ```astro
+  ---
+  // 預設語言時為 `undefined`
+  const { lang } = Astro.params;
+  ---
+
+  <a href={lang ? `/${lang}/about` : '/about'}>About</a>
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  在您自己的元件中，請從路徑讀取語系：
+
+  ```tsx
+  'use client';
+  import { Link, useRouter } from 'waku/router/client';
+
+  export function AboutLink() {
+    const lang = useRouter().path.split('/')[1];
+
+    return <Link to={`/${lang}/about`}>About</Link>;
+  }
+  ```
+</show>
+
+## 搜尋 [#search]
+
+[內建搜尋](/docs/headless/search/orama#internationalization)不需額外設定即可為所有語言建立索引，預設的搜尋對話方塊則會搜尋目前語系的內容。

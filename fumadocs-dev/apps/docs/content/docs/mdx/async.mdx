@@ -1,0 +1,66 @@
+---
+title: Lazy Loading
+description: Load the content of documents on demand.
+---
+
+Doc collections load the content of a page on demand. The frontmatter is bundled upfront, while the compiled content is imported when you load it.
+
+```ts
+import { source } from '@/lib/source';
+
+for (const page of source.getPages()) {
+  // available upfront
+  console.log(page.data.title, page.data.description);
+}
+
+const page = source.getPage(['getting-started']);
+// loaded on demand
+const { body: MDX, toc } = await page!.data.load();
+```
+
+With lazy loading, bundlers with lazy compilation, like Vite, compile a page in development only when it's requested.
+
+<Callout title="For Next.js">
+  Turbopack doesn't support lazy bundling, so lazy loading only improves server performance.
+</Callout>
+
+## Rendering
+
+On Next.js and Waku, await `load()` in a server component:
+
+```tsx title="components/page-content.tsx"
+import type { InferPageType } from 'fumadocs-core/source';
+import { source } from '@/lib/source';
+import { getMDXComponents } from '@/components/mdx';
+
+export async function PageContent({ page }: { page: InferPageType<typeof source> }) {
+  const { body: MDX } = await page.data.load();
+
+  return (
+    <article>
+      <h1>{page.data.title}</h1>
+      <MDX components={getMDXComponents()} />
+    </article>
+  );
+}
+```
+
+On React Router and TanStack Start, a client component renders the content. See [Macro API](/docs/mdx/macro#browser) to preload it in your route loader.
+
+## Eager Loading
+
+Set `async: false` to bundle the content of every page upfront. `page.data` then includes the content, like `body` and `toc`, without `load()`.
+
+```ts title="lib/source.ts"
+import { defineDocs } from 'fumadocs-mdx/macro';
+
+export const docs = defineDocs({
+  dir: 'content/docs',
+  docs: {
+    // [!code ++]
+    async: false,
+  },
+});
+```
+
+Use it when your code needs the content synchronously. The dev server then compiles every page before it serves the first one.

@@ -1,0 +1,153 @@
+---
+title: Spacious レイアウト
+description: Docs レイアウトよりもゆとりのあるバージョン
+---
+
+import { spacious } from './layouts.story';
+
+[`<DocsLayout />`](/docs/ui/layouts/docs) よりもゆったりとしたバージョンです。ページはサイドバーの横にあるインセットパネル内に配置され、ページ単位のアクションはパネルの上部に表示されます。
+
+<spacious.WithControl />
+
+<Callout title="Radix UI では利用不可">
+  Spacious レイアウトは、Fumadocs UI の [Radix UI 版](/docs/ui/component-library)では利用できません。
+</Callout>
+
+<Customization />
+
+## 使い方 [#usage]
+
+`fumadocs-ui/layouts/spacious` を使用して、Spacious レイアウトを有効にします。
+
+```tsx title="layout.tsx"
+import { DocsLayout } from 'fumadocs-ui/layouts/spacious'; // [!code highlight]
+import { baseOptions } from '@/lib/layout.shared';
+import { source } from '@/lib/source';
+import type { ReactNode } from 'react';
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <DocsLayout {...baseOptions()} tree={source.getPageTree()}>
+      {children}
+    </DocsLayout>
+  );
+}
+```
+
+ページのインポートも忘れずに更新してください。
+
+```tsx title="page.tsx"
+import { ... } from 'fumadocs-ui/layouts/docs/page'; // [!code --]
+import { ... } from 'fumadocs-ui/layouts/spacious/page'; // [!code ++]
+```
+
+### スタイル [#styles]
+
+Glass レイアウトと同様に、Spacious レイアウトのスタイルは CSS プリセットに**含まれていません**。そのため、このレイアウトを使用しない限り、スタイル分の負荷は発生しません。Tailwind CSS ファイルでインポートしてください。
+
+```css title="Tailwind CSS"
+@import 'tailwindcss';
+/* [!code ++] */
+@import 'fumadocs-ui/css/generated/spacious.css';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+```
+
+<Callout title="注意事項">
+  * Spacious レイアウトは**クライアントコンポーネント**であるため、サーバーコンポーネントからシリアライズできない props を渡すことはできません。
+  * デスクトップでは、ページはウィンドウではなくパネル内でスクロールします。
+</Callout>
+
+## 設定 [#configurations]
+
+オプションは [Docs レイアウト](/docs/ui/layouts/docs) から継承されますが、次の点が少し異なります。
+
+* `sidebar` オプションで指定できるのは `defaultOpenLevel` と `prefetch` のみで、サイドバーは常に折りたたみ可能です。
+* 追加のオプションがあります (後述) 。
+
+### レイアウトタブ [#layout-tabs]
+
+[レイアウトタブ](/docs/ui/layouts/docs#layout-tabs)は `tabs` prop で設定します。追加方法はリンク先のドキュメントを参照してください。タブはサイドバー上部にドロップダウンとして表示されます。
+
+```tsx title="layout.tsx"
+import { DocsLayout } from 'fumadocs-ui/layouts/spacious';
+import { baseOptions } from '@/lib/layout.shared';
+import { source } from '@/lib/source';
+import type { ReactNode } from 'react';
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <DocsLayout
+      {...baseOptions()}
+      tabs={
+        {
+          // タブをカスタマイズ
+        }
+      }
+      tree={source.getPageTree()}
+    >
+      {children}
+    </DocsLayout>
+  );
+}
+```
+
+### AI チャット [#ai-chat]
+
+開閉状態と変更ハンドラーを持つ `aiChat` オブジェクトを渡すと、レイアウトに **AIに質問** が表示されます。
+
+`panel` オプションを指定すると、チャットパネルのレンダリングはレイアウト側で行われます。幅の広い画面ではページの横にドッキングされ(目次はページヘッダー内に移動します)、小さい画面ではページの上にフローティング表示されます。
+
+```tsx title="layout.tsx"
+'use client';
+import { DocsLayout } from 'fumadocs-ui/layouts/spacious';
+import { useState } from 'react';
+
+export function Layout({ children }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <DocsLayout
+      // [!code ++:5]
+      aiChat={{
+        open,
+        onOpenChange: setOpen,
+        panel: <MyChat />,
+      }}
+      // ...
+    >
+      {children}
+    </DocsLayout>
+  );
+}
+```
+
+### スロット [#slots]
+
+Spacious レイアウトには、共通のスロット(`navTitle`、`themeSwitch`、`searchTrigger`、`languageSelect`)に加えて、各パーツを上書きするための `slots` オプションが用意されています。
+
+| スロット      | 説明                                                         |
+| --------- | ---------------------------------------------------------- |
+| `header`  | モバイル表示時のナビゲーションバーです。                                       |
+| `sidebar` | サイドバー一式です。`provider`、`main`(デスクトップ)、`drawer`(モバイル)で構成されます。 |
+| `actions` | ページ右上のアクション群です。言語切り替えやオプションメニューなどが含まれます。                   |
+
+```tsx title="layout.tsx"
+import { DocsLayout } from 'fumadocs-ui/layouts/spacious';
+
+<DocsLayout
+  slots={{
+    actions: MyActions, // [!code ++]
+  }}
+  // ...
+/>;
+```
+
+## Docs Page [#docs-page]
+
+このページコンポーネントは [Docs Page](/docs/ui/layouts/page) とほぼ同じですが、いくつか違いがあります。
+
+* 目次はデフォルトで `block` スタイルになります。
+* `tableOfContentPopover` では、ページヘッダー内の目次ドロップダウンと、モバイルでの目次バーを設定します。
+* `slots.toc` には、ページヘッダー内のドロップダウン用の `dropdown` コンポーネントを指定できます。
+* `container` スロットはありません。

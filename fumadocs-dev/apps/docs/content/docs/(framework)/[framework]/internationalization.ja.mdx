@@ -1,0 +1,759 @@
+---
+title: 国際化
+---
+
+import { frameworkName } from '@/lib/framework';
+
+export const frontmatter = {
+  description: `${frameworkName(props.framework)}のドキュメントを多言語に対応させます。`,
+};
+
+Fumadocs は、ドキュメントとその UI を多言語で提供します。アプリのその他の部分では、任意の i18n ライブラリを使用できます。
+
+アプリに i18n 対応の Fumadocs をセットアップするには、次のコマンドを実行してください。
+
+```package-install
+npx @fumadocs/cli init --i18n
+```
+
+既存の Fumadocs プロジェクトに i18n を追加するには、以下の手順に従ってください。
+
+## セットアップ [#setup]
+
+### 言語を定義する [step] [#define-languages]
+
+<show when={props.framework !== 'waku'}>
+  ```ts title="lib/i18n.ts"
+  import { defineI18n } from 'fumadocs-core/i18n';
+
+  export const i18n = defineI18n({
+    defaultLanguage: 'en',
+    languages: ['en', 'cn'],
+    // デフォルト言語をプレフィックスなしで配信します（例：`/en/docs` ではなく `/docs`）
+    hideLocale: 'default-locale',
+  });
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  ```ts title="lib/i18n.ts"
+  import { defineI18n } from 'fumadocs-core/i18n';
+
+  export const i18n = defineI18n({
+    defaultLanguage: 'en',
+    languages: ['en', 'cn'],
+  });
+  ```
+
+  Waku にはオプションのルートセグメントがないため、すべての URL に `/en/docs` のようなロケールのプレフィックスが付きます。
+</show>
+
+フォールバック言語などのその他のオプションについては、[設定](/docs/headless/internationalization/config)を参照してください。
+
+### ロケールセグメントを追加する [step] [#add-a-locale-segment]
+
+<show when={props.framework === 'next'}>
+  ページとレイアウトを `app/[lang]` に移動します。ルートハンドラーはその外側に置いたままにします。
+
+  <Files>
+    <Folder name="app" defaultOpen>
+      <File name="api/search/route.ts" />
+
+      <Folder name="[lang]" defaultOpen>
+        <File name="layout.tsx" />
+
+        <File name="(home)/page.tsx" />
+
+        <File name="docs/[[...slug]]/page.tsx" />
+      </Folder>
+    </Folder>
+  </Files>
+
+  `global.css` のインポートなど、移動したファイル内の相対インポートを更新してください。
+
+  #### プロキシ &#91;#middleware&#93;
+
+  `hideLocale` の設定に従い、ロケールを含まないリクエストをリダイレクトまたはリライトするプロキシを追加します。
+
+  ```ts title="proxy.ts"
+  import { createI18nMiddleware } from 'fumadocs-core/i18n/middleware';
+  import { i18n } from '@/lib/i18n';
+
+  export default createI18nMiddleware(i18n);
+
+  export const config = {
+    // `/api` と Next.js の内部パスを除外します。`public` 内のファイルもここに追加してください
+    matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'],
+  };
+  ```
+
+  `hideLocale` を同じように処理できるのであれば、i18n ライブラリが提供するプロキシなど、別のプロキシを使用することもできます。`output: 'export'` の場合はプロキシが実行されないため、`hideLocale` を削除して、すべての URL にロケールを含めてください。
+</show>
+
+<show when={props.framework === 'react-router'}>
+  ページに省略可能な `:lang?` セグメントを追加します。
+
+  ```ts title="app/routes.ts"
+  import { route, type RouteConfig } from '@react-router/dev/routes';
+
+  export default [
+    route(':lang?', 'routes/home.tsx'),
+    route(':lang?/docs/*', 'routes/docs.tsx'),
+    route('api/search', 'routes/search.ts'),
+  ] satisfies RouteConfig;
+  ```
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  ページを省略可能な `{-$lang}` セグメントに移動します。ルートハンドラーはその外側に置いたままにします。
+
+  <Files>
+    <Folder name="src/routes" defaultOpen>
+      <File name="__root.tsx" />
+
+      <File name="api/search.ts" />
+
+      <Folder name="{-$lang}" defaultOpen>
+        <File name="index.tsx" />
+
+        <File name="docs/$.tsx" />
+      </Folder>
+    </Folder>
+  </Files>
+</show>
+
+<show when={props.framework === 'waku'}>
+  ページを `[lang]` セグメントに移動します。
+
+  <Files>
+    <Folder name="src/pages" defaultOpen>
+      <File name="_layout.tsx" />
+
+      <File name="_api/api/search.ts" />
+
+      <Folder name="[lang]" defaultOpen>
+        <File name="index.tsx" />
+
+        <File name="docs/[...slugs].tsx" />
+      </Folder>
+    </Folder>
+  </Files>
+</show>
+
+<show when={props.framework === 'astro'}>
+  ページを `[...lang]` セグメントに移動します。デフォルト言語では、このレストパラメーターは空になります。
+
+  <Files>
+    <Folder name="src/pages" defaultOpen>
+      <File name="api/search.ts" />
+
+      <Folder name="[...lang]" defaultOpen>
+        <File name="index.astro" />
+
+        <File name="docs/[...slug].astro" />
+      </Folder>
+    </Folder>
+  </Files>
+</show>
+
+### UI を翻訳する [step] [#translations]
+
+レイアウトオプションと同じ場所で UI の翻訳を定義し、`baseOptions()` でロケールを受け取るようにします。
+
+<show when={props.framework === 'next' || props.framework === 'waku'}>
+  ```tsx title="lib/layout.shared.tsx"
+  import { i18n } from '@/lib/i18n';
+  import { uiTranslations } from 'fumadocs-ui/i18n';
+  import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+
+  export const translations = i18n
+    .translations()
+    .extend(uiTranslations())
+    .add({
+      cn: {
+        // 言語切り替えに表示される名前
+        displayName: '中文',
+        'Search(search trigger)': '搜尋文檔',
+      },
+    });
+
+  export function baseOptions(locale: string): BaseLayoutProps {
+    return {
+      nav: {
+        title: 'My App',
+        url: `/${locale}`,
+      },
+    };
+  }
+  ```
+</show>
+
+<show when={props.framework !== 'next' && props.framework !== 'waku'}>
+  ```tsx title="lib/layout.shared.tsx"
+  import { i18n } from '@/lib/i18n';
+  import { uiTranslations } from 'fumadocs-ui/i18n';
+  import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+
+  export const translations = i18n
+    .translations()
+    .extend(uiTranslations())
+    .add({
+      cn: {
+        // 言語切り替えに表示される名前
+        displayName: '中文',
+        'Search(search trigger)': '搜尋文檔',
+      },
+    });
+
+  export function baseOptions(locale: string = i18n.defaultLanguage): BaseLayoutProps {
+    return {
+      nav: {
+        title: 'My App',
+        url: locale === i18n.defaultLanguage ? '/' : `/${locale}`,
+      },
+    };
+  }
+  ```
+</show>
+
+[言語パック](/docs/ui/translations#language-packs)を使えば、UI 全体をまとめて翻訳できます。
+
+翻訳を `<RootProvider />` に渡します。
+
+<show when={props.framework === 'next'}>
+  ```tsx title="app/[lang]/layout.tsx"
+  import { RootProvider } from 'fumadocs-ui/provider/next';
+  import { i18nProvider } from 'fumadocs-ui/i18n';
+  import { translations } from '@/lib/layout.shared';
+
+  export default async function Layout({ params, children }: LayoutProps<'/[lang]'>) {
+    const { lang } = await params;
+
+    return (
+      <html lang={lang} suppressHydrationWarning>
+        <body className="flex flex-col min-h-screen">
+          <RootProvider i18n={i18nProvider(translations, lang)}>{children}</RootProvider>
+        </body>
+      </html>
+    );
+  }
+  ```
+</show>
+
+<show when={props.framework === 'react-router'}>
+  ```tsx title="app/root.tsx"
+  import { useParams } from 'react-router';
+  import { RootProvider } from 'fumadocs-ui/provider/react-router';
+  import { i18nProvider } from 'fumadocs-ui/i18n';
+  import { i18n } from '@/lib/i18n';
+  import { translations } from '@/lib/layout.shared';
+
+  export function Layout({ children }: { children: React.ReactNode }) {
+    const { lang = i18n.defaultLanguage } = useParams();
+
+    return (
+      <html lang={lang} suppressHydrationWarning>
+        <head>{/* ... */}</head>
+        <body className="flex flex-col min-h-screen">
+          <RootProvider i18n={i18nProvider(translations, lang)}>{children}</RootProvider>
+          {/* ... */}
+        </body>
+      </html>
+    );
+  }
+  ```
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  ```tsx title="src/routes/__root.tsx"
+  import { HeadContent, Outlet, Scripts, useParams } from '@tanstack/react-router';
+  import { RootProvider } from 'fumadocs-ui/provider/tanstack';
+  import { i18nProvider } from 'fumadocs-ui/i18n';
+  import { i18n } from '@/lib/i18n';
+  import { translations } from '@/lib/layout.shared';
+
+  function RootComponent() {
+    const { lang = i18n.defaultLanguage } = useParams({ strict: false });
+
+    return (
+      <html lang={lang} suppressHydrationWarning>
+        <head>
+          <HeadContent />
+        </head>
+        <body className="flex flex-col min-h-screen">
+          <RootProvider i18n={i18nProvider(translations, lang)}>
+            <Outlet />
+          </RootProvider>
+          <Scripts />
+        </body>
+      </html>
+    );
+  }
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  ```tsx title="src/components/provider.tsx"
+  'use client';
+  import type { ReactNode } from 'react';
+  import { useRouter } from 'waku/router/client';
+  import { RootProvider } from 'fumadocs-ui/provider/waku';
+  import { i18nProvider } from 'fumadocs-ui/i18n';
+  import { i18n } from '@/lib/i18n';
+  import { translations } from '@/lib/layout.shared';
+
+  export function Provider({ children }: { children: ReactNode }) {
+    // パスの最初のセグメント
+    const lang = useRouter().path.split('/')[1] || i18n.defaultLanguage;
+
+    return <RootProvider i18n={i18nProvider(translations, lang)}>{children}</RootProvider>;
+  }
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  MDX コンテンツはそれ自体が独立した React アイランドなので、こちらにもプロバイダーが必要です。MDX コンポーネントの `wrapper` には `<Content />` の props が渡されます。
+
+  ```tsx tab="src/components/provider.tsx"
+  import { navigate } from 'astro:transitions/client';
+  import type { ReactNode } from 'react';
+  import { RootProvider } from 'fumadocs-ui/provider/astro';
+  import { i18nProvider } from 'fumadocs-ui/i18n';
+  import { translations } from '@/lib/layout.shared';
+  import SearchDialog from '@/components/search';
+
+  export interface ProviderProps {
+    lang: string; // [!code ++]
+    pathname: string;
+    params: Record<string, string | undefined>;
+    children?: ReactNode;
+  }
+
+  export function Provider({ lang, pathname, params, children }: ProviderProps) {
+    return (
+      <RootProvider
+        pathname={pathname}
+        params={params}
+        navigate={navigate}
+        i18n={i18nProvider(translations, lang)} // [!code ++]
+        search={{ SearchDialog }}
+      >
+        {children}
+      </RootProvider>
+    );
+  }
+
+  // [!code ++:14]
+  export function ContentProvider({ lang, pathname, params, children }: ProviderProps) {
+    return (
+      <RootProvider
+        pathname={pathname}
+        params={params}
+        navigate={navigate}
+        i18n={i18nProvider(translations, lang)}
+        theme={{ enabled: false }}
+        search={{ enabled: false }}
+      >
+        {children}
+      </RootProvider>
+    );
+  }
+  ```
+
+  ```tsx tab="src/components/mdx.tsx"
+  import { ContentProvider, type ProviderProps } from '@/components/provider';
+
+  export default getMDXComponents({
+    wrapper: DocsBody, // [!code --]
+    // [!code ++:5]
+    wrapper: ({ children, ...props }: ProviderProps) => (
+      <ContentProvider {...props}>
+        <DocsBody>{children}</DocsBody>
+      </ContentProvider>
+    ),
+  });
+  ```
+</show>
+
+### ロケールを渡す [step] [#pass-the-locale]
+
+i18n の設定を `loader()` に追加します。
+
+```ts title="lib/source.ts"
+import { i18n } from '@/lib/i18n';
+
+export const source = loader(docs.toFumadocsSource(), {
+  i18n, // [!code ++]
+  // ...
+});
+```
+
+<show when={props.framework !== 'waku'}>
+  次に、ルートのロケールをレイアウトとページに渡します。
+</show>
+
+<show when={props.framework === 'next'}>
+  ```tsx tab="Home Layout" title="app/[lang]/(home)/layout.tsx"
+  export default async function Layout({ params, children }: LayoutProps<'/[lang]'>) {
+    const { lang } = await params;
+
+    return <HomeLayout {...baseOptions(lang)}>{children}</HomeLayout>;
+  }
+  ```
+
+  ```tsx tab="Docs Layout" title="app/[lang]/docs/layout.tsx"
+  export default async function Layout({ params, children }: LayoutProps<'/[lang]/docs'>) {
+    const { lang } = await params;
+
+    return (
+      <DocsLayout {...baseOptions(lang)} tree={source.getPageTree(lang)}>
+        {children}
+      </DocsLayout>
+    );
+  }
+  ```
+
+  ```tsx tab="Docs Page" title="app/[lang]/docs/[[...slug]]/page.tsx"
+  export default async function Page(props: PageProps<'/[lang]/docs/[[...slug]]'>) {
+    const params = await props.params;
+    // `generateMetadata()` でも同様です
+    const page = source.getPage(params.slug, params.lang);
+    if (!page) notFound();
+
+    // ...
+  }
+
+  export function generateStaticParams() {
+    // `[lang]` 以外のセグメントを使う場合は、その名前を渡します: `generateParams('slug', 'locale')`
+    return source.generateParams();
+  }
+  ```
+</show>
+
+<show when={props.framework === 'react-router'}>
+  ```tsx tab="Home Page" title="app/routes/home.tsx"
+  export default function Home({ params }: Route.ComponentProps) {
+    return <HomeLayout {...baseOptions(params.lang)}>{/* ... */}</HomeLayout>;
+  }
+  ```
+
+  ```tsx tab="Docs Page" title="app/routes/docs.tsx"
+  export async function loader({ params }: Route.LoaderArgs) {
+    const slugs = params['*'].split('/').filter((v) => v.length > 0);
+    const page = source.getPage(slugs, params.lang);
+    if (!page) throw new Response('Not found', { status: 404 });
+
+    return {
+      path: page.path,
+      pageTree: await source.serializePageTree(source.getPageTree(params.lang)),
+    };
+  }
+
+  export default function Page({ loaderData, params }: Route.ComponentProps) {
+    const { path, pageTree } = useFumadocsLoader(loaderData);
+
+    return (
+      <DocsLayout {...baseOptions(params.lang)} tree={pageTree}>
+        <Content path={path} />
+      </DocsLayout>
+    );
+  }
+  ```
+
+  ドキュメントページをプリレンダリングする際は、コンテンツファイルを glob で取得するのではなく、`source.getPages()` から URL を取得してください。たとえば `index.cn.mdx` は `/cn/docs` で配信されるためです。
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  ```tsx tab="Home Page" title="src/routes/{-$lang}/index.tsx"
+  export const Route = createFileRoute('/{-$lang}/')({
+    component: Home,
+  });
+
+  function Home() {
+    const { lang } = Route.useParams();
+
+    return <HomeLayout {...baseOptions(lang)}>{/* ... */}</HomeLayout>;
+  }
+  ```
+
+  ```tsx tab="Docs Layout" title="src/routes/{-$lang}/docs/route.tsx"
+  export const Route = createFileRoute('/{-$lang}/docs')({
+    component: Layout,
+    loader: ({ params }) => serverLoader({ data: params.lang }),
+    // ページツリーは同じロケールのすべてのページで共通なので、一度だけ読み込みます
+    staleTime: Infinity,
+  });
+
+  const serverLoader = createServerFn({ method: 'GET' })
+    .validator((lang?: string) => lang)
+    .handler(async ({ data: lang }) => ({
+      pageTree: await source.serializePageTree(source.getPageTree(lang)),
+    }));
+
+  function Layout() {
+    const { lang } = Route.useParams();
+    const { pageTree } = useFumadocsLoader(Route.useLoaderData());
+
+    return (
+      <DocsLayout {...baseOptions(lang)} tree={pageTree}>
+        <Outlet />
+      </DocsLayout>
+    );
+  }
+  ```
+
+  ```tsx tab="Docs Page" title="src/routes/{-$lang}/docs/$.tsx"
+  export const Route = createFileRoute('/{-$lang}/docs/$')({
+    component: Page,
+    loader: async ({ params }) => {
+      const data = await serverLoader({
+        data: { slugs: params._splat?.split('/') ?? [], lang: params.lang },
+      });
+      await docsClient.getPage(data.path)?.preload();
+      return data;
+    },
+  });
+
+  const serverLoader = createServerFn({ method: 'GET' })
+    .validator((data: { slugs: string[]; lang?: string }) => data)
+    .handler(async ({ data: { slugs, lang } }) => {
+      const page = source.getPage(slugs, lang);
+      if (!page) throw notFound();
+
+      return { path: page.path };
+    });
+
+  function Page() {
+    const { path } = Route.useLoaderData();
+
+    return (
+      <Suspense>
+        <Content path={path} />
+      </Suspense>
+    );
+  }
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  次に、ロケールをページに渡します。Waku のレイアウトはロケールを受け取れないため、`<HomeLayout />` と `<DocsLayout />` はページ側でレンダリングしてください。
+
+  ```tsx tab="Home Page" title="src/pages/[lang]/index.tsx"
+  export default function Home({ lang }: PageProps<'/[lang]'>) {
+    return <HomeLayout {...baseOptions(lang)}>{/* ... */}</HomeLayout>;
+  }
+
+  export async function getConfig() {
+    return {
+      render: 'static',
+      staticPaths: i18n.languages,
+    } as const;
+  }
+  ```
+
+  ```tsx tab="Docs Page" title="src/pages/[lang]/docs/[...slugs].tsx"
+  export default function Page({ lang, slugs }: PageProps<'/[lang]/docs/[...slugs]'>) {
+    const page = source.getPage(slugs, lang);
+    if (!page) unstable_notFound();
+
+    return (
+      <DocsLayout {...baseOptions(lang)} tree={source.getPageTree(lang)}>
+        {/* ... */}
+      </DocsLayout>
+    );
+  }
+
+  export async function getConfig() {
+    return {
+      render: 'static',
+      staticPaths: source.generateParams().map((item) => [item.lang, ...item.slug]),
+    } as const;
+  }
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  ```astro tab="Docs Page" title="src/pages/[...lang]/docs/[...slug].astro"
+  ---
+  import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+  import Layout from '@/layouts/Layout.astro';
+  import { Docs } from '@/components/docs';
+  import { i18n } from '@/lib/i18n';
+  import { source } from '@/lib/source';
+
+  export const prerender = true;
+
+  export const getStaticPaths = (() => {
+    const paths = [];
+    for (const { language, pages } of source.getLanguages()) {
+      for (const page of pages) {
+        paths.push({
+          params: {
+            // デフォルト言語にはプレフィックスを付けません
+            lang: language === i18n.defaultLanguage ? undefined : language,
+            slug: decodeURI(page.slugs.join('/')) || undefined,
+          },
+          props: { lang: language, page },
+        });
+      }
+    }
+    return paths;
+  }) satisfies GetStaticPaths;
+
+  type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+  const { lang, page } = Astro.props;
+  const { body: Content, toc } = await page.data.load();
+  const pageTree = await source.serializePageTree(source.getPageTree(lang));
+  const provider = { lang, pathname: Astro.url.pathname, params: Astro.params };
+  ---
+
+  <Layout lang={lang} title={page.data.title} description={page.data.description}>
+    <Docs
+      client:load
+      transition:persist="docs"
+      {...provider}
+      tree={pageTree}
+      title={page.data.title}
+      description={page.data.description}
+      toc={toc}
+    >
+      <Content {...provider} />
+    </Docs>
+  </Layout>
+  ```
+
+  ```astro tab="Home Page" title="src/pages/[...lang]/index.astro"
+  ---
+  import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+  import Layout from '@/layouts/Layout.astro';
+  import { i18n } from '@/lib/i18n';
+
+  export const prerender = true;
+
+  export const getStaticPaths = (() => {
+    return i18n.languages.map((lang) => ({
+      params: { lang: lang === i18n.defaultLanguage ? undefined : lang },
+      props: { lang },
+    }));
+  }) satisfies GetStaticPaths;
+
+  type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+  const { lang } = Astro.props;
+  ---
+
+  <Layout lang={lang} title="My App">
+    <!-- ... -->
+  </Layout>
+  ```
+
+  ```tsx tab="src/components/docs.tsx"
+  export function Docs({ tree, title, description, toc, children, ...props }: DocsProps) {
+    const data = useFumadocsLoader({ tree });
+
+    return (
+      <Provider {...props}>
+        <DocsLayout {...baseOptions(props.lang)} tree={data.tree}>
+          {/* ... */}
+        </DocsLayout>
+      </Provider>
+    );
+  }
+  ```
+
+  ```astro tab="src/layouts/Layout.astro"
+  ---
+  interface Props {
+    lang: string; // [!code ++]
+    title: string;
+    description?: string;
+  }
+
+  const { lang, title, description } = Astro.props;
+  ---
+
+  <html lang={lang} transition:animate="none">
+    <!-- ... -->
+  </html>
+  ```
+</show>
+
+## ページの翻訳 [#translated-pages]
+
+ページまたはメタファイルを翻訳するには、そのファイル名にロケールを追加します。
+
+<Files>
+  <Folder name="content/docs" defaultOpen>
+    <File name="meta.json" />
+
+    <File name="meta.cn.json" />
+
+    <File name="get-started.mdx" />
+
+    <File name="get-started.cn.mdx" />
+  </Folder>
+</Files>
+
+翻訳のないページは、デフォルト言語にフォールバックします。ファイル名ではなく、言語ごとのフォルダーでファイルをまとめたい場合は、[i18n ルーティング](/docs/page-conventions#i18n-routing)を参照してください。
+
+## リンク [#links]
+
+Fumadocs のレイアウトは、リンクにロケールを付加します。
+
+<show when={props.framework !== 'waku'}>
+  独自のコンポーネントや MDX コンテンツでは、`DynamicLink` が `[lang]` を現在のルートのロケールに置き換えます。
+
+  ```tsx
+  import { DynamicLink } from 'fumadocs-core/dynamic-link';
+
+  // 中国語のページでは `/cn/docs`
+  <DynamicLink href="/[lang]/docs">Docs</DynamicLink>;
+  ```
+
+  MDX で使用するには、MDX コンポーネントに追加してください。
+
+  ```tsx title="components/mdx.tsx"
+  import { DynamicLink } from 'fumadocs-core/dynamic-link';
+
+  export function getMDXComponents(components?: MDXComponents) {
+    return {
+      ...defaultMdxComponents,
+      DynamicLink, // [!code ++]
+      ...components,
+    } satisfies MDXComponents;
+  }
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  `.astro` ファイルでは、`Astro.params` からロケールを取得します。
+
+  ```astro
+  ---
+  // デフォルト言語の場合は `undefined`
+  const { lang } = Astro.params;
+  ---
+
+  <a href={lang ? `/${lang}/about` : '/about'}>About</a>
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  独自のコンポーネントでは、パスからロケールを取得します。
+
+  ```tsx
+  'use client';
+  import { Link, useRouter } from 'waku/router/client';
+
+  export function AboutLink() {
+    const lang = useRouter().path.split('/')[1];
+
+    return <Link to={`/${lang}/about`}>About</Link>;
+  }
+  ```
+</show>
+
+## 検索 [#search]
+
+[組み込みの検索](/docs/headless/search/orama#internationalization)は、追加の設定なしですべての言語をインデックス化します。また、デフォルトの検索ダイアログは現在のロケールを対象に検索します。

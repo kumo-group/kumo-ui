@@ -1,0 +1,74 @@
+{
+  "name": "@fumadocs/local-html",
+  "version": "0.2.4",
+  "description": "The local HTML files content source for Fumadocs",
+  "keywords": [
+    "Docs",
+    "fumadocs"
+  ],
+  "homepage": "https://fumadocs.dev",
+  "license": "MIT",
+  "author": "Fuma Nama",
+  "repository": "github:fuma-nama/fumadocs",
+  "bin": {
+    "local-html": "./dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js",
+    "./client": "./dist/client.js",
+    "./dev/react-client": "./dist/dev/react-client.js",
+    "./dev/vite": "./dist/dev/vite.js",
+    "./dev/ws": "./dist/dev/ws.js",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "clean": "rimraf dist",
+    "dev": "tsdown --watch",
+    "lint": "oxlint .",
+    "test": "vitest run",
+    "types:check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fumadocs/local-content": "workspace:*",
+    "@shikijs/types": "^4.6.0",
+    "@standard-schema/spec": "^1.1.0",
+    "github-slugger": "^2.0.0",
+    "hast-util-from-html": "^2.1.0",
+    "unified": "^11.0.5"
+  },
+  "devDependencies": {
+    "@types/hast": "^3.0.5",
+    "@types/node": "26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "fumadocs-core": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsconfig": "workspace:*",
+    "tsdown": "0.23.8",
+    "vite": "^8.4.1"
+  },
+  "peerDependencies": {
+    "@types/hast": "*",
+    "@types/react": "*",
+    "fumadocs-core": "^16.17.8 || ^17.0.0",
+    "react": "^19.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@types/hast": {
+      "optional": true
+    },
+    "@types/react": {
+      "optional": true
+    }
+  }
+}

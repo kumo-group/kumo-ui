@@ -1,0 +1,62 @@
+{
+  "name": "create-fumadocs-app",
+  "version": "16.3.24",
+  "description": "Create a new documentation site with Fumadocs",
+  "keywords": [
+    "Docs",
+    "Fumadocs",
+    "react"
+  ],
+  "homepage": "https://fumadocs.dev",
+  "license": "MIT",
+  "author": "Fuma Nama",
+  "repository": "github:fuma-nama/fumadocs",
+  "bin": "./dist/bin.js",
+  "files": [
+    "dist",
+    "template"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./plugins/*": {
+      "types": "./dist/plugins/*.d.ts",
+      "import": "./dist/plugins/*.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "pnpm run sync && tsdown",
+    "clean": "rimraf dist",
+    "dev": "tsdown --watch",
+    "lint": "oxlint .",
+    "types:check": "tsc --noEmit",
+    "sync": "node ./scripts/sync.ts"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "@fumadocs/cli": "workspace:*",
+    "cac": "^7.1.1",
+    "tinyexec": "^1.4.0"
+  },
+  "devDependencies": {
+    "@types/cross-spawn": "^6.0.6",
+    "@types/node": "26.6.11",
+    "fuma-cli": "^0.3.4",
+    "tinyglobby": "^0.2.17",
+    "tsconfig": "workspace:*",
+    "tsdown": "0.23.8",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.11.0"
+  }
+}

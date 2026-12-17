@@ -1,0 +1,39 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "embeddedLanguageFormatting": "auto",
+  "ignorePatterns": [
+    "CHANGELOG.md",
+    "pnpm-lock.yaml",
+    ".github/**/*.md",
+
+    "packages/create-app/versions.json",
+
+    "**/test/out/**/*",
+    "**/test/fixtures/**/*.output.*",
+    "**/test/fixtures/**/*.out.*",
+
+    "out",
+    ".content-collections",
+
+    "examples/obsidian/content/docs/vault/**/*",
+    "examples/obsidian/obsidian/Obsidian Vault",
+
+    ".content-collections/**/*",
+
+    "packages/mdx-remote/test/fixtures/**/*.js",
+    "packages/mdx-remote/test/fixtures/**/*.json",
+    "packages/local-md/test/fixtures/**/*.json",
+    "packages/local-html/test/fixtures/**/*.json",
+    "packages/python/test/fixtures/**/*.json",
+    "packages/python/test/__snapshots__/**/*",
+    "packages/core/test/fixtures/page-trees/**/*.json",
+
+    "routeTree.gen.ts",
+
+    // written by `pnpm translate` in apps/docs
+    "apps/docs/content/docs/**/*.zh-TW.*",
+    "apps/docs/content/docs/**/*.ja.*",
+    "apps/docs/translations.lock.json",
+  ],
+}

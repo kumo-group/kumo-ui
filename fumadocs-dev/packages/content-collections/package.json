@@ -1,0 +1,58 @@
+{
+  "name": "@fumadocs/content-collections",
+  "version": "2.0.0",
+  "description": "The Content Collections adapter for Fumadocs",
+  "keywords": [
+    "Content Collections",
+    "Docs",
+    "fumadocs"
+  ],
+  "homepage": "https://fumadocs.dev",
+  "license": "MIT",
+  "author": "Fuma Nama",
+  "repository": "github:fuma-nama/fumadocs",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./configuration": {
+      "types": "./dist/configuration.d.ts",
+      "import": "./dist/configuration.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "clean": "rimraf dist",
+    "dev": "tsdown --watch",
+    "lint": "oxlint .",
+    "types:check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "unified": "^11.0.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@content-collections/core": "0.15.5",
+    "@content-collections/mdx": "^0.2.2",
+    "@types/node": "26.6.11",
+    "fumadocs-core": "workspace:*",
+    "tsconfig": "workspace:*",
+    "tsdown": "0.23.8"
+  },
+  "peerDependencies": {
+    "@content-collections/core": "0.x.x",
+    "@content-collections/mdx": "0.x.x",
+    "fumadocs-core": "^16.18.3 || ^17.0.0"
+  }
+}

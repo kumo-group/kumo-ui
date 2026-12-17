@@ -1,0 +1,299 @@
+---
+title: 翻譯
+description: 為 UI 加入翻譯
+---
+
+## 概覽 [#overview]
+
+所有官方 Fumadocs 套件預設皆使用英文，您也可以為其他語言新增翻譯。
+
+> 本頁主要說明新增 UI 翻譯的細節，若想了解完整內容，請參閱[國際化](/docs/internationalization)指南。
+
+### 單一語言 [#singular]
+
+**單一語言** (Singular) 是指只為一種語言新增翻譯：
+
+```ts title="lib/layout.shared.tsx"
+import { defineTranslations } from 'fumadocs-core/i18n';
+import { uiTranslations } from 'fumadocs-ui/i18n';
+
+export const translations = defineTranslations().extend(uiTranslations()).add({
+  // [標籤]：[翻譯]
+  'Search(search trigger)': '搜尋文檔',
+});
+```
+
+> 請務必在所有 `.extend()` 呼叫**之後**才呼叫 `.add()`。
+
+請將翻譯內容傳入 `<RootProvider />`。
+
+```tsx
+import { RootProvider } from 'fumadocs-ui/provider/<framework>';
+import { i18nProvider } from 'fumadocs-ui/i18n';
+import { translations } from '@/lib/layout.shared';
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <RootProvider
+      // [!code ++]
+      i18n={i18nProvider(translations)}
+    >
+      {children}
+    </RootProvider>
+  );
+}
+```
+
+### 多語言 [#multilingual]
+
+為多種語言定義翻譯。此功能需要先完成標準的 [i18n](/docs/internationalization) 設定。
+
+```ts title="lib/layout.shared.tsx"
+import { defineTranslations } from 'fumadocs-core/i18n';
+import { uiTranslations } from 'fumadocs-ui/i18n';
+import { i18n } from '@/lib/i18n';
+
+export const translations = i18n
+  .translations()
+  .extend(uiTranslations())
+  .add({
+    // [語系代碼]：[翻譯]
+    cn: {
+      // [標籤]：[翻譯]
+      'Search(search trigger)': '搜尋文檔',
+    },
+  });
+```
+
+將翻譯內容傳入 `<RootProvider />`。
+
+```tsx
+import { RootProvider } from 'fumadocs-ui/provider/<framework>';
+import { i18nProvider } from 'fumadocs-ui/i18n';
+import { translations } from '@/lib/layout.shared';
+
+export function Layout({ locale, children }: { locale: string; children: React.ReactNode }) {
+  return (
+    <RootProvider
+      // [!code ++]
+      i18n={i18nProvider(translations, locale)}
+    >
+      {children}
+    </RootProvider>
+  );
+}
+```
+
+## 語言包 [#language-packs]
+
+語言包為 `fumadocs-ui` 以及 Fumadocs OpenAPI 等其他多項整合提供翻譯。
+
+```npm
+npm i @fumadocs/language
+```
+
+使用 `preset()` 來套用語言包：
+
+```ts tab="Singular"
+import { defineTranslations } from 'fumadocs-core/i18n';
+import { openapiTranslations } from 'fumadocs-openapi/i18n';
+import { uiTranslations } from 'fumadocs-ui/i18n';
+import { zhTW } from '@fumadocs/language/zh-tw';
+
+export const translations = defineTranslations()
+  .extend(uiTranslations())
+  // 依照您設定的整合加入對應的擴充功能，例如 Fumadocs OpenAPI：
+  .extend(openapiTranslations())
+  // 繁體中文
+  .preset(zhTW());
+```
+
+```ts tab="Multilingual"
+import { defineTranslations } from 'fumadocs-core/i18n';
+import { openapiTranslations } from 'fumadocs-openapi/i18n';
+import { uiTranslations } from 'fumadocs-ui/i18n';
+import { zhTW } from '@fumadocs/language/zh-tw';
+import { i18n } from '@/lib/i18n';
+
+export const translations = i18n
+  .translations()
+  .extend(uiTranslations())
+  // 依您設定的整合加入對應的擴充功能，例如 Fumadocs OpenAPI：
+  .extend(openapiTranslations())
+  // 將繁體中文翻譯套用至 "cn" 語系代碼
+  .preset('cn', zhTW());
+```
+
+### 語言 [#languages]
+
+每個語言包都是 `@fumadocs/language` 底下的一個子路徑。
+
+| 語言             | 子路徑       | 預設組合       |
+| -------------- | --------- | ---------- |
+| 南非荷蘭語          | `af`      | `af()`     |
+| 阿爾巴尼亞語         | `sq`      | `sq()`     |
+| 阿姆哈拉語          | `am`      | `am()`     |
+| 阿拉伯語           | `ar`      | `ar()`     |
+| 亞美尼亞語          | `hy`      | `hy()`     |
+| 亞塞拜然語          | `az`      | `az()`     |
+| 孟加拉語           | `bn`      | `bn()`     |
+| 巴斯克語           | `eu`      | `eu()`     |
+| 白俄羅斯語          | `be`      | `be()`     |
+| 波士尼亞語          | `bs`      | `bs()`     |
+| 保加利亞語          | `bg`      | `bg()`     |
+| 緬甸語            | `my`      | `my()`     |
+| 加泰隆尼亞語         | `ca`      | `ca()`     |
+| 中文 (簡體)        | `zh-cn`   | `zhCN()`   |
+| 中文 (繁體)        | `zh-tw`   | `zhTW()`   |
+| 克羅埃西亞語         | `hr`      | `hr()`     |
+| 捷克語            | `cs`      | `cs()`     |
+| 丹麥語            | `da`      | `da()`     |
+| 荷蘭語            | `nl`      | `nl()`     |
+| 世界語            | `eo`      | `eo()`     |
+| 愛沙尼亞語          | `et`      | `et()`     |
+| 菲律賓語           | `fil`     | `fil()`    |
+| 芬蘭語            | `fi`      | `fi()`     |
+| 法語             | `fr`      | `fr()`     |
+| 加利西亞語          | `gl`      | `gl()`     |
+| 喬治亞語           | `ka`      | `ka()`     |
+| 德語             | `de`      | `de()`     |
+| 希臘語            | `el`      | `el()`     |
+| 古吉拉特語          | `gu`      | `gu()`     |
+| 豪薩語            | `ha`      | `ha()`     |
+| 希伯來文           | `he`      | `he()`     |
+| 印地文            | `hi`      | `hi()`     |
+| 匈牙利文           | `hu`      | `hu()`     |
+| 冰島文            | `is`      | `is()`     |
+| 伊博文            | `ig`      | `ig()`     |
+| 印尼文            | `id`      | `id()`     |
+| 愛爾蘭文           | `ga`      | `ga()`     |
+| 義大利文           | `it`      | `it()`     |
+| 日文             | `ja`      | `ja()`     |
+| 卡納達文           | `kn`      | `kn()`     |
+| 哈薩克文           | `kk`      | `kk()`     |
+| 韓文             | `ko`      | `ko()`     |
+| 拉丁文            | `la`      | `la()`     |
+| 拉脫維亞文          | `lv`      | `lv()`     |
+| 立陶宛文           | `lt`      | `lt()`     |
+| 馬其頓文           | `mk`      | `mk()`     |
+| 馬來文            | `ms`      | `ms()`     |
+| 馬拉雅拉姆文         | `ml`      | `ml()`     |
+| 馬拉地文           | `mr`      | `mr()`     |
+| 蒙古文            | `mn`      | `mn()`     |
+| 挪威文 (書面語)      | `nb`      | `nb()`     |
+| 挪威文 (新挪威語)     | `nn`      | `nn()`     |
+| 波斯文            | `fa`      | `fa()`     |
+| 波蘭文            | `pl`      | `pl()`     |
+| 葡萄牙文           | `pt`      | `pt()`     |
+| 旁遮普文           | `pa`      | `pa()`     |
+| 羅馬尼亞文          | `ro`      | `ro()`     |
+| 俄文             | `ru`      | `ru()`     |
+| 塞爾維亞文 (西里爾字母)  | `sr`      | `sr()`     |
+| 塞爾維亞文 (拉丁字母)   | `sr-latn` | `srLatn()` |
+| 斯洛伐克語          | `sk`      | `sk()`     |
+| 斯洛維尼亞語         | `sl`      | `sl()`     |
+| 索馬利語           | `so`      | `so()`     |
+| 西班牙語           | `es`      | `es()`     |
+| 標準摩洛哥塔馬齊格特語    | `zgh`     | `zgh()`    |
+| 史瓦希里語          | `sw`      | `sw()`     |
+| 瑞典語            | `sv`      | `sv()`     |
+| 坦米爾語           | `ta`      | `ta()`     |
+| 泰盧固語           | `te`      | `te()`     |
+| 泰語             | `th`      | `th()`     |
+| 土耳其語           | `tr`      | `tr()`     |
+| 烏克蘭語           | `uk`      | `uk()`     |
+| 烏都語            | `ur`      | `ur()`     |
+| 烏茲別克語          | `uz`      | `uz()`     |
+| 越南語            | `vi`      | `vi()`     |
+| 威爾斯語           | `cy`      | `cy()`     |
+| 約魯巴語           | `yo`      | `yo()`     |
+
+### 自訂語言包 [#custom-packs]
+
+您也可以建立並發布自己的語言包。
+
+例如，`zh-TW` 語言包的結構如下：
+
+```ts twoslash
+import type { TranslationPreset } from 'fumadocs-core/i18n';
+import * as OpenAPI from 'fumadocs-openapi/i18n';
+import * as UI from 'fumadocs-ui/i18n';
+import * as Story from '@fumadocs/story/i18n';
+
+const translations = {
+  displayName: '繁體中文',
+  'Server URL(playground server select)': '伺服器 URL',
+  'Variant(story controls)': '變體',
+  // ...
+} satisfies Partial<UI.Translations & OpenAPI.Translations & Story.Translations>;
+
+export function zhTW(): TranslationPreset<keyof typeof translations> {
+  return {
+    name: 'zh-TW',
+    value: translations,
+  };
+}
+```
+
+## 擴充功能 [#extensions]
+
+擴充功能會宣告可供翻譯的標籤，只有已註冊的標籤才會包含在傳送至用戶端的酬載中。
+
+### 自訂擴充功能 [#custom-extension]
+
+如果您正在為 Fumadocs 開發社群套件，可以建立擴充功能來註冊您自己的翻譯。
+
+首先，請安裝 Fumadocs 所使用的翻譯工具組：
+
+```npm
+npm i @fuma-translate/react
+```
+
+```ts tab="i18n.ts" twoslash
+import type { TranslationExtension } from 'fumadocs-core/i18n';
+
+const keys = [
+  // 鍵的格式："your label(additional context)"（標籤，括號內為補充說明）
+  'Hello {user}(welcome screen)',
+] as const;
+
+export function myTranslations(): TranslationExtension<(typeof keys)[number]> {
+  return { keys };
+}
+```
+
+```tsx tab="Reference"
+'use client';
+import { useTranslations } from '@fuma-translate/react';
+
+export function Comp() {
+  const t = useTranslations();
+
+  return (
+    <div>
+      {t('Hello {user}', {
+        note: 'welcome screen',
+        variables: {
+          user: '...',
+        },
+      })}
+    </div>
+  );
+}
+```
+
+> 為求簡潔，此處略過相關說明。您可以參閱 [Fuma Translate](https://fuma-translate.vercel.app) 的文件，了解如何編譯翻譯鍵值 &amp; 型別，而非直接寫死在程式碼中。
+
+使用者可以像這樣使用您的擴充功能：
+
+```ts
+import { defineTranslations } from 'fumadocs-core/i18n';
+import { myTranslations } from 'my-package/i18n';
+
+export const translations = defineTranslations()
+  // [!code ++]
+  .extend(myTranslations())
+  .add({
+    'Hello {user}(welcome screen)': '你好 {user}',
+  });
+```

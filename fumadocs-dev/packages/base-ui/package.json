@@ -1,0 +1,41 @@
+{
+  "name": "@fumadocs/base-ui",
+  "version": "17.0.1",
+  "description": "Mirror of Fumadocs UI, use `fumadocs-ui` instead",
+  "keywords": [
+    "Docs",
+    "Fumadocs"
+  ],
+  "homepage": "https://fumadocs.dev",
+  "bugs": {
+    "url": "https://github.com/fuma-nama/fumadocs/issues"
+  },
+  "license": "MIT",
+  "author": "Fuma Nama",
+  "repository": "github:fuma-nama/fumadocs",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./dist/**/*.css"
+  ],
+  "exports": {
+    "./style.css": "./dist/style.css",
+    "./css/*": "./dist/css/*",
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node build.ts",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@fumadocs/ui": "workspace:fumadocs-ui@*"
+  }
+}

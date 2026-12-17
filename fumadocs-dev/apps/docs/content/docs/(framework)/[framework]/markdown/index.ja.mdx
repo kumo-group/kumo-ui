@@ -1,0 +1,354 @@
+---
+title: Markdown
+description: Fumadocs のページで使える Markdown 構文です。
+---
+
+import { Building, HomeIcon, Rocket } from 'lucide-react';
+
+ページは [MDX](https://mdxjs.com/docs/what-is-mdx) (JSX を使える Markdown) で記述し、テーブルや自動リンクなどの [GitHub Flavored Markdown](https://github.github.com/gfm) の記法にも対応しています。
+
+```mdx
+import { Chart } from '@/components/chart';
+
+Read the [guide](/docs/guide), or visit https://github.com.
+
+<Chart data={[1, 2, 3]} />
+```
+
+外部リンクは新しいタブで開かれ、内部リンクにはお使いのフレームワークの `Link` コンポーネントが使用されます。
+
+## フロントマター [#frontmatter]
+
+ドキュメントページでは `title` と `description` がヘッダーとしてレンダリングされるため、本文は `# Heading` を書かずに始めます。
+
+```mdx
+---
+title: Deploy
+description: Deploy your site.
+---
+
+## Requirements
+```
+
+MDX ページでは、フロントマターをコードからエクスポートすることもできます。エクスポートした値は YAML フロントマターより優先してマージされ、[props](#props) を参照することもできます。
+
+```mdx
+---
+title: Deploy
+---
+
+export const frontmatter = {
+  description: `Deploy your ${props.framework} site.`,
+};
+```
+
+<show when={props.framework !== 'astro'}>
+  コード内のフロントマターでは、`icon: <RocketIcon />` のように、ページの[アイコン](/docs/headless/page-conventions#icons)に React 要素を指定することもできます。
+
+  フロントマターにプロパティを追加するには、コレクションの [`schema`](/docs/mdx/collections#schema) を定義してください。
+</show>
+
+<show when={props.framework === 'astro'}>
+  フロントマターにプロパティを追加するには、`fumadocs-core/source/schema` の `pageSchema` を拡張した `schema` をコンテンツコレクションに指定してください。
+</show>
+
+## 見出し [#headings]
+
+各見出しにはテキストをもとに ID が自動で付与されるため、`/docs/page#hello-world` のようなリンクで参照できます。
+
+```md
+## Hello World
+
+<!-- カスタムID: #install -->
+
+## Installation [#install]
+
+<!-- 目次には表示されません -->
+
+## Changelog [!toc]
+
+<!-- 目次にのみ表示されます（コンポーネントでレンダリングする見出し用） -->
+
+## API Reference [toc]
+```
+
+## コードブロック [#code-blocks]
+
+コードブロックは [Rehype Code](/docs/headless/mdx/rehype-code) でハイライトされます。
+
+````mdx
+```js title="config.js" lineNumbers
+console.log('Hello World');
+```
+````
+
+```js title="config.js" lineNumbers
+console.log('Hello World');
+```
+
+`lineNumbers=4` を指定すると行番号が 4 から始まり、`noCopy` を指定するとコピーボタンが非表示になります。
+
+### 行のハイライト [#highlighting-lines]
+
+コメントで対象の行を指定します。このコメントは出力からは削除されます：
+
+````md tab="Input"
+```tsx
+<div>Hello World</div> // [\!code highlight]
+
+// [\!code word:Fumadocs]
+<div>Fumadocs</div>
+
+console.log('hewwo'); // [\!code --]
+console.log('hello'); // [\!code ++]
+
+return new ResizeObserver(() => {}) // [\!code focus]
+```
+````
+
+```tsx tab="Output"
+<div>Hello World</div> // [!code highlight]
+
+// [!code word:Fumadocs]
+<div>Fumadocs</div>
+
+console.log('hewwo'); // [!code --]
+console.log('hello'); // [!code ++]
+
+return new ResizeObserver(() => {}) // [!code focus]
+```
+
+これらは [Shiki Transformers のノーテーション](https://shiki.style/packages/transformers)です。
+
+### タブグループ [#tab-groups]
+
+`tab` を指定したコードブロックを隣接させると、タブグループになります。
+
+````mdx
+```ts tab="Tab 1"
+console.log('A');
+```
+
+```ts tab="Tab 2"
+console.log('B');
+```
+````
+
+```ts tab="Tab 1"
+console.log('A');
+```
+
+```ts tab="Tab 2"
+console.log('B');
+```
+
+最初のコードブロックに同じ `tab-group` を指定したタブグループは連動して切り替わり、選択したタブは次回以降の訪問時にも保持されます。
+
+````mdx
+```bash tab="npm" tab-group="package-manager"
+npm i fumadocs-core
+```
+
+```bash tab="pnpm"
+pnpm add fumadocs-core
+```
+````
+
+```bash tab="npm" tab-group="package-manager"
+npm i fumadocs-core
+```
+
+```bash tab="pnpm"
+pnpm add fumadocs-core
+```
+
+タブ名にMDXを記述するには、`parseMdx` を有効にします。
+
+<show when={props.framework !== 'astro'}>
+  ```ts tab="unified" title="source.config.ts"
+  import { defineConfig } from 'fumadocs-mdx/config';
+
+  export default defineConfig({
+    mdxOptions: {
+      remarkCodeTabOptions: {
+        parseMdx: true,
+      },
+    },
+  });
+  ```
+
+  ```ts tab="Sätteri" title="source.config.ts"
+  import { defineConfig } from 'fumadocs-mdx/config';
+
+  export default defineConfig({
+    satteriOptions: {
+      remarkCodeTabOptions: {
+        parseMdx: true,
+      },
+    },
+  });
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  ```js title="astro.config.mjs"
+  import { defineConfig } from 'astro/config';
+  import fumadocs from '@fumadocs/astro';
+
+  export default defineConfig({
+    integrations: [
+      fumadocs({
+        remarkCodeTabOptions: {
+          parseMdx: true,
+        },
+      }),
+    ],
+  });
+  ```
+</show>
+
+````mdx
+```ts tab="<Building /> Tab 1"
+console.log('A');
+```
+
+```ts tab="<Rocket /> Tab 2"
+console.log('B');
+```
+````
+
+```ts tab="<Building /> Tab 1"
+console.log('A');
+```
+
+```ts tab="<Rocket /> Tab 2"
+console.log('B');
+```
+
+### インストールコマンド [#install-commands]
+
+`npm` のコードブロックは、各パッケージマネージャー用のタブグループに変換されます。
+
+````md
+```npm
+npm i next -D
+```
+````
+
+```npm
+npm i next -D
+```
+
+## コンポーネント [#components]
+
+以下のコンポーネントは、MDX でデフォルトで使用できます。タブやアコーディオンなど、その他のコンポーネントについては[コンポーネント](/docs/ui/components)を参照してください。
+
+### コールアウト [#callouts]
+
+```mdx
+{/* type: info (デフォルト)、warn、error、success、idea のいずれか */}
+
+<Callout>Hello World</Callout>
+
+<Callout title="Title" type="warn">
+  Hello World
+</Callout>
+```
+
+<Callout>Hello World</Callout>
+
+<Callout title="タイトル" type="warn">
+  Hello World
+</Callout>
+
+### カード [#cards]
+
+```mdx
+import { HomeIcon } from 'lucide-react';
+
+<Cards>
+  <Card href="/docs" title="Documentation">
+    Browse the full documentation.
+  </Card>
+  <Card icon={<HomeIcon />} href="/" title="Home">
+    Cards can have icons.
+  </Card>
+  <Card title="Plain Card">Without `href`, a card is not a link.</Card>
+</Cards>
+```
+
+<Cards>
+  <Card href="/docs" title="ドキュメント">
+    ドキュメント全体を閲覧できます。
+  </Card>
+
+  <Card icon={<HomeIcon />} href="/" title="ホーム">
+    カードにはアイコンを付けられます。
+  </Card>
+
+  <Card title="シンプルなカード">`href` を指定しない場合、カードはリンクになりません。</Card>
+</Cards>
+
+### Steps [#steps]
+
+[Remark Steps](/docs/headless/mdx/remark-steps) を有効にすると、`[step]` を付けた見出しが番号付きのステップとして表示されます：
+
+```md
+### インストール [step]
+
+### コードを書く [step]
+
+### デプロイ [step]
+```
+
+#### インストール [step] [#install]
+
+#### コードを書く [step] [#write-code]
+
+#### デプロイ [step] [#deploy]
+
+## インクルード [#include]
+
+`<include>` を使うと、別のファイルを埋め込めます。パスは現在のファイルからの相対パスで指定します。
+
+```mdx title="page.mdx"
+<include>./shared/requirements.mdx</include>
+```
+
+コードファイルやドキュメントの一部を埋め込むこともできます。詳しくは[インクルード](/docs/mdx/include)を参照してください。
+
+## Props [#props]
+
+ページは、[パスパラメーター](/docs/page-conventions#path-params)を `props` として受け取ります。たとえば、`[framework]` フォルダー内のページは `framework` を受け取ります：
+
+```mdx title="[framework]/deploy.mdx"
+{/* Astro のページでは ID は `deploy-on-astro` になります */}
+
+## Deploy on {props.framework}
+
+Deploy your {props.framework} site.
+```
+
+目次、検索インデックス、LLM 向けの Markdown にも、レンダリング後のテキストが使われます。また、ページに[カスタム props](/docs/headless/source-api#custom-props) を渡すこともできます。
+
+### Show [#show]
+
+`<show>` は、`when` の式が true のときにその内容をレンダリングします。
+
+```mdx title="[framework]/deploy.mdx"
+### Build [step]
+
+<show when={props.framework === 'astro'}>
+
+### Add an Adapter [step]
+
+Add an adapter to your Astro config.
+
+</show>
+
+{/* Astro のページではステップ 3、それ以外ではステップ 2 */}
+
+### Deploy [step]
+```
+
+レンダリングされないコンテンツは、目次、検索インデックス、LLM 向けの Markdown にも含まれません。[タブグループ](#tab-groups)内のコードブロックも同様で、そのタブはコードブロックがレンダリングされる場合にのみ表示されます。

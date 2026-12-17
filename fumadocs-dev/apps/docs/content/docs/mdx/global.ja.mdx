@@ -1,0 +1,68 @@
+---
+title: グローバルオプション
+description: Fumadocs MDX のカスタマイズ
+---
+
+MDX プラグインなど、すべてのコレクションに共通するオプションは、プロジェクトルートにある `source.config.ts` のデフォルトエクスポートに記述します。このファイルは省略可能です。コレクション自体は [Macro API](/docs/mdx/macro) を使ってアプリ内で定義します。
+
+```ts title="source.config.ts"
+import { defineConfig } from 'fumadocs-mdx/config';
+
+export default defineConfig({
+  // グローバルオプション
+});
+```
+
+<auto-type-table path="./props.ts" name="GlobalConfig" />
+
+## MDX オプション [#mdx-options]
+
+コレクションの[デフォルトプリセット](/docs/mdx/mdx)をカスタマイズします。`mdxOptions` は unified でコンパイルされるコレクションに、`satteriOptions` は `compiler: 'satteri'` を指定したコレクションに適用されます。
+
+```ts tab="unified" title="source.config.ts"
+import { defineConfig } from 'fumadocs-mdx/config';
+import { myPlugin } from './remark-plugin';
+
+export default defineConfig({
+  mdxOptions: {
+    // 順序が重要な場合
+    remarkPlugins: (v) => [myPlugin, ...v],
+  },
+});
+```
+
+```ts tab="Sätteri" title="source.config.ts"
+import { defineConfig } from 'fumadocs-mdx/config';
+import { myPlugin } from './mdast-plugin';
+
+export default defineConfig({
+  satteriOptions: {
+    // 順序が重要な場合
+    mdastPlugins: (v) => [myPlugin(), ...v],
+  },
+});
+```
+
+または、minimal プリセットを使用する場合：
+
+```ts tab="unified" title="source.config.ts"
+import { defineConfig } from 'fumadocs-mdx/config';
+
+export default defineConfig({
+  mdxOptions: {
+    preset: 'minimal',
+    // この場合、MDX プロセッサーのオプションのみを受け付けます
+  },
+});
+```
+
+```ts tab="Sätteri" title="source.config.ts"
+import { defineConfig } from 'fumadocs-mdx/config';
+
+export default defineConfig({
+  satteriOptions: {
+    preset: 'minimal',
+    // この場合、Sätteri のコンパイルオプションのみを受け付けます
+  },
+});
+```

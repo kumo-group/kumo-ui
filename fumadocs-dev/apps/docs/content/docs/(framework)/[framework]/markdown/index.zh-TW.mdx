@@ -1,0 +1,354 @@
+---
+title: Markdown
+description: Fumadocs 頁面所使用的 Markdown 語法。
+---
+
+import { Building, HomeIcon, Rocket } from 'lucide-react';
+
+頁面以 [MDX](https://mdxjs.com/docs/what-is-mdx) (即支援 JSX 的 Markdown) 撰寫，並支援 [GitHub Flavored Markdown](https://github.github.com/gfm) 的語法，例如表格與自動連結。
+
+```mdx
+import { Chart } from '@/components/chart';
+
+Read the [guide](/docs/guide), or visit https://github.com.
+
+<Chart data={[1, 2, 3]} />
+```
+
+外部連結會在新分頁中開啟，內部連結則會使用您所用框架的 `Link` 元件。
+
+## Frontmatter [#frontmatter]
+
+文件頁面會將 `title` 與 `description` 算繪為頁首，因此內容開頭不需要 `# Heading`。
+
+```mdx
+---
+title: Deploy
+description: Deploy your site.
+---
+
+## Requirements
+```
+
+MDX 頁面也可以透過程式碼匯出 frontmatter。匯出的內容會合併並覆寫 YAML frontmatter，而且可以讀取 [props](#props)：
+
+```mdx
+---
+title: Deploy
+---
+
+export const frontmatter = {
+  description: `Deploy your ${props.framework} site.`,
+};
+```
+
+<show when={props.framework !== 'astro'}>
+  在程式碼中定義的 frontmatter 也可以將頁面的 [圖示](/docs/headless/page-conventions#icons) 設為 React 元素，例如 `icon: <RocketIcon />`。
+
+  若要新增 frontmatter 屬性，請定義集合的 [`schema`](/docs/mdx/collections#schema)。
+</show>
+
+<show when={props.framework === 'astro'}>
+  若要新增 frontmatter 屬性，請為內容集合設定一個 `schema`，並擴充 `fumadocs-core/source/schema` 中的 `pageSchema`。
+</show>
+
+## 標題 [#headings]
+
+每個標題都會依據其文字產生 ID，以便使用 `/docs/page#hello-world` 這類連結。
+
+```md
+## Hello World
+
+<!-- 自訂 ID：#install -->
+
+## Installation [#install]
+
+<!-- 在目錄中隱藏 -->
+
+## Changelog [!toc]
+
+<!-- 僅顯示於目錄中，適用於由元件算繪的標題 -->
+
+## API Reference [toc]
+```
+
+## 程式碼區塊 [#code-blocks]
+
+程式碼區塊會透過 [Rehype Code](/docs/headless/mdx/rehype-code) 進行語法突顯。
+
+````mdx
+```js title="config.js" lineNumbers
+console.log('Hello World');
+```
+````
+
+```js title="config.js" lineNumbers
+console.log('Hello World');
+```
+
+`lineNumbers=4` 會讓行號從 4 開始，`noCopy` 則會隱藏複製按鈕。
+
+### 突顯指定行 [#highlighting-lines]
+
+使用註解標記要突顯的行，這些註解不會出現在輸出結果中：
+
+````md tab="Input"
+```tsx
+<div>Hello World</div> // [\!code highlight]
+
+// [\!code word:Fumadocs]
+<div>Fumadocs</div>
+
+console.log('hewwo'); // [\!code --]
+console.log('hello'); // [\!code ++]
+
+return new ResizeObserver(() => {}) // [\!code focus]
+```
+````
+
+```tsx tab="Output"
+<div>Hello World</div> // [!code highlight]
+
+// [!code word:Fumadocs]
+<div>Fumadocs</div>
+
+console.log('hewwo'); // [!code --]
+console.log('hello'); // [!code ++]
+
+return new ResizeObserver(() => {}) // [!code focus]
+```
+
+這些是 [Shiki Transformers 的標記法](https://shiki.style/packages/transformers)。
+
+### 頁籤群組 [#tab-groups]
+
+相鄰且帶有 `tab` 的程式碼區塊會組成一個頁籤群組：
+
+````mdx
+```ts tab="Tab 1"
+console.log('A');
+```
+
+```ts tab="Tab 2"
+console.log('B');
+```
+````
+
+```ts tab="Tab 1"
+console.log('A');
+```
+
+```ts tab="Tab 2"
+console.log('B');
+```
+
+若多個頁籤群組的第一個程式碼區塊設有相同的 `tab-group`，這些群組會同步切換，並在每次造訪時記住先前選取的頁籤：
+
+````mdx
+```bash tab="npm" tab-group="package-manager"
+npm i fumadocs-core
+```
+
+```bash tab="pnpm"
+pnpm add fumadocs-core
+```
+````
+
+```bash tab="npm" tab-group="package-manager"
+npm i fumadocs-core
+```
+
+```bash tab="pnpm"
+pnpm add fumadocs-core
+```
+
+若要在頁籤名稱中撰寫 MDX，請啟用 `parseMdx`：
+
+<show when={props.framework !== 'astro'}>
+  ```ts tab="unified" title="source.config.ts"
+  import { defineConfig } from 'fumadocs-mdx/config';
+
+  export default defineConfig({
+    mdxOptions: {
+      remarkCodeTabOptions: {
+        parseMdx: true,
+      },
+    },
+  });
+  ```
+
+  ```ts tab="Sätteri" title="source.config.ts"
+  import { defineConfig } from 'fumadocs-mdx/config';
+
+  export default defineConfig({
+    satteriOptions: {
+      remarkCodeTabOptions: {
+        parseMdx: true,
+      },
+    },
+  });
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  ```js title="astro.config.mjs"
+  import { defineConfig } from 'astro/config';
+  import fumadocs from '@fumadocs/astro';
+
+  export default defineConfig({
+    integrations: [
+      fumadocs({
+        remarkCodeTabOptions: {
+          parseMdx: true,
+        },
+      }),
+    ],
+  });
+  ```
+</show>
+
+````mdx
+```ts tab="<Building /> Tab 1"
+console.log('A');
+```
+
+```ts tab="<Rocket /> Tab 2"
+console.log('B');
+```
+````
+
+```ts tab="<Building /> Tab 1"
+console.log('A');
+```
+
+```ts tab="<Rocket /> Tab 2"
+console.log('B');
+```
+
+### 安裝指令 [#install-commands]
+
+`npm` 程式碼區塊會轉換成一組頁籤，分別對應各個套件管理器：
+
+````md
+```npm
+npm i next -D
+```
+````
+
+```npm
+npm i next -D
+```
+
+## 元件 [#components]
+
+以下元件預設可直接在 MDX 中使用。如需頁籤、手風琴等更多元件，請參閱[元件](/docs/ui/components)。
+
+### 提示框 [#callouts]
+
+```mdx
+{/* type：info（預設）、warn、error、success 或 idea */}
+
+<Callout>Hello World</Callout>
+
+<Callout title="Title" type="warn">
+  Hello World
+</Callout>
+```
+
+<Callout>Hello World</Callout>
+
+<Callout title="標題" type="warn">
+  Hello World
+</Callout>
+
+### 卡片 [#cards]
+
+```mdx
+import { HomeIcon } from 'lucide-react';
+
+<Cards>
+  <Card href="/docs" title="Documentation">
+    Browse the full documentation.
+  </Card>
+  <Card icon={<HomeIcon />} href="/" title="Home">
+    Cards can have icons.
+  </Card>
+  <Card title="Plain Card">Without `href`, a card is not a link.</Card>
+</Cards>
+```
+
+<Cards>
+  <Card href="/docs" title="文件">
+    瀏覽完整文件。
+  </Card>
+
+  <Card icon={<HomeIcon />} href="/" title="首頁">
+    卡片可以加上圖示。
+  </Card>
+
+  <Card title="一般卡片">若未設定 `href`，卡片就不會是連結。</Card>
+</Cards>
+
+### 步驟 [#steps]
+
+啟用 [Remark 步驟](/docs/headless/mdx/remark-steps) 後，加上 `[step]` 的標題會轉為帶編號的步驟：
+
+```md
+### 安裝 [step]
+
+### 撰寫程式碼 [step]
+
+### 部署 [step]
+```
+
+#### 安裝 [step] [#install]
+
+#### 撰寫程式碼 [step] [#write-code]
+
+#### 部署 [step] [#deploy]
+
+## 引入 [#include]
+
+`<include>` 會嵌入另一個檔案，路徑相對於目前的檔案：
+
+```mdx title="page.mdx"
+<include>./shared/requirements.mdx</include>
+```
+
+它也能嵌入程式碼檔案及文件中的特定段落，詳情請參閱[引入](/docs/mdx/include)。
+
+## Props [#props]
+
+頁面會以 `props` 的形式接收其[路徑參數](/docs/page-conventions#path-params)，例如位於 `[framework]` 資料夾中的頁面會收到 `framework`：
+
+```mdx title="[framework]/deploy.mdx"
+{/* 在 Astro 頁面上，ID 為 `deploy-on-astro` */}
+
+## Deploy on {props.framework}
+
+Deploy your {props.framework} site.
+```
+
+目錄、搜尋索引以及供 LLM 使用的 Markdown 同樣會取得已渲染的文字。您也可以將[自訂 props](/docs/headless/source-api#custom-props) 傳給頁面。
+
+### Show [#show]
+
+當 `when` 表達式為 true 時，`<show>` 會算繪其內容：
+
+```mdx title="[framework]/deploy.mdx"
+### Build [step]
+
+<show when={props.framework === 'astro'}>
+
+### Add an Adapter [step]
+
+Add an adapter to your Astro config.
+
+</show>
+
+{/* 在 Astro 頁面是步驟 3，在其他頁面則是步驟 2 */}
+
+### Deploy [step]
+```
+
+未算繪的內容也不會出現在目錄、搜尋索引以及提供給 LLM 的 Markdown 中。[頁籤群組](#tab-groups)中的程式碼區塊也是同樣的道理：只有在該程式碼區塊有算繪時，對應的頁籤才會顯示。

@@ -1,0 +1,117 @@
+/* on the root, so portals get the palette, and on `body`, where `.framework` sets its own primary */
+:root:has(> body > .landing),
+:root:has(> body > .landing) body {
+  --paper: #cfcdc6;
+  --ink: #191917;
+  --ink-muted: #4f4e4a;
+  --ink-rule: var(--ink);
+  /* the docs' framework primary, so the landing and the docs share one primary */
+  --orange: var(--framework-color);
+  /* AA as small text on the paper */
+  --orange-ink: color-mix(in srgb, var(--framework-color) 55%, black);
+  --on-orange: #191917;
+
+  --body: #f1f0ec;
+  --cap: #f4f3ef;
+  --seat: #e2e0da;
+  --glass: #040405;
+  --graphite: #262627;
+
+  /* The light, the poster's: a round key light from the top left, so a part `h` mm tall casts its
+     shadow `h * --light-x` mm right and `h * --light-y` down, `--cast` dark, and a short one at its
+     foot, `--contact` dark; a weak fill from the bottom right. */
+  --light-x: 0.545;
+  --light-y: 0.68;
+  --shade: 25 25 23;
+  --cast: 0.38;
+  --contact: 0.12;
+  --gap: #3f3d39;
+  --hole: #0c0c0d;
+  --rim: rgb(255 255 255 / 0.85);
+  --lip: rgb(255 255 255 / 0.5);
+  --legend: #3a3935;
+  --engrave: #4a4945;
+  --lens: #2c2826;
+  --lit: color-mix(in srgb, var(--orange) 70%, white);
+  --grain-veil: transparent;
+  /* The light the body takes: the poster's paper falls off with it, so against this flat paper it
+     only darkens, by its ratio to the paper on the poster. */
+  --body-light: linear-gradient(#f8f8f8, #f8f8f8);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .09 0 0 0 .14 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --shadow-card:
+    0 0 0 0.5px rgb(25 25 23 / 0.08), 1px 1.5px 1.5px rgb(25 25 23 / 0.1),
+    3px 6px 10px rgb(25 25 23 / 0.08);
+
+  --color-fd-background: var(--paper);
+  --color-fd-foreground: var(--ink);
+  --color-fd-card: #d8d6cf;
+  --color-fd-card-foreground: var(--ink);
+  --color-fd-popover: #e4e2dc;
+  --color-fd-popover-foreground: var(--ink);
+  --color-fd-muted: #c5c3bc;
+  --color-fd-muted-foreground: var(--ink-muted);
+  --color-fd-secondary: #d8d6cf;
+  --color-fd-secondary-foreground: var(--ink);
+  --color-fd-accent: rgb(25 25 23 / 0.07);
+  --color-fd-accent-foreground: var(--ink);
+  --color-fd-border: rgb(25 25 23 / 0.16);
+  --color-fd-primary: var(--orange);
+  --color-fd-primary-foreground: var(--on-orange);
+  --color-fd-ring: var(--orange);
+}
+
+:root.dark:has(> body > .landing),
+:root.dark:has(> body > .landing) body {
+  --paper: #161615;
+  --ink: #e8e6e0;
+  --ink-muted: #9b9992;
+  /* a light line on the dark paper reads heavier than the ink line on the light paper, and
+     louder than the primary */
+  --ink-rule: color-mix(in srgb, var(--ink) 55%, var(--paper));
+  --orange-ink: var(--orange);
+
+  --body: #2a2a28;
+  --cap: #31312f;
+  --seat: #1d1d1c;
+  --graphite: #d9d7d0;
+
+  --shade: 0 0 0;
+  --cast: 0.6;
+  --contact: 0.3;
+  --gap: #0c0c0b;
+  --hole: #050505;
+  --rim: rgb(255 255 255 / 0.14);
+  --lip: rgb(255 255 255 / 0.3);
+  --legend: #c9c7c0;
+  --engrave: #8d8b84;
+  --lens: #121110;
+  --grain-veil: color-mix(in srgb, var(--body) 70%, transparent);
+  /* on the dark ground, it falls off away from the light */
+  --body-light: linear-gradient(141deg, #fff, #f2f2f2);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .95 0 0 0 0 .92 0 0 0 .1 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --shadow-card:
+    0 0 0 0.5px rgb(0 0 0 / 0.5), 1px 1.5px 1.5px rgb(0 0 0 / 0.35), 3px 6px 10px rgb(0 0 0 / 0.3);
+
+  --color-fd-card: #1e1e1d;
+  --color-fd-popover: #222221;
+  --color-fd-muted: #262625;
+  --color-fd-secondary: #1e1e1d;
+  --color-fd-accent: rgb(232 230 224 / 0.08);
+  --color-fd-border: rgb(232 230 224 / 0.14);
+}
+
+:root:has(> body > .landing) {
+  --gutter: clamp(16px, 5vw, 120px);
+  --max: 1600px;
+  --col-gap: clamp(24px, 5vw, 120px);
+  --section: clamp(96px, 9vw, 160px);
+  --rule: 1.5px;
+}
+
+body:has(> .landing),
+.landing {
+  background-color: var(--paper);
+  color: var(--ink);
+}

@@ -1,0 +1,22 @@
+---
+title: Bun
+description: 在 Bun 中存取內容。
+---
+
+## 設定 [#setup]
+
+請在 preload 指令碼中註冊此外掛：
+
+```toml tab="bunfig.toml"
+preload = ["./scripts/preload.ts"]
+```
+
+```ts tab="scripts/preload.ts"
+import { createMdxPlugin } from 'fumadocs-mdx/bun';
+
+await Bun.plugin(createMdxPlugin());
+```
+
+此外掛會在執行階段載入 MDX 與 meta 檔案。由於其設定過程是非同步的，請務必使用 `await`。若未使用 `await`，您的指令碼會在外掛就緒前就匯入 `lib/source.ts`，導致 [Macro API](/docs/mdx/macro) 拋出錯誤。
+
+現在使用 Bun 執行任何指令碼時，您都能直接存取內容檔案。

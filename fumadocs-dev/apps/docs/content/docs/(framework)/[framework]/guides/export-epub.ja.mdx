@@ -1,0 +1,238 @@
+---
+title: EPUB のエクスポート
+description: ドキュメントを電子書籍リーダー向けの EPUB 形式でエクスポートします
+---
+
+## はじめに [#introduction]
+
+EPUB インテグレーションを使うと、Fumadocs のドキュメントを EPUB ファイルとしてエクスポートできます。読者はドキュメントを手軽にダウンロードし、電子書籍リーダーやタブレット、EPUB 対応のアプリで読めるようになります。
+
+MDX コンテンツを HTML に変換し、画像を解決したうえで、目次付きの標準規格に準拠した EPUB を生成します。
+
+## セットアップ [#setup]
+
+Fumadocs CLI を使うと、セットアップを自動で行えます。`EXPORT_SECRET` で保護されたエクスポート用のルートが作成されます。
+
+```package-install
+npx @fumadocs/cli feature epub
+```
+
+または、手動で設定することもできます。
+
+### インストール [#installation]
+
+```npm
+npm install fumadocs-epub
+```
+
+### エクスポートルートを作成する [#create-export-route]
+
+`createEpubExportAPI` はルートハンドラーを構築します。このハンドラーは `secret` で保護されており、一致する `Authorization: Bearer <secret>` ヘッダーがないリクエストは拒否されます。また、シークレット自体が設定されていない場合、ルートは `503` を返します。
+
+<show when={props.framework === 'next'}>
+  ```ts title="app/export/epub/route.ts"
+  import { source } from '@/lib/source';
+  import { createEpubExportAPI } from 'fumadocs-epub';
+
+  export const revalidate = false;
+
+  export const { GET } = createEpubExportAPI({
+    source,
+    title: 'My Documentation',
+    author: 'My Team',
+    description: 'Documentation for my project',
+    cover: '/cover.png',
+    secret: process.env.EXPORT_SECRET,
+  });
+  ```
+</show>
+
+<show when={props.framework === 'react-router'}>
+  ```ts tab="app/routes/export.epub.ts"
+  import type { Route } from './+types/export.epub';
+  import { source } from '@/lib/source';
+  import { createEpubExportAPI } from 'fumadocs-epub';
+
+  const api = createEpubExportAPI({
+    source,
+    title: 'My Documentation',
+    secret: process.env.EXPORT_SECRET,
+  });
+
+  export function loader({ request }: Route.LoaderArgs) {
+    return api.GET(request);
+  }
+  ```
+
+  ```ts tab="app/routes.ts"
+  import { route, type RouteConfig } from '@react-router/dev/routes';
+
+  export default [
+    // [!code ++]
+    route('export/epub', 'routes/export.epub.ts'),
+  ] satisfies RouteConfig;
+  ```
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  ```ts title="src/routes/export/epub.ts"
+  import { createFileRoute } from '@tanstack/react-router';
+  import { source } from '@/lib/source';
+  import { createEpubExportAPI } from 'fumadocs-epub';
+
+  const api = createEpubExportAPI({
+    source,
+    title: 'My Documentation',
+    secret: process.env.EXPORT_SECRET,
+  });
+
+  export const Route = createFileRoute('/export/epub')({
+    server: {
+      handlers: {
+        GET: ({ request }) => api.GET(request),
+      },
+    },
+  });
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  ```ts title="src/pages/_api/export/epub.ts"
+  import { source } from '@/lib/source';
+  import { createEpubExportAPI } from 'fumadocs-epub';
+
+  export const { GET } = createEpubExportAPI({
+    source,
+    title: 'My Documentation',
+    secret: process.env.EXPORT_SECRET,
+  });
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  ```ts title="src/pages/export/epub.ts"
+  import type { APIRoute } from 'astro';
+  import { source } from '@/lib/source';
+  import { createEpubExportAPI } from 'fumadocs-epub';
+  import { getSecret } from 'astro:env/server';
+
+  // リクエストごとにレンダリングするため、アダプターが必要です
+  export const prerender = false;
+
+  const api = createEpubExportAPI({
+    source,
+    title: 'My Documentation',
+    secret: getSecret('EXPORT_SECRET'),
+  });
+
+  export const GET: APIRoute = ({ request }) => api.GET(request);
+  ```
+</show>
+
+公開エンドポイントとして提供する場合や、(スクリプト内などで)ファイルを自前で生成する場合は、`exportEpub()` を直接呼び出してバッファーを返してください。
+
+### CLI を使用する [#using-the-cli]
+
+Fumadocs CLI を使用して EPUB をエクスポートすることもできます。
+
+<show when={props.framework === 'next'}>
+  ```bash
+  fumadocs export epub --framework next
+  ```
+
+  ポート `3000` (または `PORT`) で実行中のサーバーからファイルを取得します。シークレットには環境変数 `EXPORT_SECRET` が使用されます。
+</show>
+
+<show when={props.framework === 'astro'}>
+  ```bash
+  fumadocs export epub --framework astro
+  ```
+
+  ポート `4321` (または `PORT`) で実行中のサーバーからファイルを取得します。シークレットには環境変数 `EXPORT_SECRET` が使用されます。
+</show>
+
+<show when={props.framework === 'react-router'}>
+  ```bash
+  fumadocs export epub --framework react-router
+  ```
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  ```bash
+  fumadocs export epub --framework tanstack-start
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  ```bash
+  fumadocs export epub --framework waku
+  ```
+</show>
+
+<show when={props.framework === 'react-router' || props.framework === 'tanstack-start' || props.framework === 'waku'}>
+  ビルド出力からファイルをコピーするため、事前にプロダクションビルドを実行してください。
+</show>
+
+## オプション [#options]
+
+`exportEpub` と `createEpubExportAPI` はどちらも次のオプションを受け取ります。
+
+| オプション          | 型                                             | 説明                                                                             |
+| -------------- | --------------------------------------------- | ------------------------------------------------------------------------------ |
+| `source`       | `LoaderOutput \| () => Promise<LoaderOutput>` | **必須。** `loader()` から得たソース、またはソースを返す関数                                         |
+| `title`        | `string`                                      | **必須。** 書籍のタイトル                                                                |
+| `author`       | `string \| string[]`                          | 著者名 (複数可)。デフォルト: `'anonymous'`                                                 |
+| `description`  | `string`                                      | 書籍の説明                                                                          |
+| `language`     | `string`                                      | 言語コード (例: `'en'`)。デフォルト: `'en'`                                                |
+| `publisher`    | `string`                                      | 出版社名。デフォルト: `'anonymous'`                                                      |
+| `cover`        | `string`                                      | 表紙画像。`file://`、`http(s)://`、`/public/...`、または相対パスを指定できます                       |
+| `outputPath`   | `string`                                      | 設定すると、バッファを返すだけでなく EPUB をファイルにも書き出します                                          |
+| `includePages` | `(page) => boolean`                           | フィルター: この関数が `true` を返すページのみを含めます                                              |
+| `excludePages` | `(page) => boolean`                           | フィルター: この関数が `true` を返すページを除外します                                               |
+| `getMarkdown`  | `(page) => string \| undefined`               | ページの Markdown。`undefined` の場合はスキップされます。デフォルト: `page.data.getText('processed')` |
+| `css`          | `string`                                      | EPUB 用のカスタム CSS。省略した場合は `defaultEpubStyles` が使用されます                            |
+| `publicDir`    | `string`                                      | `/public/...` の画像パスを解決する際の public ディレクトリ。デフォルト: `./public`                     |
+
+`createEpubExportAPI` では、さらに 2 つのオプションを指定できます。`secret` (必須。ルートを保護します) と `filename` (ダウンロード時のファイル名。デフォルトは `docs.epub`) です。
+
+### カスタム CSS [#custom-css]
+
+デフォルトの EPUB スタイルは、次のように上書きできます。
+
+```ts
+import { exportEpub, defaultEpubStyles } from 'fumadocs-epub';
+
+const buffer = await exportEpub({
+  source,
+  title: 'My Docs',
+  author: 'Me',
+  css: `${defaultEpubStyles}
+/* カスタムのスタイル上書き */
+body { font-size: 1.1em; }
+`,
+});
+```
+
+### ページのフィルタリング [#filtering-pages]
+
+`includePages` と `excludePages` を使用すると、エクスポートするドキュメントを指定できます。
+
+```ts
+const buffer = await exportEpub({
+  source,
+  title: 'My Docs',
+  author: 'Me',
+  // /docs/getting-started 配下のドキュメントのみを対象にします
+  includePages: (page) => page.path.startsWith('getting-started'),
+  // 特定のパスを除外します
+  excludePages: (page) => page.path === 'changelog',
+});
+```
+
+### 画像の解決 [#image-resolution]
+
+MDX 内の画像は自動的に解決されます。
+
+* **相対パス** (例: `./image.png`) : ページファイルを基準に解決されます
+* **パブリックパス** (例: `/og.png`) : `public` ディレクトリを基準に解決されます
+* **リモート URL** (例: `https://...`) : そのまま埋め込まれます

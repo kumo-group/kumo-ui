@@ -1,0 +1,244 @@
+---
+title: Notion
+description: Fumadocs で Notion データベースのページを公開します。
+staticParams:
+  - framework: next
+  - framework: waku
+---
+
+`@fumadocs/notion` は、Notion データベースのページを[コンテンツソース](/docs/headless/source-api)として読み込み、各ページのブロックを Fumadocs UI でサーバー側でレンダリングします。
+
+## セットアップ [#setup]
+
+```package-install
+@fumadocs/notion @notionhq/client
+```
+
+Fumadocs UI のスタイルの後に、このパッケージのスタイルを追加します。
+
+```css title="Tailwind CSS"
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+/* [!code ++] */
+@import '@fumadocs/notion/css/preset.css';
+```
+
+### Notion データベース [step] [#notion-database]
+
+[Notion インテグレーションを作成](https://developers.notion.com/docs/getting-started)し、ページを管理するデータベースに接続します。データベースの各行が 1 つのページに対応し、次のプロパティを持ちます。
+
+* タイトルプロパティはページのタイトルです。
+* `Slug` は URL パスです。ネストされたページであれば `guides/install` のように指定します。指定しない場合、スラッグはタイトルから生成されます。
+* `Description` はページの説明です。
+
+別のプロパティ名を使用する場合は、`dynamicSource()` の `properties` オプションを設定してください。
+
+インテグレーショントークンと、データベースの[データソース ID](https://developers.notion.com/guides/get-started/upgrade-guide-2025-09-03)を環境変数に追加します。
+
+```ini title=".env.local"
+NOTION_TOKEN=ntn_...
+# データベース URL 内のデータベース ID ではありません
+NOTION_DATA_SOURCE_ID=...
+```
+
+### コンテンツソース [step] [#content-source]
+
+ソースを作成し、`getSource()` からそのローダーを取得します。
+
+```ts title="lib/source.ts"
+import { Client } from '@notionhq/client';
+import { dynamicLoader } from 'fumadocs-core/source';
+import { createNotion } from '@fumadocs/notion/source';
+
+export const notion = createNotion({
+  client: new Client({ auth: process.env.NOTION_TOKEN }),
+  dataSourceId: process.env.NOTION_DATA_SOURCE_ID!,
+});
+
+const source = dynamicLoader(
+  notion.dynamicSource({
+    // `Published` にチェックが入った行のみを公開します
+    query: {
+      filter: { property: 'Published', checkbox: { equals: true } },
+    },
+  }),
+  { baseUrl: '/docs' },
+);
+
+export async function getSource() {
+  return source.get();
+}
+```
+
+### ページのレンダリング [step] [#rendering-pages]
+
+`page.data.load()` はページのブロックを取得します。取得したブロックは `NotionRenderer` でレンダリングします。
+
+<show when={props.framework === 'next'}>
+  ```tsx tab="app/docs/layout.tsx"
+  import { getSource } from '@/lib/source';
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+
+  export default async function Layout({ children }: LayoutProps<'/docs'>) {
+    const source = await getSource();
+
+    return <DocsLayout tree={source.getPageTree()}>{children}</DocsLayout>;
+  }
+  ```
+
+  ```tsx tab="app/docs/[[...slug]]/page.tsx"
+  import { notFound } from 'next/navigation';
+  import { getSource } from '@/lib/source';
+  import {
+    NotionRenderer,
+    blocksToTableOfContents,
+    createNotionFileUrlResolver,
+  } from '@fumadocs/notion';
+  import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+
+  export default async function Page({ params }: PageProps<'/docs/[[...slug]]'>) {
+    const { slug = [] } = await params;
+    const source = await getSource();
+    const page = source.getPage(slug);
+    if (!page) notFound();
+
+    const { blocks } = await page.data.load();
+
+    return (
+      <DocsPage toc={blocksToTableOfContents(blocks)}>
+        <DocsTitle>{page.data.title}</DocsTitle>
+        <DocsDescription>{page.data.description}</DocsDescription>
+        <DocsBody>
+          <NotionRenderer
+            blocks={blocks}
+            getFileUrl={createNotionFileUrlResolver({ pageId: page.data.id })}
+          />
+        </DocsBody>
+      </DocsPage>
+    );
+  }
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  ```tsx tab="src/pages/docs/_layout.tsx"
+  import type { ReactNode } from 'react';
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+  import { getSource } from '@/lib/source';
+
+  export default async function Layout({ children }: { children: ReactNode }) {
+    const source = await getSource();
+
+    return <DocsLayout tree={source.getPageTree()}>{children}</DocsLayout>;
+  }
+  ```
+
+  ```tsx tab="src/pages/docs/[...slugs].tsx"
+  import type { PageProps } from 'waku/router';
+  import { unstable_notFound } from 'waku/router/server';
+  import { getSource } from '@/lib/source';
+  import {
+    NotionRenderer,
+    blocksToTableOfContents,
+    createNotionFileUrlResolver,
+  } from '@fumadocs/notion';
+  import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+
+  export default async function Page({ slugs }: PageProps<'/docs/[...slugs]'>) {
+    const source = await getSource();
+    const page = source.getPage(slugs);
+    if (!page) unstable_notFound();
+
+    const { blocks } = await page.data.load();
+
+    return (
+      <DocsPage toc={blocksToTableOfContents(blocks)}>
+        <DocsTitle>{page.data.title}</DocsTitle>
+        <DocsDescription>{page.data.description}</DocsDescription>
+        <DocsBody>
+          <NotionRenderer
+            blocks={blocks}
+            getFileUrl={createNotionFileUrlResolver({ pageId: page.data.id })}
+          />
+        </DocsBody>
+      </DocsPage>
+    );
+  }
+
+  export const getConfig = async () => ({ render: 'dynamic' }) as const;
+  ```
+</show>
+
+### ファイルルート [step] [#file-route]
+
+画像や PDF など、Notion でホストされているファイルの URL は約1時間で期限切れになります。`createNotionFileUrlResolver()` は、これらの URL を、最新の URL へリダイレクトするルートに振り向けます。
+
+<show when={props.framework === 'next'}>
+  ```ts title="app/api/notion/file/route.ts"
+  import { createNotionFileHandler } from '@fumadocs/notion';
+  import { notion } from '@/lib/source';
+
+  export const GET = createNotionFileHandler(notion);
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  ```ts title="src/pages/_api/api/notion/file.ts"
+  import { createNotionFileHandler } from '@fumadocs/notion';
+  import { notion } from '@/lib/source';
+
+  export const GET = createNotionFileHandler(notion);
+  ```
+</show>
+
+ルートを別のパスにマウントする場合は、同じパスをリゾルバーにも渡してください。
+
+```ts
+createNotionFileUrlResolver({ pageId: page.data.id, path: '/notion/file' });
+```
+
+## 再検証 [#revalidation]
+
+ローダーはページをメモリ上に保持します。Notion でコンテンツを編集した後は、Webhook などからローダーを再検証してください。
+
+```ts title="lib/source.ts"
+export function revalidateNotion() {
+  return source.revalidate();
+}
+```
+
+プレビューなどでリクエストごとに最新のコンテンツを取得したい場合は、読み込む前にキャッシュを無効化してください。
+
+```ts title="lib/source.ts"
+export async function getSource() {
+  source.invalidate(); // [!code ++]
+  return source.get();
+}
+```
+
+## ブロックのカスタマイズ [#customizing-blocks]
+
+ブロックタイプのレンダリングを上書きするには `components` を、独自の[ハイライター](/docs/headless/utils/shiki)でコードブロックをハイライトするには `highlightCode` を渡します。
+
+```tsx
+<NotionRenderer
+  blocks={blocks}
+  components={{
+    callout({ block, children, renderRichText }) {
+      return (
+        <aside className="rounded-lg bg-fd-muted p-4">
+          {renderRichText(block.callout.rich_text)}
+          {children}
+        </aside>
+      );
+    },
+  }}
+  // デフォルトでハイライトされます。ハイライトしない場合は `false`、独自に処理する場合は `(code, language) => ReactNode` を指定します
+  highlightCode={highlighter}
+/>
+```
+
+## 制限事項 [#limitations]
+
+* サイト上のページになるのはデータベースの行だけであるため、サブページや他の Notion ページへのリンクは Notion 上のページを指します。
+* ファイルルートにはサーバーが必要です。静的エクスポートを行う場合は、ファイルを Notion 以外の場所でホストし、`getFileUrl` は指定しないでください。

@@ -1,0 +1,311 @@
+---
+title: Built-in Search
+description: Built-in document search of Fumadocs
+---
+
+Fumadocs supports document search with [ZBSearch](https://www.zbsearch.dev). It is the default and the recommended option, since it can be self-hosted for free.
+
+## Setup
+
+Host the server for handling search requests.
+
+### From Source
+
+Create the server from source object.
+
+<include cwd meta='tab="Next.js" title="app/api/search/route.ts"'>
+  ../../examples/next/app/api/search/route.ts
+</include>
+
+<include cwd meta='tab="React Router" title="app/routes/search.ts"'>
+  ../../examples/react-router-min/app/routes/search.ts
+</include>
+
+<include cwd meta='tab="TanStack Start" title="src/routes/api/search.ts"'>
+  ../../examples/tanstack-start-min/src/routes/api/search.ts
+</include>
+
+<include cwd meta='tab="Waku" title="src/pages/_api/api/search.ts"'>
+  ../../examples/waku/src/pages/_api/api/search.ts
+</include>
+
+```ts tab="Astro" title="src/pages/api/search.ts"
+import type { APIRoute } from 'astro';
+import { createFromSource } from 'fumadocs-core/search/server';
+import { source } from '@/lib/source';
+
+// render per request, needs an adapter
+export const prerender = false;
+
+const server = createFromSource(source);
+
+export const GET: APIRoute = ({ request }) => server.GET(request);
+```
+
+### From Search Indexes
+
+Create the server from search indexes. Each index needs a `structuredData` field.
+
+Usually, it is provided by your content source (e.g. Fumadocs MDX). You can also extract it from Markdown/MDX document using the [Remark Structure](/docs/headless/mdx/structure) plugin.
+
+Replace `createFromSource(source)` in your [search route](#from-source) with `createSearchAPI()`:
+
+```ts
+import { createSearchAPI } from 'fumadocs-core/search/server';
+import { source } from '@/lib/source';
+
+const server = createSearchAPI('advanced', {
+  indexes: () =>
+    Promise.all(
+      source.getPages().map(async (page) => ({
+        title: page.data.title,
+        description: page.data.description,
+        url: page.url,
+        id: page.url,
+        structuredData: await page.data.structuredData(),
+      })),
+    ),
+});
+```
+
+### Searching Documents
+
+You can search documents using:
+
+- **Fumadocs UI**: Supported out-of-the-box, see [Search UI](/docs/search/orama) for details.
+- **Search Client**:
+
+```ts twoslash
+import { useFetchSearch } from 'fumadocs-core/search/client';
+
+const { search, onSearchChange, isLoading, data } = useFetchSearch();
+```
+
+<auto-type-table type='import("fumadocs-core/search/client/fetch").FetchOptions' />
+
+## Configurations
+
+### Tag Filter
+
+Support filtering results by tag, it's useful for implementing multi-docs similar to this documentation.
+
+```ts
+import { source } from '@/lib/source';
+import { createFromSource } from 'fumadocs-core/search/server';
+
+const server = createFromSource(source, {
+  async buildIndex(page) {
+    return {
+      title: page.data.title,
+      description: page.data.description,
+      url: page.url,
+      id: page.url,
+      structuredData: await page.data.structuredData(),
+      // use your desired value, like page.slugs[0] [!code ++:2]
+      tag: '<value>',
+    };
+  },
+});
+```
+
+and update your search client:
+
+- **Fumadocs UI**: Configure [Tag Filter](/docs/search/orama#tag-filter) on Search UI.
+- **Search Client**: pass a tag to `useFetchSearch()`.
+
+```ts
+import { useFetchSearch } from 'fumadocs-core/search/client';
+
+const { search, onSearchChange, isLoading, data } = useFetchSearch({
+  tag: '<value>', // [!code ++]
+});
+```
+
+### Static Mode [#static-export]
+
+To support usage with static site, use `staticGET` from search server and make the route static or pre-rendered.
+
+```ts tab="Next.js" title="app/api/search/route.ts"
+import { source } from '@/lib/source';
+import { createFromSource } from 'fumadocs-core/search/server';
+
+// statically cached [!code highlight:3]
+export const revalidate = false;
+export const { staticGET: GET } = createFromSource(source);
+```
+
+```ts tab="React Router" title="app/routes/search.ts"
+// make sure this route is pre-rendered in `react-router.config.ts`.
+export async function loader() {
+  // [!code highlight]
+  return server.staticGET();
+}
+```
+
+```ts tab="TanStack Start" title="src/routes/api/search.ts"
+import { createFileRoute } from '@tanstack/react-router';
+
+export const Route = createFileRoute('/api/search')({
+  server: {
+    handlers: {
+      // [!code highlight]
+      GET: async () => server.staticGET(),
+    },
+  },
+});
+```
+
+```ts tab="TanStack Start" title="vite.config.ts"
+import { tanstackStart } from '@tanstack/react-start/plugin/vite';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  plugins: [
+    tanstackStart({
+      prerender: {
+        enabled: true,
+      },
+      // [!code ++:2] pre-render the index file
+      pages: [{ path: '/api/search' }],
+    }),
+  ],
+});
+```
+
+```ts tab="Waku" title="src/pages/_api/api/search.ts"
+import { source } from '@/lib/source';
+import { createFromSource } from 'fumadocs-core/search/server';
+
+// [!code highlight]
+export const { staticGET: GET } = createFromSource(source);
+
+// statically cached [!code highlight:4]
+export const getConfig = async () => ({
+  render: 'static',
+});
+```
+
+```ts tab="Astro" title="src/pages/api/search.ts"
+import type { APIRoute } from 'astro';
+import { createFromSource } from 'fumadocs-core/search/server';
+import { source } from '@/lib/source';
+
+const server = createFromSource(source);
+
+// prerendered by default [!code highlight]
+export const GET: APIRoute = () => server.staticGET();
+```
+
+> `staticGET` is also available on `createSearchAPI`.
+
+and update your search clients:
+
+- **Fumadocs UI**: use [static client](/docs/search/orama#static) on Search UI.
+
+- **Search Client**: use `useStaticSearch()` instead of `useFetchSearch()`.
+
+  ```ts
+  import { useStaticSearch } from 'fumadocs-core/search/client';
+
+  const { search, onSearchChange, isLoading, data } = useStaticSearch();
+  ```
+
+  <auto-type-table type='import("fumadocs-core/search/client/orama-static").StaticOptions' />
+
+<Callout type='warn' title="Be Careful">
+
+    Static Search requires clients to download the exported search indexes.
+    For large docs sites, it can be expensive.
+
+    You should use cloud solutions like Orama Cloud or Algolia for these cases.
+
+</Callout>
+
+## Internationalization
+
+Search works with every language out of the box - the default `multilingual` mode uses Unicode word segmentation, so all locales (including Chinese and Japanese) share a single search database with zero config.
+
+```ts title="app/api/search/route.ts" tab="From Source"
+import { source } from '@/lib/source';
+import { createFromSource } from 'fumadocs-core/search/server';
+
+// no extra configuration needed for i18n
+const server = createFromSource(source);
+```
+
+```ts tab="From Search Indexes"
+import { source } from '@/lib/source';
+import { createI18nSearchAPI } from 'fumadocs-core/search/server';
+import { i18n } from '@/lib/i18n';
+
+const server = createI18nSearchAPI('advanced', {
+  i18n, // [!code ++]
+  indexes: () =>
+    Promise.all(
+      source.getPages().map(async (page) => ({
+        title: page.data.title,
+        description: page.data.description,
+        structuredData: await page.data.structuredData(),
+        id: `${page.locale}:${page.url}`, // [!code ++]
+        url: page.url,
+        locale: page.locale!, // [!code ++]
+      })),
+    ),
+});
+```
+
+and update your search clients:
+
+- **Fumadocs UI**: No changes needed, Fumadocs UI handles this when you have i18n configured correctly.
+- **Search Client**:
+  Add `locale` to the search client, this will only allow pages with specified locale to be searchable by the user.
+
+```ts
+import { useFetchSearch } from 'fumadocs-core/search/client';
+
+const { search, onSearchChange, isLoading, data } = useFetchSearch({
+  locale: 'cn',
+});
+```
+
+This also applies to **Static Mode**, pass `locale` to `useStaticSearch()` instead.
+
+<Callout title="Language-specific Tokenization">
+
+    The `multilingual` mode doesn't apply language-specific stemming or stop-words.
+    Without stemming, a plural query like `recordings` won't match a page containing `recording`.
+
+    To attach a stemmer while keeping multilingual segmentation, pass a `tokenizer`:
+
+    ```ts
+    import { source } from '@/lib/source';
+    import { createFromSource } from 'fumadocs-core/search/server';
+    import { stemmer } from '@zbsearch/stemmers/english';
+
+    const server = createFromSource(source, {
+      tokenizer: { language: 'multilingual', stemming: true, stemmer }, // [!code ++]
+    });
+    ```
+
+    <Callout type="warn" title="Static Mode">
+      A custom `tokenizer` must also be given to the client, since it needs to tokenize the query the same way.
+      Pass it via `initDB` on `useStaticSearch()`.
+    </Callout>
+
+</Callout>
+
+## Headless
+
+You can host the search server on other backend such as Express and Elysia.
+
+```ts
+import { initAdvancedSearch } from 'fumadocs-core/search/server';
+
+const server = initAdvancedSearch({
+  // you still have to pass indexes
+});
+
+server.search('query', {
+  // you can specify `locale` and `tag` here
+});
+```

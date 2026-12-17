@@ -1,0 +1,82 @@
+import type { MdastPluginEntry } from 'satteri';
+import { defineMdastPlugin } from 'satteri';
+import type { PositionedNode } from './stringifier';
+import { stringifyHeadingId } from '../../shared/heading-id';
+import { createCodeOutput, esmScope } from './utils';
+import { isStaticOutput } from '../../shared/show';
+
+export interface LLMsOptions {
+  /**
+   * export name for output Markdown.
+   *
+   * @default _markdown
+   */
+  as?: string;
+
+  /**
+   * Explicit heading IDs in output.
+   *
+   * @default true
+   */
+  headingIds?: boolean;
+
+  /** see `output` of `remarkLLMs()` from `fumadocs-core/mdx-plugins/remark-llms` */
+  output?: 'string' | 'function';
+}
+
+/**
+ * Export the document as Markdown, sliced from the authored source: heading IDs are added,
+ * frontmatter & ESM nodes are dropped, and includes are replaced with their content.
+ */
+export function remarkLlms({
+  as = '_markdown',
+  headingIds = true,
+  output,
+}: LLMsOptions = {}): MdastPluginEntry {
+  const factory = () => {
+    let out: ReturnType<typeof createCodeOutput>;
+    let isStatic = false;
+    /** the code of the ESM nodes */
+    const esm: string[] = [];
+
+    const drop = (node: PositionedNode & { type: string }) => out.s.replace(node, '');
+    const edit = (node: PositionedNode & { type: string }) => out.edit(node);
+
+    return defineMdastPlugin({
+      name: 'remark-llms',
+      options: { position: true },
+      before(_root, ctx) {
+        isStatic = isStaticOutput(ctx.data, output && output === 'string');
+        out = createCodeOutput(ctx, { target: 'markdown', isStatic });
+      },
+      mdxjsEsm(node) {
+        edit(node);
+        esm.push(node.value);
+      },
+      yaml: drop,
+      toml: drop,
+      heading(node, ctx) {
+        stringifyHeadingId(out, node, headingIds && (isStatic ? undefined : ctx.data._headingIds));
+      },
+      mdxTextExpression: edit,
+      mdxFlowExpression: edit,
+      mdxJsxFlowElement: edit,
+      mdxJsxTextElement: edit,
+      after(root, ctx) {
+        const text = out.s.stringify(root).trim();
+        const value = text ? `${text}\n` : '';
+
+        if (isStatic) ctx.data.markdown ??= out.toStatic(value);
+        if (as)
+          ctx.prependChild(root, {
+            type: 'mdxjsEsm',
+            value: isStatic
+              ? `export const ${as} = ${out.toConcat(value)};`
+              : out.markdownCode(as, value, esmScope(esm)),
+          });
+      },
+    });
+  };
+
+  return factory;
+}

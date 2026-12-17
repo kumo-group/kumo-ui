@@ -1,0 +1,22 @@
+---
+title: Bun
+description: Bun でコンテンツにアクセスします。
+---
+
+## セットアップ [#setup]
+
+プリロードスクリプトでプラグインを登録します。
+
+```toml tab="bunfig.toml"
+preload = ["./scripts/preload.ts"]
+```
+
+```ts tab="scripts/preload.ts"
+import { createMdxPlugin } from 'fumadocs-mdx/bun';
+
+await Bun.plugin(createMdxPlugin());
+```
+
+このプラグインは、MDX ファイルと meta ファイルを実行時に読み込みます。セットアップは非同期で行われるため、`await` してください。`await` しないと、プラグインの準備が整う前にスクリプトが `lib/source.ts` をインポートしてしまい、[Macro API](/docs/mdx/macro) がエラーをスローします。
+
+これで、Bun でスクリプトを実行すると、コンテンツファイルに直接アクセスできるようになります。

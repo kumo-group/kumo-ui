@@ -1,0 +1,187 @@
+---
+title: Macro API
+description: fumadocs-mdx/macro を使用して、アプリ内でコレクションを定義します。
+---
+
+`fumadocs-mdx/macro` を使うと、アプリのモジュール内でコレクションを定義できます。バンドラープラグインが各呼び出しをコンテンツファイルのインポートにコンパイルするため、ファイルは生成されません。
+
+## 使い方 [#usage]
+
+コレクションを定義して、`loader()` に渡します。
+
+```ts title="lib/source.ts"
+import { defineDocs } from 'fumadocs-mdx/macro';
+import { loader } from 'fumadocs-core/source';
+
+const docs = defineDocs({
+  dir: 'content/docs',
+});
+
+export const source = loader(docs.toFumadocsSource(), {
+  baseUrl: '/docs',
+});
+```
+
+`defineDocs()` と `defineCollections()` のオプションについては、[コレクション](/docs/mdx/collections)を参照してください。MDX プラグインなど、すべてのコレクションに共通するオプションは[グローバル設定](/docs/mdx/global)で指定します。
+
+### 制約 [#constraints]
+
+バンドラープラグインは Macro の呼び出しを静的に解析します。
+
+* コレクションは変数名で識別されるため、各呼び出しはトップレベルの `const` に代入してください。
+* `defineDocs()` の `docs` オブジェクトや `meta` オブジェクトも含め、オプションはインラインで記述してください。
+* `dir`、`files`、`async` はリテラルで指定する必要があります。動的なロジックは `schema` や `mdxOptions` などのオプションに記述してください。
+* 関数は `fumadocs-mdx/macro` から名前付きインポートしてください。再エクスポートには対応していません。
+
+```ts
+// ✓
+const docs = defineDocs({ dir: 'content/docs' });
+
+// ✗ トップレベルの `const` ではない
+export function create() {
+  return defineDocs({ dir: 'content/docs' });
+}
+
+// ✗ 変数経由でオプションを渡している
+const options = { dir: 'content/docs' };
+const guides = defineDocs(options);
+```
+
+### ブラウザ [#browser]
+
+クライアントコンポーネントは、コレクションの `client()` からページをレンダリングします。クライアントコンポーネントで使えるよう、これをエクスポートしてください。
+
+```ts title="lib/source.ts"
+export const docsClient = docs.client();
+```
+
+ページの `body` はコンテンツが読み込まれるまでサスペンドするため、ルートローダーでプリロードしてください。
+
+```tsx
+import { use } from 'react';
+import { docsClient } from '@/lib/source';
+
+// ルートローダー内（React Router、TanStack Start）
+export async function loader({ path }: { path: string }) {
+  await docsClient.getPage(path)?.preload();
+  return { path };
+}
+
+export default function Page({ path }: { path: string }) {
+  const page = docsClient.getPage(path);
+  if (!page) return <div>Not Found</div>;
+
+  // Promise はキャッシュされるため、レンダリング中に呼び出せます
+  const { toc } = use(page.load());
+  const MDX = page.body;
+
+  return (
+    <div className="prose">
+      <MDX />
+    </div>
+  );
+}
+```
+
+`client()` に含まれるのはページのコンテンツのみです。`page.data.title` などその他のデータは、ルートローダーから返してください。
+
+プリロードを行わない場合は、ページを `<Suspense>` バウンダリでラップしてください。[パスパラメーター](/docs/page-conventions#path-params)を持つページでは、その params も渡します (`docsClient.getPage(page.path, page.params)`) 。
+
+<Callout type="warn">
+  `docsClient` のインポート元のモジュールは、ブラウザでモジュール全体が実行されます。`loader()` に
+  `openapi.staticSource()` のようなサーバー専用のソースが含まれる場合は、コレクションとそのクライアントを
+  `lib/collections.ts` などの別モジュールで定義し、そこからインポートしてください。
+</Callout>
+
+### モノレポ [#monorepos]
+
+アプリ間でコレクションを共有するには、ワークスペースパッケージでコレクションを定義します。`dir` はコレクションをインポートするアプリを基準とした相対パスになるため、各アプリはそれぞれ自身のコンテンツを読み込みます。
+
+```ts tab="packages/content/index.ts"
+import { defineCollections } from 'fumadocs-mdx/macro';
+import { pageSchema } from 'fumadocs-core/source/schema';
+
+export const blog = defineCollections({
+  type: 'doc',
+  dir: 'content/blog',
+  schema: pageSchema,
+});
+```
+
+```ts tab="apps/web/lib/source.ts"
+import { loader } from 'fumadocs-core/source';
+import { blog } from '@acme/content';
+
+export const blogSource = loader(blog.toFumadocsSource(), {
+  baseUrl: '/blog',
+});
+```
+
+## 設定 [#configuration]
+
+`node_modules` 以外にあるすべての JS および TS モジュールで Macro API を使用できます。一部のモジュールに限定するにはプラグインに `macro` を渡し、無効にするには `false` を渡してください。React Router と TanStack Start では、Vite プラグインに渡してください。
+
+```js tab="Next.js" title="next.config.mjs"
+import { createMDX } from 'fumadocs-mdx/next';
+
+const withMDX = createMDX({
+  macro: {
+    // プロジェクトルートからの相対パスで指定する glob パターン
+    include: ['lib/**/*.ts', 'lib/**/*.tsx'],
+  },
+});
+```
+
+```ts tab="Vite" title="vite.config.ts"
+import { defineConfig } from 'vite';
+import { fumadocsMdx } from 'fumadocs-mdx/vite';
+
+export default defineConfig({
+  plugins: [
+    fumadocsMdx({
+      macro: {
+        include: ['src/**/*.ts', 'src/**/*.tsx'],
+      },
+    }),
+  ],
+});
+```
+
+```ts tab="Waku" title="waku.config.ts"
+import { defineConfig } from 'waku/config';
+import { fumadocsMdx } from 'fumadocs-mdx/vite';
+
+export default defineConfig({
+  vite: {
+    plugins: [
+      fumadocsMdx({
+        macro: {
+          include: ['src/**/*.ts', 'src/**/*.tsx'],
+        },
+      }),
+    ],
+  },
+});
+```
+
+```js tab="Node.js"
+import { register } from 'fumadocs-mdx/node';
+
+register({
+  macro: {
+    include: ['lib/**/*.ts'],
+  },
+});
+```
+
+```ts tab="Bun" title="scripts/preload.ts"
+import { createMdxPlugin } from 'fumadocs-mdx/bun';
+
+await Bun.plugin(
+  createMdxPlugin({
+    macro: {
+      include: ['lib/**/*.ts'],
+    },
+  }),
+);
+```

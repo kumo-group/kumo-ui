@@ -1,0 +1,102 @@
+{
+  "name": "@fumadocs/story",
+  "version": "1.5.7",
+  "description": "Story integration to Fumadocs.",
+  "keywords": [],
+  "license": "MIT",
+  "author": "Fuma Nama",
+  "repository": "github:fuma-nama/fumadocs",
+  "files": [
+    "css",
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./css/**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.browser.js",
+      "import": "./dist/index.js"
+    },
+    "./i18n": "./dist/i18n.js",
+    "./next": "./dist/next/index.js",
+    "./next/client": "./dist/next/client.js",
+    "./type-tree": {
+      "types": "./dist/type-tree/index.d.ts",
+      "browser": "./dist/type-tree/index.browser.js",
+      "import": "./dist/type-tree/index.js"
+    },
+    "./vite": "./dist/vite/index.js",
+    "./vite/client": "./dist/vite/client.js",
+    "./webpack/story": "./dist/webpack/story.js",
+    "./package.json": "./package.json",
+    "./css/*": "./css/*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "clean": "rimraf dist",
+    "dev": "tsdown --watch",
+    "lint": "oxlint .",
+    "types:check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@fuma-translate/react": "^1.0.2",
+    "@fumari/stf": "workspace:*",
+    "cn": "^0.5.2",
+    "typescript": "7.1.0-beta"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/ungap__structured-clone": "^1.2.0",
+    "@ungap/structured-clone": "^1.4.0",
+    "fuma-cli": "^0.3.4",
+    "fumadocs-core": "workspace:*",
+    "fumadocs-ui": "workspace:*",
+    "lucide-react": "^1.87.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-error-boundary": "^6.1.6",
+    "tailwindcss": "^4.3.5",
+    "tsconfig": "workspace:*",
+    "tsdown": "0.23.8",
+    "vite": "^8.4.1",
+    "webpack": "^5.113.0"
+  },
+  "peerDependencies": {
+    "@types/react": "*",
+    "fumadocs-core": "^16.10.0 || ^17.0.0",
+    "fumadocs-ui": "^16.10.0 || ^17.0.0",
+    "next": "^15.3.0 || ^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "vite": "^8",
+    "webpack": "^5"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    },
+    "webpack": {
+      "optional": true
+    },
+    "@types/react": {
+      "optional": true
+    }
+  },
+  "inlinedDependencies": {
+    "@ungap/structured-clone": "1.4.0",
+    "lucide-react": "1.87.0",
+    "react-error-boundary": "6.1.6"
+  }
+}

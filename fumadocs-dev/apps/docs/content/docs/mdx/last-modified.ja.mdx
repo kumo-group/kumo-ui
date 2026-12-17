@@ -1,0 +1,49 @@
+---
+title: 最終更新日時
+description: ドキュメントの最終更新日時を出力します
+---
+
+## 使い方 [#usage]
+
+doc コレクションで `lastModified` を有効にします。これにより、各ファイルの最終 Git コミットの日付が読み取られます。
+
+<Callout type="warning" title="Git が必要です">
+  ローカルの Git 履歴を利用するため、マシンに Git がインストールされていること、また**リポジトリがシャロークローンされていないこと**を確認してください。
+</Callout>
+
+```ts tab="Docs" title="lib/source.ts"
+import { defineDocs } from 'fumadocs-mdx/macro';
+
+export const docs = defineDocs({
+  dir: 'content/docs',
+  docs: {
+    // [!code ++]
+    lastModified: true,
+  },
+});
+```
+
+```ts tab="Doc" title="lib/source.ts"
+import { defineCollections } from 'fumadocs-mdx/macro';
+
+export const blog = defineCollections({
+  type: 'doc',
+  dir: 'content/blog',
+  // [!code ++]
+  lastModified: true,
+});
+```
+
+### プロパティへのアクセス [#access-the-property]
+
+`page.data.lastModified` は `Date` 型の値で、コミットが存在しないファイルでは `undefined` になります。このプロパティはバリデーションの後に追加されるため、スキーマで宣言する必要はありません。
+
+```ts
+import { source } from '@/lib/source';
+
+const page = source.getPage(['...']);
+
+console.log(page?.data.lastModified);
+```
+
+[`<DocsPage />`](/docs/ui/layouts/page#last-updated-time) などの UI で表示できます。

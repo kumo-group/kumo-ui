@@ -1,0 +1,53 @@
+---
+title: Graph View
+description: A graph of all pages.
+preview: graphView
+---
+
+## Installation
+
+You can install this from CLI:
+
+```npm
+npx @fumadocs/cli add graph-view
+```
+
+For TypeScript, also install its types:
+
+```npm
+npm i -D @types/d3-force
+```
+
+Enable `extractLinkReferences` on your content source.
+
+```ts title="lib/source.ts"
+import { defineDocs } from 'fumadocs-mdx/macro';
+
+export const docs = defineDocs({
+  dir: 'content/docs',
+  docs: {
+    postprocess: {
+      // [!code ++]
+      extractLinkReferences: true,
+    },
+  },
+});
+```
+
+## Usage
+
+You can use it in MDX files or the layout components (e.g. in `page.tsx`):
+
+```tsx title="page.tsx"
+import { GraphView } from '@/components/graph-view';
+import { buildGraph } from '@/lib/build-graph';
+
+export function PageBody() {
+  return (
+    <div>
+      <GraphView graph={buildGraph()} />
+      {/* ... */}
+    </div>
+  );
+}
+```

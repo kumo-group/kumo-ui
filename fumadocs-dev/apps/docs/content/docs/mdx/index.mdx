@@ -1,0 +1,140 @@
+---
+title: Getting Started
+description: Introducing Fumadocs MDX, the official content source of Fumadocs.
+---
+
+import { SquareBookmark } from 'lucide-static';
+
+export const frontmatter = { icon: SquareBookmark };
+
+## Introduction
+
+Fumadocs MDX is a tool to transform content into type-safe data, similar to Content Collections.
+
+It is not a full CMS but rather a content processing layer for React frameworks, you can use it to handle blog posts and other contents.
+
+### What is a Collection?
+
+**Collection** refers to a collection containing a certain type of files. Define collections with the [Macro API](/docs/mdx/macro) in your app:
+
+<Tabs items={["doc", "meta", 'docs']}>
+
+    <Tab value='doc'>
+
+Compile Markdown & MDX files into a React component, with useful properties like **Table of Contents**.
+
+```ts
+import { defineCollections } from 'fumadocs-mdx/macro';
+
+export const test = defineCollections({
+  type: 'doc',
+  dir: 'content/docs',
+});
+```
+
+    </Tab>
+
+    <Tab value='meta'>
+
+Transform YAML/JSON files into an array of data.
+
+```ts
+import { defineCollections } from 'fumadocs-mdx/macro';
+
+export const test = defineCollections({
+  type: 'meta',
+  dir: 'content/docs',
+});
+```
+
+    </Tab>
+
+    <Tab value='docs'>
+
+Combination of `meta` and `doc` collections, which is needed for Fumadocs.
+
+```ts
+import { defineDocs } from 'fumadocs-mdx/macro';
+
+export const docs = defineDocs({
+  dir: 'content/docs',
+  docs: {
+    // options for `doc` collection
+  },
+  meta: {
+    // options for `meta` collection
+  },
+});
+```
+
+    </Tab>
+
+</Tabs>
+
+For example, a `doc` collection will transform the `.md` and `.mdx` files:
+
+<Files>
+  <Folder name="folder" defaultOpen>
+    <File name="ui.md" />
+  </Folder>
+  <File name="hello.md" />
+  <File name="index.mdx" />
+  <File name="meta.json" className="opacity-50 cursor-not-allowed" aria-disabled />
+</Files>
+
+## Installation
+
+Configure Fumadocs MDX on:
+
+<Cards>
+  <Card title="Next.js" href="/docs/mdx/next">
+    Using Fumadocs MDX with Next.js.
+  </Card>
+  <Card title="Vite" href="/docs/mdx/vite">
+    Using Fumadocs MDX with Vite.
+  </Card>
+  <Card title="Runtime Loader" href="/docs/mdx/loader">
+    Using Fumadocs MDX with a JavaScript runtime.
+  </Card>
+</Cards>
+
+## FAQ
+
+### Built-in Properties
+
+These properties are exported from MDX files by default.
+
+| Property              | Description                                     |
+| --------------------- | ----------------------------------------------- |
+| `frontmatter`         | Frontmatter                                     |
+| `toc`                 | Table of Contents                               |
+| `structuredData`      | Structured Data, useful for implementing search |
+| `extractedReferences` | For analyzing `hrefs` references                |
+
+### Customize Frontmatter
+
+Use the [`schema`](/docs/mdx/collections#schema) option to validate frontmatter and define its output properties.
+
+An MDX page can also export [frontmatter in code](/docs/markdown#frontmatter), which is merged over the YAML frontmatter before validation:
+
+```mdx title="content/docs/index.mdx"
+---
+title: Introduction
+---
+
+import { version } from '../../package.json';
+
+export const frontmatter = {
+  description: `The docs of v${version}.`,
+};
+```
+
+The export is compiled with the page, so it can use the imports of the page and hold any value, like an [icon element](/docs/headless/page-conventions#icons). Keep `staticParams` in the YAML frontmatter, as the loader reads it before the export runs.
+
+### Customize Compiler
+
+Fumadocs MDX compiles MDX files into JavaScript files with unified, through [MDX Compiler](https://mdxjs.com/packages/mdx).
+
+A collection can compile with [Sätteri](/docs/mdx/mdx#satteri) instead. Both come with a default preset of plugins and configurations.
+
+You can customize it on [Global Config](/docs/mdx/global#mdx-options) or [Collection Config](/docs/mdx/collections#mdxoptions).

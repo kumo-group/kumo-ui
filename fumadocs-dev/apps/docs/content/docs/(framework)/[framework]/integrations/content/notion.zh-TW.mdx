@@ -1,0 +1,244 @@
+---
+title: Notion
+description: 使用 Fumadocs 發布 Notion 資料庫中的頁面。
+staticParams:
+  - framework: next
+  - framework: waku
+---
+
+`@fumadocs/notion` 會將 Notion 資料庫中的頁面載入為[內容來源](/docs/headless/source-api)，並在伺服器端以 Fumadocs UI 算繪頁面中的區塊。
+
+## 設定 [#setup]
+
+```package-install
+@fumadocs/notion @notionhq/client
+```
+
+請在 Fumadocs UI 的樣式之後加入其樣式：
+
+```css title="Tailwind CSS"
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+/* [!code ++] */
+@import '@fumadocs/notion/css/preset.css';
+```
+
+### Notion 資料庫 [step] [#notion-database]
+
+[建立 Notion 整合](https://developers.notion.com/docs/getting-started)，並將其連接到存放頁面的資料庫。資料庫中的每一列都是一個頁面，包含以下屬性：
+
+* 標題屬性即為頁面標題。
+* `Slug` 是 URL 路徑，例如巢狀頁面可設為 `guides/install`。若未設定，則會根據標題自動產生 slug。
+* `Description` 是頁面描述。
+
+若要使用其他屬性名稱，請設定 `dynamicSource()` 的 `properties` 選項。
+
+將整合權杖與資料庫的 [data source ID](https://developers.notion.com/guides/get-started/upgrade-guide-2025-09-03) 加入您的環境變數：
+
+```ini title=".env.local"
+NOTION_TOKEN=ntn_...
+# 並非資料庫 URL 中的資料庫 ID
+NOTION_DATA_SOURCE_ID=...
+```
+
+### 內容來源 [step] [#content-source]
+
+建立來源，並透過 `getSource()` 取得它的載入器：
+
+```ts title="lib/source.ts"
+import { Client } from '@notionhq/client';
+import { dynamicLoader } from 'fumadocs-core/source';
+import { createNotion } from '@fumadocs/notion/source';
+
+export const notion = createNotion({
+  client: new Client({ auth: process.env.NOTION_TOKEN }),
+  dataSourceId: process.env.NOTION_DATA_SOURCE_ID!,
+});
+
+const source = dynamicLoader(
+  notion.dynamicSource({
+    // 只發布有勾選 `Published` 的資料列
+    query: {
+      filter: { property: 'Published', checkbox: { equals: true } },
+    },
+  }),
+  { baseUrl: '/docs' },
+);
+
+export async function getSource() {
+  return source.get();
+}
+```
+
+### 算繪頁面 [step] [#rendering-pages]
+
+`page.data.load()` 會擷取頁面的區塊，接著使用 `NotionRenderer` 算繪這些區塊：
+
+<show when={props.framework === 'next'}>
+  ```tsx tab="app/docs/layout.tsx"
+  import { getSource } from '@/lib/source';
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+
+  export default async function Layout({ children }: LayoutProps<'/docs'>) {
+    const source = await getSource();
+
+    return <DocsLayout tree={source.getPageTree()}>{children}</DocsLayout>;
+  }
+  ```
+
+  ```tsx tab="app/docs/[[...slug]]/page.tsx"
+  import { notFound } from 'next/navigation';
+  import { getSource } from '@/lib/source';
+  import {
+    NotionRenderer,
+    blocksToTableOfContents,
+    createNotionFileUrlResolver,
+  } from '@fumadocs/notion';
+  import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+
+  export default async function Page({ params }: PageProps<'/docs/[[...slug]]'>) {
+    const { slug = [] } = await params;
+    const source = await getSource();
+    const page = source.getPage(slug);
+    if (!page) notFound();
+
+    const { blocks } = await page.data.load();
+
+    return (
+      <DocsPage toc={blocksToTableOfContents(blocks)}>
+        <DocsTitle>{page.data.title}</DocsTitle>
+        <DocsDescription>{page.data.description}</DocsDescription>
+        <DocsBody>
+          <NotionRenderer
+            blocks={blocks}
+            getFileUrl={createNotionFileUrlResolver({ pageId: page.data.id })}
+          />
+        </DocsBody>
+      </DocsPage>
+    );
+  }
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  ```tsx tab="src/pages/docs/_layout.tsx"
+  import type { ReactNode } from 'react';
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+  import { getSource } from '@/lib/source';
+
+  export default async function Layout({ children }: { children: ReactNode }) {
+    const source = await getSource();
+
+    return <DocsLayout tree={source.getPageTree()}>{children}</DocsLayout>;
+  }
+  ```
+
+  ```tsx tab="src/pages/docs/[...slugs].tsx"
+  import type { PageProps } from 'waku/router';
+  import { unstable_notFound } from 'waku/router/server';
+  import { getSource } from '@/lib/source';
+  import {
+    NotionRenderer,
+    blocksToTableOfContents,
+    createNotionFileUrlResolver,
+  } from '@fumadocs/notion';
+  import { DocsPage, DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+
+  export default async function Page({ slugs }: PageProps<'/docs/[...slugs]'>) {
+    const source = await getSource();
+    const page = source.getPage(slugs);
+    if (!page) unstable_notFound();
+
+    const { blocks } = await page.data.load();
+
+    return (
+      <DocsPage toc={blocksToTableOfContents(blocks)}>
+        <DocsTitle>{page.data.title}</DocsTitle>
+        <DocsDescription>{page.data.description}</DocsDescription>
+        <DocsBody>
+          <NotionRenderer
+            blocks={blocks}
+            getFileUrl={createNotionFileUrlResolver({ pageId: page.data.id })}
+          />
+        </DocsBody>
+      </DocsPage>
+    );
+  }
+
+  export const getConfig = async () => ({ render: 'dynamic' }) as const;
+  ```
+</show>
+
+### 檔案路由 [step] [#file-route]
+
+由 Notion 託管的檔案 (例如圖片和 PDF) 的 URL 大約一小時後就會失效。`createNotionFileUrlResolver()` 會將這些 URL 指向一個路由，再由該路由重新導向至新的 URL：
+
+<show when={props.framework === 'next'}>
+  ```ts title="app/api/notion/file/route.ts"
+  import { createNotionFileHandler } from '@fumadocs/notion';
+  import { notion } from '@/lib/source';
+
+  export const GET = createNotionFileHandler(notion);
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  ```ts title="src/pages/_api/api/notion/file.ts"
+  import { createNotionFileHandler } from '@fumadocs/notion';
+  import { notion } from '@/lib/source';
+
+  export const GET = createNotionFileHandler(notion);
+  ```
+</show>
+
+若要將路由掛載到其他路徑，請將相同的路徑傳入 resolver：
+
+```ts
+createNotionFileUrlResolver({ pageId: page.data.id, path: '/notion/file' });
+```
+
+## 重新驗證 [#revalidation]
+
+載入器會將頁面保存在記憶體中。在 Notion 中編輯內容後，請重新驗證載入器，例如透過 webhook 觸發：
+
+```ts title="lib/source.ts"
+export function revalidateNotion() {
+  return source.revalidate();
+}
+```
+
+若要在每次請求時都取得最新內容 (例如用於預覽) ，請在讀取前先讓快取失效：
+
+```ts title="lib/source.ts"
+export async function getSource() {
+  source.invalidate(); // [!code ++]
+  return source.get();
+}
+```
+
+## 自訂區塊 [#customizing-blocks]
+
+傳入 `components` 可覆寫特定區塊類型的算繪方式；傳入 `highlightCode` 則可使用您自己的[語法突顯器](/docs/headless/utils/shiki)對程式碼區塊進行語法突顯：
+
+```tsx
+<NotionRenderer
+  blocks={blocks}
+  components={{
+    callout({ block, children, renderRichText }) {
+      return (
+        <aside className="rounded-lg bg-fd-muted p-4">
+          {renderRichText(block.callout.rich_text)}
+          {children}
+        </aside>
+      );
+    },
+  }}
+  // 預設會進行語法突顯；設為 `false` 則顯示純程式碼，也可傳入 `(code, language) => ReactNode`
+  highlightCode={highlighter}
+/>
+```
+
+## 限制 [#limitations]
+
+* 指向子頁面及其他 Notion 頁面的連結會導向 Notion，因為只有資料庫中的資料列會成為您網站上的頁面。
+* 檔案路由需要伺服器。若採用靜態匯出，請將檔案託管在 Notion 以外的地方，並省略 `getFileUrl`。

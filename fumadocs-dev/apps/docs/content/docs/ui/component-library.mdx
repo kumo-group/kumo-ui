@@ -1,0 +1,56 @@
+---
+title: Component Library
+description: The underlying headless component library.
+---
+
+import { Library } from 'lucide-static';
+
+export const frontmatter = { icon: Library };
+
+## Overview
+
+Fumadocs UI is built on [Base UI](https://base-ui.com). A version on [Radix UI](https://radix-ui.com/primitives) is also available.
+
+The configuration may be different if you use Fumadocs CLI for customising components.
+
+### Base UI
+
+Base UI is the default component library. Install the `fumadocs-ui` package:
+
+```json title="package.json"
+{
+  "dependencies": {
+    "fumadocs-ui": "latest"
+  }
+}
+```
+
+For Fumadocs CLI, this is the default `uiLibrary` value:
+
+```json title="cli.json"
+{
+  "uiLibrary": "base-ui"
+}
+```
+
+### Radix UI
+
+The Radix UI version is `@fumadocs/radix-ui`. It stays compatible with new versions of `fumadocs-core`, but receives no new features.
+
+Install it as `fumadocs-ui`, so integrations that import `fumadocs-ui` use it too:
+
+```json title="package.json"
+{
+  "dependencies": {
+    "fumadocs-ui": "npm:@fumadocs/radix-ui@latest"
+  }
+}
+```
+
+Fumadocs CLI detects the alias. You can also configure it in your `cli.json` config:
+
+```json title="cli.json"
+{
+  "uiLibrary": "radix-ui"
+}
+```

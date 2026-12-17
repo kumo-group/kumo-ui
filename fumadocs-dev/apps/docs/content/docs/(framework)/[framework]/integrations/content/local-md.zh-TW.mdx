@@ -1,0 +1,556 @@
+---
+title: 本機 Markdown
+description: 在執行階段從資料夾載入 Markdown 與 MDX 檔案。
+---
+
+`@fumadocs/local-md` 會從資料夾讀取 Markdown 與 MDX 檔案，並在執行階段編譯；與其他內容來源一樣，支援 frontmatter、meta 檔案與搜尋資料。
+
+<show when={props.framework !== 'astro'}>
+  與 [Fumadocs MDX](/docs/mdx) 不同，它不會經過打包工具，因此：
+</show>
+
+<show when={props.framework === 'astro'}>
+  與 Astro 內容集合不同，它不會經過打包工具，因此：
+</show>
+
+* 圖片不會在建置時最佳化。
+* MDX 檔案無法匯入模組，請改在算繪時傳入元件。
+
+## 設定 [#setup]
+
+```package-install
+@fumadocs/local-md
+```
+
+建立來源，並透過 `getSource()` 取得它的[載入器](/docs/headless/source-api)：
+
+```ts title="lib/source.ts"
+import { dynamicLoader } from 'fumadocs-core/source';
+import { localMd } from '@fumadocs/local-md';
+
+const docs = localMd({
+  dir: 'content/docs',
+});
+
+const docsLoader = dynamicLoader(docs.dynamicSource(), {
+  baseUrl: '/docs',
+});
+
+export async function getSource() {
+  return docsLoader.get();
+}
+```
+
+### 算繪頁面 [#rendering-pages]
+
+`page.data.load()` 會編譯頁面並回傳對應的算繪器。
+
+<show when={props.framework === 'next' || props.framework === 'waku'}>
+  在您的頁面中進行算繪：
+</show>
+
+<show when={props.framework === 'react-router' || props.framework === 'tanstack-start'}>
+  在載入器中將其序列化，再於用戶端算繪：
+</show>
+
+<show when={props.framework === 'astro'}>
+  在頁面中將其序列化，再於 React island 中算繪：
+</show>
+
+<show when={props.framework === 'next'}>
+  ```tsx tab="app/docs/layout.tsx"
+  import { getSource } from '@/lib/source';
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+
+  export default async function Layout({ children }: LayoutProps<'/docs'>) {
+    const source = await getSource();
+
+    return <DocsLayout tree={source.getPageTree()}>{children}</DocsLayout>;
+  }
+  ```
+
+  ```tsx tab="app/docs/[[...slug]]/page.tsx"
+  import { notFound } from 'next/navigation';
+  import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { getSource } from '@/lib/source';
+  import { getMDXComponents } from '@/components/mdx';
+
+  export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
+    const params = await props.params;
+    const source = await getSource();
+    const page = source.getPage(params.slug);
+    if (!page) notFound();
+
+    const { render } = await page.data.load();
+    const { body, toc } = await render(getMDXComponents());
+
+    return (
+      <DocsPage toc={toc}>
+        <DocsTitle>{page.data.title}</DocsTitle>
+        <DocsBody>{body}</DocsBody>
+      </DocsPage>
+    );
+  }
+  ```
+</show>
+
+<show when={props.framework === 'react-router'}>
+  ```tsx title="app/routes/docs.tsx"
+  import type { Route } from './+types/docs';
+  import { useMemo } from 'react';
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+  import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { useFumadocsLoader } from 'fumadocs-core/source/client';
+  import { rendererFromSerialized } from '@fumadocs/local-md/client';
+  import { getSource } from '@/lib/source';
+  import { useMDXComponents } from '@/components/mdx';
+
+  export async function loader({ params }: Route.LoaderArgs) {
+    const source = await getSource();
+    const page = source.getPage(params['*'].split('/').filter((v) => v.length > 0));
+    if (!page) throw new Response('Not found', { status: 404 });
+
+    const { serialize } = await page.data.load();
+    return {
+      title: page.data.title,
+      // 語法樹，於用戶端算繪
+      render: serialize(),
+      pageTree: await source.serializePageTree(source.getPageTree()),
+    };
+  }
+
+  export default function Page({ loaderData }: Route.ComponentProps) {
+    const { title, render, pageTree } = useFumadocsLoader(loaderData);
+    const renderer = useMemo(() => rendererFromSerialized(render), [render]);
+    const { body, toc } = renderer.renderSync(useMDXComponents());
+
+    return (
+      <DocsLayout tree={pageTree}>
+        <DocsPage toc={toc}>
+          <DocsTitle>{title}</DocsTitle>
+          <DocsBody>{body}</DocsBody>
+        </DocsPage>
+      </DocsLayout>
+    );
+  }
+  ```
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  ```tsx tab="src/routes/docs/route.tsx"
+  import { createFileRoute, Outlet } from '@tanstack/react-router';
+  import { createServerFn } from '@tanstack/react-start';
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+  import { useFumadocsLoader } from 'fumadocs-core/source/client';
+  import { getSource } from '@/lib/source';
+
+  export const Route = createFileRoute('/docs')({
+    component: Layout,
+    loader: () => serverLoader(),
+    // 所有頁面的頁面樹都相同，只需載入一次
+    staleTime: Infinity,
+  });
+
+  const serverLoader = createServerFn({
+    method: 'GET',
+  }).handler(async () => {
+    const source = await getSource();
+    return { pageTree: await source.serializePageTree(source.getPageTree()) };
+  });
+
+  function Layout() {
+    const { pageTree } = useFumadocsLoader(Route.useLoaderData());
+
+    return (
+      <DocsLayout tree={pageTree}>
+        <Outlet />
+      </DocsLayout>
+    );
+  }
+  ```
+
+  ```tsx tab="src/routes/docs/$.tsx"
+  import { createFileRoute, notFound } from '@tanstack/react-router';
+  import { createServerFn } from '@tanstack/react-start';
+  import { useMemo } from 'react';
+  import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { rendererFromSerialized } from '@fumadocs/local-md/client';
+  import type { MarkdownRendererSerializedOptions } from '@fumadocs/local-md';
+  import { getSource } from '@/lib/source';
+  import { useMDXComponents } from '@/components/mdx';
+
+  // server function 回傳結果的型別層級檢查無法驗證語法樹，
+  // 因此將其註冊為可序列化（若無法解析 `@tanstack/router-core`，請先安裝）
+  declare module '@tanstack/router-core' {
+    interface SerializableExtensions {
+      fumadocsMarkdownRenderer: MarkdownRendererSerializedOptions;
+    }
+  }
+
+  export const Route = createFileRoute('/docs/$')({
+    component: Page,
+    loader: ({ params }) => serverLoader({ data: params._splat?.split('/') ?? [] }),
+  });
+
+  const serverLoader = createServerFn({
+    method: 'GET',
+  })
+    .validator((slugs: string[]) => slugs)
+    .handler(async ({ data: slugs }) => {
+      const source = await getSource();
+      const page = source.getPage(slugs);
+      if (!page) throw notFound();
+
+      const { serialize } = await page.data.load();
+      return {
+        title: page.data.title,
+        // 語法樹，在用戶端算繪
+        render: serialize(),
+      };
+    });
+
+  function Page() {
+    const { title, render } = Route.useLoaderData();
+    const renderer = useMemo(() => rendererFromSerialized(render), [render]);
+    const { body, toc } = renderer.renderSync(useMDXComponents());
+
+    return (
+      <DocsPage toc={toc}>
+        <DocsTitle>{title}</DocsTitle>
+        <DocsBody>{body}</DocsBody>
+      </DocsPage>
+    );
+  }
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  ```tsx tab="src/pages/docs/_layout.tsx"
+  import type { ReactNode } from 'react';
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+  import { getSource } from '@/lib/source';
+
+  export default async function Layout({ children }: { children: ReactNode }) {
+    const source = await getSource();
+
+    return <DocsLayout tree={source.getPageTree()}>{children}</DocsLayout>;
+  }
+  ```
+
+  ```tsx tab="src/pages/docs/[...slugs].tsx"
+  import type { PageProps } from 'waku/router';
+  import { unstable_notFound } from 'waku/router/server';
+  import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { getSource } from '@/lib/source';
+  import { getMDXComponents } from '@/components/mdx';
+
+  export default async function Page({ slugs }: PageProps<'/docs/[...slugs]'>) {
+    const source = await getSource();
+    const page = source.getPage(slugs);
+    if (!page) unstable_notFound();
+
+    const { render } = await page.data.load();
+    const { body, toc } = await render(getMDXComponents());
+
+    return (
+      <DocsPage toc={toc}>
+        <DocsTitle>{page.data.title}</DocsTitle>
+        <DocsBody>{body}</DocsBody>
+      </DocsPage>
+    );
+  }
+
+  export async function getConfig() {
+    const source = await getSource();
+    return {
+      render: 'static',
+      staticPaths: source.generateParams().map((item) => item.slug),
+    } as const;
+  }
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  ```astro tab="src/pages/docs/[...slug].astro"
+  ---
+  import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+  import Layout from '@/layouts/Layout.astro';
+  import { Docs } from '@/components/docs';
+  import { getSource } from '@/lib/source';
+
+  export const prerender = true;
+
+  export const getStaticPaths = (async () => {
+    const source = await getSource();
+    return source.getPages().map((page) => ({
+      params: { slug: decodeURI(page.slugs.join('/')) || undefined },
+      props: { page },
+    }));
+  }) satisfies GetStaticPaths;
+
+  type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+  const { page } = Astro.props;
+  const source = await getSource();
+  const pageTree = await source.serializePageTree(source.getPageTree());
+  const { serialize } = await page.data.load();
+  ---
+
+  <Layout title={page.data.title}>
+    <Docs
+      client:load
+      pathname={Astro.url.pathname}
+      params={Astro.params}
+      tree={pageTree}
+      title={page.data.title}
+      render={serialize()}
+    />
+  </Layout>
+  ```
+
+  ```tsx tab="src/components/docs.tsx"
+  import { useMemo } from 'react';
+  import { type SerializedPageTree, useFumadocsLoader } from 'fumadocs-core/source/client';
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+  import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+  import { rendererFromSerialized } from '@fumadocs/local-md/client';
+  import type { MarkdownRendererSerializedOptions } from '@fumadocs/local-md';
+  import { Provider, type ProviderProps } from '@/components/provider';
+  import { getMDXComponents } from '@/components/mdx';
+
+  export interface DocsProps extends ProviderProps {
+    tree: SerializedPageTree;
+    title: string;
+    // 語法樹，會在 island 中算繪
+    render: MarkdownRendererSerializedOptions;
+  }
+
+  export function Docs({ tree, title, render, ...props }: DocsProps) {
+    const data = useFumadocsLoader({ tree });
+    const renderer = useMemo(() => rendererFromSerialized(render), [render]);
+    const { body, toc } = renderer.renderSync(getMDXComponents());
+
+    return (
+      <Provider {...props}>
+        <DocsLayout tree={data.tree}>
+          <DocsPage toc={toc}>
+            <DocsTitle>{title}</DocsTitle>
+            <DocsBody>{body}</DocsBody>
+          </DocsPage>
+        </DocsLayout>
+      </Provider>
+    );
+  }
+  ```
+</show>
+
+### 熱重載 [#hot-reload]
+
+在開發期間，監看器會在內容檔案變更時通知來源。
+
+<show when={props.framework === 'next'}>
+  請在執行 Next.js 的同時執行 `local-md` 開發伺服器，並將您的來源連接到該伺服器：
+
+  ```json title="package.json"
+  {
+    "scripts": {
+      "dev": "local-md dev -- next dev"
+    }
+  }
+  ```
+
+  ```ts title="lib/source.ts"
+  import { watchWithDevServer } from '@fumadocs/local-md/dev/ws';
+
+  if (process.env.NODE_ENV === 'development') {
+    void watchWithDevServer(docs);
+  }
+  ```
+
+  請在根版面配置中算繪 `<DevClient />`，讓瀏覽器也一併重新整理頁面：
+
+  ```tsx title="app/layout.tsx"
+  import { RootProvider } from 'fumadocs-ui/provider/next';
+  import { DevClient } from '@fumadocs/local-md/dev/react-client';
+
+  export default function RootLayout({ children }: LayoutProps<'/'>) {
+    return (
+      <html lang="en" suppressHydrationWarning>
+        <body>
+          <RootProvider>
+            {/* [!code ++] */}
+            <DevClient />
+            {children}
+          </RootProvider>
+        </body>
+      </html>
+    );
+  }
+  ```
+</show>
+
+<show when={props.framework !== 'next'}>
+  請加入 Vite 外掛，並將您的來源連接到該外掛：
+
+  <show when={props.framework === 'react-router' || props.framework === 'tanstack-start'}>
+    ```ts tab="vite.config.ts"
+    import { defineConfig } from 'vite';
+    import { localContentPlugin } from '@fumadocs/local-md/dev/vite';
+
+    export default defineConfig({
+      // 內容變更後會重新載入瀏覽器，若要停用，請傳入 `{ reload: false }`
+      plugins: [localContentPlugin()],
+    });
+    ```
+  </show>
+
+  <show when={props.framework === 'waku'}>
+    ```ts tab="waku.config.ts"
+    import { defineConfig } from 'waku/config';
+    import { localContentPlugin } from '@fumadocs/local-md/dev/vite';
+
+    export default defineConfig({
+      vite: {
+        // 內容變更後會重新載入瀏覽器，若要停用，請傳入 `{ reload: false }`
+        plugins: [localContentPlugin()],
+      },
+    });
+    ```
+  </show>
+
+  <show when={props.framework === 'astro'}>
+    ```js tab="astro.config.mjs"
+    import { defineConfig } from 'astro/config';
+    import { localContentPlugin } from '@fumadocs/local-md/dev/vite';
+
+    export default defineConfig({
+      vite: {
+        // 內容變更後會重新載入瀏覽器，若要停用，請傳入 `{ reload: false }`
+        plugins: [localContentPlugin()],
+      },
+    });
+    ```
+  </show>
+
+  ```ts tab="lib/source.ts"
+  import { watchWithVite } from '@fumadocs/local-md/dev/vite';
+
+  if (import.meta.env.DEV) {
+    watchWithVite(docs);
+  }
+  ```
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  ### 使用 Nitro 部署 [#deploying-with-nitro]
+
+  Nitro 需要設定別名才能打包您的應用程式：
+
+  ```ts title="vite.config.ts"
+  import { defineConfig } from 'vite';
+  import { nitro } from 'nitro/vite';
+
+  export default defineConfig({
+    plugins: [nitro()],
+    resolve: {
+      alias: [
+        // Nitro 會保留此 shim 中的 `require('react')`，導致在執行階段載入第二份 React
+        { find: /^use-sync-external-store\/shim$/, replacement: 'react' },
+      ],
+    },
+  });
+  ```
+</show>
+
+## 設定 [#configuration]
+
+Markdown 與 MDX 檔案分別由不同的外掛編譯，因此兩種格式各有其選項：
+
+```ts title="lib/source.ts"
+import { localMd } from '@fumadocs/local-md';
+import { pageSchema, metaSchema } from 'fumadocs-core/source/schema';
+import remarkDirective from 'remark-directive';
+
+const docs = localMd({
+  dir: 'content/docs',
+  // 驗證 frontmatter 與 meta 檔案
+  frontmatterSchema: pageSchema.extend({
+    // ...
+  }),
+  metaSchema: metaSchema.extend({
+    // ...
+  }),
+  // `.md` 檔案
+  mdOptions: {
+    // `<include>` 僅適用於 MDX，Markdown 則使用 `::include[./file.md]`
+    remarkPlugins: [remarkDirective],
+  },
+  // `.mdx` 檔案
+  mdxOptions: {
+    rehypeCodeOptions: {
+      themes: { light: 'github-light', dark: 'github-dark' },
+    },
+  },
+});
+```
+
+### 程式碼執行 [#code-execution]
+
+MDX 檔案會透過 `new Function` 以 JavaScript 形式執行，因此請勿將不受信任的 MDX 檔案放在 `dir` 中。若執行階段不支援 `eval()` (例如 Cloudflare Workers) ，請改用 Markdown 檔案。
+
+<show when={props.framework === 'next' || props.framework === 'waku'}>
+  Markdown 檔案會直接從語法樹算繪，外掛產生的 JSX 則交由虛擬 JavaScript 引擎求值。您可以透過 `rendererOptions.executor` 替換此引擎。
+</show>
+
+<show when={props.framework !== 'next' && props.framework !== 'waku'}>
+  Markdown 檔案會直接從語法樹算繪，外掛產生的 JSX 則交由虛擬 JavaScript 引擎求值。
+</show>
+
+### 靜態來源 [#static-source]
+
+`staticSource()` 只會讀取檔案一次，不支援熱重載，因此使用一般的 `loader()` 即可：
+
+```ts title="lib/source.ts"
+import { loader } from 'fumadocs-core/source';
+
+export const source = loader(await docs.staticSource(), {
+  baseUrl: '/docs',
+});
+```
+
+<show when={props.framework !== 'astro'}>
+  ## 從 Fumadocs MDX 遷移 [#migrating-from-fumadocs-mdx]
+
+  請將您的 `lib/source.ts` 替換為[設定](#setup)中的版本，接著：
+
+  <show when={props.framework === 'next'}>
+    * 刪除 `source.config.ts`，並從 `next.config.mjs` 中移除 `createMDX()`。
+  </show>
+
+  <show when={props.framework !== 'next'}>
+    * 從您的 Vite 設定中移除 `fumadocsMdx()`。
+  </show>
+
+  * 將 `source` 物件替換為 `await getSource()`。
+  * 設定[熱重載](#hot-reload)。
+
+  頁面資料的變更如下：
+
+  ```tsx
+  const source = await getSource();
+  const page = source.getPage(slugs);
+
+  // 自訂 frontmatter 屬性
+  page.data.full; // [!code --]
+  page.data.frontmatter.full; // [!code ++]
+
+  // Markdown 原始內容
+  await page.data.getText('raw'); // [!code --]
+  page.data.content; // [!code ++]
+
+  // 算繪後的內容
+  const { body: MDX, toc } = await page.data.load(); // [!code --]
+  const { render } = await page.data.load(); // [!code ++]
+  const { body, toc } = await render(getMDXComponents()); // [!code ++]
+  ```
+</show>

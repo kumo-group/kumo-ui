@@ -1,0 +1,432 @@
+---
+title: AI と LLM
+description: ドキュメントを AI エージェントが読み取れる形にし、AI チャットを追加します。
+---
+
+## LLM向けのMarkdown [#markdown-for-llms]
+
+AIエージェント向けに、ドキュメントをMarkdown形式で配信します。
+
+```package-install
+npx @fumadocs/cli feature llms
+```
+
+これにより、サイトで次のファイルが配信されます。
+
+* `/llms.txt`: ドキュメントのインデックスです。各ページの Markdown へのリンクを含みます。
+* `/llms-full.txt`: すべてのページを 1 つのファイルにまとめたものです。
+* `/docs/ui.md`: 各ページの Markdown です。`/` のページは `/index.md` になります。
+
+CLI は `lib/source.ts` に `docsLlms` を追加します。これらのファイルは `docsLlms` によってレンダリングされます。
+
+```ts title="lib/source.ts"
+import { llms } from 'fumadocs-core/source';
+
+export const docsLlms = llms(source, {
+  // 各ページのMarkdown
+  renderPage: async (page) => `# ${page.data.title} (${page.url})
+
+${await page.data.getText('processed')}`,
+  // 下書きは除外します。`llms.txt` では代わりに各下書きのHTMLページへリンクします
+  filter: (page) => page.slugs[0] !== 'drafts',
+});
+```
+
+<show when={props.framework !== 'astro'}>
+  MDX コンポーネントは、Markdown 内では JSX のまま出力されます。Markdown としてレンダリングするには、コンポーネントに [Markdown 形式](/docs/headless/utils/markdown#asmarkdown)を定義し、[ページの props として渡してください](/docs/headless/mdx/remark-llms#jsx-elements)。
+</show>
+
+<show when={props.framework === 'astro'}>
+  MDX コンポーネントは、[Markdown 形式](/docs/headless/utils/markdown#asmarkdown)を定義しない限り、Markdown 内では JSX のまま出力されます。
+</show>
+
+### セクション [#sections]
+
+各ルートフォルダーは、`/docs/ui/llms-full.txt` のように独自の `llms-full.txt` を持つセクションになります。そのため、エージェントは大規模なドキュメントを少しずつ分けて読み込めます。別のセクションを選ぶには `section` を指定します:
+
+```ts title="lib/source.ts"
+export const docsLlms = llms(source, {
+  section(folder) {
+    // 折りたたみ: `llms.txt` には、そのセクション自身の `llms.txt` への 1 つのリンクとして掲載されます
+    if (folder.root) return { collapse: true };
+
+    return folder.index !== undefined;
+  },
+  // ...
+});
+```
+
+### ページアクション [#page-actions]
+
+ページアクションを使うと、読者はページの Markdown をコピーしたり、AI アプリで開いたりできます。
+
+![AI ページアクション](/docs/ai-page-actions.png)
+
+<show when={props.framework === 'next'}>
+  ドキュメントページにページアクションを追加します。
+
+  ```tsx
+  import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+
+  // 静的エクスポートの場合は `/llms.mdx${page.url}.md`
+  const markdownUrl = `${page.url}.md`;
+
+  <div className="flex flex-row gap-2 items-center border-b pt-2 pb-6">
+    <MarkdownCopyButton markdownUrl={markdownUrl} />
+    <ViewOptionsPopover
+      markdownUrl={markdownUrl}
+      githubUrl={`https://github.com/${owner}/${repo}/blob/main/content/docs/${encodeURI(page.path)}`}
+    />
+  </div>;
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  ドキュメントページにページアクションを追加します。
+
+  ```tsx
+  import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+
+  // 静的デプロイでも配信されます
+  const markdownUrl = `/llms.mdx${page.url}.md`;
+
+  <div className="flex flex-row gap-2 items-center border-b pt-2 pb-6">
+    <MarkdownCopyButton markdownUrl={markdownUrl} />
+    <ViewOptionsPopover
+      markdownUrl={markdownUrl}
+      githubUrl={`https://github.com/${owner}/${repo}/blob/main/content/docs/${encodeURI(page.path)}`}
+    />
+  </div>;
+  ```
+</show>
+
+<show when={props.framework === 'react-router'}>
+  ローダーから Markdown の URL を返し、ドキュメントページにページアクションを追加します。
+
+  ```tsx
+  import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+
+  // ローダー内
+  return {
+    path: page.path,
+    markdownUrl: `/llms.mdx${page.url}.md`,
+  };
+
+  // ページ内
+  <div className="flex flex-row gap-2 items-center border-b pt-2 pb-6">
+    <MarkdownCopyButton markdownUrl={markdownUrl} />
+    <ViewOptionsPopover
+      markdownUrl={markdownUrl}
+      githubUrl={`https://github.com/${owner}/${repo}/blob/main/content/docs/${encodeURI(path)}`}
+    />
+  </div>;
+  ```
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  ローダーから Markdown の URL を返し、ドキュメントページにページアクションを追加します。
+
+  ```tsx
+  import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+
+  // ローダー内
+  return {
+    path: page.path,
+    markdownUrl: `${page.url}.md`,
+  };
+
+  // ページ内
+  <div className="flex flex-row gap-2 items-center border-b pt-2 pb-6">
+    <MarkdownCopyButton markdownUrl={markdownUrl} />
+    <ViewOptionsPopover
+      markdownUrl={markdownUrl}
+      githubUrl={`https://github.com/${owner}/${repo}/blob/main/content/docs/${encodeURI(path)}`}
+    />
+  </div>;
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  ドキュメントページの React アイランドにページアクションを追加します。
+
+  ```astro tab="src/pages/docs/[...slug].astro"
+  <Docs
+    client:load
+    markdownUrl={`${page.url}.md`}
+    githubUrl={`https://github.com/${owner}/${repo}/blob/main/content/docs/${encodeURI(page.path)}`}
+  >
+    <Content />
+  </Docs>
+  ```
+
+  ```tsx tab="src/components/docs.tsx"
+  import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
+
+  <div className="flex flex-row gap-2 items-center border-b pt-2 pb-6">
+    <MarkdownCopyButton markdownUrl={markdownUrl} />
+    <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={githubUrl} />
+  </div>;
+  ```
+</show>
+
+### Accept ヘッダー [#accept]
+
+<show when={props.framework === 'react-router' || props.framework === 'waku'}>
+  エージェントは `Accept: text/markdown` を指定して、ページの Markdown をリクエストできます。CLI が生成するミドルウェアがこれに応答します。ただし、プリレンダリングされたページは静的ファイルとして配信されるため対象外です。
+</show>
+
+<show when={props.framework === 'next'}>
+  エージェントは `Accept: text/markdown` を指定して、ページの Markdown をリクエストできます。プロキシでこれに応答してください。
+
+  ```ts title="proxy.ts"
+  import { NextRequest, NextResponse } from 'next/server';
+  import { isMarkdownPreferred, rewritePath } from 'fumadocs-core/negotiation';
+
+  const { rewrite: rewriteDocs } = rewritePath('/docs{/*path}', '/llms.mdx/docs{/*path}.md');
+
+  export default function proxy(request: NextRequest) {
+    const { pathname } = request.nextUrl;
+    const result =
+      isMarkdownPreferred(request) && !/\.(md|txt)$/.test(pathname) && rewriteDocs(pathname);
+
+    if (result) {
+      return NextResponse.rewrite(new URL(result, request.nextUrl), {
+        // この URL には 2 つの表現があるため、キャッシュで混同されないようにします
+        headers: { Vary: 'Accept' },
+      });
+    }
+
+    return NextResponse.next();
+  }
+  ```
+
+  Next.js はページの HTML レスポンスから `Vary` を削除します。共有キャッシュでドキュメントを配信している場合は、CDN 側で `Vary` を設定してください。
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  エージェントは `Accept: text/markdown` を指定して、ページの Markdown をリクエストできます。リクエストミドルウェアでリダイレクトしてください。
+
+  ```ts title="src/start.ts"
+  import { createMiddleware, createStart } from '@tanstack/react-start';
+  import { redirect } from '@tanstack/react-router';
+  import { isMarkdownPreferred } from 'fumadocs-core/negotiation';
+
+  const llmMiddleware = createMiddleware().server(({ next, request }) => {
+    const url = new URL(request.url);
+
+    if (
+      url.pathname.startsWith('/docs') &&
+      !/\.(md|txt)$/.test(url.pathname) &&
+      isMarkdownPreferred(request)
+    ) {
+      url.pathname += '.md';
+      // この URL には 2 つの表現があるため、キャッシュで混同されないようにします
+      throw redirect({ href: url.href, headers: { Vary: 'Accept' } });
+    }
+
+    return next();
+  });
+
+  export const startInstance = createStart(() => ({
+    requestMiddleware: [llmMiddleware],
+  }));
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  ドキュメントページはプリレンダリングされるため、`Accept: text/markdown` に対して Markdown を返すことはできません。
+</show>
+
+<show when={props.framework !== 'astro'}>
+  ### 静的出力 [#static-output]
+</show>
+
+<show when={props.framework === 'next'}>
+  `output: 'export'` を使用する場合、ページのファイルは `/llms.mdx/docs/ui.md` のように `/llms.mdx` 配下で配信されます。
+</show>
+
+<show when={props.framework === 'waku'}>
+  静的デプロイでは、ページのファイルは `/llms.mdx/docs/ui.md` のように `/llms.mdx` 配下でのみ配信されます。
+</show>
+
+<show when={props.framework === 'react-router'}>
+  SPA モードでは、ファイルをプリレンダリングしてください。
+
+  ```ts title="react-router.config.ts"
+  import type { Config } from '@react-router/dev/config';
+  import { fumadocsMdx } from 'fumadocs-mdx/vite';
+  import { runnerImport } from 'vite';
+
+  export default {
+    ssr: false,
+    async prerender({ getStaticPaths }) {
+      const paths = getStaticPaths();
+      // 設定ファイルは Vite プラグインなしで読み込まれます
+      const { docsLlms } = (
+        await runnerImport<typeof import('./app/lib/source')>('./app/lib/source.ts', {
+          plugins: [fumadocsMdx()],
+          resolve: { tsconfigPaths: true },
+        })
+      ).module;
+
+      for (const path of await docsLlms.files())
+        paths.push(path === '/llms.txt' || path === '/llms-full.txt' ? path : `/llms.mdx${path}`);
+      return paths;
+    },
+  } satisfies Config;
+  ```
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  SPA モードの場合は、Nitro でファイルをプリレンダリングしてください。
+
+  ```ts title="vite.config.ts"
+  import { defineConfig, runnerImport } from 'vite';
+  import { fumadocsMdx } from 'fumadocs-mdx/vite';
+  import { nitro } from 'nitro/vite';
+
+  // この設定ファイルは Vite プラグインを適用せずに読み込まれます
+  const { docsLlms } = (
+    await runnerImport<typeof import('./src/lib/source')>('./src/lib/source.ts', {
+      plugins: [fumadocsMdx()],
+      resolve: { tsconfigPaths: true },
+    })
+  ).module;
+
+  export default defineConfig({
+    plugins: [
+      // その他のプラグイン
+      nitro({
+        prerender: { routes: await docsLlms.files() },
+      }),
+    ],
+  });
+  ```
+</show>
+
+## MCP サーバー [#mcp-server]
+
+[MCP](https://modelcontextprotocol.io) サーバーを介して、AIエージェントがドキュメントの一覧取得、検索、読み取りを行えるようにします：
+
+```package-install
+npx @fumadocs/cli feature mcp
+```
+
+<show when={props.framework === 'astro'}>
+  サーバーはリクエスト時にレンダリングを行うため、プロジェクトには[アダプター](https://docs.astro.build/en/guides/on-demand-rendering/)が必要です。
+</show>
+
+次に、エージェントをサーバーに接続します。
+
+```json
+{
+  "mcpServers": {
+    "docs": { "url": "https://your-site.com/api/mcp" }
+  }
+}
+```
+
+ツールをカスタマイズする方法については、[`fumadocs-core/mcp`](/docs/headless/utils/mcp) を参照してください。
+
+## WebMCP [#webmcp]
+
+<Callout type="warn" title="実験的機能">
+  [WebMCP](https://webmachinelearning.github.io/webmcp/) は策定初期段階の Web 標準で、
+  Chrome 149+ で `#enable-webmcp-testing` フラグを有効にするか、オリジントライアルに参加することで利用できます。
+</Callout>
+
+WebMCP を使うと、読者のブラウザ内で動作する AIエージェントに、ドキュメントを検索・閲覧するためのツールを提供できます。
+
+```package-install
+npx @fumadocs/cli feature webmcp
+```
+
+生成された `WebMCP` コンポーネントを `<RootProvider />` の中でレンダリングします。
+
+## AIに質問 [#ask-ai]
+
+![AI 検索](/docs/ai-search.png)
+
+Docs レイアウトに AI チャットを追加します。
+
+```package-install
+npx @fumadocs/cli feature ai
+```
+
+プロバイダーを選択し、その API キーを `.env.local` に設定してください (OpenRouter の場合は `OPENROUTER_API_KEY`) 。別のモデルを使用するには、生成された `/api/chat` ルートを編集します。
+
+CLI はチャットを Docs レイアウトに追加します。CLI がレイアウトを見つけられない場合は、次のように手動でチャットを追加してください。
+
+```tsx tab="components/ai/layout.tsx"
+'use client';
+import { DocsLayout as Layout, type DocsLayoutProps } from 'fumadocs-ui/layouts/docs';
+import { AIChat, AIChatPanel, useAIChat } from './search';
+
+export function DocsLayout(props: DocsLayoutProps) {
+  return (
+    <AIChat>
+      <ChatLayout {...props} />
+    </AIChat>
+  );
+}
+
+function ChatLayout(props: DocsLayoutProps) {
+  const { open, setOpen } = useAIChat();
+
+  return (
+    <Layout
+      {...props}
+      aiChat={{ open, onOpenChange: setOpen, panel: <AIChatPanel />, trigger: true }}
+    />
+  );
+}
+```
+
+<show when={props.framework === 'next'}>
+  ```tsx tab="app/docs/layout.tsx"
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+  import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
+  ```
+</show>
+
+<show when={props.framework === 'react-router'}>
+  ```tsx tab="app/routes/docs.tsx"
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+  import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
+  ```
+</show>
+
+<show when={props.framework === 'tanstack-start'}>
+  ```tsx tab="src/routes/docs/$.tsx"
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+  import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
+  ```
+</show>
+
+<show when={props.framework === 'waku'}>
+  ```tsx tab="src/pages/docs/_layout.tsx"
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+  import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
+  ```
+</show>
+
+<show when={props.framework === 'astro'}>
+  ```tsx tab="src/components/docs.tsx"
+  import { DocsLayout } from 'fumadocs-ui/layouts/docs'; // [!code --]
+  import { DocsLayout } from '@/components/ai/layout'; // [!code ++]
+  ```
+</show>
+
+回答内のコードブロックは Highlights でハイライトされます。独自の[ハイライター](/docs/headless/utils/shiki)を使う場合は、`<AIChatProvider />` に渡してください。
+
+```tsx title="components/ai/search.tsx"
+import { highlighter } from '@/lib/highlighter';
+
+<AIChatProvider
+  chat={chat}
+  renderPart={renderPart}
+  highlighter={highlighter} // [!code ++]
+>
+  {children}
+</AIChatProvider>;
+```
