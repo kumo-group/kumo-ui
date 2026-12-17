@@ -1,46 +1,23 @@
-============================================================
-1. Preflight
-============================================================
-[OK] badge
-[OK] separator
-[OK] tooltip
-[OK] dropdown-menu
-[OK] select
-[OK] command
-[OK] popover
-[OK] dialog
-
-============================================================
-2. Install direct dependencies
-============================================================
-✓ Lockfile passes supply-chain policies (verified 12m ago)
+== Preflight ==
+== Fixing utils import paths ==
+== Aligning TanStack Table to upstream v8 ==
+✓ Lockfile passes supply-chain policies (verified 4m ago)
 Progress: resolved 1, reused 0, downloaded 0, added 0
-Progress: resolved 138, reused 0, downloaded 0, added 0
-Progress: resolved 526, reused 0, downloaded 0, added 0
-Progress: resolved 526, reused 0, downloaded 0, added 0, done
-.                                        |   +1 +
-Done in 2.4s using pnpm v11.25.0
+Progress: resolved 178, reused 0, downloaded 0, added 0
+Progress: resolved 524, reused 0, downloaded 0, added 0
+Progress: resolved 524, reused 0, downloaded 0, added 0, done
+.                                        |   +2   -5 +-
+Done in 2.9s using pnpm v11.25.0
+== Verifying installed version ==
+Legend: production dependency, optional only, dev only
 
-============================================================
-3. Migrate components
-============================================================
-[MIGRATED] badge.tsx
-[MIGRATED] separator.tsx
-[MIGRATED] tooltip.tsx
-[MIGRATED] dropdown-menu.tsx
-[MIGRATED] select.tsx
-[MIGRATED] command.tsx
-[MIGRATED] popover.tsx
-[MIGRATED] dialog.tsx
+@kumo/ui@0.0.0 /Users/cyclone/github/kumo-group/kumo-ui/packages/ui (PRIVATE)
+│
+│   dependencies:
+└── @tanstack/react-table@8.21.3
 
-============================================================
-4. Typecheck
-============================================================
+1 package
+== Typecheck ==
+== Lint ==
 
-============================================================
-5. Lint
-============================================================
-
-============================================================
-Migration completed
-============================================================
+DataTable compatibility fix completed.
