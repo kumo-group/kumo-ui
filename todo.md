@@ -1,5 +1,5 @@
 1. tsconfig	docs-tsconfig
-2.	@fumadocs/json-schema	docs-json-schema
+2.	docs-json-schema	docs-json-schema
 3.	@fumari/image-size	docs-image-size
 4.	@fumari/oxc-wasm	docs-oxc-wasm
 5.	@fumari/stf	docs-stf

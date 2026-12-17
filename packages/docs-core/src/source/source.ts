@@ -1,0 +1,202 @@
+import type { Awaitable } from '@/types';
+import type { DynamicLoader } from './dynamic';
+import type { StructuredData } from '@/mdx-plugins';
+import type { LoaderOutput } from './loader';
+import type { ReactNode } from 'react';
+
+export type SourceUnion<Config extends SourceConfig = SourceConfig> =
+  | StaticSource<Config>
+  | DynamicSource<Config>;
+
+export interface GenericSourceOptions {
+  /** the base directory for generated virtual files */
+  baseDir?: string;
+
+  /**
+   * when the source is attached to a new static loader, before loader output is accessible.
+   *
+   * can be called multiple times when attached to a dynamic loader.
+   **/
+  configureStatic?: (opts: { loader: LoaderOutput; source?: string }) => void;
+
+  /**
+   * when the source is attached to a dynamic loader.
+   *
+   * called at most once for each source object.
+   **/
+  configureDynamic?: (opts: { loader: DynamicLoader; source?: string }) => void;
+}
+
+export interface StaticSource<
+  Config extends SourceConfig = SourceConfig,
+> extends GenericSourceOptions {
+  files: VirtualFile<Config>[];
+}
+
+/** one dynamic source object can only be used by one dynamic loader */
+export type DynamicSource<Config extends SourceConfig = SourceConfig> = GenericSourceOptions & {
+  /**
+   * - `memory`: the dynamic loader's in-memory cache handles caching.
+   * - `custom`: the source handles caching itself. When the newer result of `files()` is (shallowly) different from the previous result, the source is considered revalidated, and all associated properties will be re-computed.
+   *
+   * @default 'memory'
+   **/
+  cache?: 'memory' | 'custom';
+  files: () => Awaitable<VirtualFile<Config>[]>;
+  /** when the source is invalidated */
+  invalidate?: () => void;
+} & (
+    | {
+        cache?: 'memory';
+        /** enable time-based revalidation, the previous result will be stale after the specified duration (ms) */
+        staleTime?: number;
+      }
+    | {
+        cache: 'custom';
+      }
+  );
+
+type SourceConfig = {
+  pageData: PageData;
+  metaData: MetaData;
+};
+
+/** the values of dynamic segments, by their names */
+export type Params = Record<string, string>;
+
+export interface MetaData {
+  /** the params of the pages in this folder, like Next.js `generateStaticParams()` */
+  staticParams?: Params[] | undefined;
+  icon?: ReactNode;
+  title?: string | undefined;
+  root?: boolean | string | undefined;
+  pages?: string[] | undefined;
+  pagesIndex?: string | undefined;
+  defaultOpen?: boolean | undefined;
+  collapsible?: boolean | undefined;
+
+  description?: string | undefined;
+}
+
+export interface PageData {
+  /** the params of the pages this dynamic file makes, like Next.js `generateStaticParams()` */
+  staticParams?: Params[] | undefined;
+  icon?: ReactNode;
+  title?: string | undefined;
+  description?: string | undefined;
+
+  structuredData?: StructuredData | (() => Awaitable<StructuredData>) | undefined;
+}
+
+export type VirtualFile<Config extends SourceConfig = SourceConfig> =
+  | VirtualPage<Config['pageData']>
+  | VirtualMeta<Config['metaData']>;
+
+interface BaseVirtualFile {
+  /**
+   * Virtualized path (relative to content directory)
+   *
+   * @example `docs/page.mdx`
+   */
+  path: string;
+
+  /**
+   * Absolute path of the file
+   */
+  absolutePath?: string;
+
+  /**
+   * Locale of the file when i18n is enabled, `$` for every language.
+   *
+   * Parsed from `path` if unspecified.
+   */
+  locale?: string;
+}
+
+interface VirtualPage<Data extends PageData> extends BaseVirtualFile {
+  type: 'page';
+  /**
+   * Specified Slugs for page
+   */
+  slugs?: string[];
+  data: Data;
+  /**
+   * The data of the page at some params, for a file of a dynamic path like `[framework]/deploy.mdx`.
+   *
+   * With `custom`, the page with custom props passed to its content, for `getPage(slugs, { props })`: like the
+   * content, its outputs render for them, with the params. `custom.data` is the data of the page after the plugins of
+   * the loader.
+   */
+  dataAt?(params: Params, custom?: { props: Record<string, unknown>; data: Data }): Data;
+}
+
+interface VirtualMeta<Data extends MetaData> extends BaseVirtualFile {
+  type: 'meta';
+  data: Data;
+  /** for a meta file of a dynamic folder, like `[framework]/meta.ts`, its data in the folder filled with some params */
+  dataAt?: (params: Params) => Data;
+}
+
+interface SourceUpdater<Config extends SourceConfig> {
+  files: <Page extends PageData, Meta extends MetaData>(
+    fn: (files: VirtualFile<Config>[]) => (VirtualPage<Page> | VirtualMeta<Meta>)[],
+  ) => SourceUpdater<{
+    pageData: Page;
+    metaData: Meta;
+  }>;
+  page: <V extends PageData>(
+    fn: (page: VirtualPage<Config['pageData']>) => VirtualPage<V>,
+  ) => SourceUpdater<{
+    pageData: V;
+    metaData: Config['metaData'];
+  }>;
+
+  meta: <V extends MetaData>(
+    fn: (meta: VirtualMeta<Config['metaData']>) => VirtualMeta<V>,
+  ) => SourceUpdater<{
+    pageData: Config['pageData'];
+    metaData: V;
+  }>;
+  build: () => StaticSource<Config>;
+}
+
+/**
+ * update a **static** source object in-place.
+ */
+export function update<Config extends SourceConfig>(
+  source: StaticSource<Config>,
+): SourceUpdater<Config> {
+  return {
+    files(fn) {
+      source.files = fn(source.files);
+      return this as SourceUpdater<never>;
+    },
+    page(fn) {
+      for (let i = 0; i < source.files.length; i++) {
+        const file = source.files[i];
+        if (file.type === 'page') source.files[i] = fn(file);
+      }
+
+      return this as SourceUpdater<never>;
+    },
+    meta(fn) {
+      for (let i = 0; i < source.files.length; i++) {
+        const file = source.files[i];
+        if (file.type === 'meta') source.files[i] = fn(file);
+      }
+
+      return this as SourceUpdater<never>;
+    },
+    build() {
+      return source;
+    },
+  };
+}
+
+export function isStaticSource(s: object): s is StaticSource {
+  return 'files' in s && Array.isArray(s.files);
+}
+
+export function isDynamicSource(s: object): s is DynamicSource {
+  return 'files' in s && typeof s.files === 'function';
+}

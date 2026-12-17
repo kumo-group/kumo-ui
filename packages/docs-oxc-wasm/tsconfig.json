@@ -1,0 +1,25 @@
+{
+  "extends": "docs-tsconfig/base.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    "types": [
+      "@types/node"
+    ],
+    "noEmit": true,
+    "allowArbitraryExtensions": true,
+    "lib": [
+      "ESNext",
+      "DOM"
+    ],
+    "module": "ESNext",
+    "target": "ES2023"
+  },
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

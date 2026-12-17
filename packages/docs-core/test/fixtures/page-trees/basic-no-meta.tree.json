@@ -1,0 +1,19 @@
+{
+  "type": "root",
+  "$id": "root",
+  "name": "Docs",
+  "children": [
+    {
+      "$id": "hello/index.mdx",
+      "type": "page",
+      "name": "Hello",
+      "url": "/hello"
+    },
+    {
+      "$id": "test.mdx",
+      "type": "page",
+      "name": "Hello",
+      "url": "/test"
+    }
+  ]
+}

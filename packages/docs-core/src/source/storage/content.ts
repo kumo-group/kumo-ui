@@ -1,0 +1,245 @@
+import { FileSystem } from '@/source/storage/file-system';
+import { dirname, extname, normalize } from '@/source/path';
+import type { ResolvedLoaderConfig } from '../loader';
+import {
+  isStaticSource,
+  MetaData,
+  PageData,
+  type Params,
+  type StaticSource,
+  type VirtualFile,
+} from '../source';
+import { fillParams, getFolderParams, getStaticParams, isDynamicPath } from '../static-params';
+
+export type ContentStorage<
+  P extends ContentStoragePageFile = ContentStoragePageFile,
+  M extends ContentStorageMetaFile = ContentStorageMetaFile,
+> = FileSystem<P | M> & {
+  /** always `undefined`, for inferring types only */
+  $inferPage: P;
+  /** always `undefined`, for inferring types only */
+  $inferMeta: M;
+};
+
+/** @internal */
+export interface ContentStorageMetaFile<
+  Type extends string | undefined = string | undefined,
+  Data extends MetaData = MetaData,
+> {
+  type: Type;
+  path: string;
+  absolutePath?: string;
+
+  format: 'meta';
+  data: Data;
+  /** for a meta file of a dynamic folder, the params of its folder */
+  params?: Params;
+}
+
+/** @internal */
+export interface ContentStoragePageFile<
+  Type extends string | undefined = string | undefined,
+  Data extends PageData = PageData,
+> {
+  type: Type;
+  path: string;
+  absolutePath?: string;
+
+  format: 'page';
+  slugs: string[];
+  data: Data;
+  /** for a page of a dynamic file, its params */
+  params?: Params;
+  /** see `dataAt` of `VirtualFile`, for custom props */
+  dataAt?(params: Params, custom?: { props: Record<string, unknown>; data: Data }): Data;
+}
+
+type ContentStorageFile = ContentStorageMetaFile | ContentStoragePageFile;
+
+const EmptyLang = Symbol();
+
+/**
+ * convert input files into virtual file system.
+ *
+ * in the storage, locale codes are removed from file paths, hence the same file will have same file paths in every storage.
+ */
+export function createContentStorageBuilder(loaderConfig: ResolvedLoaderConfig) {
+  const { input, plugins, i18n } = loaderConfig;
+
+  let parser: (normalizedPath: string) => [string, string?] = (path) => [path];
+  if (i18n && i18n.parser !== 'none') {
+    const langSet = new Set(i18n.languages);
+
+    parser = (path) => {
+      let locale: string;
+      let rest: string;
+      if (i18n.parser === 'dir') {
+        // `{locale}/file.ext`
+        const slash = path.indexOf('/');
+        if (slash <= 0) return [path];
+        locale = path.slice(0, slash);
+        rest = path.slice(slash + 1);
+      } else {
+        // `file.{locale}.ext`
+        const ext = path.lastIndexOf('.');
+        const dot = path.lastIndexOf('.', ext - 1);
+        if (dot === -1 || dot < path.lastIndexOf('/')) return [path];
+        locale = path.slice(dot + 1, ext);
+        rest = path.slice(0, dot) + path.slice(ext);
+      }
+
+      if (locale === '$' || langSet.has(locale)) return [rest, locale];
+      return [path];
+    };
+  }
+
+  const fileMap = new Map<
+    string | typeof EmptyLang,
+    [storageKey: string, file: ContentStorageFile][]
+  >();
+
+  let dynamic = false;
+  function scan(type: string | undefined, source: StaticSource) {
+    const pathOf = (file: VirtualFile) =>
+      normalize(source.baseDir ? `${source.baseDir}/${file.path}` : file.path);
+    const staticParams = new Map<string, Params[] | undefined>();
+    const readStaticParams = (path: string) => staticParams.get(path);
+    for (const inputFile of source.files) {
+      if (inputFile.type !== 'meta') continue;
+      const path = pathOf(inputFile);
+      staticParams.set(
+        path.slice(0, path.length - extname(path).length),
+        inputFile.data.staticParams,
+      );
+    }
+
+    const add = (inputFile: VirtualFile, file: ContentStorageFile, list?: Params[]) => {
+      // the locale is in the file's own path: `baseDir` comes before the folder of the `dir` parser
+      const [key, locale = i18n ? i18n.defaultLanguage : EmptyLang] =
+        i18n && inputFile.locale
+          ? [inputFile.path, inputFile.locale]
+          : parser(normalize(inputFile.path));
+      const storageKey = normalize(source.baseDir ? `${source.baseDir}/${key}` : key);
+      if (!list) return pushMapList(fileMap, locale, [storageKey, file]);
+      dynamic = true;
+      for (const params of list)
+        pushMapList(fileMap, locale, [
+          storageKey,
+          { ...file, params, data: inputFile.dataAt?.(params) ?? file.data },
+        ]);
+    };
+
+    /** the params of the pages of dynamic paths */
+    const pages = new Map<string, Params[] | undefined>();
+    for (const inputFile of source.files) {
+      if (inputFile.type !== 'page') continue;
+      const path = pathOf(inputFile);
+      const list = getStaticParams(path, {
+        staticParams: inputFile.data.staticParams,
+        readStaticParams,
+      });
+      if (isDynamicPath(path)) pages.set(path, list);
+      add(
+        inputFile,
+        {
+          format: 'page',
+          type,
+          path,
+          // will be generated by the slugs plugin if unspecified
+          slugs: inputFile.slugs as string[],
+          data: inputFile.data,
+          absolutePath: inputFile.absolutePath,
+          dataAt: inputFile.dataAt,
+        },
+        list,
+      );
+    }
+
+    const folders = getFolderParams(pages);
+    for (const inputFile of source.files) {
+      if (inputFile.type !== 'meta') continue;
+      const path = pathOf(inputFile);
+      add(
+        inputFile,
+        { format: 'meta', type, path, absolutePath: inputFile.absolutePath, data: inputFile.data },
+        // a meta file of a dynamic folder is made at the params that its pages fill
+        isDynamicPath(path) ? (folders.get(dirname(path)) ?? []) : undefined,
+      );
+    }
+  }
+
+  if (isStaticSource(input)) {
+    scan(undefined, input);
+  } else {
+    for (const k in input) scan(k, input[k]);
+  }
+
+  if (dynamic) for (const [locale, list] of fileMap) fileMap.set(locale, route(list));
+
+  function makeStorage(locale: string | typeof EmptyLang, inherit?: ContentStorage) {
+    const storage = new FileSystem(inherit) as ContentStorage;
+    // over the fallback language, the files shared by every language, then those of the language
+    for (const lang of ['$', locale] as const)
+      for (const [storageKey, file] of fileMap.get(lang) ?? []) storage.write(storageKey, file);
+
+    const context = { storage };
+    for (const plugin of plugins) {
+      plugin.transformStorage?.(context);
+    }
+
+    return storage;
+  }
+
+  return {
+    i18n(): Record<string, ContentStorage> {
+      const storages: Record<string, ContentStorage> = {};
+      if (!i18n) return storages;
+
+      const fallbackLang =
+        i18n.fallbackLanguage !== null ? (i18n.fallbackLanguage ?? i18n.defaultLanguage) : null;
+
+      function scan(lang: string): ContentStorage {
+        if (storages[lang]) return storages[lang];
+
+        return (storages[lang] = makeStorage(
+          lang,
+          fallbackLang && fallbackLang !== lang ? scan(fallbackLang) : undefined,
+        ));
+      }
+
+      for (const lang of i18n.languages) scan(lang);
+      return storages;
+    },
+    single(): ContentStorage {
+      return makeStorage(EmptyLang);
+    },
+  };
+}
+
+function pushMapList<K, V>(map: Map<K, V[]>, k: K, v: V) {
+  let list = map.get(k);
+  if (!list) {
+    list = [];
+    map.set(k, list);
+  }
+  list.push(v);
+}
+
+/** Route the files of dynamic paths to the paths their params fill. Files at a static path win. */
+function route(list: [string, ContentStorageFile][]): [string, ContentStorageFile][] {
+  const out = new Map<string, ContentStorageFile>();
+  for (const [path, file] of list) if (!isDynamicPath(path)) out.set(path, file);
+  /** the path of a page or meta file -> its dynamic file */
+  const made = new Map<string, string>();
+  for (const [path, file] of list) {
+    if (!isDynamicPath(path)) continue;
+    const target = file.params ? fillParams(path, file.params) : path;
+    const other = made.get(target);
+    if (other) throw new Error(`"${other}" and "${path}" both go to "${target}"`);
+    if (out.has(target)) continue;
+    made.set(target, path);
+    out.set(target, file);
+  }
+
+  return [...out];
+}
