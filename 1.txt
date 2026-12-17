@@ -1,3 +1,4 @@
-PASS: pnpm --filter @kumo-group/ui build
-PASS: pnpm --filter @kumo-group/demo build
-PASS: CommandMenu migration build validation
+PASS: created packages/ui/src/components/config-drawer.tsx
+PASS: retained apps/web ConfigDrawer as application adapter
+PASS: added ConfigDrawer build output requirements
+INFO: build and runtime validation deferred to unified verification

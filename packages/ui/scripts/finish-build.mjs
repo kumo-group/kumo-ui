@@ -15,6 +15,8 @@ const requiredFiles = [
   "dist/components/sonner.d.ts",
   "dist/components/command-menu.js",
   "dist/components/command-menu.d.ts",
+  "dist/components/config-drawer.js",
+  "dist/components/config-drawer.d.ts",
 ];
 
 for (const file of requiredFiles) {
@@ -52,6 +54,8 @@ for (const file of [
 
 for (const file of [
   "dist/components/command-menu.d.ts",
+  "dist/components/config-drawer.js",
+  "dist/components/config-drawer.d.ts",
   "dist/components/command-menu.js",
 ]) {
   const content = await readFile(file, "utf8");
