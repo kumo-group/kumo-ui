@@ -1,11 +1,11 @@
 import type { HastPluginInput, HastVisitorContext, PluginFactoryContext } from 'satteri';
 import type { Element } from 'hast';
 import { esmScope, jsxToSource } from '@/utils';
-import { tocHook } from '../../shared/toc';
-import { componentsCode, listCode, type ListEntry } from '../../shared/code-output';
-import { textParts } from '../../shared/heading-id';
-import { isStaticOutput, showConditions } from '../../shared/show';
-import { stepNumberCode } from '../../shared/steps';
+import { tocHook } from '../../docs-shared/toc';
+import { componentsCode, listCode, type ListEntry } from '../../docs-shared/code-output';
+import { textParts } from '../../docs-shared/heading-id';
+import { isStaticOutput, showConditions } from '../../docs-shared/show';
+import { stepNumberCode } from '../../docs-shared/steps';
 import type { ExtraPluginHooks } from './compile';
 
 export interface RehypeTocOptions {

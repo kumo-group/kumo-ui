@@ -1,5 +1,5 @@
 import { defineConfig } from 'tsdown';
-import { vendorPlugin } from '../shared/vendor-plugin.ts';
+import { vendorPlugin } from '../docs-shared/vendor-plugin.ts';
 
 export default defineConfig({
   plugins: [vendorPlugin()],

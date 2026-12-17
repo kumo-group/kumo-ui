@@ -18,7 +18,7 @@ import {
 } from 'satteri';
 import { parse } from 'docs-oxc-wasm';
 import type { ImportDeclaration } from '@oxc-project/types';
-import { frontmatterModule, hasFrontmatterCode } from '../../shared/frontmatter-code';
+import { frontmatterModule, hasFrontmatterCode } from '../../docs-shared/frontmatter-code';
 import { applySatteriPreset, type DefaultSatteriOptions } from 'docs-satteri/preset';
 import { remarkInclude } from 'docs-satteri/remark-include';
 import { remarkLlms, type LLMsOptions } from 'docs-satteri/remark-llms';

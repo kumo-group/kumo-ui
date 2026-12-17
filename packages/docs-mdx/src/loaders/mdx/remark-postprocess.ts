@@ -5,8 +5,8 @@ import type { LLMsOptions } from 'docs-core/mdx-plugins';
 import { parse } from 'docs-oxc-wasm';
 import type { MdxjsEsm } from 'mdast-util-mdx';
 import { frontmatterValue } from './code';
-import { listCode } from '../../../../shared/code-output';
-import { walkBranches } from '../../../../shared/show';
+import { listCode } from '../../../../docs-shared/code-output';
+import { walkBranches } from '../../../../docs-shared/show';
 import { remarkLLMs } from 'docs-core/mdx-plugins/remark-llms';
 
 export interface ExtractedReference {

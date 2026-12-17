@@ -21,7 +21,7 @@ import * as Mdx from '@mdx-js/mdx';
 import { remark } from 'remark';
 import type { PluggableList } from 'unified';
 import remarkRehype, { type Options as RemarkRehypeOptions } from 'remark-rehype';
-import { headingRuntime } from '../../../shared/heading-id';
+import { headingRuntime } from '../../../docs-shared/heading-id';
 
 export interface MarkdownCompilerOptions {
   mdOptions?: MarkdownProcessorOptions;

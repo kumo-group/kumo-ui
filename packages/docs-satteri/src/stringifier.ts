@@ -1,5 +1,5 @@
 import type { MarkdownTarget } from 'docs-core/server';
-import type { HeadingIds } from '../../shared/heading-id';
+import type { HeadingIds } from '../../docs-shared/heading-id';
 import type { MdastNode, MdastTarget, MdastVisitorContext } from 'satteri';
 
 /**

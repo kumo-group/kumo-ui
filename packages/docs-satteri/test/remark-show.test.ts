@@ -12,7 +12,7 @@ import {
   readStructuredData,
   renderStructuredData,
   type StructuredRecords,
-} from '../../shared/structured-data';
+} from '../../docs-shared/structured-data';
 import { compileMdx } from '@/compile';
 import { applySatteriPreset } from '@/preset';
 import { remarkInclude } from '@/remark-include';

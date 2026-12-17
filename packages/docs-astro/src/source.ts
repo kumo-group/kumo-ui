@@ -8,7 +8,7 @@ import type { MetaData, PageData, StaticSource, VirtualFile } from 'docs-core/so
 import type { StructuredData } from 'docs-core/mdx-plugins/remark-structure';
 import type { TOCItemType } from 'docs-core/toc';
 import { pageOutputs, recordsOf, renderMarkdown, type PageOutputs } from './mdx-runtime';
-import { readStructuredData, renderStructuredData } from '../../shared/structured-data';
+import { readStructuredData, renderStructuredData } from '../../docs-shared/structured-data';
 import { dataKey } from './shared';
 
 /** an entry of Astro content collections */

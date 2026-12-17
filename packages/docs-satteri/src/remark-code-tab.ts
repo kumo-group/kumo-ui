@@ -1,8 +1,8 @@
 import { defineMdastPlugin, mdxToMdast, type MdastNode, type MdastVisitorContext } from 'satteri';
 import type { Parents, Root } from 'mdast';
 import { parseCodeBlockAttributes } from 'docs-core/mdx-plugins/codeblock-utils';
-import { groupCodeTabs, type CodeTabType } from '../../shared/code-tab';
-import { listParent } from '../../shared/show';
+import { groupCodeTabs, type CodeTabType } from '../../docs-shared/code-tab';
+import { listParent } from '../../docs-shared/show';
 
 export interface RemarkCodeTabOptions {
   Tabs?: CodeTabType;

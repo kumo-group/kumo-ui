@@ -1,9 +1,9 @@
 import type { MdastPluginEntry } from 'satteri';
 import { defineMdastPlugin } from 'satteri';
 import type { PositionedNode } from './stringifier';
-import { stringifyHeadingId } from '../../shared/heading-id';
+import { stringifyHeadingId } from '../../docs-shared/heading-id';
 import { createCodeOutput, esmScope } from './utils';
-import { isStaticOutput } from '../../shared/show';
+import { isStaticOutput } from '../../docs-shared/show';
 
 export interface LLMsOptions {
   /**

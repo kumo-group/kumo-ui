@@ -201,9 +201,6 @@
     "docs-oxc-wasm": "0.x.x"
   },
   "peerDependenciesMeta": {
-    "@fumari/oxc-wasm": {
-      "optional": true
-    },
     "flexsearch": {
       "optional": true
     },
@@ -265,6 +262,9 @@
       "optional": true
     },
     "shiki": {
+      "optional": true
+    },
+    "docs-oxc-wasm": {
       "optional": true
     }
   },

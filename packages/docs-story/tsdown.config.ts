@@ -1,6 +1,6 @@
 import { defineConfig } from 'tsdown';
-import { packageTranslationsPlugin } from '../shared/compile-package-translations.ts';
-import { vendorPlugin } from '../shared/vendor-plugin.ts';
+import { packageTranslationsPlugin } from '../docs-shared/compile-package-translations.ts';
+import { vendorPlugin } from '../docs-shared/vendor-plugin.ts';
 
 export default defineConfig({
   format: 'esm',

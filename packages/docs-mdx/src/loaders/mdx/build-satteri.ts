@@ -7,8 +7,8 @@ import type { PostprocessOptions } from '@/loaders/mdx/remark-postprocess';
 import type { MdxCompileOptions, Data, MdastPluginInput, MdastPluginDefinition } from 'satteri';
 import type { SatteriPresetOptions } from 'docs-satteri/preset';
 import { frontmatterValue } from '@/loaders/mdx/code';
-import { listCode } from '../../../../shared/code-output';
-import { showConditions } from '../../../../shared/show';
+import { listCode } from '../../../../docs-shared/code-output';
+import { showConditions } from '../../../../docs-shared/show';
 import type { ExtraPluginHooks } from 'docs-satteri/compile';
 import type { Root } from 'mdast';
 

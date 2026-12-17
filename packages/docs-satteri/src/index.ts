@@ -2,9 +2,9 @@ import type { StructuredData } from 'docs-core/mdx-plugins/remark-structure';
 import type { TOCItemType } from 'docs-core/toc';
 import type { RehypeTocItemType } from './rehype-toc';
 import type { Features, MdastNode } from 'satteri';
-import type { HeadingHook } from '../../shared/heading-id';
+import type { HeadingHook } from '../../docs-shared/heading-id';
 
-export type { HeadingHook, HeadingHookContext } from '../../shared/heading-id';
+export type { HeadingHook, HeadingHookContext } from '../../docs-shared/heading-id';
 
 /** host compiler hooks (e.g. a bundler loader), used for watch-mode dependency tracking */
 export interface CompilerHooks {

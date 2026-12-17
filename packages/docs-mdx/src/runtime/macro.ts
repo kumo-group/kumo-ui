@@ -18,8 +18,8 @@ import type { CompiledMDXProperties } from '@/loaders/mdx/build';
 import type { CollectionSchema } from '@/macro';
 import { browserMethods, merge, normalizePath, toDocData, track } from '@/utils/page';
 import * as browser from './macro.browser';
-import { renderStructuredData } from '../../../shared/structured-data';
-import { metaModule, type MetaExports } from '../../../shared/frontmatter-code';
+import { renderStructuredData } from '../../../docs-shared/structured-data';
+import { metaModule, type MetaExports } from '../../../docs-shared/frontmatter-code';
 
 export interface DocData {
   /**

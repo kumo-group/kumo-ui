@@ -4,7 +4,7 @@ import { defaultHandlers, type Handle, toEstree } from 'hast-util-to-estree';
 import { defineHastPlugin, type MdastNode, type MdastVisitorContext } from 'satteri';
 import type { Program } from 'estree-jsx';
 import { parse as parseCode } from 'docs-oxc-wasm';
-import { applyHeadingHooks, type HeadingHookContext } from '../../shared/heading-id';
+import { applyHeadingHooks, type HeadingHookContext } from '../../docs-shared/heading-id';
 import { replaceSource } from './stringifier';
 import type {
   rehypeCodeFromHighlighter,
@@ -15,7 +15,7 @@ import {
   jsxComponents,
   moduleScope,
   type CodeOutputOptions,
-} from '../../shared/code-output';
+} from '../../docs-shared/code-output';
 import { createStringifier, type PositionedNode } from './stringifier';
 
 /**

@@ -3,8 +3,8 @@ import type { Nodes } from 'mdast';
 import { tableRowToStructuredData } from 'docs-core/search';
 import type { ExtraPluginHooks } from './compile';
 import { createCodeOutput, esmScope } from './utils';
-import { isStaticOutput, showConditions } from '../../shared/show';
-import { createStructuredRecords } from '../../shared/structured-records';
+import { isStaticOutput, showConditions } from '../../docs-shared/show';
+import { createStructuredRecords } from '../../docs-shared/structured-records';
 
 declare module 'satteri' {
   interface DataMap {

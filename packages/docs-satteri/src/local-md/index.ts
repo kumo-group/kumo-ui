@@ -1,13 +1,13 @@
 import { pathToFileURL } from 'node:url';
 import type { StandardSchemaV1 } from '@standard-schema/spec';
 import type { SourceOptions, WatchableSource } from 'docs-local-content';
-import { createMarkdownSource, type MarkdownPage } from '../../../shared/local-md';
+import { createMarkdownSource, type MarkdownPage } from '../../../docs-shared/local-md';
 import type { DynamicSource, MetaData, StaticSource } from 'docs-core/source';
 import type * as defaultSchemas from 'docs-core/source/schema';
 import { createMarkdownCompiler, type MarkdownCompilerOptions } from './compiler';
 import { fromJS, type MarkdownRenderer } from './renderer';
 
-export { defaultInclude } from '../../../shared/local-md';
+export { defaultInclude } from '../../../docs-shared/local-md';
 
 export interface SatteriLocalMarkdownConfig<
   FrontmatterSchema extends StandardSchemaV1,

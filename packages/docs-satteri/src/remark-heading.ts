@@ -7,8 +7,8 @@ import {
   type MdxJsxFlowElementHast,
 } from 'satteri';
 import type { Heading } from 'mdast';
-import { headingIdCode, headingIdRegex } from '../../shared/heading-id';
-import { showConditions } from '../../shared/show';
+import { headingIdCode, headingIdRegex } from '../../docs-shared/heading-id';
+import { showConditions } from '../../docs-shared/show';
 import { esmScope, parse, readHeading } from './utils';
 
 export interface RemarkHeadingOptions {

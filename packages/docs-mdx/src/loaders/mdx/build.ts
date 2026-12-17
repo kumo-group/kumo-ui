@@ -5,7 +5,7 @@ import type { FC } from 'react';
 import type { MDXProps } from 'mdx/types';
 import type { CompilerOptions, Core } from '@/core';
 import type { DocCollectionItem } from '@/macro/eval';
-import type { StructuredRecords } from '../../../../shared/structured-data';
+import type { StructuredRecords } from '../../../../docs-shared/structured-data';
 import type { Root } from 'mdast';
 
 export interface BuildMDXOptions {

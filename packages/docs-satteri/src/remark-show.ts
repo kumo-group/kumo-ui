@@ -6,7 +6,7 @@ import type {
   MdxJsxTextElement,
   PluginFactoryContext,
 } from 'satteri';
-import { showCondition, showDeclaration, showElement } from '../../shared/show';
+import { showCondition, showDeclaration, showElement } from '../../docs-shared/show';
 
 type Element = MdxJsxFlowElement | MdxJsxTextElement;
 

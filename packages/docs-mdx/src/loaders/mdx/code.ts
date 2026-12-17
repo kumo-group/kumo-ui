@@ -7,7 +7,7 @@ import { valueToEstree } from 'estree-util-value-to-estree';
 import type { Core } from '@/core';
 import type { DocCollectionItem } from '@/macro/eval';
 import { parseMDX, type BuildMDXOptions, type ParseMDXOptions } from '@/loaders/mdx/build';
-import { frontmatterModule, hasFrontmatterCode } from '../../../../shared/frontmatter-code';
+import { frontmatterModule, hasFrontmatterCode } from '../../../../docs-shared/frontmatter-code';
 
 /** compile TypeScript and JSX into JavaScript, for code in the output */
 export function compileCode(code: string, lang: 'ts' | 'tsx'): string {

@@ -3,7 +3,6 @@
 
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -17,212 +16,183 @@ def log(message=""):
         f.write(message + "\n")
 
 
-def run(command):
-    log("$ " + " ".join(command))
+def main():
+    LOG.write_text("", encoding="utf-8")
+
+    log("Fix migrated package references")
+    log(f"Repository: {ROOT}")
+
+    packages = ROOT / "packages"
+    shared = packages / "shared"
+    docs_shared = packages / "docs-shared"
+
+    if not docs_shared.is_dir():
+        raise RuntimeError("packages/docs-shared 不存在")
+
+    if shared.exists():
+        raise RuntimeError(
+            "packages/shared 仍然存在，请先确认目录迁移状态"
+        )
+
+    # 1. Fix all relative imports that resolve to packages/shared.
+    pattern = re.compile(
+        r"""(?P<quote>['"])(?P<path>\.{1,2}/[^'"]+)(?P=quote)"""
+    )
+
+    changed_files = 0
+    changed_refs = 0
+
+    text_extensions = {
+        ".ts", ".tsx", ".js", ".jsx",
+        ".mjs", ".cjs", ".json",
+    }
+
+    for file in sorted(packages.rglob("*")):
+        if not file.is_file() or file.suffix not in text_extensions:
+            continue
+
+        try:
+            original = file.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+
+        def replace(match):
+            nonlocal changed_refs
+
+            import_path = match.group("path")
+            resolved = (file.parent / import_path).resolve()
+
+            try:
+                relative = resolved.relative_to(shared.resolve())
+            except ValueError:
+                return match.group(0)
+
+            new_target = docs_shared / relative
+            new_import = Path(
+                __import__("os").path.relpath(
+                    new_target,
+                    file.parent,
+                )
+            ).as_posix()
+
+            if not new_import.startswith("."):
+                new_import = "./" + new_import
+
+            changed_refs += 1
+            log(
+                f"[shared] {file.relative_to(ROOT)}: "
+                f"{import_path} -> {new_import}"
+            )
+
+            return (
+                match.group("quote")
+                + new_import
+                + match.group("quote")
+            )
+
+        updated = pattern.sub(replace, original)
+
+        if updated != original:
+            file.write_text(updated, encoding="utf-8")
+            changed_files += 1
+
+    log(
+        f"[shared] Updated {changed_refs} references "
+        f"in {changed_files} files"
+    )
+
+    # 2. Fix docs-core runtime import.
+    remark_image = (
+        packages / "docs-core/src/mdx-plugins/remark-image.ts"
+    )
+
+    content = remark_image.read_text(encoding="utf-8")
+    old = "@fumari/image-size"
+    new = "docs-image-size"
+
+    if old in content:
+        content = content.replace(old, new)
+        remark_image.write_text(content, encoding="utf-8")
+        log(f"[docs-core] {old} -> {new}")
+
+    # 3. Fix docs-core peerDependenciesMeta key.
+    manifest = packages / "docs-core/package.json"
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+
+    metadata = data.get("peerDependenciesMeta", {})
+
+    if "@fumari/oxc-wasm" in metadata:
+        if "docs-oxc-wasm" in metadata:
+            raise RuntimeError(
+                "docs-oxc-wasm metadata 已存在，不能自动合并"
+            )
+
+        metadata["docs-oxc-wasm"] = metadata.pop(
+            "@fumari/oxc-wasm"
+        )
+
+        manifest.write_text(
+            json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        log("[docs-core] Updated peerDependenciesMeta key")
+
+    # 4. Verify no package-level shared imports remain.
+    remaining = []
+
+    for file in sorted(packages.rglob("*")):
+        if not file.is_file() or file.suffix not in text_extensions:
+            continue
+
+        try:
+            content = file.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+
+        for match in pattern.finditer(content):
+            resolved = (file.parent / match.group("path")).resolve()
+            try:
+                resolved.relative_to(shared.resolve())
+                remaining.append(
+                    f"{file.relative_to(ROOT)}: {match.group('path')}"
+                )
+            except ValueError:
+                pass
+
+    content = remark_image.read_text(encoding="utf-8")
+    if "@fumari/image-size" in content:
+        remaining.append("docs-core: old image-size import")
+
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    if "@fumari/oxc-wasm" in data.get("peerDependenciesMeta", {}):
+        remaining.append("docs-core: old oxc-wasm metadata")
+
+    if remaining:
+        raise RuntimeError(
+            "仍有旧引用：\n" + "\n".join(remaining)
+        )
+
+    log("[verify] PASS")
+
+    # 5. Show diff.
+    import subprocess
+
     result = subprocess.run(
-        command,
+        ["git", "diff", "--", "packages"],
         cwd=ROOT,
         text=True,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
     )
-    output = result.stdout or ""
-    print(output, end="", flush=True)
+
+    print(result.stdout, end="", flush=True)
     with LOG.open("a", encoding="utf-8") as f:
-        f.write(output)
-        if output and not output.endswith("\n"):
-            f.write("\n")
+        f.write(result.stdout)
 
     if result.returncode:
-        raise RuntimeError(
-            f"命令失败，退出码 {result.returncode}: {' '.join(command)}"
-        )
+        raise RuntimeError("git diff 执行失败")
 
-
-def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def write_json(path, data):
-    path.write_text(
-        json.dumps(data, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-
-
-def main():
-    LOG.write_text("", encoding="utf-8")
-    log("Build migration fixes")
-    log(f"Repository: {ROOT}")
-
-    core_dir = ROOT / "packages/docs-core/src"
-    remote_manifest = ROOT / "packages/docs-mdx-remote/package.json"
-    remote_config = ROOT / "packages/docs-mdx-remote/tsdown.config.ts"
-    radix_manifest = ROOT / "packages/docs-radix-ui/package.json"
-    radix_config = ROOT / "packages/docs-radix-ui/tsdown.config.ts"
-    lockfile = ROOT / "pnpm-lock.yaml"
-
-    for path in [
-        core_dir,
-        remote_manifest,
-        remote_config,
-        radix_manifest,
-        radix_config,
-        lockfile,
-    ]:
-        if not path.exists():
-            raise RuntimeError(f"缺少文件：{path.relative_to(ROOT)}")
-
-    remote_data = read_json(remote_manifest)
-    remote_sections = [
-        "dependencies",
-        "devDependencies",
-        "peerDependencies",
-        "optionalDependencies",
-    ]
-
-    if not any(
-        remote_data.get(section, {}).get("docs-core")
-        for section in remote_sections
-    ):
-        raise RuntimeError(
-            "docs-mdx-remote/package.json 中没有 docs-core 声明"
-        )
-
-    remote_config_text = remote_config.read_text(encoding="utf-8")
-    old_bundle_path = "fumadocs-core/content/md/frontmatter"
-
-    if old_bundle_path not in remote_config_text:
-        raise RuntimeError(
-            "没有找到 docs-mdx-remote 中预期的旧 bundle 路径"
-        )
-
-    radix_data = read_json(radix_manifest)
-    radix_config_text = radix_config.read_text(encoding="utf-8")
-
-    if not re.search(r"""from\s*['"]tinyexec['"]""", radix_config_text):
-        raise RuntimeError("docs-radix-ui 没有 tinyexec 导入")
-
-    if "tinyexec" not in radix_data.get("devDependencies", {}):
-        lock_text = lockfile.read_text(encoding="utf-8")
-        if "tinyexec@1.5.1" not in lock_text:
-            raise RuntimeError("lockfile 中没有找到 tinyexec@1.5.1")
-
-    # 1. docs-core: update old shared directory references.
-    shared_pattern = re.compile(
-        r"""(?P<quote>['"])(?P<prefix>(?:\.\./)+)shared/"""
-    )
-
-    changed_count = 0
-
-    for path in sorted(core_dir.rglob("*")):
-        if not path.is_file() or path.suffix not in {
-            ".ts", ".tsx", ".js", ".jsx"
-        }:
-            continue
-
-        original = path.read_text(encoding="utf-8")
-        updated, count = shared_pattern.subn(
-            lambda m: (
-                f"{m.group('quote')}"
-                f"{m.group('prefix')}docs-shared/"
-            ),
-            original,
-        )
-
-        if count:
-            path.write_text(updated, encoding="utf-8")
-            changed_count += count
-            log(
-                f"[docs-core] {path.relative_to(ROOT)}: "
-                f"{count} reference(s)"
-            )
-
-    log(f"[docs-core] Updated references: {changed_count}")
-
-    # 2. docs-mdx-remote: update old package path.
-    remote_config_text = remote_config_text.replace(
-        old_bundle_path,
-        "docs-core/content/md/frontmatter",
-    )
-    remote_config.write_text(remote_config_text, encoding="utf-8")
-    log("[docs-mdx-remote] Updated fumadocs-core bundle path")
-
-    # Remove any old workspace package declaration if present.
-    for section in remote_sections:
-        entries = remote_data.get(section)
-        if isinstance(entries, dict) and "fumadocs-core" in entries:
-            entries.pop("fumadocs-core")
-            log(
-                f"[docs-mdx-remote] Removed "
-                f"{section}.fumadocs-core"
-            )
-
-    write_json(remote_manifest, remote_data)
-
-    # 3. docs-radix-ui: declare tinyexec because tsdown config uses it.
-    radix_dev = radix_data.setdefault("devDependencies", {})
-    if "tinyexec" not in radix_dev:
-        radix_dev["tinyexec"] = "^1.4.0"
-        write_json(radix_manifest, radix_data)
-        log("[docs-radix-ui] Added tinyexec ^1.4.0")
-    else:
-        log(
-            "[docs-radix-ui] tinyexec already declared: "
-            + radix_dev["tinyexec"]
-        )
-
-    # 4. Verify.
-    remaining = []
-
-    for path in core_dir.rglob("*"):
-        if path.is_file() and path.suffix in {
-            ".ts", ".tsx", ".js", ".jsx"
-        }:
-            if shared_pattern.search(path.read_text(encoding="utf-8")):
-                remaining.append(str(path.relative_to(ROOT)))
-
-    if "fumadocs-core/" in remote_config.read_text(encoding="utf-8"):
-        remaining.append(str(remote_config.relative_to(ROOT)))
-
-    remote_data = read_json(remote_manifest)
-    if any(
-        "fumadocs-core" in remote_data.get(section, {})
-        for section in remote_sections
-    ):
-        remaining.append(str(remote_manifest.relative_to(ROOT)))
-
-    radix_data = read_json(radix_manifest)
-    if "tinyexec" not in radix_data.get("devDependencies", {}):
-        remaining.append(str(radix_manifest.relative_to(ROOT)))
-
-    if remaining:
-        raise RuntimeError(
-            "仍有未修复引用：\n" + "\n".join(remaining)
-        )
-
-    log("[verify] PASS")
-
-    # 5. Update lockfile and refresh workspace links once.
-    run(["pnpm", "install", "--lockfile-only"])
-    run([
-        "pnpm",
-        "install",
-        "--frozen-lockfile",
-        "--ignore-scripts",
-    ])
-
-    # 6. Show changes.
-    run([
-        "git", "diff", "--",
-        "packages/docs-core/src",
-        "packages/docs-mdx-remote/package.json",
-        "packages/docs-mdx-remote/tsdown.config.ts",
-        "packages/docs-radix-ui/package.json",
-        "pnpm-lock.yaml",
-    ])
-
-    log("修复完成，请重新运行 pnpm run build。")
+    log("修复完成。")
 
 
 if __name__ == "__main__":

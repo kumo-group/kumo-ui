@@ -44,7 +44,7 @@ import {
   readStructuredData,
   renderStructuredData,
   type StructuredRecords,
-} from '../../shared/structured-data';
+} from '../../docs-shared/structured-data';
 
 const cwd = path.dirname(fileURLToPath(import.meta.url));
 

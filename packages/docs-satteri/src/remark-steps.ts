@@ -1,7 +1,7 @@
 import { defineMdastPlugin } from 'satteri';
 import type { MdastNode, PluginFactoryContext } from 'satteri';
-import { groupSteps, stepHook } from '../../shared/steps';
-import { listParent } from '../../shared/show';
+import { groupSteps, stepHook } from '../../docs-shared/steps';
+import { listParent } from '../../docs-shared/show';
 import { readHeading } from './utils';
 
 export interface RemarkStepsOptions {

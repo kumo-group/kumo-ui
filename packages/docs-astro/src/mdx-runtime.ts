@@ -5,7 +5,7 @@ import type { ElementType, ReactNode } from 'react';
 import { Fragment, jsx, jsxs } from 'react/jsx-runtime';
 import type { TOCItemType } from 'docs-core/toc';
 import type { IslandNode } from './island';
-import type { StructuredRecords } from '../../shared/structured-data';
+import type { StructuredRecords } from '../../docs-shared/structured-data';
 
 /*
  * The runtime of compiled MDX files. It never imports the source of pages: MDX modules importing it

@@ -8,7 +8,7 @@ import type {
 import type { Program } from 'estree-jsx';
 import { parse } from 'docs-oxc-wasm';
 import type { JSXElement, JSXFragment, Node } from '@oxc-project/types';
-import { showCondition } from '../../shared/show';
+import { showCondition } from '../../docs-shared/show';
 
 const islandName = '_FumadocsIsland';
 

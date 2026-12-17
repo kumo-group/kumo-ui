@@ -5,7 +5,7 @@ import type { TOCItemType } from 'docs-core/toc';
 import type { CompiledMDXProperties } from '@/loaders/mdx/build';
 import type { ExtractedReference } from '@/loaders/mdx/remark-postprocess';
 import type { DocData } from '@/runtime/macro';
-import { readStructuredData } from '../../../shared/structured-data';
+import { readStructuredData } from '../../../docs-shared/structured-data';
 
 type Props = Record<string, unknown>;
 

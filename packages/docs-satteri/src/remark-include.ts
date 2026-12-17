@@ -8,7 +8,7 @@ import { frontmatter } from 'docs-core/content/md/frontmatter';
 import { extractCodeRegion } from 'docs-core/mdx-plugins/remark-include';
 import { embedSource, replaceNode } from '@/stringifier';
 import { flattenNode } from '@/utils';
-import { headingIdRegex } from '../../shared/heading-id';
+import { headingIdRegex } from '../../docs-shared/heading-id';
 import type { Code, Heading, RootContent } from 'mdast';
 
 export interface RemarkIncludeOptions {
