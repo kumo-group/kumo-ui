@@ -1,0 +1,2815 @@
+{
+  "root": "/Users/cyclone/github/kumo-group/kumo-ui",
+  "upstream": "/Users/cyclone/github/kumo-group/kumo-ui/shadcn-admin-main",
+  "source_file_count": 84,
+  "source_files": [
+    "shadcn-admin-main/src/components/coming-soon.tsx",
+    "shadcn-admin-main/src/components/command-menu.tsx",
+    "shadcn-admin-main/src/components/config-drawer.test.tsx",
+    "shadcn-admin-main/src/components/config-drawer.tsx",
+    "shadcn-admin-main/src/components/confirm-dialog.test.tsx",
+    "shadcn-admin-main/src/components/confirm-dialog.tsx",
+    "shadcn-admin-main/src/components/data-table/bulk-actions.tsx",
+    "shadcn-admin-main/src/components/data-table/column-header.tsx",
+    "shadcn-admin-main/src/components/data-table/faceted-filter.tsx",
+    "shadcn-admin-main/src/components/data-table/index.ts",
+    "shadcn-admin-main/src/components/data-table/pagination.tsx",
+    "shadcn-admin-main/src/components/data-table/toolbar.tsx",
+    "shadcn-admin-main/src/components/data-table/view-options.tsx",
+    "shadcn-admin-main/src/components/date-picker.tsx",
+    "shadcn-admin-main/src/components/layout/app-sidebar.tsx",
+    "shadcn-admin-main/src/components/layout/app-title.tsx",
+    "shadcn-admin-main/src/components/layout/authenticated-layout.tsx",
+    "shadcn-admin-main/src/components/layout/data/sidebar-data.ts",
+    "shadcn-admin-main/src/components/layout/header.tsx",
+    "shadcn-admin-main/src/components/layout/main.tsx",
+    "shadcn-admin-main/src/components/layout/nav-group.tsx",
+    "shadcn-admin-main/src/components/layout/nav-user.tsx",
+    "shadcn-admin-main/src/components/layout/sidebar-sponsors.tsx",
+    "shadcn-admin-main/src/components/layout/team-switcher.tsx",
+    "shadcn-admin-main/src/components/layout/top-nav.tsx",
+    "shadcn-admin-main/src/components/layout/types.ts",
+    "shadcn-admin-main/src/components/long-text.tsx",
+    "shadcn-admin-main/src/components/navigation-progress.tsx",
+    "shadcn-admin-main/src/components/password-input.test.tsx",
+    "shadcn-admin-main/src/components/password-input.tsx",
+    "shadcn-admin-main/src/components/profile-dropdown.tsx",
+    "shadcn-admin-main/src/components/search.tsx",
+    "shadcn-admin-main/src/components/select-dropdown.tsx",
+    "shadcn-admin-main/src/components/sign-out-dialog.test.tsx",
+    "shadcn-admin-main/src/components/sign-out-dialog.tsx",
+    "shadcn-admin-main/src/components/skip-to-main.tsx",
+    "shadcn-admin-main/src/components/theme-switch.tsx",
+    "shadcn-admin-main/src/components/ui/alert-dialog.tsx",
+    "shadcn-admin-main/src/components/ui/alert.tsx",
+    "shadcn-admin-main/src/components/ui/avatar.tsx",
+    "shadcn-admin-main/src/components/ui/badge.tsx",
+    "shadcn-admin-main/src/components/ui/button.tsx",
+    "shadcn-admin-main/src/components/ui/calendar.tsx",
+    "shadcn-admin-main/src/components/ui/card.tsx",
+    "shadcn-admin-main/src/components/ui/checkbox.tsx",
+    "shadcn-admin-main/src/components/ui/collapsible.tsx",
+    "shadcn-admin-main/src/components/ui/command.tsx",
+    "shadcn-admin-main/src/components/ui/dialog.tsx",
+    "shadcn-admin-main/src/components/ui/dropdown-menu.tsx",
+    "shadcn-admin-main/src/components/ui/form.tsx",
+    "shadcn-admin-main/src/components/ui/input-otp.tsx",
+    "shadcn-admin-main/src/components/ui/input.tsx",
+    "shadcn-admin-main/src/components/ui/label.tsx",
+    "shadcn-admin-main/src/components/ui/popover.tsx",
+    "shadcn-admin-main/src/components/ui/radio-group.tsx",
+    "shadcn-admin-main/src/components/ui/scroll-area.tsx",
+    "shadcn-admin-main/src/components/ui/select.tsx",
+    "shadcn-admin-main/src/components/ui/separator.tsx",
+    "shadcn-admin-main/src/components/ui/sheet.tsx",
+    "shadcn-admin-main/src/components/ui/sidebar.tsx",
+    "shadcn-admin-main/src/components/ui/skeleton.tsx",
+    "shadcn-admin-main/src/components/ui/sonner.tsx",
+    "shadcn-admin-main/src/components/ui/switch.tsx",
+    "shadcn-admin-main/src/components/ui/table.tsx",
+    "shadcn-admin-main/src/components/ui/tabs.tsx",
+    "shadcn-admin-main/src/components/ui/textarea.tsx",
+    "shadcn-admin-main/src/components/ui/tooltip.tsx",
+    "shadcn-admin-main/src/context/direction-provider.tsx",
+    "shadcn-admin-main/src/context/font-provider.tsx",
+    "shadcn-admin-main/src/context/layout-provider.tsx",
+    "shadcn-admin-main/src/context/search-provider.test.tsx",
+    "shadcn-admin-main/src/context/search-provider.tsx",
+    "shadcn-admin-main/src/context/theme-provider.tsx",
+    "shadcn-admin-main/src/hooks/use-dialog-state.tsx",
+    "shadcn-admin-main/src/hooks/use-mobile.tsx",
+    "shadcn-admin-main/src/hooks/use-table-url-state.test.ts",
+    "shadcn-admin-main/src/hooks/use-table-url-state.ts",
+    "shadcn-admin-main/src/lib/cookies.test.ts",
+    "shadcn-admin-main/src/lib/cookies.ts",
+    "shadcn-admin-main/src/lib/handle-server-error.test.ts",
+    "shadcn-admin-main/src/lib/handle-server-error.ts",
+    "shadcn-admin-main/src/lib/show-submitted-data.tsx",
+    "shadcn-admin-main/src/lib/utils.test.ts",
+    "shadcn-admin-main/src/lib/utils.ts"
+  ],
+  "imports": [
+    {
+      "file": "shadcn-admin-main/src/components/coming-soon.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/command-menu.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/command-menu.tsx",
+      "import": "@tanstack/react-router",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/command-menu.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/command-menu.tsx",
+      "import": "@/context/search-provider",
+      "resolved": "src/context/search-provider.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/command-menu.tsx",
+      "import": "@/context/theme-provider",
+      "resolved": "src/context/theme-provider.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/command-menu.tsx",
+      "import": "@/components/ui/command",
+      "resolved": "src/components/ui/command.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/command-menu.tsx",
+      "import": "./layout/data/sidebar-data",
+      "resolved": "src/components/layout/data/sidebar-data.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/command-menu.tsx",
+      "import": "./ui/scroll-area",
+      "resolved": "src/components/ui/scroll-area.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.test.tsx",
+      "import": "@/test-utils/cookies",
+      "resolved": "src/test-utils/cookies.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.test.tsx",
+      "import": "vitest",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.test.tsx",
+      "import": "vitest-browser-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.test.tsx",
+      "import": "vitest/browser",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.test.tsx",
+      "import": "@/lib/cookies",
+      "resolved": "src/lib/cookies.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.test.tsx",
+      "import": "@/context/direction-provider",
+      "resolved": "src/context/direction-provider.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.test.tsx",
+      "import": "@/context/layout-provider",
+      "resolved": "src/context/layout-provider.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.test.tsx",
+      "import": "@/context/theme-provider",
+      "resolved": "src/context/theme-provider.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.test.tsx",
+      "import": "@/components/ui/sidebar",
+      "resolved": "src/components/ui/sidebar.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.test.tsx",
+      "import": "./config-drawer",
+      "resolved": "src/components/config-drawer.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "@radix-ui/react-radio-group",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "@/assets/custom/icon-dir",
+      "resolved": "src/assets/custom/icon-dir.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "@/assets/custom/icon-layout-compact",
+      "resolved": "src/assets/custom/icon-layout-compact.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "@/assets/custom/icon-layout-default",
+      "resolved": "src/assets/custom/icon-layout-default.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "@/assets/custom/icon-layout-full",
+      "resolved": "src/assets/custom/icon-layout-full.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "@/assets/custom/icon-sidebar-floating",
+      "resolved": "src/assets/custom/icon-sidebar-floating.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "@/assets/custom/icon-sidebar-inset",
+      "resolved": "src/assets/custom/icon-sidebar-inset.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "@/assets/custom/icon-sidebar-sidebar",
+      "resolved": "src/assets/custom/icon-sidebar-sidebar.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "@/assets/custom/icon-theme-dark",
+      "resolved": "src/assets/custom/icon-theme-dark.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "@/assets/custom/icon-theme-light",
+      "resolved": "src/assets/custom/icon-theme-light.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "@/assets/custom/icon-theme-system",
+      "resolved": "src/assets/custom/icon-theme-system.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "@/context/direction-provider",
+      "resolved": "src/context/direction-provider.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "@/context/layout-provider",
+      "resolved": "src/context/layout-provider.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "@/context/theme-provider",
+      "resolved": "src/context/theme-provider.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "@/components/ui/button",
+      "resolved": "src/components/ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "@/components/ui/sheet",
+      "resolved": "src/components/ui/sheet.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/config-drawer.tsx",
+      "import": "./ui/sidebar",
+      "resolved": "src/components/ui/sidebar.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/confirm-dialog.test.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/confirm-dialog.test.tsx",
+      "import": "vitest",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/confirm-dialog.test.tsx",
+      "import": "vitest-browser-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/confirm-dialog.test.tsx",
+      "import": "vitest/browser",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/confirm-dialog.test.tsx",
+      "import": "./confirm-dialog",
+      "resolved": "src/components/confirm-dialog.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/confirm-dialog.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/confirm-dialog.tsx",
+      "import": "@/components/ui/alert-dialog",
+      "resolved": "src/components/ui/alert-dialog.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/confirm-dialog.tsx",
+      "import": "@/components/ui/button",
+      "resolved": "src/components/ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/bulk-actions.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/bulk-actions.tsx",
+      "import": "@tanstack/react-table",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/bulk-actions.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/bulk-actions.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/bulk-actions.tsx",
+      "import": "@/components/ui/badge",
+      "resolved": "src/components/ui/badge.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/bulk-actions.tsx",
+      "import": "@/components/ui/button",
+      "resolved": "src/components/ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/bulk-actions.tsx",
+      "import": "@/components/ui/separator",
+      "resolved": "src/components/ui/separator.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/bulk-actions.tsx",
+      "import": "@/components/ui/tooltip",
+      "resolved": "src/components/ui/tooltip.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/column-header.tsx",
+      "import": "@radix-ui/react-icons",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/column-header.tsx",
+      "import": "@tanstack/react-table",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/column-header.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/column-header.tsx",
+      "import": "@/components/ui/button",
+      "resolved": "src/components/ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/column-header.tsx",
+      "import": "@/components/ui/dropdown-menu",
+      "resolved": "src/components/ui/dropdown-menu.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/faceted-filter.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/faceted-filter.tsx",
+      "import": "@radix-ui/react-icons",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/faceted-filter.tsx",
+      "import": "@tanstack/react-table",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/faceted-filter.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/faceted-filter.tsx",
+      "import": "@/components/ui/badge",
+      "resolved": "src/components/ui/badge.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/faceted-filter.tsx",
+      "import": "@/components/ui/button",
+      "resolved": "src/components/ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/faceted-filter.tsx",
+      "import": "@/components/ui/command",
+      "resolved": "src/components/ui/command.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/faceted-filter.tsx",
+      "import": "@/components/ui/popover",
+      "resolved": "src/components/ui/popover.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/faceted-filter.tsx",
+      "import": "@/components/ui/separator",
+      "resolved": "src/components/ui/separator.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/index.ts",
+      "import": "./pagination",
+      "resolved": "src/components/data-table/pagination.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/index.ts",
+      "import": "./column-header",
+      "resolved": "src/components/data-table/column-header.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/index.ts",
+      "import": "./toolbar",
+      "resolved": "src/components/data-table/toolbar.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/index.ts",
+      "import": "./bulk-actions",
+      "resolved": "src/components/data-table/bulk-actions.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/pagination.tsx",
+      "import": "@radix-ui/react-icons",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/pagination.tsx",
+      "import": "@tanstack/react-table",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/pagination.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/pagination.tsx",
+      "import": "@/components/ui/button",
+      "resolved": "src/components/ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/pagination.tsx",
+      "import": "@/components/ui/select",
+      "resolved": "src/components/ui/select.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/toolbar.tsx",
+      "import": "@radix-ui/react-icons",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/toolbar.tsx",
+      "import": "@tanstack/react-table",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/toolbar.tsx",
+      "import": "@/components/ui/button",
+      "resolved": "src/components/ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/toolbar.tsx",
+      "import": "@/components/ui/input",
+      "resolved": "src/components/ui/input.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/toolbar.tsx",
+      "import": "./faceted-filter",
+      "resolved": "src/components/data-table/faceted-filter.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/toolbar.tsx",
+      "import": "./view-options",
+      "resolved": "src/components/data-table/view-options.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/view-options.tsx",
+      "import": "@radix-ui/react-dropdown-menu",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/view-options.tsx",
+      "import": "@radix-ui/react-icons",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/view-options.tsx",
+      "import": "@tanstack/react-table",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/view-options.tsx",
+      "import": "@/components/ui/button",
+      "resolved": "src/components/ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/data-table/view-options.tsx",
+      "import": "@/components/ui/dropdown-menu",
+      "resolved": "src/components/ui/dropdown-menu.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/date-picker.tsx",
+      "import": "date-fns",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/date-picker.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/date-picker.tsx",
+      "import": "@/components/ui/button",
+      "resolved": "src/components/ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/date-picker.tsx",
+      "import": "@/components/ui/calendar",
+      "resolved": "src/components/ui/calendar.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/date-picker.tsx",
+      "import": "@/components/ui/popover",
+      "resolved": "src/components/ui/popover.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/app-sidebar.tsx",
+      "import": "@/context/layout-provider",
+      "resolved": "src/context/layout-provider.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/app-sidebar.tsx",
+      "import": "@/components/ui/sidebar",
+      "resolved": "src/components/ui/sidebar.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/app-sidebar.tsx",
+      "import": "./app-title",
+      "resolved": "src/components/layout/app-title.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/app-sidebar.tsx",
+      "import": "./data/sidebar-data",
+      "resolved": "src/components/layout/data/sidebar-data.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/app-sidebar.tsx",
+      "import": "./nav-group",
+      "resolved": "src/components/layout/nav-group.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/app-sidebar.tsx",
+      "import": "./nav-user",
+      "resolved": "src/components/layout/nav-user.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/app-sidebar.tsx",
+      "import": "./sidebar-sponsors",
+      "resolved": "src/components/layout/sidebar-sponsors.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/app-sidebar.tsx",
+      "import": "./team-switcher",
+      "resolved": "src/components/layout/team-switcher.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/app-title.tsx",
+      "import": "@tanstack/react-router",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/app-title.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/app-title.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/app-title.tsx",
+      "import": "@/components/ui/sidebar",
+      "resolved": "src/components/ui/sidebar.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/app-title.tsx",
+      "import": "../ui/button",
+      "resolved": "src/components/layout/../ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/authenticated-layout.tsx",
+      "import": "@tanstack/react-router",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/authenticated-layout.tsx",
+      "import": "@/lib/cookies",
+      "resolved": "src/lib/cookies.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/authenticated-layout.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/authenticated-layout.tsx",
+      "import": "@/context/layout-provider",
+      "resolved": "src/context/layout-provider.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/authenticated-layout.tsx",
+      "import": "@/context/search-provider",
+      "resolved": "src/context/search-provider.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/authenticated-layout.tsx",
+      "import": "@/components/ui/sidebar",
+      "resolved": "src/components/ui/sidebar.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/authenticated-layout.tsx",
+      "import": "@/components/layout/app-sidebar",
+      "resolved": "src/components/layout/app-sidebar.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/authenticated-layout.tsx",
+      "import": "@/components/skip-to-main",
+      "resolved": "src/components/skip-to-main.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/data/sidebar-data.ts",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/data/sidebar-data.ts",
+      "import": "../types",
+      "resolved": "src/components/layout/data/../types.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/header.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/header.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/header.tsx",
+      "import": "@/components/ui/separator",
+      "resolved": "src/components/ui/separator.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/header.tsx",
+      "import": "@/components/ui/sidebar",
+      "resolved": "src/components/ui/sidebar.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/main.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/nav-group.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/nav-group.tsx",
+      "import": "@tanstack/react-router",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/nav-group.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/nav-group.tsx",
+      "import": "@/components/ui/collapsible",
+      "resolved": "src/components/ui/collapsible.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/nav-group.tsx",
+      "import": "@/components/ui/sidebar",
+      "resolved": "src/components/ui/sidebar.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/nav-group.tsx",
+      "import": "../ui/badge",
+      "resolved": "src/components/layout/../ui/badge.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/nav-group.tsx",
+      "import": "../ui/dropdown-menu",
+      "resolved": "src/components/layout/../ui/dropdown-menu.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/nav-group.tsx",
+      "import": "./types",
+      "resolved": "src/components/layout/types.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/nav-user.tsx",
+      "import": "@tanstack/react-router",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/nav-user.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/nav-user.tsx",
+      "import": "@/hooks/use-dialog-state",
+      "resolved": "src/hooks/use-dialog-state.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/nav-user.tsx",
+      "import": "@/components/ui/avatar",
+      "resolved": "src/components/ui/avatar.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/nav-user.tsx",
+      "import": "@/components/ui/dropdown-menu",
+      "resolved": "src/components/ui/dropdown-menu.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/nav-user.tsx",
+      "import": "@/components/ui/sidebar",
+      "resolved": "src/components/ui/sidebar.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/nav-user.tsx",
+      "import": "@/components/sign-out-dialog",
+      "resolved": "src/components/sign-out-dialog.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/sidebar-sponsors.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/team-switcher.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/team-switcher.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/team-switcher.tsx",
+      "import": "@/components/ui/dropdown-menu",
+      "resolved": "src/components/ui/dropdown-menu.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/team-switcher.tsx",
+      "import": "@/components/ui/sidebar",
+      "resolved": "src/components/ui/sidebar.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/top-nav.tsx",
+      "import": "@tanstack/react-router",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/top-nav.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/top-nav.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/top-nav.tsx",
+      "import": "@/components/ui/button",
+      "resolved": "src/components/ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/top-nav.tsx",
+      "import": "@/components/ui/dropdown-menu",
+      "resolved": "src/components/ui/dropdown-menu.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/layout/types.ts",
+      "import": "@tanstack/react-router",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/long-text.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/long-text.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/long-text.tsx",
+      "import": "@/components/ui/popover",
+      "resolved": "src/components/ui/popover.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/long-text.tsx",
+      "import": "@/components/ui/tooltip",
+      "resolved": "src/components/ui/tooltip.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/navigation-progress.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/navigation-progress.tsx",
+      "import": "@tanstack/react-router",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/navigation-progress.tsx",
+      "import": "react-top-loading-bar",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/password-input.test.tsx",
+      "import": "react-hook-form",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/password-input.test.tsx",
+      "import": "vitest",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/password-input.test.tsx",
+      "import": "vitest-browser-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/password-input.test.tsx",
+      "import": "vitest/browser",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/password-input.test.tsx",
+      "import": "@/components/ui/form",
+      "resolved": "src/components/ui/form.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/password-input.test.tsx",
+      "import": "./password-input",
+      "resolved": "src/components/password-input.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/password-input.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/password-input.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/password-input.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/password-input.tsx",
+      "import": "./ui/button",
+      "resolved": "src/components/ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/profile-dropdown.tsx",
+      "import": "@tanstack/react-router",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/profile-dropdown.tsx",
+      "import": "@/hooks/use-dialog-state",
+      "resolved": "src/hooks/use-dialog-state.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/profile-dropdown.tsx",
+      "import": "@/components/ui/avatar",
+      "resolved": "src/components/ui/avatar.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/profile-dropdown.tsx",
+      "import": "@/components/ui/button",
+      "resolved": "src/components/ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/profile-dropdown.tsx",
+      "import": "@/components/ui/dropdown-menu",
+      "resolved": "src/components/ui/dropdown-menu.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/profile-dropdown.tsx",
+      "import": "@/components/sign-out-dialog",
+      "resolved": "src/components/sign-out-dialog.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/search.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/search.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/search.tsx",
+      "import": "@/context/search-provider",
+      "resolved": "src/context/search-provider.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/search.tsx",
+      "import": "./ui/button",
+      "resolved": "src/components/ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/select-dropdown.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/select-dropdown.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/select-dropdown.tsx",
+      "import": "@/components/ui/form",
+      "resolved": "src/components/ui/form.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/select-dropdown.tsx",
+      "import": "@/components/ui/select",
+      "resolved": "src/components/ui/select.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/sign-out-dialog.test.tsx",
+      "import": "vitest",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/sign-out-dialog.test.tsx",
+      "import": "vitest-browser-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/sign-out-dialog.test.tsx",
+      "import": "vitest/browser",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/sign-out-dialog.test.tsx",
+      "import": "./sign-out-dialog",
+      "resolved": "src/components/sign-out-dialog.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/sign-out-dialog.test.tsx",
+      "import": "@tanstack/react-router",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/sign-out-dialog.tsx",
+      "import": "@tanstack/react-router",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/sign-out-dialog.tsx",
+      "import": "@/stores/auth-store",
+      "resolved": "src/stores/auth-store.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/sign-out-dialog.tsx",
+      "import": "@/components/confirm-dialog",
+      "resolved": "src/components/confirm-dialog.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/theme-switch.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/theme-switch.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/theme-switch.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/theme-switch.tsx",
+      "import": "@/context/theme-provider",
+      "resolved": "src/context/theme-provider.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/theme-switch.tsx",
+      "import": "@/components/ui/button",
+      "resolved": "src/components/ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/theme-switch.tsx",
+      "import": "@/components/ui/dropdown-menu",
+      "resolved": "src/components/ui/dropdown-menu.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/alert-dialog.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/alert-dialog.tsx",
+      "import": "@radix-ui/react-alert-dialog",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/alert-dialog.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/alert-dialog.tsx",
+      "import": "@/components/ui/button",
+      "resolved": "src/components/ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/alert.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/alert.tsx",
+      "import": "class-variance-authority",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/alert.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/avatar.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/avatar.tsx",
+      "import": "@radix-ui/react-avatar",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/avatar.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/badge.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/badge.tsx",
+      "import": "@radix-ui/react-slot",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/badge.tsx",
+      "import": "class-variance-authority",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/badge.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/button.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/button.tsx",
+      "import": "@radix-ui/react-slot",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/button.tsx",
+      "import": "class-variance-authority",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/button.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/calendar.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/calendar.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/calendar.tsx",
+      "import": "react-day-picker",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/calendar.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/calendar.tsx",
+      "import": "@/components/ui/button",
+      "resolved": "src/components/ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/card.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/card.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/checkbox.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/checkbox.tsx",
+      "import": "@radix-ui/react-checkbox",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/checkbox.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/checkbox.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/collapsible.tsx",
+      "import": "@radix-ui/react-collapsible",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/command.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/command.tsx",
+      "import": "cmdk",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/command.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/command.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/command.tsx",
+      "import": "@/components/ui/dialog",
+      "resolved": "src/components/ui/dialog.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/dialog.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/dialog.tsx",
+      "import": "@radix-ui/react-dialog",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/dialog.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/dialog.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/dropdown-menu.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/dropdown-menu.tsx",
+      "import": "@radix-ui/react-dropdown-menu",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/dropdown-menu.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/dropdown-menu.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/form.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/form.tsx",
+      "import": "react-hook-form",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/form.tsx",
+      "import": "@radix-ui/react-label",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/form.tsx",
+      "import": "@radix-ui/react-slot",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/form.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/form.tsx",
+      "import": "@/components/ui/label",
+      "resolved": "src/components/ui/label.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/input-otp.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/input-otp.tsx",
+      "import": "input-otp",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/input-otp.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/input-otp.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/input.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/input.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/label.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/label.tsx",
+      "import": "@radix-ui/react-label",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/label.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/popover.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/popover.tsx",
+      "import": "@radix-ui/react-popover",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/popover.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/radio-group.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/radio-group.tsx",
+      "import": "@radix-ui/react-radio-group",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/radio-group.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/radio-group.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/scroll-area.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/scroll-area.tsx",
+      "import": "@radix-ui/react-scroll-area",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/scroll-area.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/select.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/select.tsx",
+      "import": "@radix-ui/react-select",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/select.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/select.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/separator.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/separator.tsx",
+      "import": "@radix-ui/react-separator",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/separator.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sheet.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sheet.tsx",
+      "import": "@radix-ui/react-dialog",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sheet.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sheet.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sidebar.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sidebar.tsx",
+      "import": "@radix-ui/react-slot",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sidebar.tsx",
+      "import": "class-variance-authority",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sidebar.tsx",
+      "import": "lucide-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sidebar.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sidebar.tsx",
+      "import": "@/hooks/use-mobile",
+      "resolved": "src/hooks/use-mobile.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sidebar.tsx",
+      "import": "@/components/ui/button",
+      "resolved": "src/components/ui/button.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sidebar.tsx",
+      "import": "@/components/ui/input",
+      "resolved": "src/components/ui/input.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sidebar.tsx",
+      "import": "@/components/ui/separator",
+      "resolved": "src/components/ui/separator.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sidebar.tsx",
+      "import": "@/components/ui/sheet",
+      "resolved": "src/components/ui/sheet.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sidebar.tsx",
+      "import": "@/components/ui/skeleton",
+      "resolved": "src/components/ui/skeleton.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sidebar.tsx",
+      "import": "@/components/ui/tooltip",
+      "resolved": "src/components/ui/tooltip.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/skeleton.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sonner.tsx",
+      "import": "sonner",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/sonner.tsx",
+      "import": "@/context/theme-provider",
+      "resolved": "src/context/theme-provider.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/switch.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/switch.tsx",
+      "import": "@radix-ui/react-switch",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/switch.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/table.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/table.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/tabs.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/tabs.tsx",
+      "import": "@radix-ui/react-tabs",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/tabs.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/textarea.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/textarea.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/tooltip.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/tooltip.tsx",
+      "import": "@radix-ui/react-tooltip",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/components/ui/tooltip.tsx",
+      "import": "@/lib/utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/context/direction-provider.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/context/direction-provider.tsx",
+      "import": "@radix-ui/react-direction",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/context/direction-provider.tsx",
+      "import": "@/lib/cookies",
+      "resolved": "src/lib/cookies.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/context/font-provider.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/context/font-provider.tsx",
+      "import": "@/config/fonts",
+      "resolved": "src/config/fonts.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/context/font-provider.tsx",
+      "import": "@/lib/cookies",
+      "resolved": "src/lib/cookies.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/context/layout-provider.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/context/layout-provider.tsx",
+      "import": "@/lib/cookies",
+      "resolved": "src/lib/cookies.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/context/search-provider.test.tsx",
+      "import": "vitest",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/context/search-provider.test.tsx",
+      "import": "vitest-browser-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/context/search-provider.test.tsx",
+      "import": "vitest/browser",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/context/search-provider.test.tsx",
+      "import": "@/context/search-provider",
+      "resolved": "src/context/search-provider.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/context/search-provider.test.tsx",
+      "import": "@tanstack/react-router",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/context/search-provider.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/context/search-provider.tsx",
+      "import": "@/components/command-menu",
+      "resolved": "src/components/command-menu.tsx"
+    },
+    {
+      "file": "shadcn-admin-main/src/context/theme-provider.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/context/theme-provider.tsx",
+      "import": "@/lib/cookies",
+      "resolved": "src/lib/cookies.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/hooks/use-dialog-state.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/hooks/use-mobile.tsx",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/hooks/use-table-url-state.test.ts",
+      "import": "vitest",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/hooks/use-table-url-state.test.ts",
+      "import": "vitest-browser-react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/hooks/use-table-url-state.test.ts",
+      "import": "@/hooks/use-table-url-state",
+      "resolved": "src/hooks/use-table-url-state.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/hooks/use-table-url-state.ts",
+      "import": "react",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/hooks/use-table-url-state.ts",
+      "import": "@tanstack/react-table",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/lib/cookies.test.ts",
+      "import": "@/test-utils/cookies",
+      "resolved": "src/test-utils/cookies.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/lib/cookies.test.ts",
+      "import": "vitest",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/lib/cookies.test.ts",
+      "import": "./cookies",
+      "resolved": "src/lib/cookies.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/lib/handle-server-error.test.ts",
+      "import": "axios",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/lib/handle-server-error.test.ts",
+      "import": "vitest",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/lib/handle-server-error.test.ts",
+      "import": "./handle-server-error",
+      "resolved": "src/lib/handle-server-error.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/lib/handle-server-error.ts",
+      "import": "axios",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/lib/handle-server-error.ts",
+      "import": "sonner",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/lib/show-submitted-data.tsx",
+      "import": "sonner",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/lib/utils.test.ts",
+      "import": "vitest",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/lib/utils.test.ts",
+      "import": "./utils",
+      "resolved": "src/lib/utils.ts"
+    },
+    {
+      "file": "shadcn-admin-main/src/lib/utils.ts",
+      "import": "clsx",
+      "resolved": null
+    },
+    {
+      "file": "shadcn-admin-main/src/lib/utils.ts",
+      "import": "tailwind-merge",
+      "resolved": null
+    }
+  ],
+  "external_packages": {
+    "@radix-ui/react-alert-dialog": [
+      "shadcn-admin-main/src/components/ui/alert-dialog.tsx"
+    ],
+    "@radix-ui/react-avatar": [
+      "shadcn-admin-main/src/components/ui/avatar.tsx"
+    ],
+    "@radix-ui/react-checkbox": [
+      "shadcn-admin-main/src/components/ui/checkbox.tsx"
+    ],
+    "@radix-ui/react-collapsible": [
+      "shadcn-admin-main/src/components/ui/collapsible.tsx"
+    ],
+    "@radix-ui/react-dialog": [
+      "shadcn-admin-main/src/components/ui/dialog.tsx",
+      "shadcn-admin-main/src/components/ui/sheet.tsx"
+    ],
+    "@radix-ui/react-direction": [
+      "shadcn-admin-main/src/context/direction-provider.tsx"
+    ],
+    "@radix-ui/react-dropdown-menu": [
+      "shadcn-admin-main/src/components/data-table/view-options.tsx",
+      "shadcn-admin-main/src/components/ui/dropdown-menu.tsx"
+    ],
+    "@radix-ui/react-icons": [
+      "shadcn-admin-main/src/components/data-table/column-header.tsx",
+      "shadcn-admin-main/src/components/data-table/faceted-filter.tsx",
+      "shadcn-admin-main/src/components/data-table/pagination.tsx",
+      "shadcn-admin-main/src/components/data-table/toolbar.tsx",
+      "shadcn-admin-main/src/components/data-table/view-options.tsx"
+    ],
+    "@radix-ui/react-label": [
+      "shadcn-admin-main/src/components/ui/form.tsx",
+      "shadcn-admin-main/src/components/ui/label.tsx"
+    ],
+    "@radix-ui/react-popover": [
+      "shadcn-admin-main/src/components/ui/popover.tsx"
+    ],
+    "@radix-ui/react-radio-group": [
+      "shadcn-admin-main/src/components/config-drawer.tsx",
+      "shadcn-admin-main/src/components/ui/radio-group.tsx"
+    ],
+    "@radix-ui/react-scroll-area": [
+      "shadcn-admin-main/src/components/ui/scroll-area.tsx"
+    ],
+    "@radix-ui/react-select": [
+      "shadcn-admin-main/src/components/ui/select.tsx"
+    ],
+    "@radix-ui/react-separator": [
+      "shadcn-admin-main/src/components/ui/separator.tsx"
+    ],
+    "@radix-ui/react-slot": [
+      "shadcn-admin-main/src/components/ui/badge.tsx",
+      "shadcn-admin-main/src/components/ui/button.tsx",
+      "shadcn-admin-main/src/components/ui/form.tsx",
+      "shadcn-admin-main/src/components/ui/sidebar.tsx"
+    ],
+    "@radix-ui/react-switch": [
+      "shadcn-admin-main/src/components/ui/switch.tsx"
+    ],
+    "@radix-ui/react-tabs": [
+      "shadcn-admin-main/src/components/ui/tabs.tsx"
+    ],
+    "@radix-ui/react-tooltip": [
+      "shadcn-admin-main/src/components/ui/tooltip.tsx"
+    ],
+    "@tanstack/react-router": [
+      "shadcn-admin-main/src/components/command-menu.tsx",
+      "shadcn-admin-main/src/components/layout/app-title.tsx",
+      "shadcn-admin-main/src/components/layout/authenticated-layout.tsx",
+      "shadcn-admin-main/src/components/layout/nav-group.tsx",
+      "shadcn-admin-main/src/components/layout/nav-user.tsx",
+      "shadcn-admin-main/src/components/layout/top-nav.tsx",
+      "shadcn-admin-main/src/components/layout/types.ts",
+      "shadcn-admin-main/src/components/navigation-progress.tsx",
+      "shadcn-admin-main/src/components/profile-dropdown.tsx",
+      "shadcn-admin-main/src/components/sign-out-dialog.test.tsx",
+      "shadcn-admin-main/src/components/sign-out-dialog.tsx",
+      "shadcn-admin-main/src/context/search-provider.test.tsx"
+    ],
+    "@tanstack/react-table": [
+      "shadcn-admin-main/src/components/data-table/bulk-actions.tsx",
+      "shadcn-admin-main/src/components/data-table/column-header.tsx",
+      "shadcn-admin-main/src/components/data-table/faceted-filter.tsx",
+      "shadcn-admin-main/src/components/data-table/pagination.tsx",
+      "shadcn-admin-main/src/components/data-table/toolbar.tsx",
+      "shadcn-admin-main/src/components/data-table/view-options.tsx",
+      "shadcn-admin-main/src/hooks/use-table-url-state.ts"
+    ],
+    "axios": [
+      "shadcn-admin-main/src/lib/handle-server-error.test.ts",
+      "shadcn-admin-main/src/lib/handle-server-error.ts"
+    ],
+    "class-variance-authority": [
+      "shadcn-admin-main/src/components/ui/alert.tsx",
+      "shadcn-admin-main/src/components/ui/badge.tsx",
+      "shadcn-admin-main/src/components/ui/button.tsx",
+      "shadcn-admin-main/src/components/ui/sidebar.tsx"
+    ],
+    "clsx": [
+      "shadcn-admin-main/src/lib/utils.ts"
+    ],
+    "cmdk": [
+      "shadcn-admin-main/src/components/ui/command.tsx"
+    ],
+    "date-fns": [
+      "shadcn-admin-main/src/components/date-picker.tsx"
+    ],
+    "input-otp": [
+      "shadcn-admin-main/src/components/ui/input-otp.tsx"
+    ],
+    "lucide-react": [
+      "shadcn-admin-main/src/components/coming-soon.tsx",
+      "shadcn-admin-main/src/components/command-menu.tsx",
+      "shadcn-admin-main/src/components/config-drawer.tsx",
+      "shadcn-admin-main/src/components/data-table/bulk-actions.tsx",
+      "shadcn-admin-main/src/components/date-picker.tsx",
+      "shadcn-admin-main/src/components/layout/app-title.tsx",
+      "shadcn-admin-main/src/components/layout/data/sidebar-data.ts",
+      "shadcn-admin-main/src/components/layout/nav-group.tsx",
+      "shadcn-admin-main/src/components/layout/nav-user.tsx",
+      "shadcn-admin-main/src/components/layout/sidebar-sponsors.tsx",
+      "shadcn-admin-main/src/components/layout/team-switcher.tsx",
+      "shadcn-admin-main/src/components/layout/top-nav.tsx",
+      "shadcn-admin-main/src/components/password-input.tsx",
+      "shadcn-admin-main/src/components/search.tsx",
+      "shadcn-admin-main/src/components/select-dropdown.tsx",
+      "shadcn-admin-main/src/components/theme-switch.tsx",
+      "shadcn-admin-main/src/components/ui/calendar.tsx",
+      "shadcn-admin-main/src/components/ui/checkbox.tsx",
+      "shadcn-admin-main/src/components/ui/command.tsx",
+      "shadcn-admin-main/src/components/ui/dialog.tsx",
+      "shadcn-admin-main/src/components/ui/dropdown-menu.tsx",
+      "shadcn-admin-main/src/components/ui/input-otp.tsx",
+      "shadcn-admin-main/src/components/ui/radio-group.tsx",
+      "shadcn-admin-main/src/components/ui/select.tsx",
+      "shadcn-admin-main/src/components/ui/sheet.tsx",
+      "shadcn-admin-main/src/components/ui/sidebar.tsx"
+    ],
+    "react": [
+      "shadcn-admin-main/src/components/command-menu.tsx",
+      "shadcn-admin-main/src/components/config-drawer.tsx",
+      "shadcn-admin-main/src/components/confirm-dialog.test.tsx",
+      "shadcn-admin-main/src/components/data-table/bulk-actions.tsx",
+      "shadcn-admin-main/src/components/data-table/faceted-filter.tsx",
+      "shadcn-admin-main/src/components/layout/header.tsx",
+      "shadcn-admin-main/src/components/layout/nav-group.tsx",
+      "shadcn-admin-main/src/components/layout/team-switcher.tsx",
+      "shadcn-admin-main/src/components/long-text.tsx",
+      "shadcn-admin-main/src/components/navigation-progress.tsx",
+      "shadcn-admin-main/src/components/password-input.tsx",
+      "shadcn-admin-main/src/components/theme-switch.tsx",
+      "shadcn-admin-main/src/components/ui/alert-dialog.tsx",
+      "shadcn-admin-main/src/components/ui/alert.tsx",
+      "shadcn-admin-main/src/components/ui/avatar.tsx",
+      "shadcn-admin-main/src/components/ui/badge.tsx",
+      "shadcn-admin-main/src/components/ui/button.tsx",
+      "shadcn-admin-main/src/components/ui/calendar.tsx",
+      "shadcn-admin-main/src/components/ui/card.tsx",
+      "shadcn-admin-main/src/components/ui/checkbox.tsx",
+      "shadcn-admin-main/src/components/ui/command.tsx",
+      "shadcn-admin-main/src/components/ui/dialog.tsx",
+      "shadcn-admin-main/src/components/ui/dropdown-menu.tsx",
+      "shadcn-admin-main/src/components/ui/form.tsx",
+      "shadcn-admin-main/src/components/ui/input-otp.tsx",
+      "shadcn-admin-main/src/components/ui/input.tsx",
+      "shadcn-admin-main/src/components/ui/label.tsx",
+      "shadcn-admin-main/src/components/ui/popover.tsx",
+      "shadcn-admin-main/src/components/ui/radio-group.tsx",
+      "shadcn-admin-main/src/components/ui/scroll-area.tsx",
+      "shadcn-admin-main/src/components/ui/select.tsx",
+      "shadcn-admin-main/src/components/ui/separator.tsx",
+      "shadcn-admin-main/src/components/ui/sheet.tsx",
+      "shadcn-admin-main/src/components/ui/sidebar.tsx",
+      "shadcn-admin-main/src/components/ui/switch.tsx",
+      "shadcn-admin-main/src/components/ui/table.tsx",
+      "shadcn-admin-main/src/components/ui/tabs.tsx",
+      "shadcn-admin-main/src/components/ui/textarea.tsx",
+      "shadcn-admin-main/src/components/ui/tooltip.tsx",
+      "shadcn-admin-main/src/context/direction-provider.tsx",
+      "shadcn-admin-main/src/context/font-provider.tsx",
+      "shadcn-admin-main/src/context/layout-provider.tsx",
+      "shadcn-admin-main/src/context/search-provider.tsx",
+      "shadcn-admin-main/src/context/theme-provider.tsx",
+      "shadcn-admin-main/src/hooks/use-dialog-state.tsx",
+      "shadcn-admin-main/src/hooks/use-mobile.tsx",
+      "shadcn-admin-main/src/hooks/use-table-url-state.ts"
+    ],
+    "react-day-picker": [
+      "shadcn-admin-main/src/components/ui/calendar.tsx"
+    ],
+    "react-hook-form": [
+      "shadcn-admin-main/src/components/password-input.test.tsx",
+      "shadcn-admin-main/src/components/ui/form.tsx"
+    ],
+    "react-top-loading-bar": [
+      "shadcn-admin-main/src/components/navigation-progress.tsx"
+    ],
+    "sonner": [
+      "shadcn-admin-main/src/components/ui/sonner.tsx",
+      "shadcn-admin-main/src/lib/handle-server-error.ts",
+      "shadcn-admin-main/src/lib/show-submitted-data.tsx"
+    ],
+    "tailwind-merge": [
+      "shadcn-admin-main/src/lib/utils.ts"
+    ],
+    "vitest": [
+      "shadcn-admin-main/src/components/config-drawer.test.tsx",
+      "shadcn-admin-main/src/components/confirm-dialog.test.tsx",
+      "shadcn-admin-main/src/components/password-input.test.tsx",
+      "shadcn-admin-main/src/components/sign-out-dialog.test.tsx",
+      "shadcn-admin-main/src/context/search-provider.test.tsx",
+      "shadcn-admin-main/src/hooks/use-table-url-state.test.ts",
+      "shadcn-admin-main/src/lib/cookies.test.ts",
+      "shadcn-admin-main/src/lib/handle-server-error.test.ts",
+      "shadcn-admin-main/src/lib/utils.test.ts"
+    ],
+    "vitest-browser-react": [
+      "shadcn-admin-main/src/components/config-drawer.test.tsx",
+      "shadcn-admin-main/src/components/confirm-dialog.test.tsx",
+      "shadcn-admin-main/src/components/password-input.test.tsx",
+      "shadcn-admin-main/src/components/sign-out-dialog.test.tsx",
+      "shadcn-admin-main/src/context/search-provider.test.tsx",
+      "shadcn-admin-main/src/hooks/use-table-url-state.test.ts"
+    ]
+  },
+  "alias_usage": {
+    "assets": [
+      "shadcn-admin-main/src/components/config-drawer.tsx"
+    ],
+    "components": [
+      "shadcn-admin-main/src/components/command-menu.tsx",
+      "shadcn-admin-main/src/components/config-drawer.test.tsx",
+      "shadcn-admin-main/src/components/config-drawer.tsx",
+      "shadcn-admin-main/src/components/confirm-dialog.tsx",
+      "shadcn-admin-main/src/components/data-table/bulk-actions.tsx",
+      "shadcn-admin-main/src/components/data-table/column-header.tsx",
+      "shadcn-admin-main/src/components/data-table/faceted-filter.tsx",
+      "shadcn-admin-main/src/components/data-table/pagination.tsx",
+      "shadcn-admin-main/src/components/data-table/toolbar.tsx",
+      "shadcn-admin-main/src/components/data-table/view-options.tsx",
+      "shadcn-admin-main/src/components/date-picker.tsx",
+      "shadcn-admin-main/src/components/layout/app-sidebar.tsx",
+      "shadcn-admin-main/src/components/layout/app-title.tsx",
+      "shadcn-admin-main/src/components/layout/authenticated-layout.tsx",
+      "shadcn-admin-main/src/components/layout/header.tsx",
+      "shadcn-admin-main/src/components/layout/nav-group.tsx",
+      "shadcn-admin-main/src/components/layout/nav-user.tsx",
+      "shadcn-admin-main/src/components/layout/team-switcher.tsx",
+      "shadcn-admin-main/src/components/layout/top-nav.tsx",
+      "shadcn-admin-main/src/components/long-text.tsx",
+      "shadcn-admin-main/src/components/password-input.test.tsx",
+      "shadcn-admin-main/src/components/profile-dropdown.tsx",
+      "shadcn-admin-main/src/components/select-dropdown.tsx",
+      "shadcn-admin-main/src/components/sign-out-dialog.tsx",
+      "shadcn-admin-main/src/components/theme-switch.tsx",
+      "shadcn-admin-main/src/components/ui/alert-dialog.tsx",
+      "shadcn-admin-main/src/components/ui/calendar.tsx",
+      "shadcn-admin-main/src/components/ui/command.tsx",
+      "shadcn-admin-main/src/components/ui/form.tsx",
+      "shadcn-admin-main/src/components/ui/sidebar.tsx",
+      "shadcn-admin-main/src/context/search-provider.tsx"
+    ],
+    "config": [
+      "shadcn-admin-main/src/context/font-provider.tsx"
+    ],
+    "context": [
+      "shadcn-admin-main/src/components/command-menu.tsx",
+      "shadcn-admin-main/src/components/config-drawer.test.tsx",
+      "shadcn-admin-main/src/components/config-drawer.tsx",
+      "shadcn-admin-main/src/components/layout/app-sidebar.tsx",
+      "shadcn-admin-main/src/components/layout/authenticated-layout.tsx",
+      "shadcn-admin-main/src/components/search.tsx",
+      "shadcn-admin-main/src/components/theme-switch.tsx",
+      "shadcn-admin-main/src/components/ui/sonner.tsx",
+      "shadcn-admin-main/src/context/search-provider.test.tsx"
+    ],
+    "hooks": [
+      "shadcn-admin-main/src/components/layout/nav-user.tsx",
+      "shadcn-admin-main/src/components/profile-dropdown.tsx",
+      "shadcn-admin-main/src/components/ui/sidebar.tsx",
+      "shadcn-admin-main/src/hooks/use-table-url-state.test.ts"
+    ],
+    "lib": [
+      "shadcn-admin-main/src/components/config-drawer.test.tsx",
+      "shadcn-admin-main/src/components/config-drawer.tsx",
+      "shadcn-admin-main/src/components/confirm-dialog.tsx",
+      "shadcn-admin-main/src/components/data-table/bulk-actions.tsx",
+      "shadcn-admin-main/src/components/data-table/column-header.tsx",
+      "shadcn-admin-main/src/components/data-table/faceted-filter.tsx",
+      "shadcn-admin-main/src/components/data-table/pagination.tsx",
+      "shadcn-admin-main/src/components/layout/app-title.tsx",
+      "shadcn-admin-main/src/components/layout/authenticated-layout.tsx",
+      "shadcn-admin-main/src/components/layout/header.tsx",
+      "shadcn-admin-main/src/components/layout/main.tsx",
+      "shadcn-admin-main/src/components/layout/top-nav.tsx",
+      "shadcn-admin-main/src/components/long-text.tsx",
+      "shadcn-admin-main/src/components/password-input.tsx",
+      "shadcn-admin-main/src/components/search.tsx",
+      "shadcn-admin-main/src/components/select-dropdown.tsx",
+      "shadcn-admin-main/src/components/theme-switch.tsx",
+      "shadcn-admin-main/src/components/ui/alert-dialog.tsx",
+      "shadcn-admin-main/src/components/ui/alert.tsx",
+      "shadcn-admin-main/src/components/ui/avatar.tsx",
+      "shadcn-admin-main/src/components/ui/badge.tsx",
+      "shadcn-admin-main/src/components/ui/button.tsx",
+      "shadcn-admin-main/src/components/ui/calendar.tsx",
+      "shadcn-admin-main/src/components/ui/card.tsx",
+      "shadcn-admin-main/src/components/ui/checkbox.tsx",
+      "shadcn-admin-main/src/components/ui/command.tsx",
+      "shadcn-admin-main/src/components/ui/dialog.tsx",
+      "shadcn-admin-main/src/components/ui/dropdown-menu.tsx",
+      "shadcn-admin-main/src/components/ui/form.tsx",
+      "shadcn-admin-main/src/components/ui/input-otp.tsx",
+      "shadcn-admin-main/src/components/ui/input.tsx",
+      "shadcn-admin-main/src/components/ui/label.tsx",
+      "shadcn-admin-main/src/components/ui/popover.tsx",
+      "shadcn-admin-main/src/components/ui/radio-group.tsx",
+      "shadcn-admin-main/src/components/ui/scroll-area.tsx",
+      "shadcn-admin-main/src/components/ui/select.tsx",
+      "shadcn-admin-main/src/components/ui/separator.tsx",
+      "shadcn-admin-main/src/components/ui/sheet.tsx",
+      "shadcn-admin-main/src/components/ui/sidebar.tsx",
+      "shadcn-admin-main/src/components/ui/skeleton.tsx",
+      "shadcn-admin-main/src/components/ui/switch.tsx",
+      "shadcn-admin-main/src/components/ui/table.tsx",
+      "shadcn-admin-main/src/components/ui/tabs.tsx",
+      "shadcn-admin-main/src/components/ui/textarea.tsx",
+      "shadcn-admin-main/src/components/ui/tooltip.tsx",
+      "shadcn-admin-main/src/context/direction-provider.tsx",
+      "shadcn-admin-main/src/context/font-provider.tsx",
+      "shadcn-admin-main/src/context/layout-provider.tsx",
+      "shadcn-admin-main/src/context/theme-provider.tsx"
+    ],
+    "stores": [
+      "shadcn-admin-main/src/components/sign-out-dialog.tsx"
+    ],
+    "test-utils": [
+      "shadcn-admin-main/src/components/config-drawer.test.tsx",
+      "shadcn-admin-main/src/lib/cookies.test.ts"
+    ]
+  },
+  "unresolved_local_imports": [],
+  "comparisons": [
+    {
+      "upstream": "shadcn-admin-main/src/components/ui/button.tsx",
+      "kumo": "packages/ui/src/components/button.tsx",
+      "upstream_exists": true,
+      "kumo_exists": true,
+      "identical": false,
+      "upstream_bytes": 2122,
+      "kumo_bytes": 3442,
+      "upstream_lines": 58,
+      "kumo_lines": 66
+    },
+    {
+      "upstream": "shadcn-admin-main/src/styles/index.css",
+      "kumo": "packages/ui/src/styles/globals.css",
+      "upstream_exists": true,
+      "kumo_exists": true,
+      "identical": false,
+      "upstream_bytes": 1871,
+      "kumo_bytes": 302,
+      "upstream_lines": 87,
+      "kumo_lines": 11
+    },
+    {
+      "upstream": "shadcn-admin-main/src/styles/theme.css",
+      "kumo": "packages/theme/src/theme.css",
+      "upstream_exists": true,
+      "kumo_exists": false,
+      "identical": false,
+      "upstream_bytes": 3921,
+      "kumo_bytes": 0,
+      "upstream_lines": 102,
+      "kumo_lines": 0
+    }
+  ],
+  "dependency_status": [
+    {
+      "package": "@eslint/js",
+      "upstream_version": "^10.0.1",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^10",
+        "packages/ui/package.json": "^10"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "@faker-js/faker",
+      "upstream_version": "^10.5.0",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 0
+    },
+    {
+      "package": "@hookform/resolvers",
+      "upstream_version": "^5.2.2",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 0
+    },
+    {
+      "package": "@radix-ui/react-alert-dialog",
+      "upstream_version": "^1.1.15",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 1
+    },
+    {
+      "package": "@radix-ui/react-avatar",
+      "upstream_version": "^1.1.11",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 1
+    },
+    {
+      "package": "@radix-ui/react-checkbox",
+      "upstream_version": "^1.3.3",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 1
+    },
+    {
+      "package": "@radix-ui/react-collapsible",
+      "upstream_version": "^1.1.12",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 1
+    },
+    {
+      "package": "@radix-ui/react-dialog",
+      "upstream_version": "^1.1.15",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 2
+    },
+    {
+      "package": "@radix-ui/react-direction",
+      "upstream_version": "^1.1.1",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 1
+    },
+    {
+      "package": "@radix-ui/react-dropdown-menu",
+      "upstream_version": "^2.1.16",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 2
+    },
+    {
+      "package": "@radix-ui/react-icons",
+      "upstream_version": "^1.3.2",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 5
+    },
+    {
+      "package": "@radix-ui/react-label",
+      "upstream_version": "^2.1.8",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 2
+    },
+    {
+      "package": "@radix-ui/react-popover",
+      "upstream_version": "^1.1.15",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 1
+    },
+    {
+      "package": "@radix-ui/react-radio-group",
+      "upstream_version": "^1.3.8",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 2
+    },
+    {
+      "package": "@radix-ui/react-scroll-area",
+      "upstream_version": "^1.2.10",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 1
+    },
+    {
+      "package": "@radix-ui/react-select",
+      "upstream_version": "^2.2.6",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 1
+    },
+    {
+      "package": "@radix-ui/react-separator",
+      "upstream_version": "^1.1.8",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 1
+    },
+    {
+      "package": "@radix-ui/react-slot",
+      "upstream_version": "^1.2.4",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 4
+    },
+    {
+      "package": "@radix-ui/react-switch",
+      "upstream_version": "^1.2.6",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 1
+    },
+    {
+      "package": "@radix-ui/react-tabs",
+      "upstream_version": "^1.1.13",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 1
+    },
+    {
+      "package": "@radix-ui/react-tooltip",
+      "upstream_version": "^1.2.8",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 1
+    },
+    {
+      "package": "@tailwindcss/vite",
+      "upstream_version": "^4.2.2",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^4",
+        "packages/ui/package.json": "^4"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "@tanstack/eslint-plugin-query",
+      "upstream_version": "^5.99.0",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 0
+    },
+    {
+      "package": "@tanstack/react-query",
+      "upstream_version": "^5.99.0",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 0
+    },
+    {
+      "package": "@tanstack/react-query-devtools",
+      "upstream_version": "^5.99.0",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 0
+    },
+    {
+      "package": "@tanstack/react-router",
+      "upstream_version": "^1.168.22",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 12
+    },
+    {
+      "package": "@tanstack/react-router-devtools",
+      "upstream_version": "^1.166.13",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 0
+    },
+    {
+      "package": "@tanstack/react-table",
+      "upstream_version": "^8.21.3",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 7
+    },
+    {
+      "package": "@tanstack/router-plugin",
+      "upstream_version": "^1.167.22",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 0
+    },
+    {
+      "package": "@trivago/prettier-plugin-sort-imports",
+      "upstream_version": "^6.0.2",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 0
+    },
+    {
+      "package": "@types/node",
+      "upstream_version": "^25.6.0",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^24",
+        "packages/ui/package.json": "^24"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "@types/react",
+      "upstream_version": "^19.2.14",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^19",
+        "packages/ui/package.json": "^19"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "@types/react-dom",
+      "upstream_version": "^19.2.3",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^19",
+        "packages/ui/package.json": "^19"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "@vitejs/plugin-react",
+      "upstream_version": "^6.0.1",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^6"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "@vitest/browser-playwright",
+      "upstream_version": "^4.1.4",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 0
+    },
+    {
+      "package": "@vitest/coverage-v8",
+      "upstream_version": "^4.1.4",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 0
+    },
+    {
+      "package": "@vitest/ui",
+      "upstream_version": "^4.1.4",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 0
+    },
+    {
+      "package": "axios",
+      "upstream_version": "^1.20.0",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 2
+    },
+    {
+      "package": "class-variance-authority",
+      "upstream_version": "^0.7.1",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^0.7.1",
+        "packages/ui/package.json": "^0.7.1"
+      },
+      "used_by_files": 4
+    },
+    {
+      "package": "clsx",
+      "upstream_version": "^2.1.1",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^2.1.1"
+      },
+      "used_by_files": 1
+    },
+    {
+      "package": "cmdk",
+      "upstream_version": "1.1.1",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 1
+    },
+    {
+      "package": "date-fns",
+      "upstream_version": "^4.1.0",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 1
+    },
+    {
+      "package": "eslint",
+      "upstream_version": "^10.2.1",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^10",
+        "packages/ui/package.json": "^10"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "eslint-plugin-react-hooks",
+      "upstream_version": "7.1.1",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^7.1.1",
+        "packages/ui/package.json": "^7.1.1"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "eslint-plugin-react-refresh",
+      "upstream_version": "^0.5.2",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^0.5.8",
+        "packages/ui/package.json": "^0.5.8"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "globals",
+      "upstream_version": "^17.5.0",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^17",
+        "packages/ui/package.json": "^17"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "input-otp",
+      "upstream_version": "^1.4.2",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 1
+    },
+    {
+      "package": "knip",
+      "upstream_version": "^6.4.1",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 0
+    },
+    {
+      "package": "lucide-react",
+      "upstream_version": "^1.8.0",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^1.92.0",
+        "packages/ui/package.json": "^1.92.0"
+      },
+      "used_by_files": 26
+    },
+    {
+      "package": "playwright",
+      "upstream_version": "1.65.1",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 0
+    },
+    {
+      "package": "prettier",
+      "upstream_version": "^3.8.3",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "package.json": "^3.10.2"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "prettier-plugin-tailwindcss",
+      "upstream_version": "^0.7.2",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "package.json": "^0.8.1"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "react",
+      "upstream_version": "^19.2.5",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^19.3.1",
+        "packages/ui/package.json": "^19.3.1"
+      },
+      "used_by_files": 47
+    },
+    {
+      "package": "react-day-picker",
+      "upstream_version": "9.14.0",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 1
+    },
+    {
+      "package": "react-dom",
+      "upstream_version": "^19.2.5",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^19.3.1",
+        "packages/ui/package.json": "^19.3.1"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "react-hook-form",
+      "upstream_version": "^7.72.1",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 2
+    },
+    {
+      "package": "react-top-loading-bar",
+      "upstream_version": "^3.0.2",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 1
+    },
+    {
+      "package": "recharts",
+      "upstream_version": "^3.8.1",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 0
+    },
+    {
+      "package": "sonner",
+      "upstream_version": "^2.0.7",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 3
+    },
+    {
+      "package": "tailwind-merge",
+      "upstream_version": "^3.5.0",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^3.7.3"
+      },
+      "used_by_files": 1
+    },
+    {
+      "package": "tailwindcss",
+      "upstream_version": "^4.2.2",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "packages/ui/package.json": "^4"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "tw-animate-css",
+      "upstream_version": "^1.4.0",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "packages/ui/package.json": "^1.5.0"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "typescript",
+      "upstream_version": "~6.0.3",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "package.json": "~6.0.2",
+        "apps/web/package.json": "~6.0.2",
+        "packages/ui/package.json": "~6.0.2"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "typescript-eslint",
+      "upstream_version": "^8.58.2",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^8",
+        "packages/ui/package.json": "^8"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "vite",
+      "upstream_version": "^8.1.6",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "apps/web/package.json": "^8"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "vitest",
+      "upstream_version": "^4.1.4",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 9
+    },
+    {
+      "package": "vitest-browser-react",
+      "upstream_version": "^2.2.0",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 6
+    },
+    {
+      "package": "zod",
+      "upstream_version": "^4.3.6",
+      "present_in_kumo_manifests": true,
+      "kumo_versions": {
+        "packages/ui/package.json": "^4.6.7"
+      },
+      "used_by_files": 0
+    },
+    {
+      "package": "zustand",
+      "upstream_version": "^5.0.12",
+      "present_in_kumo_manifests": false,
+      "kumo_versions": {},
+      "used_by_files": 0
+    }
+  ],
+  "configs_found": [
+    "apps/web/components.json",
+    "apps/web/package.json",
+    "apps/web/tsconfig.app.json",
+    "apps/web/tsconfig.json",
+    "apps/web/vite.config.ts",
+    "package.json",
+    "packages/theme/package.json",
+    "packages/ui/package.json",
+    "packages/ui/tsconfig.json",
+    "pnpm-workspace.yaml",
+    "registry.json",
+    "tsconfig.json",
+    "turbo.json"
+  ],
+  "upstream_package": {
+    "name": "shadcn-admin",
+    "private": false,
+    "version": "2.2.1",
+    "type": "module",
+    "packageManager": "pnpm@12.23.0",
+    "scripts": {
+      "dev": "vite",
+      "build": "tsc -b && vite build",
+      "lint": "eslint .",
+      "preview": "vite preview",
+      "format:check": "prettier --check .",
+      "format": "prettier --write .",
+      "knip": "knip",
+      "test": "vitest run --browser.headless",
+      "test:watch": "vitest --browser.headless",
+      "test:ui": "vitest --ui --browser.headless",
+      "test:browser": "vitest",
+      "test:coverage": "vitest run --coverage --browser.headless",
+      "test:browser:install": "playwright install chromium --with-deps"
+    },
+    "dependencies": {
+      "@hookform/resolvers": "^5.2.2",
+      "@radix-ui/react-alert-dialog": "^1.1.15",
+      "@radix-ui/react-avatar": "^1.1.11",
+      "@radix-ui/react-checkbox": "^1.3.3",
+      "@radix-ui/react-collapsible": "^1.1.12",
+      "@radix-ui/react-dialog": "^1.1.15",
+      "@radix-ui/react-direction": "^1.1.1",
+      "@radix-ui/react-dropdown-menu": "^2.1.16",
+      "@radix-ui/react-icons": "^1.3.2",
+      "@radix-ui/react-label": "^2.1.8",
+      "@radix-ui/react-popover": "^1.1.15",
+      "@radix-ui/react-radio-group": "^1.3.8",
+      "@radix-ui/react-scroll-area": "^1.2.10",
+      "@radix-ui/react-select": "^2.2.6",
+      "@radix-ui/react-separator": "^1.1.8",
+      "@radix-ui/react-slot": "^1.2.4",
+      "@radix-ui/react-switch": "^1.2.6",
+      "@radix-ui/react-tabs": "^1.1.13",
+      "@radix-ui/react-tooltip": "^1.2.8",
+      "@tailwindcss/vite": "^4.2.2",
+      "@tanstack/react-query": "^5.99.0",
+      "@tanstack/react-router": "^1.168.22",
+      "@tanstack/react-table": "^8.21.3",
+      "axios": "^1.20.0",
+      "class-variance-authority": "^0.7.1",
+      "clsx": "^2.1.1",
+      "cmdk": "1.1.1",
+      "date-fns": "^4.1.0",
+      "input-otp": "^1.4.2",
+      "lucide-react": "^1.8.0",
+      "react": "^19.2.5",
+      "react-day-picker": "9.14.0",
+      "react-dom": "^19.2.5",
+      "react-hook-form": "^7.72.1",
+      "react-top-loading-bar": "^3.0.2",
+      "recharts": "^3.8.1",
+      "sonner": "^2.0.7",
+      "tailwind-merge": "^3.5.0",
+      "tailwindcss": "^4.2.2",
+      "tw-animate-css": "^1.4.0",
+      "zod": "^4.3.6",
+      "zustand": "^5.0.12"
+    },
+    "devDependencies": {
+      "@eslint/js": "^10.0.1",
+      "@faker-js/faker": "^10.5.0",
+      "@tanstack/eslint-plugin-query": "^5.99.0",
+      "@tanstack/react-query-devtools": "^5.99.0",
+      "@tanstack/react-router-devtools": "^1.166.13",
+      "@tanstack/router-plugin": "^1.167.22",
+      "@trivago/prettier-plugin-sort-imports": "^6.0.2",
+      "@types/node": "^25.6.0",
+      "@types/react": "^19.2.14",
+      "@types/react-dom": "^19.2.3",
+      "@vitejs/plugin-react": "^6.0.1",
+      "@vitest/browser-playwright": "^4.1.4",
+      "@vitest/coverage-v8": "^4.1.4",
+      "@vitest/ui": "^4.1.4",
+      "eslint": "^10.2.1",
+      "eslint-plugin-react-hooks": "7.1.1",
+      "eslint-plugin-react-refresh": "^0.5.2",
+      "globals": "^17.5.0",
+      "knip": "^6.4.1",
+      "playwright": "1.65.1",
+      "prettier": "^3.8.3",
+      "prettier-plugin-tailwindcss": "^0.7.2",
+      "typescript": "~6.0.3",
+      "typescript-eslint": "^8.58.2",
+      "vite": "^8.1.6",
+      "vitest": "^4.1.4",
+      "vitest-browser-react": "^2.2.0"
+    }
+  }
+}
