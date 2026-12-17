@@ -1,2 +1,4 @@
-PASS: CommandMenu export checks corrected
-PASS: ConfigDrawer export checks corrected
+PASS: added CommandMenu and ConfigDrawer imports
+PASS: added interactive consumer demos
+PASS: added consumer navigation entries
+PASS: added CommandMenu and ConfigDrawer pages
