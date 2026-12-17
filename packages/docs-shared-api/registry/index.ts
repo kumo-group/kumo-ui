@@ -1,0 +1,39 @@
+import { fileURLToPath } from 'node:url';
+import * as path from 'node:path';
+import type { Registry } from 'fuma-cli/compiler';
+
+const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
+
+/**
+ * the UI of API pages, shared by the integrations.
+ */
+export const registry: Registry = {
+  name: 'api-docs',
+  dir,
+  components: {
+    schema: {
+      title: 'Schema UI',
+      description: 'The JSON Schema UI of API integrations',
+      entry: 'components/schema/index.tsx',
+    },
+  },
+  files: {
+    'components/{select,spinner}.tsx': { type: 'ui' },
+    'components/schema/*': { type: 'components', target: '<dir>/api/schema/*' },
+    'components/**': { type: 'components', target: '<dir>/api/ui/*' },
+    'auto-anchor/*': { type: 'components', target: '<dir>/api/ui/auto-anchor/*' },
+    'utils/{is-plain-object,use-query,id-to-title}.ts': {
+      type: 'components',
+      target: '<dir>/api/lib/*',
+    },
+    'codegen.ts': { type: 'components', target: '<dir>/api/lib/codegen.ts' },
+    'utils/cn.ts': { alias: '../../ui/src/utils/cn' },
+  },
+  dependencies: {
+    'docs-core': null,
+    'docs-ui': null,
+    'docs-json-schema': null,
+    'docs-stf': null,
+    react: null,
+  },
+};
