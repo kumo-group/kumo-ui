@@ -1,15 +1,15 @@
 
 #!/usr/bin/env python3
 
-import sys
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+TARGET = ROOT / "packages/docs-local-content/src/integration.ts"
 LOG = ROOT / "1.txt"
 
-TARGET = ROOT / "packages/docs-mdx-remote/src/render.ts"
-OLD = "fumadocs-core/toc"
-NEW = "docs-core/toc"
+OLD = "fumadocs-core/source"
+NEW = "docs-core/source"
 
 
 def log(message):
@@ -20,9 +20,7 @@ def log(message):
 
 def main():
     LOG.write_text("", encoding="utf-8")
-
-    log("Fix docs-mdx-remote package import")
-    log(f"Repository: {ROOT}")
+    log("Fix docs-local-content import")
 
     if not TARGET.is_file():
         raise RuntimeError(f"文件不存在：{TARGET}")
@@ -36,15 +34,14 @@ def main():
     elif NEW in content:
         log("[SKIP] Import already migrated")
     else:
-        raise RuntimeError("render.ts 中找不到预期的 TOC import")
+        raise RuntimeError("未找到预期的 import")
 
     result = TARGET.read_text(encoding="utf-8")
-
     if OLD in result or NEW not in result:
-        raise RuntimeError("Import verification failed")
+        raise RuntimeError("验证失败")
 
     log("[VERIFY] PASS")
-    log("修复完成，请运行 pnpm run build。")
+    log("修复完成")
 
 
 if __name__ == "__main__":
